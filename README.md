@@ -24,7 +24,7 @@ The site highlights the kind of work I want to keep doing: production data and A
 
 ### ExponentHR (production)
 
-Deployment cycles compressed from 3 months to 14 days, CDC ETL reengineered from full reloads to incremental merge-upserts (30min to 8min runtime, -67% compute cost), and payroll-critical AAG database automation on Azure.
+HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL (30min to under 8min, -67% compute), transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning automation, and CI/CD release ownership (3 months to 14 days). Direction: AI-assisted systems that remove repetitive, deterministic manual work without a human in the loop.
 
 ### AutoApply AI
 

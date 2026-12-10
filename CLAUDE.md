@@ -52,7 +52,7 @@ Never use en dashes (-) or em dashes (--). Use hyphens (-) for all cases: ranges
 
 ## Owner Context: ExponentHR Work Record
 
-The site owner is a Data Engineer at ExponentHR (Jul 2024 to present). The 2025 and 2026-to-date work record is documented in `docs/` and is the source of truth when writing or revising portfolio content about that role.
+The site owner is a Data Engineer at ExponentHR (Jul 2024 to present), working across on-premises SQL Server and cloud (Azure, Microsoft Fabric) on HR/payroll platforms: ingestion/CDC, transformation, validation, semantic modeling across business domains, provisioning automation, and delivery/release ownership with stakeholder prioritization. Cautious wording: no lakehouse-delivery claim; Databricks is in-progress AI/BI Genie semantic layer only. Future direction: AI-assisted systems solving repetitive, deterministic problems without a human in the loop. The 2025 and 2026-to-date work record is documented in `docs/` and is the source of truth when writing or revising portfolio content about that role.
 
 | Document | Contents |
 |---|---|
