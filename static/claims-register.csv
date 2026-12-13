@@ -3,6 +3,7 @@ C-CSPO,Certified Scrum Product Owner,DOC,Scrum Alliance certification,Projects
 C-SQL,SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform,STATED,Employment record; no public artifact,Experience
 E-IDEM,Database provisioning made idempotent with failure guards; about one hour of manual work removed per request,STATED,Owner account documented in docs/exponenthr-accomplishments.md; no annual extrapolation,Experience; Production systems
 E-LIVEREC,Live CDC incremental-load failure diagnosed and restored in place under production pressure,STATED,Employment record; no public artifact,Experience
+E-MAINT,"Phased maintenance recovery for about 15 client databases, with reporting handed back in 2.5 hours within an approved four-hour window",STATED,"Owner account in docs/exponenthr-work-item-stories.md, Story 15",Production systems
 E-OBS,SSIS execution history rebuilt in SQL; control-table-driven validation making data drift alertable,STATED,Employment record; no public artifact,Experience
 E-PTO,Payroll accrual defect root-caused in SQL and shipped to every client tenant through change-request review,STATED,Employment record; no public artifact,Experience
 E-REPORTAUTO,Git and Azure DevOps API workflows automated in Python: 15+ hrs/sprint,STATED,Employment record; no public artifact,Experience

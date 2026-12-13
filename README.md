@@ -24,7 +24,7 @@ The site highlights the kind of work I want to keep doing: production data and A
 
 ### ExponentHR (production)
 
-HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL (30min to under 8min, -67% compute), transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning automation, and CI/CD release ownership (3 months to 14 days), and production recovery, including finding 15 client databases that manual maintenance setup had left unpatched across about 250 clients and leading a phased weekend rebuild that returned service in 2.5 hours inside a 4-hour window. Direction: AI-assisted systems that remove repetitive, deterministic manual work without a human in the loop.
+HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL (30min to under 8min, -67% compute), transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning automation, and CI/CD release ownership (3 months to 14 days), and [production database recovery](https://narendranathe.github.io/#maintenance-recovery). I found a maintenance gap affecting about 15 client databases and led a phased weekend rebuild. I handed reporting back in 2.5 hours, 90 minutes before the approved window closed. Direction: AI-assisted systems that remove repetitive, deterministic manual work without a human in the loop.
 
 ### AutoApply AI
 
