@@ -52,6 +52,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-SECURE2": ("SECURE 2.0 retirement-plan compliance delivered against a legislated deadline", "STATED", "Employment record; no public artifact"),
     "E-SELFHEAL": ("Self-healing monitoring for production SQL Agent jobs across missed, stuck, and silent failures", "STATED", "Employment record; no public artifact"),
     "E5-RECOVERY": ('Production diagnosis and documented CDC/availability-group recovery procedures', 'STATED', 'Owner account; no all-incident MTTR or SLA promise'),
+    "E-MAINT-RECOVERY": ("Phased maintenance recovery for about 15 client databases, with reporting handed back in 2.5 hours within an approved four-hour window", "STATED", "Owner account in docs/exponenthr-work-item-stories.md, Story 15"),
     "E-LIVEREC": ("Live CDC incremental-load failure diagnosed and restored in place under production pressure", "STATED", "Employment record; no public artifact"),
     "E-OBS": ('Control-table-driven validation with checks defined as configuration', 'STATED', 'Owner account; public-safe delivery narrative, no measured defect-rate claim'),
     "E-RETENTION": ("Change history recovered through fn_cdc_get_all_changes before the CDC retention window closed", "STATED", "Employment record; no public artifact"),

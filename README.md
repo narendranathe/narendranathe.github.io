@@ -7,6 +7,7 @@ I am a Data Engineer at ExponentHR. I build and operate data pipelines and tools
 ## Selected evidence
 
 - **Employer work:** [CDC, validation and recovery](data-reliability.html), with separate ingestion, configurable checks, and SSISDB investigation paths.
+- [Production database maintenance recovery](data-reliability.html#maintenance-recovery). I coordinated the rebuild and reload of about 15 client databases in three waves and returned reporting to the business 90 minutes before the approved window closed.
 - **Team tooling:** [schema and business-context harness](schema-context.html), built internally for Claude Code CLI and used by my team.
 - **Employer automation:** [database refresh automation](database-refresh.html), built and deployed for testing and IT. The reported result is about one hour of manual work saved per request across 20+ daily refreshes. Restore duration is separate from manual effort saved.
 - **Independent software:** [repo-context-hooks](repo-context-hooks.html), a Python CLI and coding-agent handoff tool with public source, tests, and a package release. Dashboard savings are estimates.
