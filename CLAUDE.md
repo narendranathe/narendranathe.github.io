@@ -71,6 +71,7 @@ The site owner is a Data Engineer at ExponentHR (Jul 2024 to present), working a
 
 - Release cycle: 3 months -> 14 days (Azure DevOps CI/CD ownership, ~11 weeks idle time removed per release)
 - CDC ETL: 30 min -> under 8 min, compute cost -67% (full reloads -> incremental merge-upserts)
+- Maintenance recovery: 15 client databases missed by manual maintenance setup across about 250 clients in 13 phases, phased weekend drop-and-rebuild led across Tier 3, IT, business, and management, transaction-log failure cleared during loads, service restored in 2.5 hours inside a 4-hour window
 - Automated database provisioning: ~1 hour manual orchestration removed per request, 20+ requests/day
 - Scope: 53 unique work items, 16 client tenants, 10 release cycles across 2025 and 2026
 

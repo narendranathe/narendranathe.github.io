@@ -207,6 +207,11 @@
             <p class="tr-delta"><span class="tr-b">specialist restore</span><span class="tr-arr">&rarr;</span><span class="tr-a">under 1 hr</span></p>
             <p class="tr-why">Availability-group failover written up as runbooks, including the post-failover capture failure that gives no signal.</p>
           </div>
+          <div class="tr-row" data-gt-id="E-MAINT">
+            <p class="tr-sys"><a href="#maintenance-recovery">Database maintenance recovery</a><span class="tr-org">EXPONENTHR</span></p>
+            <p class="tr-delta"><span class="tr-b">15 missed</span><span class="tr-arr">&rarr;</span><span class="tr-a">back in 2.5 hrs</span></p>
+            <p class="tr-why">I led a three-wave rebuild for about 15 client databases and handed reporting back 90 minutes before the approved window closed.</p>
+          </div>
           <div class="tr-row" data-gt-id="M2">
             <p class="tr-sys">Alert signal-to-noise<span class="tr-org">MISSOURI S&amp;T</span></p>
             <p class="tr-delta"><span class="tr-b">1:5</span><span class="tr-arr">&rarr;</span><span class="tr-a">1:1.2</span></p>
@@ -218,7 +223,7 @@
             <p class="tr-why">AKS with horizontal pod autoscaling. $3,200 a month saved, CPU utilization 12% to 64%.</p>
           </div>
         </div></details>
-        <article class="maintenance-case" id="maintenance-recovery" aria-labelledby="maintenance-recovery-title" data-gt-id="E-MAINT-RECOVERY">
+        <article class="maintenance-case" id="maintenance-recovery" aria-labelledby="maintenance-recovery-title" data-gt-id="E-MAINT">
           <h3 id="maintenance-recovery-title">Production database maintenance recovery</h3>
           <p>During a production investigation, I found that about 15 client databases had missed scheduled maintenance in a manually managed process spanning roughly 250 clients and 13 phases.</p>
           <p>I coordinated approvals and a weekend maintenance window with engineering, IT and business stakeholders. I paused incremental processing and worked with IT to rebuild the affected databases and reload them in three groups sized by workload.</p>
@@ -249,7 +254,7 @@
                 <p class="case-outcome">legacy platform &rarr; SQL Server + SSIS &middot; reporting modernization &middot; migration support</p>
               </div>
 
-              <p class="experience-brief">HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL, transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning, and CI/CD release ownership (3 months to 14 days). Focus: removing repetitive, deterministic manual work with context-aware systems.</p>
+              <p class="experience-brief">HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL, transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning, CI/CD release ownership (3 months to 14 days), and <a href="#maintenance-recovery">production database recovery</a>. Focus: removing repetitive, deterministic manual work with context-aware systems.</p>
               <details class="experience-details"><summary>Production engineering details</summary>
               <div class="case" data-gt-id="E-OBS">
                 <h4 class="case-title">Catch data defects before they become recurring work</h4>
