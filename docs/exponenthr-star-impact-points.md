@@ -141,6 +141,28 @@ The following points are built from a two-year record of production data enginee
 
 ---
 
+## 9. Leading a planned recovery of client reporting databases
+
+**Situation**
+
+During a production investigation, I found that about 15 client databases had missed scheduled maintenance in a manually managed process spanning roughly 250 clients and 13 phases.
+
+**Task**
+
+Coordinate the database rebuilds and return reporting to the business within the maintenance window.
+
+**Action**
+
+I coordinated approvals and a weekend maintenance window with engineering, IT and business stakeholders. I paused incremental processing and worked with IT to rebuild the affected databases and reload them in three groups sized by workload. When the first group of reloads exhausted transaction-log space, I worked with IT to clear the log and reran the affected full loads.
+
+**Result**
+
+I handed reporting back to the business in 2.5 hours, 90 minutes before the approved four-hour window closed, and restarted incremental processing.
+
+> Led a three-wave recovery of about 15 client databases after finding a maintenance coverage gap across roughly 250 clients. Coordinated approvals, rebuilds, and full reloads with IT and business teams, and restored reporting in 2.5 hours, 90 minutes before the approved window closed.
+
+---
+
 ## How to use these
 
 Lead with **#1 (CI/CD ownership)** and **#4 (automated provisioning)** for Azure/Fabric or Data Platform/DataOps roles - both carry hard infrastructure metrics and idempotent-design language that stack-specific hiring managers screen for first. For Analytics Engineering-leaning roles, lead with **#3 (data validation framework)** and **#6 (root-cause data-contract remediation)**, since both map directly onto modern data-testing vocabulary even though neither was built with a named modern-stack tool. Use **#2 (pipeline reengineering)** as the deep technical follow-up in any senior data engineering loop - it is the strongest single story but lands best as a second or third point, once the first metric has landed. Points **#7** and **#8** are supporting evidence for modeling-focused interviews. Before any interview, confirm every specific detail against your own records - some mechanism-level details here are described at the level of the engineering pattern rather than a verbatim internal transcript.

@@ -26,6 +26,8 @@ The site highlights the kind of work I want to keep doing: production data and A
 
 HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL (30min to under 8min, -67% compute), transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning automation, and CI/CD release ownership (3 months to 14 days). Direction: AI-assisted systems that remove repetitive, deterministic manual work without a human in the loop.
 
+I coordinated the rebuild and reload of about 15 client databases in three waves and returned reporting to the business 90 minutes before the approved window closed. [Production database maintenance recovery](https://narendranathe.github.io/#maintenance-recovery)
+
 ### AutoApply AI
 
 AI workflow automation platform: Chrome MV3 + FastAPI connecting job discovery, document tailoring, form-state management, LLM routing, and application tracking. Adapter-based integrations, provider fallback, and application-state tracking. Private deployment on Fly.io; public launch gated by tracked security fixes.

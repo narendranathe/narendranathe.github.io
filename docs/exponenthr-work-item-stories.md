@@ -21,7 +21,7 @@ This document intentionally carries no internal ticket numbers, client account i
 
 ### How the tiers work
 
-- **Tier 1 (14 stories)** - full STAR, follow-up questions, what each proves. These carry your interviews. Three (Stories 2, 8, 11) were corrected after verification; one (Story 14) is new and fully verified.
+- **Tier 1 (15 stories)** - full STAR, follow-up questions, what each proves. These carry your interviews. Three (Stories 2, 8, 11) were corrected after verification; one (Story 14) is new and fully verified.
 - **Tier 2** - one paragraph each, for second examples and breadth.
 - **Section 15** maps interview questions to stories.
 
@@ -497,6 +497,30 @@ Reliability engineering maturity - the instinct to ask "how would this fail sile
 
 ---
 
+## Story 15. Production database maintenance recovery [owner-reported]
+
+### Situation
+
+During a production investigation, I found that about 15 client databases had missed scheduled maintenance in a manually managed process spanning roughly 250 clients and 13 phases.
+
+### Task
+
+Restore maintenance coverage for the affected databases and hand reporting back within the approved downtime window.
+
+### Action
+
+I coordinated approvals and a weekend maintenance window with engineering, IT and business stakeholders. I paused incremental processing and worked with IT to rebuild the affected databases and reload them in three groups sized by workload. When the first group of reloads exhausted transaction-log space, I worked with IT to clear the log and reran the affected full loads.
+
+### Result
+
+I handed reporting back to the business in 2.5 hours, 90 minutes before the approved four-hour window closed, and restarted incremental processing.
+
+### Interview focus
+
+Use this example for finding a risk outside the initial investigation, coordinating change approvals across teams, and recovering from a failed batch during planned downtime.
+
+---
+
 # Tier 2: Supporting stories
 
 ### A production reporting-server crash root cause analysis `[2025]`
@@ -568,7 +592,8 @@ A workflow routing defect affecting some instances. *"In some instances" is the 
 | "How do you handle CDC schema evolution?" | **Story 4.** Have this ready; it is the standard senior CDC follow-up |
 | "Data modeling experience" | Story 13 (new dimensional model), then Story 12 (SCD Type 2) |
 | "Working with another team" | Story 11 (corrected: escalating to the product team, not reimplementing their logic), Story 1 (the infrastructure team on the shared test environment) |
-| "Going beyond your assigned task" | Story 1, Story 4, or Story 14 |
+| "Going beyond your assigned task" | Story 1, Story 4, Story 14, or Story 15 |
+| "How did you coordinate a production change across teams?" | Story 15 (client database maintenance recovery) |
 | "Competing priorities" | Story 2 - four clients, one structural fix (attribution corrected - own it as the fix, not as personally closing every ticket) |
 | "A mistake or something you would redo" | Story 2 - counting 2025, that surface leaked for over a year, and part of it still is |
 | "Something you handed off" | The reissued-vouchers story - answer it straight |
