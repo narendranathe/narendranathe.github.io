@@ -54,6 +54,8 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E5-RECOVERY": ("CDC capture restored under one hour after an availability-group failover, on a documented runbook", "STATED", "Employment record; no public artifact"),
     "E-MAINT": ("Phased maintenance recovery for about 15 client databases, with reporting handed back in 2.5 hours within an approved four-hour window", "STATED", "Owner account in docs/exponenthr-work-item-stories.md, Story 15"),
     "E-LIVEREC": ("Live CDC incremental-load failure diagnosed and restored in place under production pressure", "STATED", "Employment record; no public artifact"),
+    "E-GENIE": ("Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie", "STATED", "Owner account from November 2026. Work in progress."),
+    "E-SCOPE": ("Approximate scope of the HR and payroll platform is 400 databases and 70 TB, with a 15-minute refresh target", "STATED", "Owner estimates from December 2026."),
     "E-OBS": ("SSIS execution history rebuilt in SQL; control-table-driven validation making data drift alertable", "STATED", "Employment record; no public artifact"),
     "E-RETENTION": ("Change history recovered through fn_cdc_get_all_changes before the CDC retention window closed", "STATED", "Employment record; no public artifact"),
     "E1-CDC": ("CDC ETL from full reloads to idempotent incremental merge-upserts: 30 min to under 8, compute -67%, freshness SLA held", "STATED", "Employment record; no public artifact"),

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Narendranath Edara - Data Engineer. Automated provisioning saved 5,000 engineering hours annually; release cycles fell from three months to 14 days. Dallas, TX.">
+  <meta name="description" content="Narendranath Edara, data engineer at ExponentHR. I design payroll data pipelines, lead releases and build recovery tools for a platform with about 400 databases.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Engineer - Payroll-Critical Data Platforms">
-  <meta property="og:description" content="Data platforms that give teams time back. Production results in pipeline performance, release automation, and reusable tooling.">
+  <meta property="og:description" content="How I redesigned payroll data pipelines, shortened release cycles and led a recovery across 15 client databases.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://narendranathe.github.io/">
   <!-- Share card: ?v= is the file's own content hash, so regenerating the card
@@ -94,10 +94,10 @@
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
-      <a href="/static/resume.pdf?v=195d425d"
+      <a href="/static/resume.pdf?v=6187c983"
          class="btn btn-resume" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c"
-         data-hover-title="Resume - last updated Nov 18, 2026"
+         data-hover-preview="/static/resume-page1-preview.png?v=3526658b"
+         data-hover-title="Resume - last updated Dec 12, 2026"
          data-hover-caption="1 page - click to download PDF"
          onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">
         <i class="fas fa-file-pdf"></i> Resume
@@ -111,10 +111,10 @@
       <a href="#experience" class="mobile-link">Experience</a>
       <a href="#projects" class="mobile-link">Projects</a>
       <a href="#contact" class="mobile-link">Contact</a>
-      <a href="/static/resume.pdf?v=195d425d"
+      <a href="/static/resume.pdf?v=6187c983"
          class="mobile-link" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c"
-         data-hover-title="Resume - last updated Nov 18, 2026"
+         data-hover-preview="/static/resume-page1-preview.png?v=3526658b"
+         data-hover-title="Resume - last updated Dec 12, 2026"
          data-hover-caption="1 page - click to download PDF">Download resume</a>
     </nav>
   </header>
@@ -127,12 +127,12 @@
         <div class="hero-copy" data-reveal>
           <p class="hero-role">Data Engineer at ExponentHR / Dallas, TX</p>
           <h1 class="hero-name">Narendranath Edara</h1>
-          <p class="hero-tagline">Payroll data ready sooner.<br>Less work done by hand.</p>
-          <p class="hero-brief">I build SQL Server and Azure pipelines for payroll teams. My work makes data processing faster, removes repetitive database setup, and helps teams ship changes sooner.</p>
+          <p class="hero-tagline">Payroll reporting<br>every 15 minutes.</p>
+          <p class="hero-brief" data-gt-id="E-SCOPE">At ExponentHR, I design the pipelines behind payroll reporting and lead database releases. Our platform spans about 400 databases and 70 TB. I also build checks for missing updates and document how to recover them.</p>
           <p class="hero-seeking">Open to U.S. relocation &middot; H-1B transfer required</p>
           <div class="hero-actions">
-            <a href="/static/resume.pdf?v=195d425d" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c" data-hover-title="Resume - last updated Nov 18, 2026" data-hover-caption="1 page - click to download PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
-            <a href="mailto:narendranath.ed@gmail.com" class="btn btn-primary">Contact Naren</a>
+            <a href="/static/resume.pdf?v=6187c983" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="1 page - click to download PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
+            <a href="mailto:edara.narendranath@gmail.com" class="btn btn-primary">Contact Naren</a>
           </div>
           <p class="hero-stack">SQL &middot; Python &middot; Azure &middot; Data quality</p>
           <a class="outcomes-link" href="#systems">Explore three production outcomes &darr;</a>
@@ -171,28 +171,28 @@
     <section class="section" id="systems">
       <div class="container">
         <p class="section-index">01 / Production impact</p>
-        <h2 class="sec-h" data-reveal>Three changes that made work easier.</h2>
-        <p class="sec-note sec-note--lead" data-reveal>Production work at ExponentHR. Each result starts with an operational problem and a measurable change.</p>
+        <h2 class="sec-h" data-reveal>Keeping payroll reports current</h2>
+        <p class="sec-note sec-note--lead" data-reveal>To keep reports current, I changed how we process new records, prepare test databases and release changes.</p>
         <div class="outcome-grid">
           <article class="outcome-card" data-gt-id="E1-CDC">
             <p class="outcome-number">01 / Faster payroll data</p>
             <h3>30 minutes to under 8</h3>
-            <p>Processing the same data repeatedly made payroll ingestion slow. I changed the pipeline to process only what had changed.</p>
-            <p class="outcome-result">CDC runtime fell from 30 minutes to under 8, with compute cost down approximately 67%.</p>
+            <p>Reloading entire tables took longer than the 15-minute reporting cycle. I switched to processing only new and changed records.</p>
+            <p class="outcome-result">Compute cost fell 67%, and failed runs could be retried without duplicating records.</p>
             <details><summary>How it works</summary><p>Incremental merge-upserts replaced full-table reloads in SQL Server. Rerunnable ingestion and validation help keep the data correct.</p></details>
           </article>
           <article class="outcome-card" data-gt-id="E-IDEM">
             <p class="outcome-number">02 / Less manual setup</p>
-            <h3>5,000 engineering hours a year</h3>
-            <p>Database provisioning needed repeated manual coordination. I automated the copy, restore, security, and CDC setup into a process teams can rerun.</p>
-            <p class="outcome-result">Automated provisioning saves 5,000 engineering hours annually.</p>
+            <h3>An hour saved per refresh</h3>
+            <p>QA and IT needed more than 20 database refreshes a day. I automated the restore, permissions and change capture steps.</p>
+            <p class="outcome-result">Each refresh saves about an hour of manual work. Teams can safely retry interrupted runs.</p>
             <details><summary>How it works</summary><p>Idempotent steps make it possible to recover and rerun setup without rebuilding everything by hand.</p></details>
           </article>
           <article class="outcome-card" data-gt-id="E2-CICD">
             <p class="outcome-number">03 / Changes delivered sooner</p>
             <h3>Three months to 14 days</h3>
-            <p>Long release cycles kept changes waiting. I owned Azure DevOps release automation and coordinated delivery across development, testing, IT, and business teams.</p>
-            <p class="outcome-result">Release cycles shortened from approximately three months to 14 days.</p>
+            <p>I brought testing, IT and business owners into a shared release process and automated database and reporting deployments in Azure DevOps.</p>
+            <p class="outcome-result">Teams could ship changes every two weeks instead of waiting a quarter.</p>
             <details><summary>How it works</summary><p>CI/CD and automated reporting release steps made delivery more repeatable and reduced manual handoffs.</p></details>
           </article>
         </div>
@@ -249,12 +249,12 @@
               </div>
 
               <div class="case">
-                <h4 class="case-title">Move a legacy reporting platform onto a modern data foundation</h4>
-                <p class="case-body">The broader ExponentHR program is a reporting and analytics migration: replacing a legacy platform with a Microsoft SQL Server and SSIS-based architecture. My work sits inside that transition, rebuilding and supporting the data movement, transformation, validation, and operational workflows the new reporting stack depends on.</p>
+                <h4 class="case-title">Modernizing payroll reporting</h4>
+                <p class="case-body">I help migrate payroll reporting to SQL Server, SSIS and Microsoft Fabric. I design the incremental loads, check that they match full refreshes and coordinate releases with the teams that use the reports.</p>
                 <p class="case-outcome">legacy platform &rarr; SQL Server + SSIS &middot; reporting modernization &middot; migration support</p>
               </div>
 
-              <p class="experience-brief">HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL, transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning, CI/CD release ownership (3 months to 14 days), and <a href="#maintenance-recovery">production database recovery</a>. Focus: removing repetitive, deterministic manual work with context-aware systems.</p>
+              <p class="experience-brief">When a review uncovered missed maintenance on about 15 client databases, I coordinated a <a href="#maintenance-recovery">phased recovery</a> with IT and business teams. Reporting resumed 90 minutes before the approved window closed.</p>
               <details class="experience-details"><summary>Production engineering details</summary>
               <div class="case" data-gt-id="E-OBS">
                 <h4 class="case-title">Catch data defects before they become recurring work</h4>
@@ -341,9 +341,15 @@
               </div>
 
               <div class="case" data-gt-id="E2-CICD, E3-FABRIC, E-REPORTAUTO">
-                <h4 class="case-title">Modernize reporting while making releases easier to ship</h4>
-                <p class="case-body">As reporting capabilities move off the legacy platform, the replacement stack uses SQL Server and SSIS for the data layer and Microsoft Fabric semantic models for analytics. I also took CI/CD through Azure DevOps, automating SSRS and Power BI release steps while tuning indexes and stored procedures underneath the reporting paths.</p>
+                <h4 class="case-title">From quarterly releases to a two-week cycle</h4>
+                <p class="case-body">I led releases across engineering, QA, IT and business teams. Automating SSRS and Power BI deployments in Azure DevOps reduced manual handoffs. Tuning indexes and stored procedures behind Microsoft Fabric reports cut response times from 12 seconds to under four.</p>
                 <p class="case-outcome">legacy reporting migration &middot; 3 mo &rarr; 14-day releases &middot; query response 12 s &rarr; &lt;4 s</p>
+              </div>
+
+              <div class="case" data-gt-id="E-GENIE">
+                <h4 class="case-title">Making payroll questions safer to answer</h4>
+                <p class="case-body">A payroll total can repeat when a report joins one paycheck to several tax or benefit records. I’m building a semantic layer for Databricks AI/BI Genie that defines how to join and aggregate records across nine business domains so analysts can ask questions in plain English without counting the same payment twice.</p>
+                <p class="case-outcome">In progress &middot; Databricks AI/BI Genie</p>
               </div>
 
               <p class="role-tech">SQL Server &middot; CDC &middot; SSIS &middot; Azure DevOps &middot; Microsoft Fabric &middot; AAG &middot; Power BI / SSRS</p>
@@ -362,7 +368,7 @@
               <p class="experience-brief">Azure research workloads, anomaly detection, and lower cloud costs.</p>
               <details class="experience-details"><summary>Research engineering details</summary>
               <div class="case" data-gt-id="M1, M2, M3">
-                <h4 class="case-title">Match compute to demand, not a fixed fleet</h4>
+                <h4 class="case-title">Scaling compute with demand</h4>
                 <p class="case-body">The detection pipelines select an algorithm per time-series profile, and thresholds are set per service, so a noisy service can be tuned without raising the floor on the rest. One memory leak surfaced four hours before it would have taken the service down. Moving the workloads off static D-series VMs onto AKS raised utilization while cutting compute spend.</p>
                 <p class="case-outcome">signal-to-noise 1:5 &rarr; 1:1.2 &middot; ~250 P3 alerts/wk filtered</p>
                 <p class="case-outcome">20 static nodes &rarr; 4-8 autoscaled &middot; &minus;$3,200/mo &middot; CPU 12% &rarr; 64%</p>
@@ -630,12 +636,12 @@ stats_df = enriched_df \
         <div class="contact" data-reveal>
           <span class="contact-avatar"><picture><source type="image/webp" srcset="static/originals/headshot-avatar.webp"><img src="static/originals/headshot-avatar.jpg" alt="Naren Edara" width="512" height="512" loading="lazy"></picture></span>
           <div class="contact-body">
-            <p class="contact-lead">If your team is spending too much time on manual data work, slow releases, or pipeline recovery, I would like to help change that. I am looking for a data engineering role where I can own the problem and build the tools to solve it.</p>
-            <p><a href="mailto:narendranath.ed@gmail.com?subject=Re%3A%20Data%20Engineering%20-%20%5BCompany%20Name%5D" class="btn btn-primary contact-email">narendranath.ed@gmail.com</a></p>
+            <p class="contact-lead">I’m based in the Dallas area and looking for a senior data engineering role where I can design data platforms and lead the work of keeping them reliable in production.</p>
+            <p><a href="mailto:edara.narendranath@gmail.com?subject=Re%3A%20Data%20Engineering%20-%20%5BCompany%20Name%5D" class="btn btn-primary contact-email">edara.narendranath@gmail.com</a></p>
             <p class="contact-links">
               <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Dallas TX">LinkedIn</a>
               <a href="https://github.com/narendranathe" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="/static/resume.pdf?v=195d425d" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c" data-hover-title="Resume - last updated Nov 18, 2026" data-hover-caption="1 page - click to download PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
+              <a href="/static/resume.pdf?v=6187c983" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="1 page - click to download PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
             </p>
           </div>
         </div>
@@ -672,7 +678,7 @@ stats_df = enriched_df \
            data-hover-feed="/static/substack-latest.json"
            data-hover-title="Substack - narendranathe"
            data-hover-caption="AI infra notes, weekly cadence"><i class="fas fa-newspaper"></i></a>
-        <a href="mailto:narendranath.ed@gmail.com?subject=Re%3A%20Data%20Engineering%20-%20%5BCompany%20Name%5D" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="mailto:edara.narendranath@gmail.com?subject=Re%3A%20Data%20Engineering%20-%20%5BCompany%20Name%5D" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
       <p class="footer-copy">&copy; <span id="footer-year"></span> Narendranath Edara</p>
       <p class="footer-colophon">Hand-built static site &middot; no framework, no build step</p>
