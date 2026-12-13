@@ -462,3 +462,43 @@
   field.hidden = false;
   showResult();
 }());
+
+// Small, synthetic examples from examples/evaluate.py. Keep the unfiltered
+// feed visible so the effects of replay and late data are easy to inspect.
+(function () {
+  const select = document.getElementById('feed-case');
+  if (!select) return;
+  const p1 = ['p1', 'a', 60000], p2 = ['p2', 'b', 40000], reversal = ['r1', 'a', -5000];
+  const original = [p1, p2], adjusted = [p1, p2, reversal];
+  const scenarios = {
+    wrong: [original, [p1, ['p2','a',40000]], 'Payment p2 credits A instead of B. Checking only the row count and total would miss the error.'],
+    replay: [original, [p2, p1, p1], 'The second copy of p1 adds $600 to the raw feed. Removing the identical retry brings the report back to $1,000.'],
+    late: [adjusted, original, 'The statement includes a $50 reversal for A. Event r1 is missing from the feed. Try “Reversal received” to see what changes.'],
+    caught: [adjusted, adjusted, 'The feed now includes reversal r1. All three events match and the adjusted total is $950.'],
+    conflict: [original, [p1, p2, ['p2','b',41000]], 'Two records use ID p2 with amounts of $400 and $410. Ask the source to resolve the conflict before publishing.']
+  };
+  const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+  function display(prefix, events) {
+    const totals = {a:0, b:0, sum:0};
+    events.forEach(function (row) {totals[row[1]] += row[2]; totals.sum += row[2];});
+    Object.keys(totals).forEach(function (key) {
+      document.getElementById(prefix + '-' + key).textContent = currency.format(totals[key] / 100);
+    });
+  }
+  function render() {
+    const [expected, received, explanation] = scenarios[select.value];
+    display('ref', expected);
+    display('raw', received);
+    // The reference has one entry per ID. Compare full tuples so exact
+    // replay is harmless but a conflicting version remains a separate tuple.
+    const unique = new Set(received.map(row => JSON.stringify(row)));
+    const matches = unique.size === expected.length && expected.every(row => unique.has(JSON.stringify(row)));
+    const decision = document.getElementById('decision');
+    decision.textContent = matches ? 'Ready to publish' : 'Hold the report';
+    decision.className = matches ? 'can-publish' : '';
+    document.getElementById('why').textContent = explanation;
+  }
+  select.addEventListener('change', render);
+  document.getElementById('scenario-label').hidden = false;
+  render();
+}());

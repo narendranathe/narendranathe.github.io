@@ -1755,6 +1755,17 @@ def test_systems_table_reflows_on_narrow_screens() -> None:
     assert re.search(r"\.tr-a,\.tr-b\s*\{[^}]*white-space:\s*normal", css)
 
 
+def test_portfolio_experiments() -> None:
+    """Run payment reconciliation and SQL regression cases against SQLite."""
+    import subprocess
+    result = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "examples" / "evaluate.py")],
+        capture_output=True, text=True, timeout=15,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "WRONG_ACCOUNT" in result.stdout and "6/6" in result.stdout
+
+
 # ------- Test runner -------
 TESTS = [
     test_index_html_exists,
@@ -1834,6 +1845,7 @@ TESTS = [
     test_hero_img_has_lcp_attributes,
     test_hero_alt_text_includes_role,
     test_public_identity_surfaces_use_canonical_title,
+    test_portfolio_experiments,
     # ----- Link verification (issue #43) -----
     test_all_local_links_resolve,
     test_systems_table_reflows_on_narrow_screens,

@@ -2,16 +2,19 @@
 
 [Portfolio](https://narendranathe.github.io/) · [Resume (PDF)](https://narendranathe.github.io/static/resume.pdf) · [GitHub profile](https://github.com/narendranathe) · [LinkedIn](https://www.linkedin.com/in/narendranathe/)
 
-I am a Data Engineer working on payroll-critical data at ExponentHR. I design SQL Server pipelines, lead database releases and work with QA, IT and business owners to keep payroll reporting accurate.
+I am a Data Engineer working on payroll-critical data at ExponentHR in Dallas. I design pipelines and lead database releases. Before I write a query, I want to know who relies on the result and how we’ll catch a wrong answer.
 
-## A question you can test in SQL
+## Two examples you can run
 
-Two paychecks are worth $2,400 each. One has two deductions and the other has none. A direct left join gives $7,200 in gross pay. Summing distinct amounts gives $2,400. The correct answer is $4,800.
+| Question | Check the result | Inspect the code |
+| --- | --- | --- |
+| Can two $1,000 reports disagree? | [Move a credit to the wrong account](https://narendranathe.github.io/#reconciliation) | [SQL comparison](examples/settlement.sql) · [Replay and reversal cases](examples/evaluate.py) |
+| Can a valid query count one paycheck twice? | [Change the number of deductions](https://narendranathe.github.io/#modeling) | [Worked example](examples/payroll-grain.sql) · [Compare three SQL answers](examples/evaluate.py) |
 
-[Try the interactive example](https://narendranathe.github.io/#modeling) or [read the SQL](examples/payroll-grain.sql). The example uses invented rows and reconciles both the number of checks and the totals. Run it with SQLite from the repository root.
+Run [both experiments](examples/) with Python 3.8+ and no additional packages. The inputs are invented. Nine payment scenarios cover missing, conflicting and repeated events. Six payroll examples test each SQL query against an expected answer.
 
 ```sh
-sqlite3 -header -column :memory: < examples/payroll-grain.sql
+python3 examples/evaluate.py
 ```
 
 ## Production work

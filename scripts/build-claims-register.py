@@ -120,7 +120,8 @@ SECTION_LABELS = {
     "projects": "Projects",
     "fit": "Where this fits",
     "research": "Research and credentials",
-    "modeling": "Data modeling",
+    "modeling": "AI analytics and SQL",
+    "reconciliation": "Financial reconciliation",
 }
 
 

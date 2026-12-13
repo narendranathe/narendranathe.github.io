@@ -111,9 +111,10 @@ const CONFIG = {
 window.PORTFOLIO_CONFIG = {
     navigation: [
         { label: 'Work', href: '#systems' },
-        { label: 'Experience', href: '#experience' },
-        { label: 'SQL example', href: '#modeling' },
+        { label: 'Finance', href: '#reconciliation' },
+        { label: 'AI & SQL', href: '#modeling' },
         { label: 'Projects', href: '#projects' },
+        { label: 'Experience', href: '#experience' },
         { label: 'Contact', href: '#contact' }
     ],
     links: {

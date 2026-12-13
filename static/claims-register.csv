@@ -3,7 +3,7 @@ C-CSPO,Certified Scrum Product Owner,DOC,Scrum Alliance certification,Research a
 C-PRD,Interviewed stakeholders and contributed to a self-service tool that halved allocation time,STATED,Current resume and C2FO experience,Experience
 C-SQL,SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform,STATED,Employment record; no public artifact,Experience
 E-DOCS,Tested and documented schema changes for CDC sources,STATED,"Work history, Story 4",Experience
-E-GENIE,Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie,STATED,Owner account from November 2026. Work in progress.,Data modeling
+E-GENIE,Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie,STATED,Owner account from November 2026. Work in progress.,AI analytics and SQL; Hero
 E-IDEM,Database provisioning made idempotent with failure guards; about one hour of manual work removed per request,STATED,Owner account documented in docs/exponenthr-accomplishments.md; no annual extrapolation,Production systems
 E-LEAVE,Designed and built the plan-specific paid leave accrual table and advised on eligibility. Team rollout.,STATED,"Work history, Story 2",Experience
 E-LIVEREC,Live CDC incremental-load failure diagnosed and restored in place under production pressure,STATED,Employment record; no public artifact,Production systems

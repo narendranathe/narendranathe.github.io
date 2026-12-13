@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Narendranath Edara designs payroll pipelines and leads database releases at ExponentHR. Explore incident recovery, data quality and a working SQL example.">
+  <meta name="description" content="Dallas data engineer at ExponentHR. Explore payroll pipelines, database recovery, financial reconciliation and SQL checks for AI analytics.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Engineer - Payroll-Critical Data Platforms">
-  <meta property="og:description" content="Narendranath Edara designs payroll pipelines and leads database releases at ExponentHR. Explore incident recovery, data quality and a working SQL example.">
+  <meta property="og:description" content="Dallas data engineer at ExponentHR. Explore payroll pipelines, database recovery, financial reconciliation and SQL checks for AI analytics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://narendranathe.github.io/">
   <!-- Share card: ?v= is the file's own content hash, so regenerating the card
@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="styles-2.css">
   <link rel="stylesheet" href="styles-3.css">
   <link rel="stylesheet" href="styles-4.css">
-  <link rel="stylesheet" href="recruiter.css?v=20261213">
+  <link rel="stylesheet" href="recruiter.css?v=20261213b">
 
   <!-- LCP candidate: hero portrait, preload to start fetch before body parses.
        Three type-aware preloads in priority order so the browser only
@@ -98,7 +98,10 @@
     "Microsoft Fabric",
     "Python",
     "Data quality",
-    "Incident recovery"
+    "Incident recovery",
+    "Financial reconciliation",
+    "Databricks AI/BI Genie",
+    "SQL testing"
   ]
 }
   </script>
@@ -119,9 +122,10 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#systems" class="nav-link">Work</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#modeling" class="nav-link">SQL example</a>
+        <a href="#reconciliation" class="nav-link">Finance</a>
+        <a href="#modeling" class="nav-link">AI &amp; SQL</a>
         <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
       <a href="/static/resume.pdf?v=6187c983"
@@ -138,10 +142,11 @@
     </div>
     <nav class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
       <a href="#systems" class="mobile-link">Work</a>
-      <a href="#experience" class="mobile-link">Experience</a>
-      <a href="#modeling" class="mobile-link">SQL example</a>
+        <a href="#reconciliation" class="mobile-link">Finance</a>
+        <a href="#modeling" class="mobile-link">AI &amp; SQL</a>
         <a href="#projects" class="mobile-link">Projects</a>
-      <a href="#contact" class="mobile-link">Contact</a>
+        <a href="#experience" class="mobile-link">Experience</a>
+        <a href="#contact" class="mobile-link">Contact</a>
       <a href="/static/resume.pdf?v=6187c983"
          class="mobile-link" target="_blank" rel="noreferrer"
          data-hover-preview="/static/resume-page1-preview.png?v=3526658b"
@@ -158,9 +163,9 @@
         <div class="hero-copy" data-reveal>
           <p class="hero-role">Data Engineer at ExponentHR &middot; Dallas, TX</p>
           <h1 class="hero-name">Narendranath Edara</h1>
-          <p class="hero-tagline">I build payroll pipelines that are safe to rerun.</p>
-          <p class="hero-brief" data-gt-id="E-SCOPE, E1-CDC, E2-CICD">Payroll reports needed fresh data every 15 minutes. A full reload took 30. I switched to SQL Server change data capture so we could process only what changed. A retry no longer risks counting the same payment twice.</p>
-          <p class="hero-brief" data-gt-id="E-SCOPE, E2-CICD">I lead database releases for a platform with about 400 databases and 70 TB of data, coordinating testing and sign-off with engineering, QA, IT and business teams.</p>
+          <p class="hero-tagline">I build data platforms for payroll and analytics.</p>
+          <p class="hero-brief" data-gt-id="E-SCOPE, E1-CDC, E2-CICD">Payroll reports needed fresh data every 15 minutes. Reloading the data took 30. I switched to SQL Server change data capture and made it safe to retry a failed run without counting a payment twice.</p>
+          <p class="hero-brief" data-gt-id="E-SCOPE, E2-CICD, E-GENIE">I lead releases across a platform with about 400 databases and 70 TB of data. Now I’m defining how an AI assistant should join records across nine business domains.</p>
           <ul class="hero-proof" aria-label="Results at ExponentHR">
             <li data-gt-id="E1-CDC"><strong>Under 8 min</strong>per refresh</li>
             <li data-gt-id="E1-CDC"><strong>67% lower</strong>compute cost</li>
@@ -168,7 +173,7 @@
           </ul>
           <div class="hero-actions">
             <a href="/static/resume.pdf?v=6187c983" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="One-page PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
-            <a href="#maintenance-recovery" class="btn btn-ghost">Read the recovery story</a>
+            <a href="#reconciliation" class="btn btn-ghost">Try a payment check</a>
             <a href="https://github.com/narendranathe" class="plain-link">GitHub</a>
           </div>
         </div>
@@ -192,7 +197,7 @@
                    loading="eager" decoding="async" fetchpriority="high">
             </picture>
           </div>
-          <p class="portrait-caption"><b>Data engineering &amp; reliability</b>SQL Server &middot; Python &middot; Azure DevOps<br>Microsoft Fabric &middot; Power BI</p>
+          <p class="portrait-caption"><b>Data platforms &amp; reliability</b>SQL Server &middot; Python &middot; Azure DevOps<br>Microsoft Fabric &middot; Databricks &middot; Power BI</p>
           <a class="role-interest" href="#contact">Open to senior data engineering roles</a>
         </aside>
       </div>
@@ -201,15 +206,15 @@
     <section class="section" id="systems">
       <div class="container">
         <p class="section-index">Production engineering &middot; ExponentHR</p>
-        <h2 class="sec-h">How I changed the way we catch errors</h2>
+        <h2 class="sec-h">Catching reporting errors before customers do</h2>
         <div class="story-intro">
           <p data-gt-id="E-OBS">Early on, I investigated reports of missing records and duplicate allocations. Too often, the first person to spot the problem was the person using the report.</p>
-          <p data-gt-id="E-OBS">I built a SQL validation framework and worked with the infrastructure team to run it in a shared test environment. Engineers can add a check by entering a rule in a control table. We can now compare full and incremental loads for missing rows and mismatched values.</p>
+          <p data-gt-id="E-OBS">I built a SQL framework to reconcile full and incremental loads. The infrastructure team helped me set up a shared test environment. Now another engineer can check for missing rows or mismatched values by adding a rule to a table.</p>
         </div>
         <div class="outcome-grid">
           <article class="outcome-card" data-gt-id="E1-CDC" id="pipeline">
             <p class="outcome-number">Pipeline design</p>
-            <h3>Make a retry safe</h3>
+            <h3>Protect the total on a retry</h3>
             <p>A job can fail after writing part of a batch. I used idempotent SQL merges keyed to each record so a retry can update existing rows and insert the ones it missed.</p>
             <details><summary>What happens if a job stops?</summary>
               <p data-gt-id="E-SELFHEAL, E-LIVEREC">I monitor three cases separately. A job can miss its start, stall partway through or exit without recording completion. The distinction matters because the change history expires. In one incident, I restored incremental processing without a full reload.</p>
@@ -217,7 +222,7 @@
           </article>
           <article class="outcome-card" data-gt-id="E-IDEM" id="provisioning">
             <p class="outcome-number">Tools for QA and IT</p>
-            <h3>Take an hour out of setup</h3>
+            <h3>Give QA and IT an hour back</h3>
             <p>With more than 20 database refresh requests a day, QA and IT kept repeating the same steps. I automated restores, permissions and change capture, saving about an hour of hands-on work per request.</p>
             <details><summary>What made a rerun tricky?</summary>
               <p>Clearing the tracking records left the scheduled jobs running. I changed the cleanup step to remove the jobs themselves and added a check for a previous restore still in progress.</p>
@@ -225,7 +230,7 @@
           </article>
           <article class="outcome-card" data-gt-id="E2-CICD" id="releases">
             <p class="outcome-number">Release leadership</p>
-            <h3>Shorten the wait between teams</h3>
+            <h3>Coordinate the release</h3>
             <p>After supporting eight release cycles, I saw how much time we lost waiting for sign-off between teams. I took ownership of CI/CD in Azure DevOps and coordinated testing and approvals with QA, IT and business owners.</p>
             <details><summary>What changed for the team?</summary>
               <p>I automated SSRS and Power BI deployment steps. With fewer manual handoffs, the team could release a reviewed reporting change in 14 days instead of waiting a quarter.</p>
@@ -244,6 +249,127 @@
             <p>We returned reporting to the business with <strong>90 minutes to spare</strong>. I then restarted incremental processing.</p>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="reconciliation">
+      <div class="container example-layout">
+        <div>
+          <p class="section-index">Financial data &middot; Independent project</p>
+          <h2 class="sec-h">The totals match. Would you publish the report?</h2>
+          <p>A statement shows $600 for account A and $400 for account B. The feed has two payments and the right total. Both credits went to A.</p>
+          <p>I wrote a SQL check that compares each event with an independent statement. It collapses identical retries and flags conflicting versions so the reporting job never has to guess which amount is right.</p>
+          <p>Try a late reversal. The report should wait for the missing credit adjustment, then pass when the feed catches up.</p>
+          <p class="code-links"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/settlement.sql">Reconciliation SQL</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/examples">Run nine test cases</a></p>
+        </div>
+        <div class="grain-demo" id="settlement-demo">
+          <p class="mini-label">Settlement report &middot; Synthetic payments</p>
+          <label id="scenario-label" hidden>Change the incoming feed
+            <select id="feed-case">
+              <option value="wrong">Wrong account</option>
+              <option value="replay">Repeated payment</option>
+              <option value="late">Late reversal</option>
+              <option value="caught">Reversal received</option>
+              <option value="conflict">Conflicting amounts</option>
+            </select>
+          </label>
+          <div aria-live="polite" aria-atomic="true" class="settlement-output">
+            <table>
+              <caption>Amounts by account in USD</caption>
+              <thead><tr><th scope="col">Account</th><th scope="col">Statement</th><th scope="col">Raw feed</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td id="ref-a">$600</td><td id="raw-a">$1,000</td></tr>
+                <tr><th scope="row">B</th><td id="ref-b">$400</td><td id="raw-b">$0</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td id="ref-sum">$1,000</td><td id="raw-sum">$1,000</td></tr></tfoot>
+            </table>
+            <p><strong id="decision">Hold the report</strong><span id="why">Payment p2 credits A instead of B. Checking only the row count and total would miss the error.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modeling">
+      <div class="container example-layout">
+        <div>
+          <p class="section-index">AI analytics &middot; Databricks AI/BI Genie</p>
+          <h2 class="sec-h">Can an AI assistant count one paycheck twice?</h2>
+          <p data-gt-id="E-GENIE">I’m building a semantic layer for Databricks AI/BI Genie across nine business domains. Before an analyst can ask for total payroll in plain English, we have to agree on what each row represents.</p>
+          <p>Imagine two paychecks of $2,400 each. Only the first has deductions. Join the paychecks directly to the deduction rows and the first paycheck appears once for every deduction.</p>
+          <p>For gross pay alone, I’d sum the checks directly. If the report also needs deductions, I group them by paycheck before joining. That keeps one row per check.</p>
+          <details class="evaluation-details" open>
+            <summary>How I test a proposed SQL answer</summary>
+            <p>I tested three hand-written queries against six synthetic cases. A direct join and a sum of distinct amounts each passed four. Grouping by paycheck passed all six. The test runs locally without calling Genie.</p>
+          </details>
+          <p class="code-links"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/payroll-grain.sql">Read the SQL</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/evaluate.py">Compare all six cases</a></p>
+        </div>
+        <div class="grain-demo">
+          <p class="mini-label">SQL example &middot; Invented data</p>
+          <fieldset class="grain-choice" hidden>
+            <legend>Deductions on the first check</legend>
+            <div>
+              <label><input type="radio" name="deductions" value="1"><span>1</span></label>
+              <label><input type="radio" name="deductions" value="2" checked><span>2</span></label>
+              <label><input type="radio" name="deductions" value="3"><span>3</span></label>
+            </div>
+          </fieldset>
+          <div class="grain-results" aria-live="polite" aria-atomic="true">
+            <div><span>Join first, then sum</span><strong id="inflated">$7,200</strong></div>
+            <div><span>Sum distinct pay amounts</span><strong>$2,400</strong></div>
+            <div><span>Group by paycheck first</span><strong>$4,800</strong></div>
+            <p id="explain">The first check appears twice. The second appears once. A direct join overstates gross pay by $2,400.</p>
+          </div>
+          <p>Why does <code>SUM(DISTINCT gross_pay)</code> fall short? It merges two different paychecks that happen to pay the same amount.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="projects">
+      <div class="container">
+        <p class="section-index">Independent projects</p>
+        <h2 class="sec-h">How I handle missing, late and repeated data</h2>
+        <p class="project-intro">I use public and simulated data to explore what happens when an input arrives twice, arrives late or never arrives. Each project links to the code behind a decision.</p>
+        <div class="worklist">
+          <article class="workrow" data-gt-id="P-FRAUD" id="fraud">
+            <header><p class="mini-label">Transaction scoring</p><h3>Fraud detection</h3></header>
+            <div>
+              <p>I built a scoring pipeline with 100,000 synthetic transactions. A slow consumer prompted me to batch API calls and pool database connections. The next question was what happens if Kafka delivers a transaction twice.</p>
+              <p>PostgreSQL ignores a second write for the same transaction ID. If the consumer commits its offset before the first write succeeds, though, the score can still go missing.</p>
+              <p class="tool-line">Kafka &middot; Python &middot; FastAPI &middot; LightGBM &middot; PostgreSQL</p>
+              <p class="code-links"><a href="fraud-detection.html">Read the design</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/src/data_ingestion/kafka_consumer.py">Kafka consumer</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/tests/test_consumer.py">Batch tests</a></p>
+            </div>
+          </article>
+          <article class="workrow" data-gt-id="P-RISK" id="streaming">
+            <header><p class="mini-label">Market data</p><h3>Portfolio risk analytics</h3></header>
+            <div>
+              <p>A tick arrives six seconds late. My Spark job puts it in the window when it arrived for processing. That works for monitoring a feed, but a historical price series needs the time of the trade. A separate Delta Lake writer preserves the raw events for that analysis.</p>
+              <p class="tool-line">Kafka &middot; Spark Structured Streaming &middot; Delta Lake &middot; FastAPI</p>
+              <p class="code-links"><a href="portfolio-risk.html">Read the design</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py">Windowing code</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py">Delta writer</a></p>
+            </div>
+          </article>
+          <article class="workrow" data-gt-id="P-HOOKS" id="hooks">
+            <header><p class="mini-label">Developer tools</p><h3>repo-context-hooks</h3></header>
+            <div>
+              <p>I kept having to explain the same design decisions when a coding session restarted. I built a Python package that reads project notes from the repository. If those notes are missing, it suggests how to start them and leaves the workspace alone.</p>
+              <p>I publish signed releases on PyPI. The package has no runtime dependencies, and the tests cover what happens outside a Git repository.</p>
+              <p class="tool-line">Python &middot; GitHub Actions &middot; Sigstore &middot; PyPI</p>
+              <p class="code-links"><a href="content/posts/repo-context-hooks-supply-chain.html">Read the release review</a><a href="https://github.com/narendranathe/repo-context-hooks">Source</a><a href="https://github.com/narendranathe/repo-context-hooks/blob/main/tests/test_script_degradation.py">Fallback tests</a><a href="https://pypi.org/project/repo-context-hooks/">PyPI package</a></p>
+            </div>
+          </article>
+          <article class="workrow" data-gt-id="P-JOBSCOUT" id="jobscout">
+            <header><p class="mini-label">Ingestion &amp; data quality</p><h3>JobScout</h3></header>
+            <div>
+              <p>A job listing can mention a signing bonus before it lists base pay. I taught the parser to look at the words around each amount and wrote tests for competing ranges. A separate retry policy lets healthy feeds keep running when one source fails.</p>
+              <p class="tool-line">Python &middot; Flask &middot; SQLite &middot; GitHub Actions</p>
+              <p class="code-links"><a href="jobscout.html">Read the design</a><a href="https://github.com/narendranathe/job-scout/blob/main/backend/core/scrape_orchestrator.py">Ingestion code</a><a href="https://github.com/narendranathe/job-scout/blob/main/backend/tests/test_utils.py">Parser tests</a></p>
+            </div>
+          </article>
+        </div>
+        <div class="more-work">
+          <h3>Other experiments</h3>
+          <p data-gt-id="P-FINTUNE"><a href="fintune.html">FinTune</a> &middot; How should a sentiment service respond to repeated inference failures?</p>
+          <p data-gt-id="P-TAILOR"><a href="tailor-resume.html">tailor-resume</a> &middot; How do you keep a PDF parser from changing the meaning of the text?</p>
+          <p data-gt-id="P-AUTOAPPLY"><a href="autoapply-ai.html">AutoApply AI</a> &middot; How can a writer check a generated draft against their own work history?</p>
+        </div>
       </div>
     </section>
 
@@ -308,93 +434,13 @@
       </div>
     </section>
 
-    <section class="section" id="modeling">
-      <div class="container example-layout">
-        <div>
-          <p class="section-index">Data modeling &middot; Work in progress</p>
-          <h2 class="sec-h">How can one paycheck count twice?</h2>
-          <p data-gt-id="E-GENIE">I’m building a semantic layer for Databricks AI/BI Genie across nine business domains. Before an analyst can ask for total payroll in plain English, we have to agree on what each row represents.</p>
-          <p>Imagine two paychecks of $2,400 each. Only the first has deductions. Join the paychecks directly to the deduction rows and the first paycheck appears once for every deduction.</p>
-          <p>My rule is to total the deductions by paycheck first, then join. That keeps one row per check, including checks with no deductions.</p>
-          <a class="plain-link" href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/payroll-grain.sql">Read the SQL and reconciliation checks</a>
-        </div>
-        <div class="grain-demo">
-          <p class="mini-label">SQL example &middot; Invented data</p>
-          <fieldset class="grain-choice" hidden>
-            <legend>Deductions on the first check</legend>
-            <div>
-              <label><input type="radio" name="deductions" value="1"><span>1</span></label>
-              <label><input type="radio" name="deductions" value="2" checked><span>2</span></label>
-              <label><input type="radio" name="deductions" value="3"><span>3</span></label>
-            </div>
-          </fieldset>
-          <div class="grain-results" aria-live="polite" aria-atomic="true">
-            <div><span>Join first, then sum</span><strong id="inflated">$7,200</strong></div>
-            <div><span>Sum distinct pay amounts</span><strong>$2,400</strong></div>
-            <div><span>Group by paycheck first</span><strong>$4,800</strong></div>
-            <p id="explain">The first check appears twice. The second appears once. A direct join overstates gross pay by $2,400.</p>
-          </div>
-          <p>Why does <code>SUM(DISTINCT gross_pay)</code> fall short? It merges two different paychecks that happen to pay the same amount.</p>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="projects">
-      <div class="container">
-        <p class="section-index">Independent projects</p>
-        <h2 class="sec-h">Engineering decisions you can trace in code</h2>
-        <p class="project-intro">I use personal projects to work through questions that come up in production. These examples use public or simulated inputs and contain no employer code.</p>
-        <div class="worklist">
-          <article class="workrow" data-gt-id="P-FRAUD" id="fraud">
-            <header><p class="mini-label">Streaming &amp; model serving</p><h3>Fraud detection</h3></header>
-            <div>
-              <p>I built a scoring pipeline with 100,000 synthetic transactions. A slow consumer prompted me to batch API calls and pool database connections. The next question was what happens if Kafka delivers a transaction twice.</p>
-              <p>PostgreSQL ignores a second write for the same transaction ID. If the consumer commits its offset before the first write succeeds, though, the score can still go missing.</p>
-              <p class="tool-line">Kafka &middot; Python &middot; FastAPI &middot; LightGBM &middot; PostgreSQL</p>
-              <p class="code-links"><a href="fraud-detection.html">Read the design</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/src/data_ingestion/kafka_consumer.py">Kafka consumer</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/tests/test_consumer.py">Batch tests</a></p>
-            </div>
-          </article>
-          <article class="workrow" data-gt-id="P-JOBSCOUT" id="jobscout">
-            <header><p class="mini-label">Ingestion &amp; data quality</p><h3>JobScout</h3></header>
-            <div>
-              <p>A job listing can mention a signing bonus before it lists base pay. I taught the parser to look at the words around each amount and wrote tests for competing ranges. A separate retry policy lets healthy feeds keep running when one source fails.</p>
-              <p class="tool-line">Python &middot; Flask &middot; SQLite &middot; GitHub Actions</p>
-              <p class="code-links"><a href="jobscout.html">Read the design</a><a href="https://github.com/narendranathe/job-scout/blob/main/backend/core/scrape_orchestrator.py">Ingestion code</a><a href="https://github.com/narendranathe/job-scout/blob/main/backend/tests/test_utils.py">Parser tests</a></p>
-            </div>
-          </article>
-          <article class="workrow" data-gt-id="P-HOOKS" id="hooks">
-            <header><p class="mini-label">Developer tools</p><h3>repo-context-hooks</h3></header>
-            <div>
-              <p>I kept having to explain the same design decisions when a coding session restarted. I built a Python package that reads project notes from the repository. If those notes are missing, it suggests how to start them and leaves the workspace alone.</p>
-              <p>I publish signed releases on PyPI. The package has no runtime dependencies, and the tests cover what happens outside a Git repository.</p>
-              <p class="tool-line">Python &middot; GitHub Actions &middot; Sigstore &middot; PyPI</p>
-              <p class="code-links"><a href="content/posts/repo-context-hooks-supply-chain.html">Read the release review</a><a href="https://github.com/narendranathe/repo-context-hooks">Source</a><a href="https://github.com/narendranathe/repo-context-hooks/blob/main/tests/test_script_degradation.py">Fallback tests</a><a href="https://pypi.org/project/repo-context-hooks/">PyPI package</a></p>
-            </div>
-          </article>
-          <article class="workrow" data-gt-id="P-RISK" id="streaming">
-            <header><p class="mini-label">Stream processing</p><h3>Portfolio risk analytics</h3></header>
-            <div>
-              <p>I built a Spark job that groups simulated market ticks into five-second windows and a separate Delta Lake writer that preserves the raw events. The distinction between when a trade happened and when Spark processed it determines where a late tick lands.</p>
-              <p class="tool-line">Kafka &middot; Spark Structured Streaming &middot; Delta Lake &middot; FastAPI</p>
-              <p class="code-links"><a href="portfolio-risk.html">Read the design</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py">Windowing code</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py">Delta writer</a></p>
-            </div>
-          </article>
-        </div>
-        <div class="more-work">
-          <h3>Other experiments</h3>
-          <p data-gt-id="P-FINTUNE"><a href="fintune.html">FinTune</a> &middot; How should a sentiment service respond to repeated inference failures?</p>
-          <p data-gt-id="P-TAILOR"><a href="tailor-resume.html">tailor-resume</a> &middot; How do you keep a PDF parser from changing the meaning of the text?</p>
-          <p data-gt-id="P-AUTOAPPLY"><a href="autoapply-ai.html">AutoApply AI</a> &middot; How can a writer check a generated draft against their own work history?</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="research">
       <div class="container credentials">
         <div>
           <p class="section-index">Research &amp; writing</p>
-          <h2 class="sec-h">What I learned</h2>
+          <h2 class="sec-h">Checking a model against human judgment</h2>
           <p data-gt-id="M4">Can a sentiment model tell how a museum visitor would rate a visit? I coauthored a <a href="https://doi.org/10.1080/10495142.2025.2525123">peer-reviewed study</a> comparing VADER and RoBERTa scores with visitor ratings.</p>
-          <p data-gt-id="P-HOOKS">I wrote about <a href="content/posts/repo-context-hooks-supply-chain.html">reviewing a Python package before release</a>, including a sampling bug that slipped through testing and why I changed the coverage threshold.</p>
+          <p data-gt-id="P-HOOKS">I also wrote about <a href="content/posts/repo-context-hooks-supply-chain.html">reviewing a Python package before release</a>, including a sampling bug that slipped through testing and why I changed the coverage threshold.</p>
         </div>
         <div>
           <p class="section-index">Education &amp; credentials</p>
@@ -412,7 +458,7 @@
         <div class="contact" data-reveal>
           <span class="contact-avatar"><picture><source type="image/webp" srcset="static/originals/headshot-avatar.webp"><img src="static/originals/headshot-avatar.jpg" alt="Naren Edara" width="512" height="512" loading="lazy"></picture></span>
           <div class="contact-body">
-            <p class="contact-lead">I’m looking for a senior data engineering role where I can design pipelines, lead releases and help teams catch problems before reports reach customers. I’m based in Dallas and open to relocating within the US. I’ll need an H-1B transfer.</p>
+            <p class="contact-lead">I’m looking for senior data engineering and data platform roles, especially in financial services and AI analytics. I’m based in Dallas, close to Plano, and open to relocating within the US. I’ll need an H-1B transfer.</p>
             <p><a href="mailto:edara.narendranath@gmail.com" class="btn btn-primary contact-email">edara.narendranath@gmail.com</a></p>
             <p class="contact-links">
               <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Dallas TX">LinkedIn</a>
@@ -435,6 +481,8 @@
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#systems">Work</a>
+        <a href="#reconciliation">Finance</a>
+        <a href="#modeling">AI &amp; SQL</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
@@ -461,7 +509,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261213"></script>
+  <script src="app.js?v=20261213b"></script>
 
 </body>
 </html>

@@ -175,3 +175,29 @@ details[open] summary {margin-bottom:.4rem}
   .role-interest {display:inline-block;margin-top:.55rem}
   .hero-visual .hero-photo-stack {margin:0}
 }
+
+/* The two examples share a reading order, table widths and mobile stack. */
+#reconciliation {border-top:1px solid var(--border-soft)}
+#scenario-label {font-size:.96rem;font-weight:500;color:var(--fg)}
+#feed-case {display:block;box-sizing:border-box;width:100%;margin:.45rem 0 1.15rem;font:inherit;line-height:1.4;color:var(--fg);padding:.72rem;background:var(--bg);border:1px solid #6d8076;border-radius:4px}
+#feed-case:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.settlement-output table {width:100%;border-collapse:collapse;font-size:.98rem;line-height:1.45;font-variant-numeric:tabular-nums}
+.settlement-output caption {text-align:left;color:var(--fg-muted);font-size:.86rem;padding-bottom:.5rem}
+.settlement-output th,.settlement-output td {text-align:right;padding:.65rem .1rem;border-bottom:1px solid var(--border-soft)}
+.settlement-output th:first-child {text-align:left}
+.settlement-output th,.settlement-output tfoot {font-weight:600}
+.settlement-output p {font-size:.98rem;line-height:1.58;margin:1.05rem 0 0}
+#decision {display:block;color:var(--accent-warm);margin-bottom:.2rem}
+#decision.can-publish {color:var(--accent)}
+.example-layout p.code-links {display:flex;gap:.45rem 1.3rem;flex-wrap:wrap;margin:1.1rem 0 0;font-size:.98rem}
+.hero-actions {flex-wrap:wrap}
+#systems {border-bottom:1px solid var(--border-soft)}
+#experience {margin-top:0}
+#modeling .evaluation-details {font-size:.96rem}
+@media(max-width:540px){
+  .settlement-output table {font-size:.88rem}
+  #feed-case {font-size:1rem}
+}
+@media print {#scenario-label {display:none}}
+@media(min-width:781px) and (max-width:960px){.main-nav,.btn-resume{display:none}.mobile-toggle{display:block}}
+@media(min-width:961px) and (max-width:1080px){.nav-link{padding-inline:.5rem;white-space:nowrap}}
