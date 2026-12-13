@@ -94,10 +94,10 @@
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
-      <a href="/static/resume.pdf?v=195d425d"
+      <a href="/static/resume.pdf?v=cdea7ae4"
          class="btn btn-resume" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c"
-         data-hover-title="Resume - last updated Nov 18, 2026"
+         data-hover-preview="/static/resume-page1-preview.png?v=343e6638"
+         data-hover-title="Resume - last updated Dec 12, 2026"
          data-hover-caption="1 page - click to download PDF"
          onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">
         <i class="fas fa-file-pdf"></i> Resume
@@ -111,10 +111,10 @@
       <a href="#experience" class="mobile-link">Experience</a>
       <a href="#projects" class="mobile-link">Projects</a>
       <a href="#contact" class="mobile-link">Contact</a>
-      <a href="/static/resume.pdf?v=195d425d"
+      <a href="/static/resume.pdf?v=cdea7ae4"
          class="mobile-link" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c"
-         data-hover-title="Resume - last updated Nov 18, 2026"
+         data-hover-preview="/static/resume-page1-preview.png?v=343e6638"
+         data-hover-title="Resume - last updated Dec 12, 2026"
          data-hover-caption="1 page - click to download PDF">Download resume</a>
     </nav>
   </header>
@@ -131,7 +131,7 @@
           <p class="hero-brief">I build SQL Server and Azure pipelines for payroll teams. My work makes data processing faster, removes repetitive database setup, and helps teams ship changes sooner.</p>
           <p class="hero-seeking">Open to U.S. relocation &middot; H-1B transfer required</p>
           <div class="hero-actions">
-            <a href="/static/resume.pdf?v=195d425d" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c" data-hover-title="Resume - last updated Nov 18, 2026" data-hover-caption="1 page - click to download PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
+            <a href="/static/resume.pdf?v=cdea7ae4" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=343e6638" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="1 page - click to download PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
             <a href="mailto:narendranath.ed@gmail.com" class="btn btn-primary">Contact Naren</a>
           </div>
           <p class="hero-stack">SQL &middot; Python &middot; Azure &middot; Data quality</p>
@@ -207,6 +207,11 @@
             <p class="tr-delta"><span class="tr-b">specialist restore</span><span class="tr-arr">&rarr;</span><span class="tr-a">under 1 hr</span></p>
             <p class="tr-why">Availability-group failover written up as runbooks, including the post-failover capture failure that gives no signal.</p>
           </div>
+          <div class="tr-row" data-gt-id="E-MAINT">
+            <p class="tr-sys">Unpatched client databases recovered<span class="tr-org">EXPONENTHR</span></p>
+            <p class="tr-delta"><span class="tr-b">15 missed</span><span class="tr-arr">&rarr;</span><span class="tr-a">back in 2.5 hrs</span></p>
+            <p class="tr-why">Manual maintenance setup across about 250 clients in 13 phases had left 15 databases unpatched. I led a phased weekend rebuild and returned service 1.5 hours inside the 4-hour window.</p>
+          </div>
           <div class="tr-row" data-gt-id="M2">
             <p class="tr-sys">Alert signal-to-noise<span class="tr-org">MISSOURI S&amp;T</span></p>
             <p class="tr-delta"><span class="tr-b">1:5</span><span class="tr-arr">&rarr;</span><span class="tr-a">1:1.2</span></p>
@@ -242,7 +247,7 @@
                 <p class="case-outcome">legacy platform &rarr; SQL Server + SSIS &middot; reporting modernization &middot; migration support</p>
               </div>
 
-              <p class="experience-brief">HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL, transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning, and CI/CD release ownership (3 months to 14 days). Focus: removing repetitive, deterministic manual work with context-aware systems.</p>
+              <p class="experience-brief">HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL, transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning, CI/CD release ownership (3 months to 14 days), and production recovery, including 15 unpatched client databases rebuilt in 2.5 hours inside a 4-hour window. Focus: removing repetitive, deterministic manual work with context-aware systems.</p>
               <details class="experience-details"><summary>Production engineering details</summary>
               <div class="case" data-gt-id="E-OBS">
                 <h4 class="case-title">Catch data defects before they become recurring work</h4>
@@ -332,6 +337,12 @@
                 <h4 class="case-title">Modernize reporting while making releases easier to ship</h4>
                 <p class="case-body">As reporting capabilities move off the legacy platform, the replacement stack uses SQL Server and SSIS for the data layer and Microsoft Fabric semantic models for analytics. I also took CI/CD through Azure DevOps, automating SSRS and Power BI release steps while tuning indexes and stored procedures underneath the reporting paths.</p>
                 <p class="case-outcome">legacy reporting migration &middot; 3 mo &rarr; 14-day releases &middot; query response 12 s &rarr; &lt;4 s</p>
+              </div>
+
+              <div class="case" data-gt-id="E-MAINT">
+                <h4 class="case-title">Find the clients the manual process forgot</h4>
+                <p class="case-body">Maintenance jobs for about 250 clients across 13 phases are configured manually, and that setup had overlooked 15 client databases, which never received maintenance patches. I escalated with Tier 3 development, IT, and the business, coordinated approvals through my manager, skip-level manager, and a senior manager, and agreed a weekend window with customers offline. We stopped incrementals, split the 15 clients into three phases by size, and dropped and recreated the databases. In the first phase, five clients on one reporting database filled the transaction log and the jobs failed, so we dropped them again, IT cleared the log, and I reran the full loads.</p>
+                <p class="case-outcome">15 databases recovered &middot; 2.5 hrs inside a 4-hr window &middot; 1.5 hrs downtime saved &middot; incrementals restarted clean</p>
               </div>
 
               <p class="role-tech">SQL Server &middot; CDC &middot; SSIS &middot; Azure DevOps &middot; Microsoft Fabric &middot; AAG &middot; Power BI / SSRS</p>
@@ -623,7 +634,7 @@ stats_df = enriched_df \
             <p class="contact-links">
               <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Dallas TX">LinkedIn</a>
               <a href="https://github.com/narendranathe" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="/static/resume.pdf?v=195d425d" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=5cd1932c" data-hover-title="Resume - last updated Nov 18, 2026" data-hover-caption="1 page - click to download PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
+              <a href="/static/resume.pdf?v=cdea7ae4" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=343e6638" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="1 page - click to download PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
             </p>
           </div>
         </div>
