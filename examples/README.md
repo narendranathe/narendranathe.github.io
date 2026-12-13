@@ -29,11 +29,13 @@ The reference statement assigns $600 to account A and $400 to B. The first test 
 
 **Tradeoff.** Holding the whole batch protects downstream readers but can delay unaffected accounts. With real feeds I would agree on a lateness policy with operations, store the statement version, and track exactly which exceptions block publication. The exercise assumes a trusted statement and does not model balance carryover, currency conversion or a transactional release to downstream systems.
 
-## 2. Can we trust a generated SQL answer?
+## 2. Why did a second deduction double a paycheck?
 
 [Interactive paycheck example](https://narendranathe.github.io/#modeling) · [Worked SQL](payroll-grain.sql) · [Query comparisons](evaluate.py)
 
-The question is “What is gross pay, including checks without deductions?” Test three hand-written query patterns against six independently specified answers. This is a regression test for SQL logic. It measures no model’s accuracy.
+For total gross pay, I can sum the checks directly. I use that simple query as a baseline and verify it against six known answers. The trouble starts when the report also needs deductions. A paycheck with two deductions appears twice in a direct join.
+
+I tested three hand-written queries to see which ones preserve gross pay across all six cases.
 
 | Pattern | Cases passed | Where it breaks |
 | --- | --- | --- |
@@ -41,4 +43,6 @@ The question is “What is gross pay, including checks without deductions?” Te
 | Sum distinct gross amounts | 4 of 6 | Different checks can have the same amount. |
 | Group deductions by check before joining | 6 of 6 | Still assumes the paycheck key is unique and the inputs use the same unit. |
 
-For gross pay alone I would sum the checks directly. The join matters when the report also needs deductions. [The worked query](payroll-grain.sql) checks both totals and row counts. The six fixtures also cover an empty period and a negative adjustment. A production evaluation would need access checks, ambiguous questions, real query plans and many more examples.
+Even the right total can hide a mistake. In [the worked example](payroll-grain.sql), both checks are for $2,400, but only the first has deductions. Moving the $200 in deductions to the second check would leave both totals unchanged. The script compares each check’s ID, gross pay and deductions with the original inputs so it catches that kind of mix-up.
+
+The cases include an empty period and a negative adjustment. They test SQL logic. Measuring an AI assistant’s accuracy would require running its own queries against known answers.

@@ -56,6 +56,15 @@ def check_settlement():
         print(f"{name:20} {'HOLD' if errors else 'PASS'}  {errors or ''}")
 
 
+GROSS_BASELINE = "SELECT COALESCE(SUM(gross), 0) FROM checks"
+PAYCHECK_REPORT = """
+    WITH grouped AS (
+        SELECT check_id, SUM(amount) AS total FROM deductions GROUP BY check_id
+    )
+    SELECT c.id, c.gross, COALESCE(d.total, 0) AS deductions
+    FROM checks c LEFT JOIN grouped d ON c.id = d.check_id
+"""
+
 # Three fixed, hand-written candidates answer the same question:
 # "What is gross pay, including checks without deductions?"
 # Fixture amounts are whole dollars as in payroll-grain.sql.
@@ -66,12 +75,8 @@ CANDIDATES = {
     "distinct amounts": """
       SELECT COALESCE(SUM(DISTINCT c.gross), 0) FROM checks c
       LEFT JOIN deductions d ON c.id = d.check_id""",
-    "one row per check": """
-      WITH grouped AS (
-        SELECT check_id, SUM(amount) AS total FROM deductions GROUP BY check_id
-      )
-      SELECT COALESCE(SUM(c.gross), 0) FROM checks c
-      LEFT JOIN grouped d ON c.id = d.check_id""",
+    "one row per check": f"""
+      SELECT COALESCE(SUM(gross), 0) FROM ({PAYCHECK_REPORT}) AS report""",
 }
 
 # Each input is a list of (gross pay, deduction amounts) plus a label
@@ -98,6 +103,15 @@ def check_payroll():
                 db.execute("INSERT INTO checks VALUES (?, ?)", (index, gross))
                 db.executemany("INSERT INTO deductions VALUES (?, ?)",
                                [(index, amount) for amount in deductions])
+            baseline = db.execute(GROSS_BASELINE).fetchone()[0]
+            if baseline != expected:
+                raise AssertionError((label, "gross pay", expected, baseline))
+            # A correct total can still hide a deduction on the wrong check.
+            expected_rows = [(i, gross, sum(amounts))
+                             for i, (gross, amounts) in enumerate(checks)]
+            rows = db.execute(PAYCHECK_REPORT + " ORDER BY c.id").fetchall()
+            if rows != expected_rows:
+                raise AssertionError((label, "per paycheck", expected_rows, rows))
             for name, query in CANDIDATES.items():
                 result = db.execute(query).fetchall()
                 if result != [(expected,)]:

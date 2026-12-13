@@ -3,14 +3,14 @@ C-CSPO,Certified Scrum Product Owner,DOC,Scrum Alliance certification,Research a
 C-PRD,Interviewed stakeholders and contributed to a self-service tool that halved allocation time,STATED,Current resume and C2FO experience,Experience
 C-SQL,SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform,STATED,Employment record; no public artifact,Experience
 E-DOCS,Tested and documented schema changes for CDC sources,STATED,"Work history, Story 4",Experience
-E-GENIE,Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie,STATED,Owner account from November 2026. Work in progress.,AI analytics and SQL; Hero
+E-GENIE,Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie,STATED,Owner account from November 2026. Work in progress.,AI analytics and SQL
 E-IDEM,Database provisioning made idempotent with failure guards; about one hour of manual work removed per request,STATED,Owner account documented in docs/exponenthr-accomplishments.md; no annual extrapolation,Production systems
 E-LEAVE,Designed and built the plan-specific paid leave accrual table and advised on eligibility. Team rollout.,STATED,"Work history, Story 2",Experience
 E-LIVEREC,Live CDC incremental-load failure diagnosed and restored in place under production pressure,STATED,Employment record; no public artifact,Production systems
 E-MAINT,"Phased maintenance recovery for about 15 client databases, with reporting handed back in 2.5 hours within an approved four-hour window",STATED,"Owner account in docs/exponenthr-work-item-stories.md, Story 15",Production systems
 E-OBS,SSIS execution history rebuilt in SQL; control-table-driven validation making data drift alertable,STATED,Employment record; no public artifact,Production systems
 E-PRODUCT,"Addressed a reporting discrepancy, delivered a backfill and raised the definition with the product team",STATED,"Work history, Story 11",Experience
-E-SCOPE,"Approximate scope of the HR and payroll platform is 400 databases and 70 TB, with a 15-minute refresh target",STATED,Owner estimates from December 2026.,Hero
+E-SCOPE,"Approximate scope of the HR and payroll platform is 400 databases and 70 TB, with a 15-minute refresh target",STATED,Owner estimates from December 2026.,Production systems
 E-SELFHEAL,"Monitored missed, stalled and silently interrupted jobs",STATED,"Work history, Story 14",Production systems
 E1-CDC,"CDC ETL from full reloads to idempotent incremental merge-upserts: 30 min to under 8, compute -67%, freshness SLA held",STATED,Employment record; no public artifact,Hero; Production systems
 E2-CICD,"Supported eight releases, then owned CI/CD and coordinated approvals. Release cycle fell from three months to 14 days.",STATED,"Work history, Story 9 and current resume",Hero; Production systems
@@ -28,7 +28,7 @@ P-JOBSCOUT,"JobScout: six ATS API adapters, retries and failure isolation, Flask
 P-RISK,Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.,DOC,"github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py",Projects
 P-TAILOR,"Resume parsing, scoring and rendering pipeline with extraction tests",DOC,"github.com/narendranathe/tailor-resume, tests/test_pdf_extractor_deep.py",Projects
 U-BCP,Business continuity plan devised and executed to keep delivery cycles running through application downtime,DOC,2021 resume,Experience
-U-FORECAST,"Demand-forecasting and inventory models in Power BI, Excel macros, Google Data Studio: allocation ROI +7%",STATED,Employment record; the dollar total is BLOCKED and absent,Experience
+U-FORECAST,"Demand-forecasting and inventory models in Power BI, Excel macros, Google Data Studio: allocation ROI +7%",STATED,Employment record; the dollar total is BLOCKED and absent,Experience; Hero
 U-FULFILL,Statistical demand analysis for capacity planning: 99.3% order fulfillment sustained,STATED,Employment record; no public artifact,Experience
-Z-COMP,Replaced week-old reports with a live feed of competitor pricing and delivery times,STATED,"Current resume, Zomato",Experience
+Z-COMP,Replaced week-old reports with a live feed of competitor pricing and delivery times,STATED,"Current resume, Zomato",Experience; Hero
 Z-ES,Elasticsearch index over 100K+ internal documents: support desk volume down ~80%,STATED,Employment record; no public artifact,Experience
