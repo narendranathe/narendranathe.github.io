@@ -1,61 +1,38 @@
-# Narendranath Edara Portfolio
+# Narendranath Edara | Data engineering
 
-This repository powers my public portfolio: a focused story around data engineering, AI-enabled workflow systems, and production platform work.
+[Portfolio](https://narendranathe.github.io/) · [Resume (PDF)](https://narendranathe.github.io/static/resume.pdf) · [GitHub profile](https://github.com/narendranathe) · [LinkedIn](https://www.linkedin.com/in/narendranathe/)
 
-I am a Data Engineer working on payroll-critical data. It is a correctness problem before it is a scale problem: a silent defect becomes someone's paycheck, so the work is change control, detection, and recovery as much as it is pipelines. On top of that foundation I build applied AI systems - RAG pipelines, multi-provider LLM routing, document intelligence - that can be tested, deployed, and monitored.
+I am a Data Engineer working on payroll-critical data at ExponentHR. I design SQL Server pipelines, lead database releases and work with QA, IT and business owners to keep payroll reporting accurate.
 
-The central story: I own the path from data foundation to shipped product - CDC and ETL, SQL, CI/CD, testing, observability - and I can explain to the business why any of it mattered, having spent three years on that side of the table first.
+## A question you can test in SQL
 
-[Live site](https://narendranathe.github.io) | [LinkedIn](https://www.linkedin.com/in/narendranathe/) | [GitHub](https://github.com/narendranathe)
+Two paychecks are worth $2,400 each. One has two deductions and the other has none. A direct left join gives $7,200 in gross pay. Summing distinct amounts gives $2,400. The correct answer is $4,800.
 
-## What This Repo Represents
+[Try the interactive example](https://narendranathe.github.io/#modeling) or [read the SQL](examples/payroll-grain.sql). The example uses invented rows and reconciles both the number of checks and the totals. Run it with SQLite from the repository root.
 
-Data Engineer on a multi-tenant payroll platform. I modernize CDC, ETL, SQL, and CI/CD foundations under formal change control, and build the detection and recovery layer that keeps them running - then applied AI layers on top where the workflow has real context. My strongest value is owning the path from data foundation to shipped product with baselines, testing, observability, and cost discipline.
+```sh
+sqlite3 -header -column :memory: < examples/payroll-grain.sql
+```
 
-This repository is the public source for my portfolio and career positioning, aligned to the roles I am targeting:
+## Production work
 
-- Data Engineer / Data Platform Engineer
-- Selected senior data engineering roles
-- Analytics Engineering roles with platform ownership
+- [Pipeline design](https://narendranathe.github.io/#pipeline). I replaced full reloads with change data capture and idempotent merges. A 30-minute refresh now finishes in under eight minutes with 67% lower compute cost.
+- [Release leadership](https://narendranathe.github.io/#releases). After supporting eight releases, I took ownership of CI/CD. Automating deployments and coordinating sign-off cut the release cycle from three months to 14 days.
+- [Maintenance recovery](https://narendranathe.github.io/#maintenance-recovery). I found roughly 15 databases that had missed scheduled work and led a phased rebuild with IT. We restored reporting 90 minutes before the window closed.
 
-The site highlights the kind of work I want to keep doing: production data and AI systems with strong engineering discipline, not one-off demos.
+These accounts describe my work on a private platform. The [independent projects](https://narendranathe.github.io/#projects) link to code and tests that anyone can inspect.
 
-## Featured Proof Points
+## Working on this site
 
-### ExponentHR (production)
+The site uses static HTML, CSS and JavaScript. The homepage contains the career narrative and the modeling example. Separate project pages explain design decisions and link to source files. No build is required to serve the repository root.
 
-HR and payroll data platforms across SQL Server, Azure, and Microsoft Fabric: ingestion and CDC incremental ETL (30min to under 8min, -67% compute), transformation and validation, semantic models connecting payroll, PTO, benefits, tax, and time domains, database provisioning automation, and CI/CD release ownership (3 months to 14 days), and [production database recovery](https://narendranathe.github.io/#maintenance-recovery). I found a maintenance gap affecting about 15 client databases and led a phased weekend rebuild. I handed reporting back in 2.5 hours, 90 minutes before the approved window closed. Direction: AI-assisted systems that remove repetitive, deterministic manual work without a human in the loop.
+```sh
+python3 scripts/test-portfolio.py --self-test
+python3 scripts/build-claims-register.py --check
+python3 -m http.server 8080
+```
 
-### AutoApply AI
-
-AI workflow automation platform: Chrome MV3 + FastAPI connecting job discovery, document tailoring, form-state management, LLM routing, and application tracking. Adapter-based integrations, provider fallback, and application-state tracking. Private deployment on Fly.io; public launch gated by tracked security fixes.
-
-### tailor-resume
-
-Document intelligence engine extracted from AutoApply AI. Available through a Python package, MCP server, Streamlit, and CLI, with a constraint against adding unsupported candidate claims.
-
-### JobScout
-
-Direct-source job discovery across 130+ company career pages and 6 ATS platforms - data quality over aggregator noise.
-
-## Stack
-
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
-
-The site is intentionally simple and fast: no framework, no build step, and no runtime dependencies.
-
-## Repository Structure
-
-- `index.html`: site structure, portfolio sections, copy, and project cards
-- `config.js`: live status badge, terminal widget, metrics, recommendations, and social links
-- `content/posts/`: long-form writing and supporting portfolio content
-
-## Local Preview
-
-Open `index.html` in a browser for a quick preview, or serve the repo with any lightweight static file server if you want local routing behavior to match GitHub Pages more closely.
+The test suite checks links, accessibility markup, image and preview assets, resume metadata and the evidence register. Changes to tracked claims go in `scripts/build-claims-register.py`. Run that script without `--check` to regenerate the CSV.
 
 ## Regenerating Favicons + Social Card
 
@@ -163,7 +140,7 @@ python scripts/snap-resume.py
 # 3. Commit and push.
 ```
 
-Self-test (11 assertions, stdlib only):
+Run the resume metadata checks with the Python standard library.
 
 ```bash
 python scripts/snap-resume.py --self-test
@@ -186,27 +163,13 @@ For CDNs that strip query strings, hash-suffix the filename (`/static/resume.<ha
 - The sidecar's `last_updated` field is intentionally **date-only** (not full ISO 8601 timestamp). Full timestamps broadcast job-search activity to anyone (including a current employer) probing `/.well-known/resume.json`.
 - Source PDFs in `scripts/_in/` are gitignored by default; only the sanitized canonical copy ships.
 
-## Impact Strip - drop-in pattern for project cards
-
-Every flagship project card on this site uses an "impact strip" - 3-5 quantified-impact metrics displayed beneath the card title. Senior-engineer-credible (verifiable provenance via `aria-describedby`, AAA contrast, no font-swap CLS) and copy-pasteable into any portfolio (Hugo, Jekyll, Next.js, Astro, vanilla HTML).
-
-See **[docs/impact-strip-pattern.md](docs/impact-strip-pattern.md)** for the full spec, HTML/CSS, conventions ("numbers > tech labels", "3-5 stats per card", "every stat has defensible provenance"), and a11y/mobile checklist.
-
-The reference implementation ships in `index.html` + `styles.css`. Tests in `scripts/test-portfolio.py` enforce the contract:
-
-```bash
-python scripts/test-portfolio.py --self-test
-```
-
-17 assertions cover: pattern presence on every card, 3-5 stat range, semantic primitive (`<dl>`), `aria-describedby` linkage, no scrapped-project claims, no inline styles, JetBrains Mono loaded, mobile breakpoint at 600px, dark-mode + print blocks. Wired into CI ([`.github/workflows/portfolio-self-test.yml`](.github/workflows/portfolio-self-test.yml)).
-
 ## Deployment
 
 This site is deployed through GitHub Pages from the `main` branch.
 
 ## Contact
 
-- Email: `narendranath.ed@gmail.com`
+- Email: `edara.narendranath@gmail.com`
 - LinkedIn: `https://www.linkedin.com/in/narendranathe/`
 - GitHub: `https://github.com/narendranathe`
 

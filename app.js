@@ -20,140 +20,6 @@
     while (el.firstChild) el.removeChild(el.firstChild);
   }
 
-  // Rewrite the compressed Azure support card into the visible SSIS_LoadPrep
-  // narrative without touching unsafe HTML strings. index.html keeps the
-  // base markup; this layer upgrades the card at runtime for hiring-manager
-  // readability until the static section is permanently restructured.
-  (function enhanceSSISLoadPrepCard() {
-    var title = document.getElementById('card-azure');
-    if (!title) return;
-
-    var card = title.closest('.support-card');
-    if (!card) return;
-    card.style.gridColumn = '1 / -1';
-
-    var label = card.querySelector('.section-label');
-    if (label) label.textContent = 'Enterprise Data Platform Automation';
-
-    title.id = 'card-ssis-loadprep';
-    title.textContent = 'SSIS_LoadPrep';
-
-    var strip = card.querySelector('.impact-strip');
-    if (strip) {
-      strip.setAttribute('aria-labelledby', 'card-ssis-loadprep');
-      clearChildren(strip);
-
-      [
-        {
-          value: '~1hr',
-          label: 'saved per AAG copy-down',
-          sr: ' — one-click Azure DevOps orchestration removes about an hour of manual restore, security, CDC, and listener validation work per request.'
-        },
-        {
-          value: '20+',
-          label: 'daily refresh requests',
-          sr: ' — multi-client batching and deterministic execution cover more than twenty payroll-critical copy-down requests per day.'
-        },
-        {
-          value: '-67%',
-          label: 'CDC ETL compute',
-          sr: ' — incremental merge-upserts replaced full-table reload behavior in the CDC ETL path.'
-        },
-        {
-          value: '3mo→14d',
-          label: 'deployment cycle',
-          sr: ' — Azure DevOps ownership compressed the release path from three months to fourteen days.'
-        }
-      ].forEach(function (stat) {
-        var row = makeEl('div', 'impact-stat');
-        row.appendChild(makeEl('dt', 'impact-value', stat.value));
-        var dd = makeEl('dd', 'impact-label', stat.label);
-        dd.appendChild(makeEl('span', 'sr-only', stat.sr));
-        row.appendChild(dd);
-        strip.appendChild(row);
-      });
-    }
-
-    forEachNode(Array.prototype.slice.call(card.children), function (child) {
-      if (child.tagName === 'P' || child.classList.contains('support-chips')) {
-        card.removeChild(child);
-      }
-    });
-
-    var p1 = makeEl('p', null,
-      'SSIS_LoadPrep started as an operations bottleneck: payroll-critical database refreshes needed repeatable copy-downs, CDC ETL had to keep its watermarks sane, and every manual Always-On Availability Group step created room for production-impacting drift. I turned that into deterministic Azure DevOps orchestration that builds, deploys, validates, and executes refreshes across client databases instead of relying on ad-hoc DBA handoffs.'
-    );
-
-    var p2 = makeEl('p', null,
-      'The hard part was not the restore; it was correctness. The pipeline checks whether a target is safe before it runs, blocks LIVE servers with a hard FINDSTRING gate, detects CDC state, cleans orphaned capture jobs from msdb.sysjobs after database drops, and resets the right incremental path so downstream SSIS packages do not inherit broken LSN metadata.'
-    );
-
-    var details = makeEl('ul', 'track-bullets');
-    [
-      'Dual-path CDC cleanup: handles normal cdc_enabled metadata and orphaned msdb job patterns when dropped databases no longer appear in sys.databases.',
-      'AAG state machine: restore, security sync, CDC validation, listener checks, and copy-down execution are orchestrated as explicit pipeline stages.',
-      'Safety and observability: LIVE-environment hard stop, structured per-step logging, email notifications, and rerunnable idempotent design.'
-    ].forEach(function (text) {
-      details.appendChild(makeEl('li', null, text));
-    });
-
-    var chips = makeEl('div', 'support-chips');
-    [
-      'Azure DevOps', 'SSIS', 'SQL Server CDC', 'Always-On AAG',
-      'T-SQL', 'Idempotent pipelines', 'Payroll data'
-    ].forEach(function (chipText) {
-      chips.appendChild(makeEl('span', 'chip', chipText));
-    });
-
-    function diagramFigure(src, w, h, alt, caption) {
-      var fig = makeEl('figure', 'system-diagram-figure');
-      var img = makeEl('img', 'system-diagram');
-      img.src = src;
-      img.width = w;
-      img.height = h;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.alt = alt;
-      fig.appendChild(img);
-      fig.appendChild(makeEl('figcaption', 'post-figcaption', caption));
-      return fig;
-    }
-
-    var execFig = diagramFigure(
-      'assets/diagrams/ssis-loadprep-executive-view.svg', 1600, 950,
-      'Executive view of SSIS_LoadPrep: a before/after for IT leaders showing manual handoffs becoming a governed control plane, with about an hour saved per copy-down, 67% less CDC ETL compute, and a deployment cycle compressed from three months to fourteen days.',
-      'Executive view — manual copy-down coordination becomes a governed control plane: it validates the target is safe before restore, runs the copy-down as explicit stages, repairs CDC state, and logs, notifies, and reruns safely.'
-    );
-
-    var techFig = diagramFigure(
-      'assets/diagrams/ssis-loadprep-technical-architecture.svg', 1800, 1100,
-      'SSIS_LoadPrep technical architecture: a four-layer state machine covering orchestration, a LIVE-server FINDSTRING guard with safe restore and AAG readiness checks, CDC cleanup of sys.databases and orphaned msdb.sysjobs with LSN reset, and an observe-and-rerun feedback loop.',
-      'Technical architecture — a LIVE-server FINDSTRING guard blocks before restore; CDC cleanup detects sys.databases and msdb.sysjobs and resets watermarks before downstream SSIS ETL; every stage feeds an idempotent log, notify, and rerun loop.'
-    );
-
-    var actions = makeEl('div', 'card-actions');
-    var walkthrough = makeEl('a', 'cs-btn', 'Architecture walkthrough');
-    walkthrough.href = 'https://github.com/narendranathe/narendranathe.github.io/blob/main/docs/ssis-loadprep-architecture.md';
-    walkthrough.target = '_blank';
-    walkthrough.rel = 'noreferrer';
-    actions.appendChild(walkthrough);
-    var fullDiagram = makeEl('a', 'text-link');
-    fullDiagram.href = 'assets/diagrams/ssis-loadprep-technical-architecture.svg';
-    fullDiagram.target = '_blank';
-    fullDiagram.rel = 'noreferrer';
-    fullDiagram.appendChild(makeEl('i', 'fas fa-sitemap'));
-    fullDiagram.appendChild(document.createTextNode(' Full technical diagram'));
-    actions.appendChild(fullDiagram);
-
-    card.appendChild(execFig);
-    card.appendChild(p1);
-    card.appendChild(p2);
-    card.appendChild(techFig);
-    card.appendChild(details);
-    card.appendChild(actions);
-    card.appendChild(chips);
-  }());
-
   // Nav becomes opaque + blurred on scroll
   var hdr = document.getElementById('site-header');
   if (hdr) {
@@ -244,8 +110,7 @@
       toggle.setAttribute('aria-expanded', 'false');
       mobileNav.setAttribute('aria-hidden', 'true');
       mobileNav.classList.remove('is-open');
-      var icon = toggle.querySelector('i');
-      if (icon) icon.className = 'fas fa-bars';
+      toggle.textContent = 'Menu';
     }
 
     toggle.addEventListener('click', function () {
@@ -253,10 +118,15 @@
       toggle.setAttribute('aria-expanded', String(!open));
       mobileNav.setAttribute('aria-hidden', String(open));
       mobileNav.classList.toggle('is-open', !open);
-      var icon = toggle.querySelector('i');
-      if (icon) icon.className = open ? 'fas fa-bars' : 'fas fa-times';
+      toggle.textContent = open ? 'Menu' : 'Close';
     });
 
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeNav();
+        toggle.focus();
+      }
+    });
     forEachNode(mobileNav.querySelectorAll('.mobile-link'), function (link) {
       link.addEventListener('click', closeNav);
     });
@@ -573,3 +443,22 @@
 }());
 
 
+
+// This example uses two invented paychecks, each worth $2,400.
+(function () {
+  const field = document.querySelector('.grain-choice');
+  if (!field) return;
+  const money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+  function showResult() {
+    const count = Number(field.querySelector('input:checked').value);
+    const excess = (count - 1) * 2400;
+    document.getElementById('inflated').textContent = money.format(4800 + excess);
+    document.getElementById('explain').textContent = count === 1
+      ? 'Each check appears once. The direct join happens to work until you add another deduction.'
+      : 'The first check appears ' + (count === 2 ? 'twice' : 'three times') +
+        '. The second appears once. A direct join overstates gross pay by ' + money.format(excess) + '.';
+  }
+  field.addEventListener('change', showResult);
+  field.hidden = false;
+  showResult();
+}());

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A defender-side playbook for shipping a Claude Code plugin with PyPI-tier supply-chain hygiene - Sigstore signing, OIDC Trusted Publisher, CodeQL, property-tested telemetry, and a 5-critic parallel-agent code review that found everything I missed.">
+  <meta name="description" content="A sampling bug escaped my unit tests. Here is how I used property tests, five review passes and signed PyPI releases to make the package easier to verify.">
   <meta name="author" content="Narendranath Edara">
   <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Five Claude agents audited my plugin release in parallel. They caught 41 issues.">
-  <meta property="og:description" content="Sigstore + OIDC + CodeQL + property-tested telemetry + a 5-critic parallel-agent code review. The defender-side playbook for shipping a Claude Code plugin in 2026.">
+  <meta property="og:title" content="What I changed before publishing repo-context-hooks 1.0">
+  <meta property="og:description" content="A sampling bug escaped my unit tests. Here is how I used property tests, five review passes and signed PyPI releases to make the package easier to verify.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html">
   <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=43d0c344">
@@ -22,17 +22,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <title>Five Claude agents audited my plugin release: a 2026 PyPI supply-chain playbook</title>
+  <title>What I changed before publishing repo-context-hooks 1.0 | Narendranath Edara</title>
   <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles-2.css">
+  <link rel="stylesheet" href="../../styles-3.css">
+  <link rel="stylesheet" href="../../styles-4.css">
+
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Five Claude agents audited my plugin release in parallel. They caught 41 issues.",
-    "description": "Defender-side playbook for shipping a Claude Code plugin with PyPI-tier supply-chain hygiene: Sigstore signing, OIDC Trusted Publisher, CodeQL, Hypothesis property tests, and a 5-critic parallel-agent code review.",
+    "headline": "What I changed before publishing repo-context-hooks 1.0",
+    "description": "A sampling bug escaped my unit tests. Here is how I used property tests, five review passes and signed PyPI releases to make the package easier to verify.",
     "datePublished": "2026-04-29",
-    "dateModified": "2026-04-29",
+    "dateModified": "2026-12-13",
     "author": {
       "@type": "Person",
       "name": "Narendranath Edara",
@@ -63,8 +67,8 @@
         <span class="post-meta-sep" aria-hidden="true">&middot;</span>
         <span class="post-meta-item">~12 min read</span>
       </div>
-      <h1 class="post-title">Five Claude agents audited my plugin release in parallel. They caught 41 issues.</h1>
-      <p class="post-deck">A defender-side playbook for shipping a Claude Code plugin with PyPI-tier supply-chain hygiene - Sigstore signing, OIDC Trusted Publisher, CodeQL, property-tested telemetry, and the multi-agent review workflow that found everything I missed.</p>
+      <h1 class="post-title">What I changed before publishing repo-context-hooks 1.0</h1>
+      <p class="post-deck">A sampling bug escaped my unit tests. Here is how I used property tests, five review passes and signed PyPI releases to make the package easier to verify.</p>
     </div>
   </header>
 
@@ -72,13 +76,10 @@
 
     <!-- ===== PROBLEM ===== -->
     <section class="post-section" id="problem">
-      <h2>Problem</h2>
-
-      <p>I was about to ship the v1.0 of <a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks</a> - a Claude Code plugin that keeps interrupted work, next-step context, and handoff notes alive across sessions - in the same quarter SentinelOne published its dependency-hijack research and Trail of Bits shipped its harness-side sandbox. Both pieces are excellent. Both are written from the <em>operator</em> side: how a Claude Code user defends against a hostile plugin. Plugin authors face the question from the other end. <strong>How do you ship a Claude Code plugin to PyPI in 2026 without becoming next quarter's dependency-hijack paper?</strong></p>
-
-      <p>The published threat models are mostly post-xz (CVE-2024-3094): typo-squatting, malicious maintainer takeover, attestation-less wheels installed by humans who never run <code>gh attestation verify</code>. The plugin-author playbook for defending against those was scattered across PyPI documentation, sigstore READMEs, GitHub Actions docs, and a few independent blog posts. Nobody had stitched it into a single, copy-pasteable pipeline for a small Python package whose distribution channel is a coding agent.</p>
-
-      <p>So I shipped one. This is the post-mortem of what worked, what didn't, and what a five-Claude-agent code review caught that I'd missed - the defender-side Claude Code plugin security playbook I wish had existed when I started.</p>
+      <h2>What can someone installing my package verify?</h2>
+      <p>Before I released version 1.0 of <a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks</a>, I had a reason to doubt my tests. The package helps coding assistants pick up work across sessions. A setting that controls how often it collects local measurements had accepted an invalid number in a previous release. Ordinary unit tests passed.</p>
+      <p>That raised two separate questions. How would I find inputs I had overlooked? And once I fixed the code, how could another developer verify that the package on PyPI came from the release they reviewed?</p>
+      <p>I added property tests for the first question and signed releases for the second. I also asked five Claude agents to review the same change from different perspectives. The reviews overlapped. I had to check each report against the code before deciding what to fix.</p>
     </section>
 
     <!-- ===== CONSTRAINTS ===== -->
@@ -210,7 +211,7 @@ jobs:
     <section class="post-section" id="tradeoffs">
       <h2>Tradeoffs</h2>
 
-      <p>Four things didn't work or work as designed. Cataloguing them honestly is the only reason this post is worth reading.</p>
+      <p>Four decisions were worth revisiting after the release.</p>
 
       <h3>The 85% coverage gate became 80%</h3>
 
@@ -255,13 +256,13 @@ jobs:
 
       <p class="post-cta">
         <span class="post-cta-label">Keep reading.</span>
-        <a href="../../index.html#systems" class="text-link">More on the systems behind this post &rarr;</a>
+        <a href="../../index.html#systems" class="text-link">Production engineering work</a>
         <span class="post-cta-sep" aria-hidden="true"> &middot; </span>
-        <a href="https://github.com/narendranathe/repo-context-hooks" class="text-link" target="_blank" rel="noreferrer">repo-context-hooks on GitHub &rarr;</a>
+        <a href="https://github.com/narendranathe/repo-context-hooks" class="text-link" target="_blank" rel="noreferrer">repo-context-hooks on GitHub</a>
       </p>
 
       <p class="post-bio">
-        <strong>Narendranath Edara</strong> is a Data Engineer in Dallas, TX, building AI-enabled data platforms with production engineering discipline. <a href="../../index.html">Portfolio</a> &middot; <a href="https://www.linkedin.com/in/narendranathe">LinkedIn</a> &middot; <a href="https://github.com/narendranathe">GitHub</a>.
+        <strong>Narendranath Edara</strong> designs payroll pipelines and leads database releases at ExponentHR. He maintains repo-context-hooks as an independent project. <a href="../../index.html">Portfolio</a> &middot; <a href="https://www.linkedin.com/in/narendranathe">LinkedIn</a> &middot; <a href="https://github.com/narendranathe">GitHub</a>.
       </p>
 
     </section>

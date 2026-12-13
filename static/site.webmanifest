@@ -1,7 +1,7 @@
 {
   "name": "Narendranath Edara",
   "short_name": "Naren",
-  "description": "Data Engineer on payroll-critical systems. CDC pipelines, change-controlled releases, and the detection and recovery layer underneath.",
+  "description": "Data Engineer on payroll-critical systems at ExponentHR. Explore pipelines, release decisions and a SQL example.",
   "icons": [
     {
       "src": "/static/favicon-32.png",
@@ -25,8 +25,8 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#176447",
-  "background_color": "#f7f5ef",
+  "theme_color": "#116246",
+  "background_color": "#f8f7f1",
   "display": "minimal-ui",
   "start_url": "/",
   "scope": "/"

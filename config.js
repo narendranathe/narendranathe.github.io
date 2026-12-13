@@ -30,7 +30,7 @@ const CONFIG = {
     // ── Konami Code Easter Egg ─────────────────────────────────────
     metrics: {
         experience_years:      '6 professional, 3 in data engineering',
-        current_role:          'Data Engineer @ ExponentHR - data platform + CI/CD ownership',
+        current_role:          'Data Engineer at ExponentHR, responsible for payroll reporting and releases',
         gpa:                   4.0,
         sdlc_speedup:          '3 months to 14 days',
         etl_runtime:           '~30 min to under 8 min',
@@ -110,11 +110,11 @@ const CONFIG = {
 // Bridge for app.js which expects window.PORTFOLIO_CONFIG
 window.PORTFOLIO_CONFIG = {
     navigation: [
-        { label: 'What shipped', href: '#proof' },
-        { label: 'Systems',      href: '#systems' },
-        { label: 'Track record', href: '#experience' },
-        { label: 'Writing',      href: '#notes' },
-        { label: 'Connect',      href: '#connect' }
+        { label: 'Work', href: '#systems' },
+        { label: 'Experience', href: '#experience' },
+        { label: 'SQL example', href: '#modeling' },
+        { label: 'Projects', href: '#projects' },
+        { label: 'Contact', href: '#contact' }
     ],
     links: {
         home:     'index.html',
@@ -127,7 +127,7 @@ window.PORTFOLIO_CONFIG = {
     identity: {
         name:             CONFIG.name,
         role:             'Data Engineer, Data Platforms',
-        footerStatement:  'Data engineering on payroll-critical systems: CDC pipelines, change-controlled releases, and the detection and recovery layer underneath.'
+        footerStatement: 'I design payroll pipelines and lead database releases at ExponentHR.'
     },
     contactLinks: [
         { label: 'Email',    href: 'mailto:edara.narendranath@gmail.com' },

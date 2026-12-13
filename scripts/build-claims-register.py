@@ -48,9 +48,12 @@ REGISTER_CSV = REPO_ROOT / "static" / "claims-register.csv"
 # it is private: no amount of confidence makes a closed repo checkable.
 EVIDENCE: dict[str, tuple[str, str, str]] = {
     # --- ExponentHR ---
+    "E-LEAVE": ('Designed and built the plan-specific paid leave accrual table and advised on eligibility. Team rollout.', 'STATED', 'Work history, Story 2'),
+    "E-DOCS": ('Tested and documented schema changes for CDC sources', 'STATED', 'Work history, Story 4'),
+    "E-PRODUCT": ('Addressed a reporting discrepancy, delivered a backfill and raised the definition with the product team', 'STATED', 'Work history, Story 11'),
     "E-PTO": ("Payroll accrual defect root-caused in SQL and shipped to every client tenant through change-request review", "STATED", "Employment record; no public artifact"),
     "E-SECURE2": ("SECURE 2.0 retirement-plan compliance delivered against a legislated deadline", "STATED", "Employment record; no public artifact"),
-    "E-SELFHEAL": ("Self-healing monitoring for production SQL Agent jobs across missed, stuck, and silent failures", "STATED", "Employment record; no public artifact"),
+    "E-SELFHEAL": ('Monitored missed, stalled and silently interrupted jobs', 'STATED', 'Work history, Story 14'),
     "E5-RECOVERY": ("CDC capture restored under one hour after an availability-group failover, on a documented runbook", "STATED", "Employment record; no public artifact"),
     "E-MAINT": ("Phased maintenance recovery for about 15 client databases, with reporting handed back in 2.5 hours within an approved four-hour window", "STATED", "Owner account in docs/exponenthr-work-item-stories.md, Story 15"),
     "E-LIVEREC": ("Live CDC incremental-load failure diagnosed and restored in place under production pressure", "STATED", "Employment record; no public artifact"),
@@ -60,17 +63,17 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-RETENTION": ("Change history recovered through fn_cdc_get_all_changes before the CDC retention window closed", "STATED", "Employment record; no public artifact"),
     "E1-CDC": ("CDC ETL from full reloads to idempotent incremental merge-upserts: 30 min to under 8, compute -67%, freshness SLA held", "STATED", "Employment record; no public artifact"),
     "E-IDEM": ("Database provisioning made idempotent with failure guards; about one hour of manual work removed per request", "STATED", "Owner account documented in docs/exponenthr-accomplishments.md; no annual extrapolation"),
-    "E2-CICD": ("Release cycle 3 months to 14 days through end-to-end Azure DevOps ownership; ~11 weeks idle removed per release", "STATED", "Employment record; no public artifact"),
-    "E3-FABRIC": ("Reporting migrated to Microsoft Fabric semantic models with OLAP tuning: 12s to under 4s, support tickets -40%", "STATED", "Employment record; ticket derivation in GROUND_TRUTH.md"),
+    "E2-CICD": ('Supported eight releases, then owned CI/CD and coordinated approvals. Release cycle fell from three months to 14 days.', 'STATED', 'Work history, Story 9 and current resume'),
+    "E3-FABRIC": ('Moved reporting to Fabric and reduced query time from 12 seconds to under four', 'STATED', 'Current resume, ExponentHR'),
     "E-REPORTAUTO": ("Git and Azure DevOps API workflows automated in Python: 15+ hrs/sprint", "STATED", "Employment record; no public artifact"),
     # --- Missouri S&T ---
-    "M1": ("Azure AI Anomaly Detector pipelines at 95%+ accuracy; production memory leak caught 4 hrs before outage", "STATED", "Employment record; no public artifact"),
-    "M2": ("Tunable per-service alert thresholds: ~250 weekly P3 alerts filtered, signal-to-noise 1:5 to 1:1.2", "STATED", "Employment record; no public artifact"),
+    "M1": ('Flagged a memory leak four hours before a projected outage', 'STATED', 'Current resume, Missouri S&T'),
+    "M2": ('Filtered about 250 unnecessary alerts a week with per-service thresholds', 'STATED', 'Current resume, Missouri S&T'),
     "M3": ("Static D-series VMs to AKS with horizontal pod autoscaling: -$3,200/mo, CPU 12% to 64%", "STATED", "Employment record; no public artifact"),
     "M4": ("Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews", "DOC", "DOI 10.1080/10495142.2025.2525123"),
     # --- C2FO ---
     "C-SQL": ("SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform", "STATED", "Employment record; no public artifact"),
-    "C-PRD": ("Requirement documents from stakeholder interviews; resource-allocation time -50%", "STATED", "Self-reported; labeled as such on the page"),
+    "C-PRD": ('Interviewed stakeholders and contributed to a self-service tool that halved allocation time', 'STATED', 'Current resume and C2FO experience'),
     "C-CSPO": ("Certified Scrum Product Owner", "DOC", "Scrum Alliance certification"),
     # --- Udaan ---
     "U-DATA-TOOLS": ("Operational data integration and reporting with SQL, Excel automation, Azure Synapse Analytics, SSIS and SSRS", "STATED", "Owner-confirmed; no public artifact"),
@@ -80,7 +83,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "U-BCP": ("Business continuity plan devised and executed to keep delivery cycles running through application downtime", "DOC", "2021 resume"),
     # --- Zomato ---
     "Z-DATA-TOOLS": ("Data preparation and reporting using SQL, Python, Excel/VBA, Google BigQuery, SSIS, SSRS, Periscope, Redash and Tableau", "STATED", "Owner-confirmed; no public artifact"),
-    "Z-COMP": ("Real-time competitor analytics platform: 9% market share gain in contested metros", "STATED", "Employment record; no public artifact"),
+    "Z-COMP": ('Replaced week-old reports with a live feed of competitor pricing and delivery times', 'STATED', 'Current resume, Zomato'),
     "Z-SEARCH": ("Contextual signals supplied and evaluated for search ranking (analyst side, not model training)", "STATED", "Employment record; scope deliberately narrowed on the page"),
     "Z-ES": ("Elasticsearch index over 100K+ internal documents: support desk volume down ~80%", "STATED", "Employment record; no public artifact"),
     "Z-CAMPAIGN": ("Funnel instrumentation and A/B tests on campaign and discount strategy: campaign revenue +200%", "STATED", "Employment record; no public artifact"),
@@ -89,13 +92,13 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "Z-GROWTH": ("14% compounded growth in one quarter, campaign coverage lifted to 70%", "DOC", "2021 resume"),
     "Z-LOYALTY": ("200+ partners onboarded to a loyalty program, cutting discount burn 7% for that cohort", "DOC", "2021 resume"),
     # --- Projects ---
-    "P-HOOKS": ("repo-context-hooks: zero runtime dependencies, 330+ tests, Sigstore-signed releases, CodeQL on every PR", "DOC", "pypi.org/project/repo-context-hooks + pyproject.toml dependencies=[] + .github/workflows/"),
-    "P-FRAUD": ("Fraud platform: Kafka-fed LightGBM model serving on synthetic transactions; local latency figures withheld pending reproducible benchmark", "DOC", "github.com/narendranathe/fraud-detection-ml-platform README + data generator"),
-    "P-FINTUNE": ("FinTune: QLoRA 4-bit NF4, PII redaction, KL-divergence drift monitoring, 3-state breaker, 35+ tests across 7 modules", "DOC", "github.com/narendranathe/fintune tests/ + README"),
+    "P-HOOKS": ('Repository context for coding assistants, fallback tests, signed PyPI releases', 'DOC', 'github.com/narendranathe/repo-context-hooks, tests/test_script_degradation.py and release workflow'),
+    "P-FRAUD": ('Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits', 'DOC', 'github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py'),
+    "P-FINTUNE": ('Financial sentiment service with post-inference checks and a circuit breaker', 'DOC', 'github.com/narendranathe/fintune, src/serve.py'),
     "P-JOBSCOUT": ("JobScout: six ATS API adapters, retries and failure isolation, Flask API, SQLite WAL; configured coverage is not live coverage", "DOC", "github.com/narendranathe/job-scout backend/config/companies.py"),
-    "P-TAILOR": ("tailor-resume: document pipeline across CLI, PyPI, Streamlit, MCP; test count not reverified", "STATED", "pypi.org/project/tailor-resume is published and openable; the test count itself is unverified here"),
-    "P-AUTOAPPLY": ("AutoApply AI: Chrome extension, FastAPI, React dashboard, retrieval and provider fallback; personal project with public-launch gates in README", "STATED", "github.com/narendranathe/autoapply-ai is public, so the code can be read; the counts themselves are unverified here and the deployment is not reachable"),
-    "P-RISK": ("Portfolio Risk Analytics: Kafka to Spark Structured Streaming on 5s tumbling windows with a 10s watermark, Delta bronze layer, FastAPI historical-simulation VaR at 95% and 99%", "DOC", "github.com/narendranathe/portfolio-risk-analytics src/. Architecture and method only. The throughput and latency figures are withheld under P-RISK-METRICS and absent from the page; the seeded API fallback is disclosed there."),
+    "P-TAILOR": ('Resume parsing, scoring and rendering pipeline with extraction tests', 'DOC', 'github.com/narendranathe/tailor-resume, tests/test_pdf_extractor_deep.py'),
+    "P-AUTOAPPLY": ('Personal application drafting prototype using a browser extension and retrieval', 'STATED', 'Owner account. Public repository unavailable.'),
+    "P-RISK": ('Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.', 'DOC', 'github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py'),
 }
 
 # Present in GROUND_TRUTH.md but deliberately absent from the page.
@@ -116,6 +119,8 @@ SECTION_LABELS = {
     "systems": "Production systems",
     "projects": "Projects",
     "fit": "Where this fits",
+    "research": "Research and credentials",
+    "modeling": "Data modeling",
 }
 
 

@@ -2,283 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case study: JobScout - monitors 153 company career pages directly, bypasses job board noise, sponsorship-aware ranking, feeds AutoApply AI.">
-  <meta name="author" content="Narendranath Edara">
-  <meta property="og:title" content="JobScout | Narendranath Edara">
-  <meta property="og:type" content="article">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JobScout | Narendranath Edara</title>
+  <meta name="description" content="A job listing can contain several plausible salary ranges. An ingestion pipeline that picks the first one can return a perfectly formatted number with the wrong meaning.">
+  <meta name="author" content="Narendranath Edara">
+  <meta property="og:title" content="When a signing bonus looks like a salary">
+  <meta property="og:description" content="A job listing can contain several plausible salary ranges. An ingestion pipeline that picks the first one can return a perfectly formatted number with the wrong meaning.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://narendranathe.github.io/jobscout.html">
+  <link rel="icon" href="/static/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="recruiter.css?v=20261213">
 </head>
 <body>
-
-  <nav class="cs-nav">
-    <a href="index.html" class="cs-nav__back">
-      <i class="fas fa-arrow-left"></i> Back to portfolio
-    </a>
-    <span class="cs-nav__name">narendranathe.github.io</span>
-  </nav>
-
-  <div class="page-shell" style="padding-bottom: 4rem;">
-    <div class="container">
-
-      <!-- Hero -->
-      <section class="cs-hero">
-        <span class="cs-hero__kicker">Discovery Engine</span>
-        <h1>JobScout</h1>
-        <p class="cs-hero__summary">
-          JobScout is a direct-source discovery engine that monitors 153 company career pages, detects
-          ATS platforms, deduplicates noisy listings, enriches job records, and exposes clean search
-          APIs for downstream workflows. Job boards are noisy by design - duplicated listings, stale
-          postings, inconsistent metadata. JobScout captures cleaner data earlier and ranks opportunities
-          using structured enrichment signals: location, role type, ATS platform, and sponsorship likelihood.
-        </p>
-        <div class="cs-proof-strip">
-          <span>153 career pages</span>
-          <span>6 ATS platforms</span>
-          <span>Sponsorship-aware</span>
-          <span>Live dashboard</span>
-          <span>AutoApply AI integration</span>
-          <span>Flask backend</span>
-        </div>
-        <div class="cs-links">
-          <a href="https://narendranathe.github.io/job-scout/" class="text-link" target="_blank" rel="noreferrer"><i class="fas fa-external-link-alt"></i> Live demo</a>
-          <a href="https://github.com/narendranathe/job-scout" class="text-link" target="_blank" rel="noreferrer"><i class="fab fa-github"></i> GitHub repo</a>
-        </div>
-        <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
-          <span class="skill-chip">Python</span>
-          <span class="skill-chip">Flask</span>
-          <span class="skill-chip">BeautifulSoup</span>
-          <span class="skill-chip">Playwright</span>
-          <span class="skill-chip">PostgreSQL</span>
-          <span class="skill-chip">Docker</span>
-          <span class="skill-chip">GitHub Pages</span>
-          <span class="skill-chip">REST API</span>
-        </div>
+  <div class="note">
+    <nav aria-label="Portfolio"><a href="index.html">Narendranath Edara</a><a href="index.html#projects">All projects</a></nav>
+    <main>
+      <p class="mini-label">JobScout &middot; Ingestion and data quality</p>
+      <h1>When a signing bonus looks like a salary</h1>
+      <p class="lede">A job listing can contain several plausible salary ranges. An ingestion pipeline that picks the first one can return a perfectly formatted number with the wrong meaning.</p>
+      <p class="stack">Python, Flask, SQLite, GitHub Actions and React</p>
+      <section>
+        <h2>One listing, two different numbers</h2>
+        <p>A regression test starts with a $300,000 to $500,000 equity grant followed by a $180,000 to $220,000 base salary. Both ranges are valid. Only the second belongs in the salary field.</p>
+        <p>I used the surrounding words to reject equity and bonus figures before selecting a salary range. The tests cover hourly rates, short forms such as $180K and the case where no base pay appears.</p>
       </section>
-
-      <!-- Metrics -->
-      <div class="cs-metrics">
-        <div class="cs-metric">
-          <span class="cs-metric-num">153</span>
-          <span class="cs-metric-lbl">career pages monitored</span>
-        </div>
-        <div class="cs-metric">
-          <span class="cs-metric-num">6</span>
-          <span class="cs-metric-lbl">ATS platforms covered</span>
-        </div>
-        <div class="cs-metric">
-          <span class="cs-metric-num">H1B</span>
-          <span class="cs-metric-lbl">sponsorship-aware ranking</span>
-        </div>
-        <div class="cs-metric">
-          <span class="cs-metric-num">0</span>
-          <span class="cs-metric-lbl">job board intermediaries</span>
-        </div>
-      </div>
-
-      <!-- Problem -->
-      <section class="cs-section">
-        <h2>The Problem</h2>
-        <p>
-          Job boards aggregate listings from hundreds of sources, add duplicates, and serve
-          them with ads. By the time a listing appears on LinkedIn or Indeed, it has already
-          been posted on the company's own career page - sometimes days earlier. Worse,
-          job boards don't know or care whether a company sponsors H1B visas. That signal
-          has to be inferred manually, role by role, company by company.
-        </p>
-        <p>
-          For an international candidate in a competitive market, working from noisy job
-          board data means burning application effort on roles that were never realistic.
-          The fix isn't a better filter on the same bad data - it's going to the source.
-          JobScout monitors company career pages directly, so the data is fresher, the
-          signal is cleaner, and the sponsorship context is baked in from the start.
+      <section>
+        <h2>Keep a bad feed local</h2>
+        <p>The scheduled job and the web app use the same ingestion function. It calls a source-specific adapter and retries transient errors with a bounded delay. Other feeds can still finish if one adapter fails.</p>
+        <p>The retry helper returns an empty list when it runs out of attempts. For a downstream reader, that can look identical to a company publishing no new openings. I would carry a separate collection status into the exported data.</p>
+      </section>
+      <section>
+        <h2>When the coordination model would change</h2>
+        <p>The Flask process keeps track of work in progress so that a maintenance task can avoid a concurrent database write. This keeps the setup small for one worker. Multiple workers would need a shared lock or a durable job queue.</p>
+      </section>
+      <section>
+        <h2>Explore the code</h2>
+        <p class="code-links">
+          <a href="https://github.com/narendranathe/job-scout">Repository</a>
+          <a href="https://github.com/narendranathe/job-scout/blob/main/backend/tests/test_utils.py">Parser tests</a>
+          <a href="https://github.com/narendranathe/job-scout/blob/main/backend/core/scrape_orchestrator.py">Ingestion loop</a>
+          <a href="https://github.com/narendranathe/job-scout/blob/main/backend/core/scrape_status.py">Progress tracking</a>
         </p>
       </section>
-
-      <!-- Architecture -->
-      <section class="cs-section">
-        <h2>System Architecture</h2>
-        <p>Three layers: monitoring, ranking, and delivery. Each has a clean boundary.</p>
-
-        <div class="cs-arch">
-          <div class="cs-arch-label">Monitoring Layer</div>
-          <div class="cs-arch-row">
-            <div class="cs-arch-box accent">Scheduled Crawler</div>
-            <div class="cs-arch-box accent">153 Company Career Pages</div>
-          </div>
-          <div class="cs-arch-arrow">&#8595;</div>
-          <div class="cs-arch-label">Detection + Enrichment</div>
-          <div class="cs-arch-row">
-            <div class="cs-arch-box">ATS Platform Detector</div>
-            <div class="cs-arch-box">Sponsorship Signal Enricher</div>
-            <div class="cs-arch-box">Dedup Engine</div>
-          </div>
-          <div class="cs-arch-arrow">&#8595;</div>
-          <div class="cs-arch-label">Storage + Delivery</div>
-          <div class="cs-arch-row">
-            <div class="cs-arch-box accent">PostgreSQL (job listings)</div>
-            <div class="cs-arch-box accent">Flask (REST endpoints)</div>
-          </div>
-          <div class="cs-arch-arrow">&#8595;</div>
-          <div class="cs-arch-label">Consumers</div>
-          <div class="cs-arch-row">
-            <div class="cs-arch-box">Live Dashboard</div>
-            <div class="cs-arch-box">AutoApply AI Integration</div>
-          </div>
-        </div>
-
-        <div class="arch-grid">
-          <div class="arch-box">
-            <h3>Monitoring layer</h3>
-            <p>
-              A scheduled crawler visits 153 company career pages on a configurable cadence.
-              JavaScript-rendered pages (Workday, Greenhouse) are handled with
-              Playwright for JavaScript rendering. Static pages use BeautifulSoup. The
-              crawler detects which ATS platform each company uses and routes accordingly.
-            </p>
-          </div>
-          <div class="arch-box">
-            <h3>Enrichment layer</h3>
-            <p>
-              Each discovered listing is enriched with: ATS platform tag (Workday, Greenhouse,
-              Lever, Ashby, LinkedIn, iCIMS), known H1B sponsorship history for the company,
-              and a deduplication check against existing records. Sponsorship data is maintained
-              as a separate lookup table seeded from public H1B disclosure data.
-            </p>
-          </div>
-          <div class="arch-box">
-            <h3>API and dashboard</h3>
-            <p>
-              Flask exposes search endpoints: filter by role type, location, ATS platform,
-              and sponsorship status. The live dashboard renders job listings with one-click
-              apply links that hand off to AutoApply AI. Rankings surface sponsor-likely roles
-              at the top for the specific use case this tool was built to solve.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Integration with AutoApply AI -->
-      <section class="cs-section">
-        <h2>Why It's a Separate System</h2>
-        <p>
-          JobScout was deliberately extracted as a standalone service rather than baked into
-          AutoApply AI. The reasons are practical: discovery and application are different cadences.
-          Discovery needs to run continuously on a schedule regardless of whether anyone is actively
-          applying. Application is event-driven. Coupling them would mean the crawler is only active
-          when someone opens the Chrome extension.
-        </p>
-        <p>
-          The API boundary between JobScout and AutoApply AI is also the right abstraction for
-          future growth. Any application system can call the API - a CLI, another browser
-          extension, a mobile app. The discovery layer doesn't need to know what consumes it.
-          This is the same reasoning behind extracting tailor-resume as a separate PyPI package
-          rather than keeping it inside AutoApply AI.
-        </p>
-
-        <div class="cs-media-placeholder">
-          <i class="fas fa-search"></i>
-          JobScout live dashboard - job listings from 153 company career pages with sponsorship
-          indicators, ATS platform tags, and one-click hand-off to AutoApply AI.
-        </div>
-      </section>
-
-      <!-- ATS platform coverage -->
-      <section class="cs-section">
-        <h2>ATS Platform Coverage</h2>
-        <p>
-          Different companies use different applicant tracking systems, and each ATS renders
-          its job listings differently. Greenhouse uses a JSON API. Workday renders client-side.
-          Lever has a public API. Ashby has its own schema. Each requires its own parsing
-          strategy - one generic crawler fails at the first SPA it encounters.
-        </p>
-        <p>
-          JobScout covers 6 ATS platforms: Greenhouse, Workday, Lever, Ashby, LinkedIn Jobs,
-          and iCIMS. The platform detector runs first and selects the right parser. Adding a
-          new ATS is a new parser module - the rest of the pipeline doesn't change.
-        </p>
-      </section>
-
-      <!-- Where it stands -->
-      <section class="cs-section">
-        <h2>Where It Stands</h2>
-        <p>
-          <strong>Working now:</strong> direct-source monitoring of 153 career pages, 6 ATS parsers,
-          deduplication, enrichment signals, and a live dashboard with AutoApply AI hand-off.
-          <strong>Status:</strong> public demo dashboard; scraping runs on a personal schedule, not a
-          hosted service. <strong>Known limitations:</strong> client-rendered ATS pages (Workday)
-          are the most brittle parsers; coverage skews toward companies I track for my own search.
-          <strong>Next:</strong> parser health monitoring with automatic quarantine of failing sources -
-          the same self-healing pattern I use in production ETL.
-        </p>
-      </section>
-
-      <!-- What worked / what didn't -->
-      <section class="cs-section">
-        <h2>What Worked, What Didn't</h2>
-        <div class="cs-lessons">
-          <div class="cs-lesson worked">
-            <h3>What worked</h3>
-            <p><strong>Going direct to source.</strong> Career page data is consistently fresher than job board aggregates. Several listings appeared on the career page 2-3 days before showing on LinkedIn, with fewer duplicate entries and more accurate job details.</p>
-          </div>
-          <div class="cs-lesson failed">
-            <h3>What failed</h3>
-            <p><strong>Bot detection on Workday pages.</strong> Workday's client-side rendering triggers bot detection on some domains even with Playwright. Had to add randomized request timing and user-agent rotation, which slowed the crawler on Workday-hosted sites.</p>
-          </div>
-          <div class="cs-lesson worked">
-            <h3>What worked</h3>
-            <p><strong>Sponsorship-aware ranking.</strong> Surfacing sponsorship-likely companies at the top of results cut irrelevant application attempts. The H1B lookup table, even when incomplete, improves signal quality for international candidates.</p>
-          </div>
-          <div class="cs-lesson failed">
-            <h3>What failed</h3>
-            <p><strong>Closed job detection.</strong> Detecting when a job listing is no longer active requires re-crawling every URL periodically. Without a job state machine (open → closed → archived), stale listings persist in the database longer than they should.</p>
-          </div>
-          <div class="cs-lesson worked">
-            <h3>What worked</h3>
-            <p><strong>Modular ATS parsers.</strong> The platform-detect-then-parse pattern made adding new ATS support straightforward. Each parser is isolated - breaking one doesn't break others, and testing is simple because parsers are pure functions over HTML/JSON.</p>
-          </div>
-          <div class="cs-lesson failed">
-            <h3>What failed</h3>
-            <p><strong>Rate limiting from smaller companies.</strong> Large tech companies rarely rate-limit their career pages. Smaller companies sometimes return 429s on repeated visits, especially from a single IP. A rotating proxy layer would solve this but adds operational cost.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- What's next -->
-      <section class="cs-section">
-        <h2>What I Would Build Next</h2>
-        <ul>
-          <li>Job state machine: track open → closed → archived transitions with timestamps, alert when monitored listings change status</li>
-          <li>Proxy rotation: solve the rate-limiting problem without slowing the crawler to avoid detection</li>
-          <li>Similarity deduplication: vector-based dedup to catch listings that are semantically identical but have slightly different titles or locations across multiple career page variants</li>
-          <li>Relevance scoring: score each listing against a stored target role profile (skills, seniority, domain) so the ranking reflects fit, not just sponsorship status</li>
-          <li>Alert pipeline: notify via webhook or email when new listings matching a saved search appear, without requiring the user to actively check the dashboard</li>
-        </ul>
-      </section>
-
-    </div>
+    </main>
+    <footer><a href="portfolio-risk.html">Next project &middot; Portfolio risk analytics</a><a href="index.html#contact">Contact Naren</a></footer>
   </div>
-
-  <footer class="site-footer" style="margin-top: 2rem;">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-name">Narendranath Edara</span>
-        <span class="footer-tagline">Data Engineer &middot; AI-Enabled Data Platforms</span>
-      </div>
-      <nav class="footer-nav">
-        <a href="index.html">Portfolio</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
 </body>
 </html>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Narendranath Edara, data engineer at ExponentHR. I design payroll data pipelines, lead releases and build recovery tools for a platform with about 400 databases.">
+  <meta name="description" content="Narendranath Edara designs payroll pipelines and leads database releases at ExponentHR. Explore incident recovery, data quality and a working SQL example.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Engineer - Payroll-Critical Data Platforms">
-  <meta property="og:description" content="How I redesigned payroll data pipelines, shortened release cycles and led a recovery across 15 client databases.">
+  <meta property="og:description" content="Narendranath Edara designs payroll pipelines and leads database releases at ExponentHR. Explore incident recovery, data quality and a working SQL example.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://narendranathe.github.io/">
   <!-- Share card: ?v= is the file's own content hash, so regenerating the card
@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="styles-2.css">
   <link rel="stylesheet" href="styles-3.css">
   <link rel="stylesheet" href="styles-4.css">
-  <link rel="stylesheet" href="recruiter.css?v=20260911">
+  <link rel="stylesheet" href="recruiter.css?v=20261213">
 
   <!-- LCP candidate: hero portrait, preload to start fetch before body parses.
        Three type-aware preloads in priority order so the browser only
@@ -73,6 +73,35 @@
         imagesrcset="static/originals/headshot-hero-800.jpg 800w, static/originals/headshot-hero.jpg 1122w"
         imagesizes="(max-width: 860px) 100vw, 1122px"
         fetchpriority="high">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Narendranath Edara",
+  "alternateName": "Naren Edara",
+  "jobTitle": "Data Engineer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "ExponentHR"
+  },
+  "url": "https://narendranathe.github.io/",
+  "sameAs": [
+    "https://www.linkedin.com/in/narendranathe/",
+    "https://github.com/narendranathe"
+  ],
+  "knowsAbout": [
+    "Data engineering",
+    "SQL Server",
+    "Change data capture",
+    "Dimensional modeling",
+    "Azure DevOps",
+    "Microsoft Fabric",
+    "Python",
+    "Data quality",
+    "Incident recovery"
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -89,8 +118,9 @@
         <span class="logo-role">Data Engineer &middot; Dallas TX</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#systems" class="nav-link">Outcomes</a>
+        <a href="#systems" class="nav-link">Work</a>
         <a href="#experience" class="nav-link">Experience</a>
+        <a href="#modeling" class="nav-link">SQL example</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -98,24 +128,25 @@
          class="btn btn-resume" target="_blank" rel="noreferrer"
          data-hover-preview="/static/resume-page1-preview.png?v=3526658b"
          data-hover-title="Resume - last updated Dec 12, 2026"
-         data-hover-caption="1 page - click to download PDF"
+         data-hover-caption="One-page PDF"
          onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">
         <i class="fas fa-file-pdf"></i> Resume
       </a>
-      <button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false">
-        <i class="fas fa-bars"></i>
+      <button class="mobile-toggle" aria-expanded="false">
+        Menu
       </button>
     </div>
-    <nav class="mobile-nav" aria-hidden="true">
-      <a href="#systems" class="mobile-link">Outcomes</a>
+    <nav class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#systems" class="mobile-link">Work</a>
       <a href="#experience" class="mobile-link">Experience</a>
-      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#modeling" class="mobile-link">SQL example</a>
+        <a href="#projects" class="mobile-link">Projects</a>
       <a href="#contact" class="mobile-link">Contact</a>
       <a href="/static/resume.pdf?v=6187c983"
          class="mobile-link" target="_blank" rel="noreferrer"
          data-hover-preview="/static/resume-page1-preview.png?v=3526658b"
          data-hover-title="Resume - last updated Dec 12, 2026"
-         data-hover-caption="1 page - click to download PDF">Download resume</a>
+         data-hover-caption="One-page PDF">Resume (PDF)</a>
     </nav>
   </header>
 
@@ -125,20 +156,24 @@
       <div class="container hero-grid">
 
         <div class="hero-copy" data-reveal>
-          <p class="hero-role">Data Engineer at ExponentHR / Dallas, TX</p>
+          <p class="hero-role">Data Engineer at ExponentHR &middot; Dallas, TX</p>
           <h1 class="hero-name">Narendranath Edara</h1>
-          <p class="hero-tagline">Payroll reporting<br>every 15 minutes.</p>
-          <p class="hero-brief" data-gt-id="E-SCOPE">At ExponentHR, I design the pipelines behind payroll reporting and lead database releases. Our platform spans about 400 databases and 70 TB. I also build checks for missing updates and document how to recover them.</p>
-          <p class="hero-seeking">Open to U.S. relocation &middot; H-1B transfer required</p>
+          <p class="hero-tagline">I build payroll pipelines that are safe to rerun.</p>
+          <p class="hero-brief" data-gt-id="E-SCOPE, E1-CDC, E2-CICD">Payroll reports needed fresh data every 15 minutes. A full reload took 30. I switched to SQL Server change data capture so we could process only what changed. A retry no longer risks counting the same payment twice.</p>
+          <p class="hero-brief" data-gt-id="E-SCOPE, E2-CICD">I lead database releases for a platform with about 400 databases and 70 TB of data, coordinating testing and sign-off with engineering, QA, IT and business teams.</p>
+          <ul class="hero-proof" aria-label="Results at ExponentHR">
+            <li data-gt-id="E1-CDC"><strong>Under 8 min</strong>per refresh</li>
+            <li data-gt-id="E1-CDC"><strong>67% lower</strong>compute cost</li>
+            <li data-gt-id="E2-CICD"><strong>14 days</strong>release cycle, down from 3 months</li>
+          </ul>
           <div class="hero-actions">
-            <a href="/static/resume.pdf?v=6187c983" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="1 page - click to download PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
-            <a href="mailto:edara.narendranath@gmail.com" class="btn btn-primary">Contact Naren</a>
+            <a href="/static/resume.pdf?v=6187c983" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="One-page PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
+            <a href="#maintenance-recovery" class="btn btn-ghost">Read the recovery story</a>
+            <a href="https://github.com/narendranathe" class="plain-link">GitHub</a>
           </div>
-          <p class="hero-stack">SQL &middot; Python &middot; Azure &middot; Data quality</p>
-          <a class="outcomes-link" href="#systems">Explore three production outcomes &darr;</a>
         </div>
 
-<aside class="hero-visual">
+        <aside class="hero-visual">
 
           <div class="profile-frame hero-photo-stack">
             <picture>
@@ -157,491 +192,232 @@
                    loading="eager" decoding="async" fetchpriority="high">
             </picture>
           </div>
-          <p class="portrait-caption">Narendranath Edara<br><span>SQL, Python &amp; Azure / Dallas, TX</span></p>
-          <!-- No stat tiles here. The four that used to sit under the photo
-               restated the three bullets on the left and the first rows of
-               the table below, and one of them converted 5,000 hours into a
-               dollar figure at an hourly rate nobody had given me. Three
-               statements of one number is not three times the evidence. -->
+          <p class="portrait-caption"><b>Data engineering &amp; reliability</b>SQL Server &middot; Python &middot; Azure DevOps<br>Microsoft Fabric &middot; Power BI</p>
+          <a class="role-interest" href="#contact">Open to senior data engineering roles</a>
         </aside>
-
       </div>
     </section>
 
     <section class="section" id="systems">
       <div class="container">
-        <p class="section-index">01 / Production impact</p>
-        <h2 class="sec-h" data-reveal>Keeping payroll reports current</h2>
-        <p class="sec-note sec-note--lead" data-reveal>To keep reports current, I changed how we process new records, prepare test databases and release changes.</p>
+        <p class="section-index">Production engineering &middot; ExponentHR</p>
+        <h2 class="sec-h">How I changed the way we catch errors</h2>
+        <div class="story-intro">
+          <p data-gt-id="E-OBS">Early on, I investigated reports of missing records and duplicate allocations. Too often, the first person to spot the problem was the person using the report.</p>
+          <p data-gt-id="E-OBS">I built a SQL validation framework and worked with the infrastructure team to run it in a shared test environment. Engineers can add a check by entering a rule in a control table. We can now compare full and incremental loads for missing rows and mismatched values.</p>
+        </div>
         <div class="outcome-grid">
-          <article class="outcome-card" data-gt-id="E1-CDC">
-            <p class="outcome-number">01 / Faster payroll data</p>
-            <h3>30 minutes to under 8</h3>
-            <p>Reloading entire tables took longer than the 15-minute reporting cycle. I switched to processing only new and changed records.</p>
-            <p class="outcome-result">Compute cost fell 67%, and failed runs could be retried without duplicating records.</p>
-            <details><summary>How it works</summary><p>Incremental merge-upserts replaced full-table reloads in SQL Server. Rerunnable ingestion and validation help keep the data correct.</p></details>
+          <article class="outcome-card" data-gt-id="E1-CDC" id="pipeline">
+            <p class="outcome-number">Pipeline design</p>
+            <h3>Make a retry safe</h3>
+            <p>A job can fail after writing part of a batch. I used idempotent SQL merges keyed to each record so a retry can update existing rows and insert the ones it missed.</p>
+            <details><summary>What happens if a job stops?</summary>
+              <p data-gt-id="E-SELFHEAL, E-LIVEREC">I monitor three cases separately. A job can miss its start, stall partway through or exit without recording completion. The distinction matters because the change history expires. In one incident, I restored incremental processing without a full reload.</p>
+            </details>
           </article>
-          <article class="outcome-card" data-gt-id="E-IDEM">
-            <p class="outcome-number">02 / Less manual setup</p>
-            <h3>An hour saved per refresh</h3>
-            <p>QA and IT needed more than 20 database refreshes a day. I automated the restore, permissions and change capture steps.</p>
-            <p class="outcome-result">Each refresh saves about an hour of manual work. Teams can safely retry interrupted runs.</p>
-            <details><summary>How it works</summary><p>Idempotent steps make it possible to recover and rerun setup without rebuilding everything by hand.</p></details>
+          <article class="outcome-card" data-gt-id="E-IDEM" id="provisioning">
+            <p class="outcome-number">Tools for QA and IT</p>
+            <h3>Take an hour out of setup</h3>
+            <p>With more than 20 database refresh requests a day, QA and IT kept repeating the same steps. I automated restores, permissions and change capture, saving about an hour of hands-on work per request.</p>
+            <details><summary>What made a rerun tricky?</summary>
+              <p>Clearing the tracking records left the scheduled jobs running. I changed the cleanup step to remove the jobs themselves and added a check for a previous restore still in progress.</p>
+            </details>
           </article>
-          <article class="outcome-card" data-gt-id="E2-CICD">
-            <p class="outcome-number">03 / Changes delivered sooner</p>
-            <h3>Three months to 14 days</h3>
-            <p>I brought testing, IT and business owners into a shared release process and automated database and reporting deployments in Azure DevOps.</p>
-            <p class="outcome-result">Teams could ship changes every two weeks instead of waiting a quarter.</p>
-            <details><summary>How it works</summary><p>CI/CD and automated reporting release steps made delivery more repeatable and reduced manual handoffs.</p></details>
+          <article class="outcome-card" data-gt-id="E2-CICD" id="releases">
+            <p class="outcome-number">Release leadership</p>
+            <h3>Shorten the wait between teams</h3>
+            <p>After supporting eight release cycles, I saw how much time we lost waiting for sign-off between teams. I took ownership of CI/CD in Azure DevOps and coordinated testing and approvals with QA, IT and business owners.</p>
+            <details><summary>What changed for the team?</summary>
+              <p>I automated SSRS and Power BI deployment steps. With fewer manual handoffs, the team could release a reviewed reporting change in 14 days instead of waiting a quarter.</p>
+            </details>
           </article>
         </div>
-        <details class="more-evidence"><summary>More production results: reporting, recovery, and cloud costs</summary><div class="tr">
-          <div class="tr-row" data-gt-id="E3-FABRIC">
-            <p class="tr-sys">Report query response<span class="tr-org">EXPONENTHR</span></p>
-            <p class="tr-delta"><span class="tr-b">12 s</span><span class="tr-arr">&rarr;</span><span class="tr-a">under 4 s</span></p>
-            <p class="tr-why">Reporting moved onto Fabric semantic models, with index and stored-procedure tuning on the OLAP paths.</p>
-          </div>
-          <div class="tr-row" data-gt-id="E5-RECOVERY">
-            <p class="tr-sys">CDC capture after failover<span class="tr-org">EXPONENTHR</span></p>
-            <p class="tr-delta"><span class="tr-b">specialist restore</span><span class="tr-arr">&rarr;</span><span class="tr-a">under 1 hr</span></p>
-            <p class="tr-why">Availability-group failover written up as runbooks, including the post-failover capture failure that gives no signal.</p>
-          </div>
-          <div class="tr-row" data-gt-id="E-MAINT">
-            <p class="tr-sys"><a href="#maintenance-recovery">Database maintenance recovery</a><span class="tr-org">EXPONENTHR</span></p>
-            <p class="tr-delta"><span class="tr-b">15 missed</span><span class="tr-arr">&rarr;</span><span class="tr-a">back in 2.5 hrs</span></p>
-            <p class="tr-why">I led a three-wave rebuild for about 15 client databases and handed reporting back 90 minutes before the approved window closed.</p>
-          </div>
-          <div class="tr-row" data-gt-id="M2">
-            <p class="tr-sys">Alert signal-to-noise<span class="tr-org">MISSOURI S&amp;T</span></p>
-            <p class="tr-delta"><span class="tr-b">1:5</span><span class="tr-arr">&rarr;</span><span class="tr-a">1:1.2</span></p>
-            <p class="tr-why">Per-service thresholds filtered about 250 non-actionable P3 alerts a week.</p>
-          </div>
-          <div class="tr-row" data-gt-id="M3">
-            <p class="tr-sys">Anomaly-detection compute<span class="tr-org">MISSOURI S&amp;T</span></p>
-            <p class="tr-delta"><span class="tr-b">20 static nodes</span><span class="tr-arr">&rarr;</span><span class="tr-a">4-8 autoscaled</span></p>
-            <p class="tr-why">AKS with horizontal pod autoscaling. $3,200 a month saved, CPU utilization 12% to 64%.</p>
-          </div>
-        </div></details>
         <article class="maintenance-case" id="maintenance-recovery" aria-labelledby="maintenance-recovery-title" data-gt-id="E-MAINT">
-          <h3 id="maintenance-recovery-title">Production database maintenance recovery</h3>
-          <p>During a production investigation, I found that about 15 client databases had missed scheduled maintenance in a manually managed process spanning roughly 250 clients and 13 phases.</p>
-          <p>I coordinated approvals and a weekend maintenance window with engineering, IT and business stakeholders. I paused incremental processing and worked with IT to rebuild the affected databases and reload them in three groups sized by workload.</p>
-          <p>When the first group of reloads exhausted transaction-log space, I worked with IT to clear the log and reran the affected full loads.</p>
-          <p><strong>I handed reporting back to the business in 2.5 hours, 90 minutes before the approved four-hour window closed, and restarted incremental processing.</strong></p>
+          <div>
+            <p class="section-index">Leading a recovery</p>
+            <h3 id="maintenance-recovery-title">Four hours to rebuild 15 client databases</h3>
+            <p class="time-note">Reporting restored in 2 hours and 30 minutes</p>
+          </div>
+          <div class="recovery-copy">
+            <p>While investigating a production issue, I reviewed maintenance records across roughly 250 clients. About 15 databases had missed scheduled updates. I brought engineering, IT and business owners together to agree on a four-hour weekend window.</p>
+            <p>I paused incremental loads and grouped the rebuilds into three waves by workload. The first wave filled the transaction log. I worked with IT to free up space and reran the affected loads before moving on.</p>
+            <p>We returned reporting to the business with <strong>90 minutes to spare</strong>. I then restarted incremental processing.</p>
+          </div>
         </article>
       </div>
     </section>
 
     <section class="section section-dark" id="experience">
       <div class="container">
-        <p class="section-index">02 / Experience</p>
-        <h2 class="sec-h" data-reveal>The path to this work.</h2>
-        <div class="roles">
+        <p class="section-index">Experience</p>
+        <h2 class="sec-h">From using the numbers to owning the pipeline</h2>
+        <p class="career-intro">I started in pricing and demand planning. When a report was late, someone still had to decide what to charge or how much stock to buy. That experience shapes the questions I ask today. Who relies on this number? How will they know if it’s wrong?</p>
+        <div class="career-list">
+          <article class="career-item">
+            <header><h3>ExponentHR</h3><p>Data Engineer</p><p class="dates">Jul 2024 to present &middot; Dallas, TX</p></header>
+            <div>
+              <p data-gt-id="E-LEAVE">Four clients reported different problems with paid leave. I traced a rate discrepancy to how we calculated accruals during the load. I designed and built a table that stores rates by plan and version, then worked with a teammate on the eligibility rules. Our team rolled out the change.</p>
+              <p data-gt-id="E3-FABRIC">I moved reporting to Microsoft Fabric semantic models and tuned the SQL Server indexes and stored procedures behind Power BI. Queries that took 12 seconds now return in under four.</p>
+              <details><summary>How I make changes easier to support</summary>
+                <p data-gt-id="E-DOCS, E5-RECOVERY">I tested and documented how to change a source schema while change data capture (CDC) is active. I also wrote recovery instructions for a failover that can leave capture stopped without an error. Restoring capture took under an hour.</p>
+                <p data-gt-id="E-PRODUCT">When one client saw extra performance reviews and others saw too few, I corrected the immediate reporting issue and shipped a backfill. I brought the underlying question to the product team so we could agree on which review belongs in the report.</p>
+                <figure class="system-diagram-figure">
+  <svg class="system-diagram" viewBox="0 0 540 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-az-title" aria-describedby="diagram-az-desc">
+    <title id="diagram-az-title">How payroll updates reach a report</title>
+    <desc id="diagram-az-desc">SQL Server captures changed rows. A merge applies them to reporting tables. Checks compare full and incremental results. Fabric semantic models supply Power BI reports. Azure DevOps manages releases separately.</desc>
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="4" y="12" width="234" height="79" rx="3"/><rect x="302" y="12" width="234" height="79" rx="3"/>
+      <rect x="302" y="144" width="234" height="79" rx="3"/><rect x="4" y="144" width="234" height="79" rx="3"/>
+      <path d="M238 51h62m-9 -6 9 6-9 6M419 91v51m-6 -9 6 9 6 -9M302 183h-62m9 -6-9 6 9 6"/>
+    </g>
+    <g fill="currentColor" font-family="Inter, sans-serif" font-size="18" text-anchor="middle">
+      <text x="121" y="45">SQL Server</text><text x="419" y="45">Incremental load</text>
+      <text x="419" y="177">Reporting tables</text><text x="121" y="177">Fabric and Power BI</text>
+      <g font-size="16"><text x="121" y="70">Capture changes</text><text x="419" y="70">Merge by key</text>
+      <text x="419" y="202">Check for discrepancies</text><text x="121" y="202">Define report measures</text></g>
+    </g>
+  </svg>
+  <figcaption>Azure DevOps manages releases separately from the scheduled data refresh.</figcaption>
+</figure>
 
-          <article class="role" data-reveal>
-            <div class="role-when">Jul 2024 - Present</div>
-            <div class="role-what">
-              <div class="role-head">
-                <h3 class="role-title">Data Engineer</h3>
-                <p class="role-org">ExponentHR &middot; Dallas, TX</p>
-                <p class="track-scope">Legacy reporting platform migration &middot; multi-tenant payroll and HR</p>
-              </div>
-
-              <div class="case">
-                <h4 class="case-title">Modernizing payroll reporting</h4>
-                <p class="case-body">I help migrate payroll reporting to SQL Server, SSIS and Microsoft Fabric. I design the incremental loads, check that they match full refreshes and coordinate releases with the teams that use the reports.</p>
-                <p class="case-outcome">legacy platform &rarr; SQL Server + SSIS &middot; reporting modernization &middot; migration support</p>
-              </div>
-
-              <p class="experience-brief">When a review uncovered missed maintenance on about 15 client databases, I coordinated a <a href="#maintenance-recovery">phased recovery</a> with IT and business teams. Reporting resumed 90 minutes before the approved window closed.</p>
-              <details class="experience-details"><summary>Production engineering details</summary>
-              <div class="case" data-gt-id="E-OBS">
-                <h4 class="case-title">Catch data defects before they become recurring work</h4>
-                <p class="case-body">Built a control-table-driven validation framework so data checks are defined as configuration. Reconstructed SSIS execution history in SQL to make pipeline behavior easier to investigate. The focus is correctness at the model boundary: grain, missing rows, unexpected values, and differences between full and incremental loads.</p>
-                <p class="case-outcome">metadata-driven checks &middot; reusable validation &middot; diagnosable failures</p>
-              </div>
-
-              <div class="case" data-gt-id="E-PTO, E-SECURE2">
-                <h4 class="case-title">Get payroll rules right as requirements change</h4>
-                <p class="case-body">PTO balances convert to cash at termination, so a defect in accrual logic is a payout rather than a display bug. I traced it to a payroll-period boundary calculation in SQL and put the fix through change-request review. SECURE 2.0 compliance went out in the same release train.</p>
-                <p class="case-outcome">payout-class defect &middot; traced in SQL &middot; shipped under change control</p>
-              </div>
-
-              <div class="case" data-gt-id="E-SELFHEAL, E5-RECOVERY, E-LIVEREC, E-OBS, E-RETENTION">
-                <h4 class="case-title">Find the failures that do not raise an error</h4>
-                <p class="case-body">Incremental ETL jobs can miss their schedule, become stuck, or fail without recording a completion time. I built monitoring around these distinct states so failures can be detected before the CDC retention window closes.</p>
-                <div class="runbook">
-                  <span class="rb-h">Capture failure modes</span>
-                  <span class="rb-i">run never starts</span>
-                  <span class="rb-i">run hangs</span>
-                  <span class="rb-i">run ends without a completion record</span>
-                  <span class="rb-note">monitoring covers all three</span>
-                </div>
-                <p class="case-body case-body--after">Availability-group failover is documented as recovery procedures, including the post-failover capture failure that produces no error at all. One live incremental-load failure was diagnosed and restored in place rather than falling back to a full reload.</p>
-                <p class="case-outcome">3/3 modes monitored &middot; failover recovery &lt; 1 hr &middot; no full reload</p>
-              </div>
-
-              <div class="case" data-gt-id="E1-CDC, E-IDEM">
-                <h4 class="case-title">Stop reloading everything. Stop rebuilding by hand.</h4>
-                <p class="case-body">The CDC ETL reloaded whole tables on every run, and standing up a database was an hour of manual orchestration repeated twenty-plus times a day. Both failed in ways that needed a person to clean up before the next attempt. Moving CDC onto idempotent incremental merge-upserts held the freshness SLA through the change; provisioning was rewritten to be safely rerunnable, closing four latent failure modes on the way.</p>
-                <details class="t-detail">
-                  <summary>DETAIL</summary>
-                  <div class="t-body">
-                    <div class="runbook">
-                      <span class="rb-h">Latent failure modes closed</span>
-                      <span class="rb-i">orphaned CDC cleanup jobs terminated properly</span>
-                      <span class="rb-i">guard kills active replication sessions before disabling CDC</span>
-                      <span class="rb-i">restore parameters can no longer silently default</span>
-                      <span class="rb-i">stuck-restore detection with pre-flight race checks</span>
-                    </div>
-                  </div>
-                </details>
-                <p class="case-outcome">30 min &rarr; &lt;8 min &middot; compute &minus;67% &middot; freshness SLA held</p>
-                <p class="case-outcome">1 hr &times; 20+/day &rarr; idempotent rerun &middot; ~1 hr of manual work removed per request</p>
-<figure class="system-diagram-figure" aria-labelledby="diagram-az-title" aria-describedby="diagram-az-desc">
-                                <svg class="system-diagram" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img">
-                                  <title id="diagram-az-title">Azure Platform Engineering topology: Azure Repos triggers Azure Pipelines CI/CD, output flows to SQL Server CDC, then to AAG replica and Microsoft Fabric</title>
-                                  <desc id="diagram-az-desc">Enterprise data platform at ExponentHR. Azure Repos triggers Azure Pipelines on every push - build, test and deploy stages run on every push, compressing the release cycle from three months to fourteen days. SQL Server uses CDC incremental merge-upserts, cutting ETL compute by sixty-seven percent. An idempotent pipeline automates Contained Always-On Availability Group copy-downs, saving about an hour per request. Microsoft Fabric semantic models consume the CDC stream for reporting.</desc>
-                                  <defs>
-                                    <marker id="arrow-az" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                                      <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-                                    </marker>
-                                  </defs>
-                                  <g fill="none" stroke="currentColor" stroke-width="1.4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">
-                                    <rect x="10" y="58" width="118" height="80" rx="6"/>
-                                    <text x="69" y="78" text-anchor="middle" fill="currentColor" font-weight="600">Azure Repos</text>
-                                    <text x="69" y="96" text-anchor="middle" fill="currentColor" font-size="10">PR / push trigger</text>
-                                    <text x="69" y="128" text-anchor="middle" fill="currentColor" font-size="9" font-style="italic">protected main</text>
-                                    <rect x="148" y="40" width="158" height="116" rx="6" stroke="var(--accent-warm, #b5752a)" stroke-width="2"/>
-                                    <text x="227" y="62" text-anchor="middle" fill="var(--accent-warm, #b5752a)" font-weight="600">Azure Pipelines</text>
-                                    <text x="227" y="80" text-anchor="middle" fill="currentColor" font-size="10">CI/CD owned</text>
-                                    <text x="227" y="96" text-anchor="middle" fill="currentColor" font-size="10">build → test → deploy</text>
-                                    <text x="227" y="112" text-anchor="middle" fill="currentColor" font-size="10">3mo → 14-day cycle</text>
-                                    <text x="227" y="144" text-anchor="middle" fill="currentColor" font-size="9" font-style="italic">idempotent stages</text>
-                                    <rect x="326" y="58" width="148" height="80" rx="6"/>
-                                    <text x="400" y="78" text-anchor="middle" fill="currentColor" font-weight="600">SQL Server</text>
-                                    <text x="400" y="96" text-anchor="middle" fill="currentColor" font-size="10">CDC incremental ETL</text>
-                                    <text x="400" y="112" text-anchor="middle" fill="currentColor" font-size="10">30min → &lt;8min</text>
-                                    <text x="400" y="130" text-anchor="middle" fill="currentColor" font-size="9" font-style="italic">merge-upsert</text>
-                                    <rect x="494" y="44" width="118" height="58" rx="6" stroke="var(--accent, #176b52)" stroke-width="1.5"/>
-                                    <text x="553" y="66" text-anchor="middle" fill="currentColor" font-weight="600">AAG Replica</text>
-                                    <text x="553" y="84" text-anchor="middle" fill="currentColor" font-size="10">~1hr saved / copy-down</text>
-                                    <rect x="494" y="114" width="118" height="58" rx="6"/>
-                                    <text x="553" y="136" text-anchor="middle" fill="currentColor" font-weight="600">Microsoft Fabric</text>
-                                    <text x="553" y="154" text-anchor="middle" fill="currentColor" font-size="10">semantic models</text>
-                                    <line x1="128" y1="98" x2="148" y2="98" marker-end="url(#arrow-az)"/>
-                                    <line x1="306" y1="98" x2="326" y2="98" marker-end="url(#arrow-az)"/>
-                                    <line x1="474" y1="82" x2="494" y2="73" marker-end="url(#arrow-az)"/>
-                                    <line x1="474" y1="114" x2="494" y2="133" marker-end="url(#arrow-az)"/>
-                                  </g>
-                                </svg>
-                                <figcaption class="proj-fig-cap">FIG. 1 - EXPONENTHR PLATFORM TOPOLOGY</figcaption>
-                              </figure>
-              </div>
-
-              <div class="case" data-gt-id="E2-CICD, E3-FABRIC, E-REPORTAUTO">
-                <h4 class="case-title">From quarterly releases to a two-week cycle</h4>
-                <p class="case-body">I led releases across engineering, QA, IT and business teams. Automating SSRS and Power BI deployments in Azure DevOps reduced manual handoffs. Tuning indexes and stored procedures behind Microsoft Fabric reports cut response times from 12 seconds to under four.</p>
-                <p class="case-outcome">legacy reporting migration &middot; 3 mo &rarr; 14-day releases &middot; query response 12 s &rarr; &lt;4 s</p>
-              </div>
-
-              <div class="case" data-gt-id="E-GENIE">
-                <h4 class="case-title">Making payroll questions safer to answer</h4>
-                <p class="case-body">A payroll total can repeat when a report joins one paycheck to several tax or benefit records. I’m building a semantic layer for Databricks AI/BI Genie that defines how to join and aggregate records across nine business domains so analysts can ask questions in plain English without counting the same payment twice.</p>
-                <p class="case-outcome">In progress &middot; Databricks AI/BI Genie</p>
-              </div>
-
-              <p class="role-tech">SQL Server &middot; CDC &middot; SSIS &middot; Azure DevOps &middot; Microsoft Fabric &middot; AAG &middot; Power BI / SSRS</p>
               </details>
+              <p class="career-skills">SQL Server &middot; SSIS &middot; Dimensional modeling &middot; Azure DevOps &middot; Microsoft Fabric &middot; Power BI</p>
             </div>
           </article>
-
-          <article class="role" data-reveal>
-            <div class="role-when">Aug 2023 - Jul 2024</div>
-            <div class="role-what">
-              <div class="role-head">
-                <h3 class="role-title">Data Engineer</h3>
-                <p class="role-org">Missouri University of Science and Technology &middot; Rolla, MO</p>
-                <p class="track-scope">ML infrastructure and anomaly detection</p>
-              </div>
-              <p class="experience-brief">Azure research workloads, anomaly detection, and lower cloud costs.</p>
-              <details class="experience-details"><summary>Research engineering details</summary>
-              <div class="case" data-gt-id="M1, M2, M3">
-                <h4 class="case-title">Scaling compute with demand</h4>
-                <p class="case-body">The detection pipelines select an algorithm per time-series profile, and thresholds are set per service, so a noisy service can be tuned without raising the floor on the rest. One memory leak surfaced four hours before it would have taken the service down. Moving the workloads off static D-series VMs onto AKS raised utilization while cutting compute spend.</p>
-                <p class="case-outcome">signal-to-noise 1:5 &rarr; 1:1.2 &middot; ~250 P3 alerts/wk filtered</p>
-                <p class="case-outcome">20 static nodes &rarr; 4-8 autoscaled &middot; &minus;$3,200/mo &middot; CPU 12% &rarr; 64%</p>
-              </div>
-              <div class="case" data-gt-id="M4">
-                <h4 class="case-title">Turn visitor feedback into something teams can use</h4>
-                <p class="case-body">Co-authored research comparing VADER and RoBERTa sentiment analysis of museum reviews from TripAdvisor and Yelp. Published online in the <em>Journal of Nonprofit &amp; Public Sector Marketing</em> in 2025 as <a href="https://doi.org/10.1080/10495142.2025.2525123" target="_blank" rel="noreferrer">DOI 10.1080/10495142.2025.2525123</a>.</p>
-                <p class="case-outcome">peer-reviewed research &middot; published online, 2025</p>
-              </div>
-              <p class="role-tech">Python &middot; spaCy &middot; NLTK &middot; RoBERTa &middot; AKS &middot; Power BI</p>
-              </details>
+          <article class="career-item">
+            <header><h3>Missouri S&amp;T</h3><p>Data Engineer</p><p class="dates">Aug 2023 to Jul 2024 &middot; Rolla, MO</p></header>
+            <div>
+              <p data-gt-id="M1, M2">I tuned alert thresholds for each service so a noisy workload wouldn’t drown out problems elsewhere. That removed about 250 unnecessary alerts a week. An anomaly detection pipeline I built flagged a memory leak four hours before a projected outage.</p>
+              <p data-gt-id="M3">I moved the workloads from 20 fixed nodes to Azure Kubernetes Service. The cluster scaled between four and eight nodes, saving $3,200 a month.</p>
+              <p class="career-skills">Python &middot; Azure &middot; Kubernetes &middot; Anomaly detection</p>
             </div>
           </article>
-
-          <article class="role role--compact" data-reveal>
-            <div class="role-when">Jun 2023 - Aug 2023</div>
-            <div class="role-what">
-              <div class="role-head">
-                <h3 class="role-title">Product Intern</h3>
-                <p class="role-org">C2FO &middot; Kansas City, KS</p>
-                <p class="track-scope">Transaction and behavioural SQL on a working-capital platform</p>
-              </div>
-              <p class="experience-brief">SQL analysis of financial transactions and product usage.</p>
-              <details class="experience-details"><summary>Product analytics details</summary>
-              <div class="case" data-gt-id="C-SQL">
-                <p class="case-body">The SQL work went across transaction and user behavior on a B2B working-capital platform.</p>
-                <p class="role-tech">SQL</p>
-              </div>
-              </details>
-            </div>
+          <article class="career-item">
+            <header><h3>C2FO</h3><p>Product Intern</p><p class="dates">Jun to Aug 2023 &middot; Kansas City, KS</p></header>
+            <div><p data-gt-id="C-SQL, C-PRD">I analyzed supplier offers in SQL and interviewed the people who allocated resources. Their feedback shaped a self-service tool I helped design that cut allocation time in half.</p></div>
           </article>
-
-          <article class="role role--compact" data-reveal>
-            <div class="role-when">Sep 2020 - Mar 2021</div>
-            <div class="role-what">
-              <div class="role-head">
-                <h3 class="role-title">Business Intelligence Analyst</h3>
-                <p class="role-org">udaan.com &middot; Nashik, India</p>
-                <p class="track-scope">Demand forecasting and fulfillment analytics</p>
-              </div>
-              <p class="experience-brief">Demand forecasting and fulfillment analytics for a new-city launch.</p>
-              <details class="experience-details"><summary>Business intelligence details</summary>
-              <div class="case" data-gt-id="U-FORECAST, U-FULFILL, U-BCP, U-DATA-TOOLS">
-                <p class="case-body">Demand and inventory models in Power BI for a new-city Staples launch on a B2B marketplace, plus a continuity plan that kept deliveries moving through application downtime. Used SQL, Excel automation, Azure Synapse Analytics, SSIS and SSRS for data integration and reporting.</p>
-                <p class="case-outcome">allocation ROI +7% &middot; fulfillment 99.3% under volume growth</p>
-                <p class="role-tech">SQL &middot; Excel &middot; Azure Synapse Analytics &middot; SSIS &middot; SSRS &middot; Power BI</p>
-              </div>
-              </details>
-            </div>
+          <article class="career-item">
+            <header><h3>Udaan</h3><p>Business Intelligence Analyst</p><p class="dates">Sep 2020 to Mar 2021 &middot; Nashik, India</p></header>
+            <div><p data-gt-id="U-FORECAST, U-FULFILL, U-BCP">As we opened a new market, I worked with the sourcing team to turn demand forecasts into inventory decisions. We maintained 99.3% order fulfillment. I also put a backup process in place to keep deliveries moving during outages.</p></div>
           </article>
-
-          <article class="role role--compact" data-reveal>
-            <div class="role-when">Mar 2018 - Sep 2020</div>
-            <div class="role-what">
-              <div class="role-head">
-                <h3 class="role-title">Business Analyst</h3>
-                <p class="role-org">Zomato &middot; Hyderabad, India</p>
-                <p class="track-scope">Competitor pricing data, search ranking signals, unit economics</p>
-              </div>
-              <p class="experience-brief">Competitor analytics and internal search, from the business analyst side.</p>
-              <details class="experience-details"><summary>Analytics details</summary>
-              <div class="case" data-gt-id="Z-COMP, Z-ES, Z-SEARCH, Z-PNL, Z-DATA-TOOLS">
-                <p class="case-body">Built the competitor analytics platform that replaced week-old pricing data with a current refresh, and indexed 100K+ internal documents in Elasticsearch so the support desk stopped answering the same questions daily. On search I supplied and evaluated ranking signals from the analyst side and did not train the models. Used SQL, Python, Excel/VBA, Google BigQuery, SSIS and SSRS for data preparation and reporting.</p>
-                <p class="case-outcome">contribution &minus;&#8377;18 &rarr; +&#8377;2 &middot; 300 restaurants</p>
-                <p class="role-tech">SQL &middot; Python &middot; Excel/VBA &middot; Google BigQuery &middot; SSIS &middot; SSRS &middot; Periscope &middot; Redash &middot; Tableau &middot; Elasticsearch</p>
-              </div>
-              </details>
-            </div>
+          <article class="career-item">
+            <header><h3>Zomato</h3><p>Business Analyst</p><p class="dates">Mar 2018 to Sep 2020 &middot; Hyderabad, India</p></header>
+            <div><p data-gt-id="Z-COMP, Z-ES">I replaced week-old competitor reports with a live feed of prices and delivery times. When colleagues kept asking support for the same information, I indexed over 100,000 internal documents in Elasticsearch. Support requests fell by 80%.</p></div>
           </article>
-
         </div>
       </div>
     </section>
 
+    <section class="section" id="modeling">
+      <div class="container example-layout">
+        <div>
+          <p class="section-index">Data modeling &middot; Work in progress</p>
+          <h2 class="sec-h">How can one paycheck count twice?</h2>
+          <p data-gt-id="E-GENIE">I’m building a semantic layer for Databricks AI/BI Genie across nine business domains. Before an analyst can ask for total payroll in plain English, we have to agree on what each row represents.</p>
+          <p>Imagine two paychecks of $2,400 each. Only the first has deductions. Join the paychecks directly to the deduction rows and the first paycheck appears once for every deduction.</p>
+          <p>My rule is to total the deductions by paycheck first, then join. That keeps one row per check, including checks with no deductions.</p>
+          <a class="plain-link" href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/payroll-grain.sql">Read the SQL and reconciliation checks</a>
+        </div>
+        <div class="grain-demo">
+          <p class="mini-label">SQL example &middot; Invented data</p>
+          <fieldset class="grain-choice" hidden>
+            <legend>Deductions on the first check</legend>
+            <div>
+              <label><input type="radio" name="deductions" value="1"><span>1</span></label>
+              <label><input type="radio" name="deductions" value="2" checked><span>2</span></label>
+              <label><input type="radio" name="deductions" value="3"><span>3</span></label>
+            </div>
+          </fieldset>
+          <div class="grain-results" aria-live="polite" aria-atomic="true">
+            <div><span>Join first, then sum</span><strong id="inflated">$7,200</strong></div>
+            <div><span>Sum distinct pay amounts</span><strong>$2,400</strong></div>
+            <div><span>Group by paycheck first</span><strong>$4,800</strong></div>
+            <p id="explain">The first check appears twice. The second appears once. A direct join overstates gross pay by $2,400.</p>
+          </div>
+          <p>Why does <code>SUM(DISTINCT gross_pay)</code> fall short? It merges two different paychecks that happen to pay the same amount.</p>
+        </div>
+      </div>
+    </section>
     <section class="section" id="projects">
       <div class="container">
-        <p class="section-index">03 / Independent projects</p>
-        <h2 class="sec-h" data-reveal>Independent projects you can inspect.</h2>
-        <p class="sec-note sec-note--lead" data-reveal>Built outside employment. These projects demonstrate ingestion, document workflows, and developer tooling; they are separate from my production SQL Server and Azure work.</p>
-        <div class="projs">
-
-          <article class="proj proj--flagship" data-gt-id="P-JOBSCOUT" data-reveal>
-            <div class="proj-head"><h3 class="proj-name">JobScout</h3><p class="proj-meta">DATA INGESTION</p></div>
-            <p class="proj-line">A direct-source ingestion system that turns inconsistent company career feeds into normalized, searchable job records.</p>
-            <p class="proj-proof">Per-source retries &middot; isolated failures &middot; normalized dates and salary fields</p>
-            <p class="proj-stack">Python &middot; Flask &middot; SQLite WAL &middot; React &middot; GitHub Actions</p>
-            <details class="t-detail"><summary>Engineering decisions</summary><div class="t-body">
-              <p class="t-line"><span class="t-k">PROBLEM</span><span>Third-party schemas change independently. One failed feed must not stop the rest of the ingestion run.</span></p>
-              <p class="t-line"><span class="t-k">DESIGN</span><span>ATS-specific adapters, bounded retries, a shared progress broker, and concurrency guards around maintenance operations.</span></p>
-              <p class="t-line"><span class="t-k">TRADEOFF</span><span>SQLite keeps operations small, but the process-level coordinator assumes one worker. Multiple workers would require shared coordination.</span></p>
-              <p class="t-line"><span class="t-k">BOUNDARY</span><span>Configured coverage is not the same as successful live coverage. The project README also records ranking controls whose stored weights are not yet applied.</span></p>
-            </div></details>
-            <p class="proj-links"><a href="jobscout.html">Case study</a><a href="https://github.com/narendranathe/job-scout" target="_blank" rel="noreferrer">Source</a></p>
-          </article>
-
-          <article class="proj proj--flagship" data-gt-id="P-AUTOAPPLY" data-reveal>
-            <div class="proj-head">
-              <h3 class="proj-name">AutoApply AI</h3>
-              <p class="proj-meta">SOLO BUILD</p>
+        <p class="section-index">Independent projects</p>
+        <h2 class="sec-h">Engineering decisions you can trace in code</h2>
+        <p class="project-intro">I use personal projects to work through questions that come up in production. These examples use public or simulated inputs and contain no employer code.</p>
+        <div class="worklist">
+          <article class="workrow" data-gt-id="P-FRAUD" id="fraud">
+            <header><p class="mini-label">Streaming &amp; model serving</p><h3>Fraud detection</h3></header>
+            <div>
+              <p>I built a scoring pipeline with 100,000 synthetic transactions. A slow consumer prompted me to batch API calls and pool database connections. The next question was what happens if Kafka delivers a transaction twice.</p>
+              <p>PostgreSQL ignores a second write for the same transaction ID. If the consumer commits its offset before the first write succeeds, though, the score can still go missing.</p>
+              <p class="tool-line">Kafka &middot; Python &middot; FastAPI &middot; LightGBM &middot; PostgreSQL</p>
+              <p class="code-links"><a href="fraud-detection.html">Read the design</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/src/data_ingestion/kafka_consumer.py">Kafka consumer</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/tests/test_consumer.py">Batch tests</a></p>
             </div>
-            <p class="proj-line">Document intelligence for job-application workflows: capture unstructured pages, retrieve supporting career evidence, and generate drafts for user review across a Chrome extension, API, and dashboard.</p>
-            <p class="proj-proof">Chrome extension + API + dashboard &middot; retrieval from work history &middot; provider fallback</p>
-            <p class="proj-stack">FastAPI &middot; Chrome MV3 &middot; React &middot; PostgreSQL &middot; Redis &middot; pgvector &middot; Clerk</p>
-            <details class="t-detail">
-              <summary>DETAIL</summary>
-              <div class="t-body">
-                <p class="t-line"><span class="t-k">ARCHITECTURE</span><span>Chrome MV3 extension, FastAPI backend and React dashboard on one state pipeline.</span></p>
-                <p class="t-line"><span class="t-k">DECISION</span><span>Shadow DOM isolation on the client, so page styles cannot reach the injected UI.</span></p>
-                <p class="t-line"><span class="t-k">VERIFICATION</span><span>Public source with backend and browser tests. The README tracks security issues that gate public launch; this is a personal project, not an enterprise production deployment.</span></p>
-              </div>
-            </details>
-            <p class="proj-links"><a href="https://github.com/narendranathe/autoapply-ai" target="_blank" rel="noreferrer">Source</a> <a href="autoapply-ai.html">Notes</a></p>
           </article>
-
-          <article class="proj" data-gt-id="P-HOOKS" data-reveal>
-            <div class="proj-head">
-              <h3 class="proj-name">repo-context-hooks</h3>
-              <p class="proj-meta">v1.0 &middot; SIGNED</p>
+          <article class="workrow" data-gt-id="P-JOBSCOUT" id="jobscout">
+            <header><p class="mini-label">Ingestion &amp; data quality</p><h3>JobScout</h3></header>
+            <div>
+              <p>A job listing can mention a signing bonus before it lists base pay. I taught the parser to look at the words around each amount and wrote tests for competing ranges. A separate retry policy lets healthy feeds keep running when one source fails.</p>
+              <p class="tool-line">Python &middot; Flask &middot; SQLite &middot; GitHub Actions</p>
+              <p class="code-links"><a href="jobscout.html">Read the design</a><a href="https://github.com/narendranathe/job-scout/blob/main/backend/core/scrape_orchestrator.py">Ingestion code</a><a href="https://github.com/narendranathe/job-scout/blob/main/backend/tests/test_utils.py">Parser tests</a></p>
             </div>
-            <p class="proj-line">Pre-commit and post-commit hooks that snapshot repo context for an LLM agent between sessions.</p>
-            <p class="proj-proof">330+ tests @ v1.0 &middot; Hypothesis property tests &middot; 0 runtime deps</p>
-            <p class="proj-stack">Python &middot; GitHub Actions &middot; Sigstore &middot; CodeQL &middot; PyPI</p>
-            <details class="t-detail">
-              <summary>DETAIL</summary>
-              <div class="t-body">
-                <p class="t-line"><span class="t-k">DECISION</span><span>Standard library only at runtime - nothing external to break inside a hook context.</span></p>
-                <p class="t-line"><span class="t-k">RELEASE</span><span>Sigstore-signed publishing through an OIDC Trusted Publisher, CodeQL on every pull request, Dependabot on the Actions dependencies.</span></p>
-                <p class="t-line"><span class="t-k">VERIFICATION</span><span>330+ tests at v1.0, including Hypothesis property tests over sampling boundaries and hook dedup.</span></p>
-                <div class="t-code">
-                  <p class="t-code-cap"><span>repo_context_hooks/bundle/hooks.json &middot; excerpt</span><a href="https://github.com/narendranathe/repo-context-hooks/blob/main/repo_context_hooks/bundle/hooks.json" target="_blank" rel="noreferrer">SOURCE &#8599;</a></p>
-                  <pre>"SessionStart": [
-  {
-    "matcher": "",
-    "hooks": [
-      {
-        "type": "command",
-        "command": "python \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/repo_specs_memory.py session-start",
-        "timeout": 20
-      },
-      {
-        "type": "command",
-        "command": "python \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/session_context.py session-start",
-        "timeout": 20
-      }
-    ]
-  }
-],</pre>
-                </div>
-                <p class="t-code-note">PreCompact, PostCompact and SessionEnd are wired the same way.</p>
-              </div>
-            </details>
-            <p class="proj-links"><a href="https://pypi.org/project/repo-context-hooks/" target="_blank" rel="noreferrer">PyPI</a> <a href="https://github.com/narendranathe/repo-context-hooks" target="_blank" rel="noreferrer">Source</a> <a href="content/posts/repo-context-hooks-supply-chain.html">Write-up</a></p>
           </article>
-
-          <article class="proj" data-gt-id="P-FRAUD" data-reveal>
-            <div class="proj-head">
-              <h3 class="proj-name">Fraud detection platform</h3>
-              <p class="proj-meta">100K SYNTHETIC TX</p>
+          <article class="workrow" data-gt-id="P-HOOKS" id="hooks">
+            <header><p class="mini-label">Developer tools</p><h3>repo-context-hooks</h3></header>
+            <div>
+              <p>I kept having to explain the same design decisions when a coding session restarted. I built a Python package that reads project notes from the repository. If those notes are missing, it suggests how to start them and leaves the workspace alone.</p>
+              <p>I publish signed releases on PyPI. The package has no runtime dependencies, and the tests cover what happens outside a Git repository.</p>
+              <p class="tool-line">Python &middot; GitHub Actions &middot; Sigstore &middot; PyPI</p>
+              <p class="code-links"><a href="content/posts/repo-context-hooks-supply-chain.html">Read the release review</a><a href="https://github.com/narendranathe/repo-context-hooks">Source</a><a href="https://github.com/narendranathe/repo-context-hooks/blob/main/tests/test_script_degradation.py">Fallback tests</a><a href="https://pypi.org/project/repo-context-hooks/">PyPI package</a></p>
             </div>
-            <p class="proj-line">Kafka-fed transaction scoring: LightGBM behind FastAPI, predictions and latencies persisted to PostgreSQL.</p>
-            <p class="proj-proof">Synthetic transaction dataset &middot; model serving &middot; observable pipeline</p>
-            <p class="proj-stack">Kafka &middot; LightGBM &middot; FastAPI &middot; MLflow &middot; Airflow &middot; Prometheus &middot; Grafana</p>
-            <details class="t-detail">
-              <summary>DETAIL</summary>
-              <div class="t-body">
-                <p class="t-line"><span class="t-k">FLOW</span><span class="t-mono">producer &rarr; partitioned topic &rarr; consumer &rarr; lightgbm &middot; fastapi &rarr; postgresql</span></p>
-                <p class="t-line"><span class="t-k">FINDING</span><span>Latency claims need a reproducible workload, hardware description, and end-to-end measurement boundary. This project is presented as an engineering implementation; local benchmark figures are not production guarantees.</span></p>
-                <p class="t-line"><span class="t-k">CONSTRAINT</span><span>Synthetic data: 100,000 generated transactions with 2,034 labeled fraud, running on one laptop.</span></p>
-              </div>
-            </details>
-            <p class="proj-links"><a href="https://github.com/narendranathe/fraud-detection-ml-platform" target="_blank" rel="noreferrer">Source</a> <a href="fraud-detection.html">Notes</a></p>
           </article>
-
-          <article class="proj" data-gt-id="P-RISK" data-reveal>
-            <div class="proj-head">
-              <h3 class="proj-name">Portfolio risk analytics</h3>
-              <p class="proj-meta">STRUCTURED STREAMING</p>
+          <article class="workrow" data-gt-id="P-RISK" id="streaming">
+            <header><p class="mini-label">Stream processing</p><h3>Portfolio risk analytics</h3></header>
+            <div>
+              <p>I built a Spark job that groups simulated market ticks into five-second windows and a separate Delta Lake writer that preserves the raw events. The distinction between when a trade happened and when Spark processed it determines where a late tick lands.</p>
+              <p class="tool-line">Kafka &middot; Spark Structured Streaming &middot; Delta Lake &middot; FastAPI</p>
+              <p class="code-links"><a href="portfolio-risk.html">Read the design</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py">Windowing code</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py">Delta writer</a></p>
             </div>
-            <p class="proj-line">Streaming value-at-risk for an equity portfolio, with per-position attribution of what is driving it.</p>
-            <p class="proj-proof">VaR 95/99 &middot; historical simulation &middot; 30d window &middot; component VaR per position</p>
-            <p class="proj-stack">Kafka &middot; Spark Structured Streaming &middot; Delta &middot; FastAPI &middot; Streamlit</p>
-            <details class="t-detail">
-              <summary>DETAIL</summary>
-              <div class="t-body">
-                <figure class="proj-fig" aria-labelledby="fig2-title" aria-describedby="fig2-desc">
-                  <svg class="system-diagram" viewBox="0 0 400 436" xmlns="http://www.w3.org/2000/svg" role="img">
-                    <title id="fig2-title">Portfolio risk streaming topology</title>
-                    <desc id="fig2-desc">Market ticks enter through Kafka. Spark Structured Streaming aggregates them on five-second tumbling windows behind a ten-second watermark and writes the bronze layer to Delta. FastAPI computes value at risk at 95 and 99 percent by historical simulation over a thirty-day window with component VaR per position, and a Streamlit dashboard consumes the API.</desc>
-                    <defs>
-                      <marker id="arrow-risk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-                      </marker>
-                    </defs>
-                    <g fill="none" stroke="currentColor" stroke-width="1.4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">
-                      <rect x="80" y="8" width="240" height="58" rx="6"/>
-                      <text x="200" y="30" text-anchor="middle" fill="currentColor" font-weight="600">Kafka</text>
-                      <text x="200" y="48" text-anchor="middle" fill="currentColor" font-size="10">market ticks in</text>
-                      <line x1="200" y1="66" x2="200" y2="94" marker-end="url(#arrow-risk)"/>
-                      <rect x="80" y="94" width="240" height="78" rx="6" stroke="var(--accent, #176b52)" stroke-width="2"/>
-                      <text x="200" y="116" text-anchor="middle" fill="var(--accent, #176b52)" font-weight="600">Spark Structured Streaming</text>
-                      <text x="200" y="134" text-anchor="middle" fill="currentColor" font-size="10">5s tumbling windows</text>
-                      <text x="200" y="150" text-anchor="middle" fill="currentColor" font-size="10">10s watermark</text>
-                      <line x1="200" y1="172" x2="200" y2="200" marker-end="url(#arrow-risk)"/>
-                      <rect x="80" y="200" width="240" height="58" rx="6"/>
-                      <text x="200" y="222" text-anchor="middle" fill="currentColor" font-weight="600">Delta</text>
-                      <text x="200" y="240" text-anchor="middle" fill="currentColor" font-size="10">bronze layer</text>
-                      <line x1="200" y1="258" x2="200" y2="286" marker-end="url(#arrow-risk)"/>
-                      <rect x="80" y="286" width="240" height="78" rx="6"/>
-                      <text x="200" y="308" text-anchor="middle" fill="currentColor" font-weight="600">FastAPI</text>
-                      <text x="200" y="326" text-anchor="middle" fill="currentColor" font-size="10">VaR 95/99 - historical simulation</text>
-                      <text x="200" y="342" text-anchor="middle" fill="currentColor" font-size="10">30d window &middot; component VaR</text>
-                      <line x1="200" y1="364" x2="200" y2="392" marker-end="url(#arrow-risk)"/>
-                      <rect x="80" y="392" width="240" height="44" rx="6"/>
-                      <text x="200" y="418" text-anchor="middle" fill="currentColor" font-weight="600">Streamlit dashboard</text>
-                    </g>
-                  </svg>
-                  <figcaption class="proj-fig-cap">FIG. 2 - STREAM TOPOLOGY</figcaption>
-                </figure>
-                <div class="t-code">
-                  <p class="t-code-cap"><span>src/streaming/spark_kafka_consumer.py &middot; excerpt</span><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py" target="_blank" rel="noreferrer">SOURCE &#8599;</a></p>
-                  <pre># 5-second windowed aggregations
-stats_df = enriched_df \
-    .withWatermark('processing_time', '10 seconds') \
-    .groupBy(
-        window('processing_time', '5 seconds'),
-        'symbol'
-    ) \
-    .agg(
-        count('*').alias('ticks'),
-        round(avg('price'), 2).alias('avg_price'),
-        round(min('price'), 2).alias('min_price'),
-        round(max('price'), 2).alias('max_price'),
-        sum('volume').alias('volume')
-    )</pre>
-                </div>
-                <p class="t-line"><span class="t-k">DECISION</span><span>VaR by historical simulation over a 30-day window rather than a parametric model: equity returns are fat-tailed and a normal assumption understates the tail.</span></p>
-                <p class="t-line"><span class="t-k">RESULT</span><span>Component VaR is computed per position, so the dashboard can name which holding is driving portfolio risk.</span></p>
-                <p class="t-line"><span class="t-k">CONSTRAINT</span><span>The API serves the Delta output; the seeded sample set is only what a fresh checkout falls back to before the stream has run.</span></p>
-              </div>
-            </details>
-            <p class="proj-links"><a href="https://github.com/narendranathe/portfolio-risk-analytics" target="_blank" rel="noreferrer">Source</a> <a href="portfolio-risk.html">Notes</a></p>
           </article>
-
         </div>
-        <p class="sec-note" data-gt-id="P-FINTUNE, P-JOBSCOUT, P-TAILOR" data-reveal>Also public: <a href="https://github.com/narendranathe/fintune" target="_blank" rel="noreferrer">FinTune</a>, a Mistral-7B QLoRA service with PII redaction and drift monitoring, <a href="https://github.com/narendranathe/job-scout" target="_blank" rel="noreferrer">JobScout</a>, with adapters for six ATS APIs, and <a href="tailor-resume.html">tailor-resume</a>, a document pipeline distributed through PyPI, a CLI, Streamlit, and MCP.</p>
+        <div class="more-work">
+          <h3>Other experiments</h3>
+          <p data-gt-id="P-FINTUNE"><a href="fintune.html">FinTune</a> &middot; How should a sentiment service respond to repeated inference failures?</p>
+          <p data-gt-id="P-TAILOR"><a href="tailor-resume.html">tailor-resume</a> &middot; How do you keep a PDF parser from changing the meaning of the text?</p>
+          <p data-gt-id="P-AUTOAPPLY"><a href="autoapply-ai.html">AutoApply AI</a> &middot; How can a writer check a generated draft against their own work history?</p>
+        </div>
       </div>
     </section>
 
     <section class="section" id="research">
-      <div class="container">
-        <h2 class="sec-h" data-reveal>Education &amp; credentials</h2>
-        <div class="creds" data-reveal>
-          <p>MS in Information Science and Technology, Missouri S&amp;T, GPA 4.0, Jan 2022 to Dec 2023.</p>
-          <p><a href="https://doi.org/10.1080/10495142.2025.2525123" target="_blank" rel="noreferrer">An Examination of Sentiment Analysis as a Tool for Gathering Visitor Feedback</a>. Bojanic, Edara, Zhang. <em>Journal of Nonprofit &amp; Public Sector Marketing</em>, Taylor &amp; Francis, 2025.</p>
-          <p><a href="content/posts/repo-context-hooks-supply-chain.html">Five Claude agents audited my plugin release in parallel</a>. Sigstore signing, OIDC Trusted Publisher, CodeQL, and the 41 findings the review produced.</p>
-          <p data-gt-id="C-CSPO">DP-700 Microsoft Certified Fabric Data Engineer Associate &middot; Certified Scrum Product Owner &middot; AI-900 Azure AI Fundamentals</p>
+      <div class="container credentials">
+        <div>
+          <p class="section-index">Research &amp; writing</p>
+          <h2 class="sec-h">What I learned</h2>
+          <p data-gt-id="M4">Can a sentiment model tell how a museum visitor would rate a visit? I coauthored a <a href="https://doi.org/10.1080/10495142.2025.2525123">peer-reviewed study</a> comparing VADER and RoBERTa scores with visitor ratings.</p>
+          <p data-gt-id="P-HOOKS">I wrote about <a href="content/posts/repo-context-hooks-supply-chain.html">reviewing a Python package before release</a>, including a sampling bug that slipped through testing and why I changed the coverage threshold.</p>
+        </div>
+        <div>
+          <p class="section-index">Education &amp; credentials</p>
+          <h2 class="sec-h">Background</h2>
+          <p>M.S. in Information Science and Technology<br>Missouri University of Science and Technology<br>GPA 4.0/4.0 &middot; 2023</p>
+          <p data-gt-id="C-CSPO">Microsoft Certified Fabric Data Engineer Associate (DP-700)<br>Certified Scrum Product Owner (CSPO)<br>Microsoft Certified Azure AI Fundamentals (AI-900)</p>
         </div>
       </div>
     </section>
 
     <section class="section section-alt" id="contact">
       <div class="container">
-        <p class="section-index">04 / Let's talk</p>
-        <h2 class="sec-h" data-reveal>Let's talk about your data engineering role.</h2>
+        <p class="section-index">Contact</p>
+        <h2 class="sec-h">Let’s talk about your data platform</h2>
         <div class="contact" data-reveal>
           <span class="contact-avatar"><picture><source type="image/webp" srcset="static/originals/headshot-avatar.webp"><img src="static/originals/headshot-avatar.jpg" alt="Naren Edara" width="512" height="512" loading="lazy"></picture></span>
           <div class="contact-body">
-            <p class="contact-lead">I’m based in the Dallas area and looking for a senior data engineering role where I can design data platforms and lead the work of keeping them reliable in production.</p>
-            <p><a href="mailto:edara.narendranath@gmail.com?subject=Re%3A%20Data%20Engineering%20-%20%5BCompany%20Name%5D" class="btn btn-primary contact-email">edara.narendranath@gmail.com</a></p>
+            <p class="contact-lead">I’m looking for a senior data engineering role where I can design pipelines, lead releases and help teams catch problems before reports reach customers. I’m based in Dallas and open to relocating within the US. I’ll need an H-1B transfer.</p>
+            <p><a href="mailto:edara.narendranath@gmail.com" class="btn btn-primary contact-email">edara.narendranath@gmail.com</a></p>
             <p class="contact-links">
               <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Dallas TX">LinkedIn</a>
               <a href="https://github.com/narendranathe" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="/static/resume.pdf?v=6187c983" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="1 page - click to download PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
+              <a href="/static/resume.pdf?v=6187c983" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="One-page PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
             </p>
           </div>
         </div>
@@ -658,7 +434,7 @@ stats_df = enriched_df \
         <span class="footer-tagline">Data Engineer &middot; Dallas TX</span>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#systems">Outcomes</a>
+        <a href="#systems">Work</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
@@ -667,7 +443,7 @@ stats_df = enriched_df \
         <a href="https://github.com/narendranathe" target="_blank" rel="noreferrer" aria-label="GitHub"
            data-hover-preview="/static/preview-github.png"
            data-hover-title="GitHub - @narendranathe"
-           data-hover-caption="Public repositories behind the claims above"><i class="fab fa-github"></i></a>
+           data-hover-caption="Independent projects and tests"><i class="fab fa-github"></i></a>
         <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" aria-label="LinkedIn"
            data-hover-preview="/static/preview-linkedin.png"
            data-hover-title="LinkedIn - Narendranath Edara"
@@ -677,15 +453,15 @@ stats_df = enriched_df \
            data-hover-embed="substack-feed"
            data-hover-feed="/static/substack-latest.json"
            data-hover-title="Substack - narendranathe"
-           data-hover-caption="AI infra notes, weekly cadence"><i class="fas fa-newspaper"></i></a>
-        <a href="mailto:edara.narendranath@gmail.com?subject=Re%3A%20Data%20Engineering%20-%20%5BCompany%20Name%5D" aria-label="Email"><i class="fas fa-envelope"></i></a>
+           data-hover-caption="Writing on data systems and developer tools"><i class="fas fa-newspaper"></i></a>
+        <a href="mailto:edara.narendranath@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
       <p class="footer-copy">&copy; <span id="footer-year"></span> Narendranath Edara</p>
-      <p class="footer-colophon">Hand-built static site &middot; no framework, no build step</p>
+      <p class="footer-colophon"><a href="#home">Back to top</a></p>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261213"></script>
 
 </body>
 </html>
