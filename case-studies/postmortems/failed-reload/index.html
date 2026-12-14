@@ -9,7 +9,7 @@
 <main id="main"><article><p class="label">Work account · Personal reconstruction</p>
 <h1>Restoring payroll reporting after the transaction log filled</h1>
 <h2 id="stakes-amp-constraints">Stakes &amp; constraints</h2>
-<p>Several reporting databases had missed maintenance. I found them while looking into a production issue. To catch them up, we had to take payroll reporting offline. The business had approved a maintenance window, and every minute we spent on a failed load would leave less time to restore service.</p>
+<p>Roughly 15 reporting databases had missed maintenance. I found them while looking into a production issue. To catch them up, we had to take payroll reporting offline. The business had approved a maintenance window, and every minute we spent on a failed load would leave less time to restore service.</p>
 <p>I led the investigation and mapped the affected work to the resources it shared. My teammate and I had to plan the rebuild around competing writes. I brought senior developers and IT into the review so we could agree on the sequence and arrange support.</p>
 <h2 id="options-considered">Options considered</h2>
 <p>I split the reloads into waves by workload. Looking back, I’d judge the alternatives by peak demand for transaction log space, time to finish and how much work a failure would force us to repeat.</p>
@@ -29,7 +29,7 @@
 <p>I coordinated with IT while they freed space. I could then rerun the affected loads without repeating completed work. I finished the remaining waves, handed reporting back to the business and restarted incremental processing.</p>
 <p>IT later increased disk capacity. That gave future loads more room to grow, though a larger disk alone cannot tell an operator when the next wave will exceed available space.</p>
 <h2 id="results-at-handoff">Results at handoff</h2>
-<p>Customers regained access to reporting within the agreed downtime limit. At handoff, <strong>37.5%</strong> of the approved window remained. I divided the time left when reports reopened by the approved duration. I restarted incremental processing after handing back the reports.</p>
+<p>Customers regained access to reporting within the agreed downtime limit. We restored reporting <strong>90 minutes early</strong>, with 37.5% of the approved window left. I divided the time left when reports reopened by the approved duration. I restarted incremental processing after handing back the reports.</p>
 <p>That distinction matters when someone asks how long recovery took. The handoff measures when the business could read the reports. I would need a separate observation to say when the first new change reached a reader.</p>
 <h2 id="what-another-engineer-could-reuse">What another engineer could reuse</h2>
 <p>The workload plan gave me a concrete way to explain the proposed reload sequence to senior developers and coordinate production support with IT. In related work, I wrote a recovery runbook for change data capture. New engineers used my guides to set up development environments and manage branches. I’d test the plan by having another engineer lead a rehearsal independently.</p>

@@ -104,10 +104,10 @@ CROWN_TOP = 74  # where the crown sits below the panel's top edge
 
 # ------- Copy -------
 EYEBROW = "NARENDRANATH EDARA  /  DATA ENGINEER"
-TAGLINE = "Can a balanced report still be wrong?"
+TAGLINE = "Payroll data on a 15-minute schedule."
 STATS = [
-    ("6 / 6", "Group by paycheck, synthetic gross totals"),
-    ("4 / 6", "Direct join, synthetic gross totals"),
+    ("67%", "Lower compute cost"),
+    ("14 days", "Release cycle, from three months"),
 ]
 FOOTER = "narendranathe.github.io"
 FOOTER_META = "Plano, TX"

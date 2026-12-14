@@ -2,23 +2,23 @@ id,claim,status,evidence,where_used
 C-PRD,Reviewed preferred-offer withdrawal requirements with users and operations.,STATED,Owner work account,Experience
 C-SQL,SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform,STATED,Employment record; no public artifact,Experience
 E-DOCS,Tested and documented schema changes for CDC sources,STATED,"Work history, Story 4",Experience
-E-IDEM,"Automated nonproduction refreshes with a production-target guard. Initiated the cleanup fix for developers and IT, removing lingering jobs and guarding against overlapping restores.",STATED,Owner work account,Production systems
+E-IDEM,Automated guarded refreshes for QA and IT. Saved about one hour per request across 20+ daily requests. Initiated cleanup to remove lingering jobs and block overlapping restores.,STATED,"Owner account and resume, December 2026",Production systems
 E-LEAVE,Designed and built the plan-specific paid leave accrual table and advised on eligibility. Team rollout.,STATED,"Work history, Story 2",Experience
 E-LIVEREC,Live CDC incremental-load failure diagnosed and restored in place under production pressure,STATED,Employment record; no public artifact,Production systems
-E-MAINT,Planned rebuild with selective retry. Reporting returned with 37.5% of the approved time left.,STATED,Owner work account,Experience; Production systems
-E-OBS,SSIS execution history rebuilt in SQL; control-table-driven validation making data drift alertable,STATED,Employment record; no public artifact,Experience; Hero; Production systems
-E-PRODUCT,"Addressed a reporting discrepancy, delivered a backfill and raised the definition with the product team",STATED,"Work history, Story 11",Experience; Hero
+E-MAINT,Led phased rebuild of roughly 15 databases with IT. Reporting restored 90 minutes before the window closed.,STATED,"Owner account and resume, December 2026",Experience; Hero; Production systems
+E-OBS,SSIS execution history rebuilt in SQL; control-table-driven validation making data drift alertable,STATED,Employment record; no public artifact,Experience; Production systems
+E-PRODUCT,"Addressed a reporting discrepancy, delivered a backfill and raised the definition with the product team",STATED,"Work history, Story 11",Experience
 E-SELFHEAL,"Monitored missed, stalled and silently interrupted jobs",STATED,"Work history, Story 14",Production systems
-E1-CDC,Replaced full refreshes with SQL Server CDC and incremental merges by key.,STATED,Owner work account,Production systems
-E2-CICD,"Owned database CI/CD, automated reporting deployment steps and coordinated approvals.",STATED,Owner work account,Experience; Hero; Production systems
-E3-FABRIC,Worked on Fabric semantic models and tuned SQL Server queries for Power BI.,STATED,Owner work account,Experience
+E1-CDC,SQL Server CDC and idempotent merges. Refresh fell from 30 minutes to under eight with 67% lower compute cost.,STATED,"Owner account and resume, December 2026",Hero; Production systems
+E2-CICD,"After supporting eight releases, owned CI/CD. Automated deployments and coordinated sign-off, shortening the cycle from three months to 14 days.",STATED,"Owner account and resume, December 2026",Experience; Hero; Production systems
+E3-FABRIC,Fabric semantic models and SQL Server tuning for Power BI. Reported query time fell from 12 seconds to under four.,STATED,"Owner account and resume, December 2026",Experience
 M4,Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews,DOC,DOI 10.1080/10495142.2025.2525123,Research and credentials
 P-AUTOAPPLY,Personal application drafting prototype using a browser extension and retrieval,STATED,Owner account. Public repository unavailable.,Projects
 P-FINTUNE,Financial sentiment service with post-inference checks and a circuit breaker,DOC,"github.com/narendranathe/fintune, src/serve.py",Projects
 P-FRAUD,"Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits",DOC,"github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py",Projects
 P-HOOKS,"Repository context for coding assistants, fallback tests, signed PyPI releases",DOC,"github.com/narendranathe/repo-context-hooks, tests/test_script_degradation.py and release workflow",Projects; Research and credentials
 P-JOBSCOUT,"JobScout: six ATS API adapters, retries and failure isolation, Flask API, SQLite WAL; configured coverage is not live coverage",DOC,github.com/narendranathe/job-scout backend/config/companies.py,Projects
-P-PAYCHECK,Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.,DOC,examples/evaluate.py and proof/paycheck-grain/demo.py,AI analytics and SQL; Hero
+P-PAYCHECK,Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.,DOC,examples/evaluate.py and proof/paycheck-grain/demo.py,AI analytics and SQL
 P-RISK,Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.,DOC,"github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py",Projects
 P-TAILOR,"Resume parsing, scoring and rendering pipeline with extraction tests",DOC,"github.com/narendranathe/tailor-resume, tests/test_pdf_extractor_deep.py",Projects
 U-BCP,Business continuity plan devised and executed to keep delivery cycles running through application downtime,DOC,2021 resume,Experience

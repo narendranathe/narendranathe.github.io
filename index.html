@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="I build payroll reporting pipelines and check the records behind each total. See how I test a join and recover a failed load.">
+  <meta name="description" content="How I cut payroll refreshes from 30 minutes to under eight, led database releases and recovered a production reporting system.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Engineer - Payroll-Critical Data Platforms">
-  <meta property="og:description" content="I build payroll reporting pipelines and check the records behind each total. See how I test a join and recover a failed load.">
+  <meta property="og:description" content="How I cut payroll refreshes from 30 minutes to under eight, led database releases and recovered a production reporting system.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://narendranathe.github.io/">
   <!-- Share card: ?v= is the file's own content hash, so regenerating the card
        moves it automatically. LinkedIn and Slack cache by URL, and a stale one
        means the old card outlives the new file. -->
-  <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=82b06ae2">
+  <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c10234e8">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Narendranath Edara, Data Engineer. On synthetic SQL tests, grouping by paycheck matched six gross totals. A direct join matched four.">
+  <meta property="og:image:alt" content="Narendranath Edara, Data Engineer. Payroll refreshes fell from 30 minutes to under eight with 67% lower compute cost. The release cycle fell from three months to 14 days.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image:alt" content="Narendranath Edara, Data Engineer. On synthetic SQL tests, grouping by paycheck matched six gross totals. A direct join matched four.">
+  <meta name="twitter:image:alt" content="Narendranath Edara, Data Engineer. Payroll refreshes fell from 30 minutes to under eight with 67% lower compute cost. The release cycle fell from three months to 14 days.">
   <link rel="canonical" href="https://narendranathe.github.io/">
 
   <!-- Favicons: monogram "N" white-on-green for tab (16/32/48); photo on iOS home screen + Android adaptive.
@@ -126,9 +126,9 @@
         <a href="/writing/" class="nav-link">Writing</a>
         <a href="/resume/" class="nav-link">Résumé</a>
       </nav>
-      <a href="/static/resume.pdf?v=8acc2894"
+      <a href="/static/resume.pdf?v=03e034ea"
          class="btn btn-resume" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=f493a483"
+         data-hover-preview="/static/resume-page1-preview.png?v=bef15d03"
          data-hover-title="Resume - last updated Dec 14, 2026"
          data-hover-caption="One-page PDF"
          onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">
@@ -143,9 +143,9 @@
         <a href="/impact/" class="mobile-link">Impact</a>
         <a href="/writing/" class="mobile-link">Writing</a>
         <a href="/resume/" class="mobile-link">Résumé</a>
-      <a href="/static/resume.pdf?v=8acc2894"
+      <a href="/static/resume.pdf?v=03e034ea"
          class="mobile-link" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=f493a483"
+         data-hover-preview="/static/resume-page1-preview.png?v=bef15d03"
          data-hover-title="Resume - last updated Dec 14, 2026"
          data-hover-caption="One-page PDF">Resume (PDF)</a>
     </nav>
@@ -160,18 +160,18 @@
           <p class="hero-role">Data Engineer at ExponentHR &middot; Plano, TX</p>
           <h1 class="hero-name">Narendranath Edara</h1>
           <p class="hero-tagline">I build payroll reporting pipelines.</p>
-          <p class="hero-brief" data-gt-id="E-OBS">I check for missing records even when the refresh succeeds.</p>
-          <p class="hero-brief release-intro" data-gt-id="E2-CICD">I own database releases and coordinate review with QA, IT and business owners.</p>
-          <div class="test-intro" data-gt-id="P-PAYCHECK">
-            <span>Synthetic SQL test</span>
-            <a href="/case-studies/paycheck-grain/#results">Which join preserves each paycheck?</a>
-            <p>Grouping deductions by paycheck matched 6 of 6 gross totals. A direct join matched 4 of 6.</p>
+          <p class="hero-brief" data-gt-id="E1-CDC">At ExponentHR, payroll reports needed fresh data every 15 minutes. A full reload took 30.</p>
+          <p class="hero-brief release-intro" data-gt-id="E1-CDC">I switched to loading only what changed. Refreshes now finish in under eight minutes at 67% lower compute cost.</p>
+          <div class="test-intro" data-gt-id="E2-CICD">
+            <span>Database releases</span>
+            <a href="#releases">From three months to 14 days</a>
+            <p>I took ownership of CI/CD, automated report deployments and coordinated sign-off with QA, IT and business owners.</p>
           </div>
           <div class="hero-actions">
-            <a href="/static/resume.pdf?v=8acc2894" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=f493a483" data-hover-title="Resume - last updated Dec 14, 2026" data-hover-caption="One-page PDF" target="_blank" rel="noopener noreferrer" download="Naren.pdf">View résumé</a>
-            <a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130" class="plain-link">Inspect the paycheck grader</a>
+            <a href="/static/resume.pdf?v=03e034ea" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=bef15d03" data-hover-title="Resume - last updated Dec 14, 2026" data-hover-caption="One-page PDF" target="_blank" rel="noopener noreferrer" download="Naren.pdf">View résumé</a>
+            <a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130" class="plain-link">Inspect the SQL tests</a>
           </div>
-          <a class="first-case" data-gt-id="E-PRODUCT" href="/case-studies/which-reviews-count/#decision">Which reviews count?</a>
+          <a class="first-case" data-gt-id="E-MAINT" href="/case-studies/postmortems/failed-reload/#timeline">How we restored reporting 90 minutes early</a>
         </div>
 
         <aside class="hero-visual">
@@ -202,7 +202,7 @@
     <section class="section" id="systems">
       <div class="container">
         <p class="section-index">Production engineering &middot; ExponentHR</p>
-        <h2 class="sec-h">How we test payroll changes</h2>
+        <h2 class="sec-h">Production work</h2>
         <div class="story-intro">
           <p data-gt-id="E-OBS">A report once included extra reviews and missed others. I fixed the records I could verify and asked product to settle the rule. <a href="/case-studies/which-reviews-count/">See the backfill decision</a>.</p>
           <p data-gt-id="E-OBS">I built SQL checks to see whether loading just the changes gave us the same results as reloading everything. The infrastructure team helped me set up a shared test environment. Engineers can add a rule to a control table instead of writing a new script for each check.</p>
@@ -210,8 +210,8 @@
         <div class="outcome-grid">
           <article class="outcome-card" data-gt-id="E1-CDC" id="pipeline">
             <p class="outcome-number">Pipeline design</p>
-            <h3>Rerunning a failed job</h3>
-            <p>If a job stops halfway through, running it again can count a payment twice. I used the key on each record to tell SQL Server which rows to update and which to insert.</p>
+            <h3>From 30 minutes to under eight</h3>
+            <p>I replaced full reloads with SQL Server change data capture and idempotent merges. The new pipeline met the 15-minute refresh target and cut compute cost by 67%. A retry updates the same records without creating duplicates.</p>
             <details><summary>Detecting a stalled job</summary>
               <p data-gt-id="E-SELFHEAL, E-LIVEREC">I monitor three cases separately. A job can miss its start, stall partway through or exit without recording completion. The distinction matters because the change history expires. In one incident, I restored incremental processing without a full reload.</p>
             </details>
@@ -219,15 +219,15 @@
           <article class="outcome-card" data-gt-id="E-IDEM" id="provisioning">
             <p class="outcome-number">Tools for QA and IT</p>
             <h3>A safer refresh for QA and IT</h3>
-            <p>I automated database restores, permissions and change capture in Azure DevOps. A guard blocked production targets. QA and IT used the workflow for tens of requests a day.</p>
+            <p>I automated database restores, permissions and change capture in Azure DevOps. The workflow blocks production targets and saves QA and IT about an hour of manual work per request across 20+ daily refreshes.</p>
             <details><summary>Why old jobs kept running</summary>
               <p>Developers and IT kept running into trouble with refresh cleanup, so I took the initiative to fix it. We were clearing the tracking records, but the scheduled jobs kept running. I changed cleanup to remove the jobs themselves and check for an unfinished restore before starting another one.</p>
             </details>
           </article>
           <article class="outcome-card" data-gt-id="E2-CICD" id="releases">
             <p class="outcome-number">Release leadership</p>
-            <h3>Coordinating releases across teams</h3>
-            <p>I took responsibility for database CI/CD in Azure DevOps. I worked with QA, IT and business owners to agree on what to test and who would sign off.</p>
+            <h3>From three months to 14 days</h3>
+            <p>After supporting eight releases, I took ownership of CI/CD in Azure DevOps. Automating deployments and coordinating sign-off with QA, IT and business owners cut the release cycle from three months to 14 days.</p>
             <details><summary>Automating report deployments</summary>
               <p>I automated deployments for SSRS and Power BI. QA, IT and business owners still reviewed changes. <a href="/case-studies/decisions/release-approval/#decision">Read the release decision</a>.</p>
             </details>
@@ -235,12 +235,12 @@
         </div>
         <article class="maintenance-case" id="maintenance-recovery" aria-labelledby="maintenance-recovery-title" data-gt-id="E-MAINT">
           <div>
-            <p class="section-index">Planned maintenance</p>
-            <h3 id="maintenance-recovery-title">What had to run again?</h3>
-            <p class="time-note">37.5% of the approved window remained at reporting handoff.</p>
+            <p class="section-index">Maintenance recovery</p>
+            <h3 id="maintenance-recovery-title">Restoring payroll reporting</h3>
+            <p class="time-note">Reporting was back 90 minutes before the window closed.</p>
           </div>
           <div class="recovery-copy">
-            <p>I found reporting databases that had missed maintenance. I grouped the work by expected load and arranged a review with senior developers and IT.</p>
+            <p>I found roughly 15 databases that had missed scheduled work and led a phased rebuild with IT. I grouped the reloads by workload so we could retry a failed batch on its own.</p>
             <p>A transaction log filled in the opening wave. After IT freed space, I reran the affected loads, finished the rebuild and handed reporting back. Then I restarted incremental processing.</p>
             <p><a href="/case-studies/postmortems/failed-reload/#timeline">Follow the recovery timeline</a> · <a href="/case-studies/decisions/retry-scope/#decision">Read the retry decision</a></p>
           </div>
@@ -379,7 +379,7 @@
             <header><h3>ExponentHR</h3><p>Data Engineer</p><p class="dates">Jul 2024 to present &middot; Dallas, TX</p></header>
             <div>
               <p data-gt-id="E-LEAVE">I investigated a leave accrual discrepancy and designed a versioned table to keep rates with the plan they belong to. A teammate implemented the eligibility change.</p>
-              <p data-gt-id="E3-FABRIC">I worked on Fabric semantic models and tuned SQL Server indexes and stored procedures behind Power BI reports.</p>
+              <p data-gt-id="E3-FABRIC">I moved payroll reporting to Microsoft Fabric semantic models and tuned SQL Server indexes and stored procedures behind Power BI. Query response time fell from 12 seconds to under four.</p>
               <details><summary>How I make changes easier to support</summary>
                 <p data-gt-id="E-DOCS">I tested and documented how to change a source schema while change data capture (CDC) is active. I also wrote recovery instructions for a failover that can leave capture stopped without an error.</p>
                 <p data-gt-id="E-PRODUCT">I corrected a report that omitted some reviews and included others in error. I sent the underlying selection question to the product team.</p>
@@ -455,7 +455,7 @@
             <p class="contact-links">
               <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
               <a href="https://github.com/narendranathe" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="/static/resume.pdf?v=8acc2894" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=f493a483" data-hover-title="Resume - last updated Dec 14, 2026" data-hover-caption="One-page PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
+              <a href="/static/resume.pdf?v=03e034ea" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=bef15d03" data-hover-title="Resume - last updated Dec 14, 2026" data-hover-caption="One-page PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
             </p>
           </div>
         </div>

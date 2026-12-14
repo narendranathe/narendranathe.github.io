@@ -27,7 +27,8 @@ const CONFIG = {
         { type: 'warn',   text: 'Run adapter, document, and provider failure checks' },
     ],
 
-    // ── Konami Code Easter Egg ─────────────────────────────────────
+    // Legacy debug display. The current site does not load CONFIG.
+    // The counts below are test outcomes on invented inputs, separate from work metrics.
     metrics: {
         current_role: 'Data Engineer at ExponentHR',
         grouped_gross_checks: '6/6 synthetic fixtures',
@@ -107,7 +108,7 @@ window.PORTFOLIO_CONFIG = {
     ],
     links: {
         home:     'index.html',
-        resume:   '/static/resume.pdf?v=8acc2894',
+        resume:   '/static/resume.pdf?v=03e034ea',
         linkedin: 'https://www.linkedin.com/in/narendranathe/',
         github:   'https://github.com/narendranathe',
         substack: 'https://narendranathe.substack.com',
@@ -123,6 +124,6 @@ window.PORTFOLIO_CONFIG = {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/narendranathe/' },
         { label: 'GitHub',   href: 'https://github.com/narendranathe' },
         { label: 'Substack', href: 'https://narendranathe.substack.com' },
-        { label: 'Resume',   href: '/static/resume.pdf?v=8acc2894' }
+        { label: 'Resume',   href: '/static/resume.pdf?v=03e034ea' }
     ]
 };

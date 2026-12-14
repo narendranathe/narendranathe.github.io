@@ -4,6 +4,14 @@
 
 I am a Data Engineer working on payroll-critical data at ExponentHR in the Dallas area. I design pipelines and lead database releases. Before I write a query, I want to know who relies on the result and how we’ll catch a wrong answer.
 
+## Production work
+
+- [Pipeline design](https://narendranathe.github.io/#pipeline). I replaced full reloads with change data capture and idempotent merges. A 30-minute refresh now finishes in under eight minutes with 67% lower compute cost.
+- [Release leadership](https://narendranathe.github.io/#releases). After supporting eight releases, I took ownership of CI/CD. Automating deployments and coordinating sign-off cut the release cycle from three months to 14 days.
+- [Maintenance recovery](https://narendranathe.github.io/#maintenance-recovery). I found roughly 15 databases that had missed scheduled work and led a phased rebuild with IT. We restored reporting 90 minutes before the window closed.
+
+These are production results from my work at ExponentHR. [See how I planned the recovery](https://narendranathe.github.io/case-studies/postmortems/failed-reload/), [coordinated approvals](https://narendranathe.github.io/case-studies/decisions/release-approval/) and [fixed database refreshes for QA and IT](https://narendranathe.github.io/#provisioning).
+
 ## Two examples you can run
 
 | Question | Check the result | Inspect the code |
@@ -28,15 +36,6 @@ python3 -B proof/failed-reload/demo.py
 ~~~
 
 The deduction swap preserves totals but fails the per-check comparison. The membership fixture repairs one omission and one extra record without resolving the disputed IDs. A staged reload keeps the previous view after an interrupted write. [Read the cases](https://narendranathe.github.io/case-studies/).
-
-## Production work
-
-- [Report membership](https://narendranathe.github.io/case-studies/which-reviews-count/). I corrected missing and extra reviews and asked product to resolve the selection rule.
-- [Database refreshes](https://narendranathe.github.io/#provisioning). I took the initiative to fix cleanup for developers and IT after scheduled jobs kept running. I also added a check for unfinished restores.
-- [Release review](https://narendranathe.github.io/case-studies/decisions/release-approval/). I automated report deployments and coordinated approvals with QA, IT and business owners.
-- [Recovery](https://narendranathe.github.io/case-studies/postmortems/failed-reload/). I grouped reloads by workload. After IT freed space, I reran the affected loads. Reporting resumed with 37.5% of the approved window left.
-
-These accounts describe my work on a private platform. The [independent projects](https://narendranathe.github.io/#projects) link to code and tests that anyone can inspect.
 
 ## Working on this site
 

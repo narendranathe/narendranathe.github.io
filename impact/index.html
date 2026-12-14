@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Results and measurement · Naren Edara</title><meta name="description" content="See how I calculated the time left at handoff and tested payroll allocations and settlement exceptions on synthetic data.">
+<title>Results and measurement · Naren Edara</title><meta name="description" content="Payroll refreshes, database releases and maintenance recovery at ExponentHR, followed by synthetic SQL examples.">
 <link rel="canonical" href="https://narendranathe.github.io/impact/"><meta property="og:title" content="What each result measures">
-<meta property="og:url" content="https://narendranathe.github.io/impact/"><meta property="og:description" content="See how I calculated the time left at handoff and tested payroll allocations and settlement exceptions on synthetic data.">
+<meta property="og:url" content="https://narendranathe.github.io/impact/"><meta property="og:description" content="Payroll refreshes, database releases and maintenance recovery at ExponentHR, followed by synthetic SQL examples.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Engineering practice</p>
-<h1>What each result measures</h1>
+<h1>Production work</h1>
+<p>These figures come from my work at ExponentHR. The examples below use invented data and can be run independently.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Result comparison"><table>
 <thead>
 <tr>
@@ -17,6 +18,25 @@
 <th scope="col">Scope</th>
 </tr>
 </thead>
+<tbody><tr>
+<td><a href="/#pipeline">Payroll refresh</a></td>
+<td>30 minutes to under eight. Compute cost fell 67%.</td>
+<td>Compared full reloads with incremental loads using CDC and idempotent merges.</td>
+<td>15-minute target. The cost comparison was reported separately from elapsed time.</td>
+</tr><tr>
+<td><a href="/#releases">Database release cycle</a></td>
+<td>Three months to 14 days</td>
+<td>Compared the release cycle before and after automating deployment and coordinating sign-off.</td>
+<td>Owned CI/CD after supporting eight releases. The interval covers the release cycle, including review.</td>
+</tr><tr>
+<td><a href="/case-studies/postmortems/failed-reload/#timeline">Reporting recovery</a></td>
+<td>90 minutes before the window closed</td>
+<td>Compared reporting handoff with the approved end of the outage.</td>
+<td>Phased rebuild of roughly 15 databases with IT. Incremental processing restarted afterward.</td>
+</tr></tbody></table></div>
+<h2 id="examples">Synthetic SQL tests</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Synthetic results"><table>
+<thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Method</th><th scope="col">Scope</th></tr></thead>
 <tbody><tr>
 <td>Preserved gross pay</td>
 <td>6/6 gross totals for grouping and 4/6 for each shortcut</td>
@@ -34,12 +54,6 @@
 <td>9/9 expected outcomes</td>
 <td>Reversed and doubled the feed, then checked each exception against an independent statement</td>
 <td>Synthetic test. A correct hold counts as a pass</td>
-</tr>
-<tr>
-<td>Restored reports within the window</td>
-<td>37.5% of the approved time remained</td>
-<td>Divided unused time at reporting handoff by approved downtime</td>
-<td>One planned rebuild, self-reported. Incremental processing restarted afterward</td>
 </tr>
 </tbody></table></div>
 </article><nav class="next" aria-label="Related work"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">Inspect the paycheck grader</a><a href="/case-studies/">All case studies</a></nav></main>

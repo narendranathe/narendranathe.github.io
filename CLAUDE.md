@@ -20,16 +20,14 @@ Use an HTTP server (not `file://`) - RSS fetch requires same-origin or CORS head
 | File | Purpose |
 |------|---------|
 | `index.html` | All portfolio content, styles, and interactive JS (~4,300 lines) |
-| `config.js` | Personal config - status badge, terminal lines, RSS feeds, testimonials, Konami metrics. **Gitignored.** |
+| `config.js` | Legacy configuration. The current homepage and app.js do not load it. |
 | `config.template.js` | Template for forkers - copy to `config.js` and fill in |
 | `.github/workflows/deploy.yml` | GitHub Actions - auto-deploys to GitHub Pages on push to `main` |
 
 ## Config vs Content Split
 
-- `config.js` drives: availability badge, hero terminal animation lines, RSS sources (Medium/Dev.to/Substack), testimonial carousel, Konami easter egg metrics
-- `index.html` drives: all section content (bio, experience, projects, skills, education, research, achievements, contact)
+The current homepage gets its content from index.html. The historical metrics object is unused. Keep synthetic checks labeled separately from production results.
 
-When `config.js` is missing (e.g., fresh clone), the page still renders - config values gracefully degrade.
 
 ## Section Map (index.html)
 
@@ -70,9 +68,9 @@ The site owner is a Data Engineer at ExponentHR (Jul 2024 to present), working a
 ### Supported portfolio statements
 
 - Describe CDC, configurable data checks, release ownership and coordination with QA, IT and business owners.
-- For planned maintenance, use the fraction of the approved window left when reporting returned. Keep the subsequent incremental restart separate. Omit the size of the estate and absolute customer, financial or operating counts.
+- Retain the owner-approved Production work section from the README. For maintenance, use roughly 15 databases and a reporting handoff 90 minutes before the window closed. Keep the subsequent incremental restart separate. Omit customer names, revenue, infrastructure inventory and private log details.
 - Support the SQL results with examples/evaluate.py. State that the candidate scores count gross totals. The allocation swap is a separate local test.
-- Keep claimed compute savings, causal release improvements and response-time comparisons out of public copy without matched measurements.
+- Preserve the owner-reported comparison of 30 minutes to under eight minutes with 67% lower compute cost. The cost comparison is separate from the elapsed-time calculation. Distinguish eight releases supported from later CI/CD ownership and the release cycle change from three months to 14 days.
 
 When positioning this work, these are worth more than the ticket count: **the validation framework** (declarative data quality, the direct analog of dbt tests), the **documented CDC schema evolution process** (the standard senior CDC interview question), **SECURE 2.0** delivery (regulatory compliance on a legislated deadline), and the **two payroll hotfixes plus crash RCA** (production trust).
 
