@@ -1,5 +1,5 @@
 id,claim,status,evidence,where_used
-C-PRD,Reviewed preferred-offer withdrawal requirements with users and operations.,STATED,Owner work account,Experience
+C-PRD,Wrote product requirements documents (PRDs) for the preferred-offers tool and reviewed the supplier withdrawal workflow with operations.,STATED,Owner work account,Experience
 C-SQL,SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform,STATED,Employment record; no public artifact,Experience
 E-DOCS,Tested and documented schema changes for CDC sources,STATED,"Work history, Story 4",Experience
 E-IDEM,Automated guarded refreshes for QA and IT. Saved about one hour per request across 20+ daily requests. Initiated cleanup to remove lingering jobs and block overlapping restores.,STATED,"Owner account and resume, December 2026",Production systems

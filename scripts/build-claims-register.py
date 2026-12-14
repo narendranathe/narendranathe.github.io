@@ -73,7 +73,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "M4": ("Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews", "DOC", "DOI 10.1080/10495142.2025.2525123"),
     # --- C2FO ---
     "C-SQL": ("SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform", "STATED", "Employment record; no public artifact"),
-    "C-PRD": ("Reviewed preferred-offer withdrawal requirements with users and operations.", "STATED", "Owner work account"),
+    "C-PRD": ("Wrote product requirements documents (PRDs) for the preferred-offers tool and reviewed the supplier withdrawal workflow with operations.", "STATED", "Owner work account"),
     "C-CSPO": ("Certified Scrum Product Owner", "DOC", "Scrum Alliance certification"),
     # --- Udaan ---
     "U-DATA-TOOLS": ("Operational data integration and reporting with SQL, Excel automation, Azure Synapse Analytics, SSIS and SSRS", "STATED", "Owner-confirmed; no public artifact"),

@@ -108,7 +108,7 @@ window.PORTFOLIO_CONFIG = {
     ],
     links: {
         home:     'index.html',
-        resume:   '/static/resume.pdf?v=dcafc08c',
+        resume:   '/static/resume.pdf?v=eb590769',
         linkedin: 'https://www.linkedin.com/in/narendranathe/',
         github:   'https://github.com/narendranathe',
         substack: 'https://narendranathe.substack.com',
@@ -124,6 +124,6 @@ window.PORTFOLIO_CONFIG = {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/narendranathe/' },
         { label: 'GitHub',   href: 'https://github.com/narendranathe' },
         { label: 'Substack', href: 'https://narendranathe.substack.com' },
-        { label: 'Resume',   href: '/static/resume.pdf?v=dcafc08c' }
+        { label: 'Resume',   href: '/static/resume.pdf?v=eb590769' }
     ]
 };
