@@ -1,0 +1,9 @@
+PASS  Partial writes stayed private. A conflicting retry was held.
+PASS  Completed batches skipped. Per-key comparison passed before handoff.
+PASS  Wrong resume boundary blocked. Abandoning a candidate kept the old view.
+Attempts including the deliberately wrong retry {'east': 1, 'west': 3, 'south': 1}
+Python 3.13.14 Darwin arm64
+Microseconds per full rehearsal, nearest rank, n = 2000
+p50 4.041
+p95 4.209
+p99 5.167

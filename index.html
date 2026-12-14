@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Dallas data engineer at ExponentHR. Explore payroll pipelines, database recovery, financial reconciliation and SQL checks for AI analytics.">
+  <meta name="description" content="I build payroll reporting pipelines and check the records behind each total. See how I test a join and recover a failed load.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Engineer - Payroll-Critical Data Platforms">
-  <meta property="og:description" content="Dallas data engineer at ExponentHR. Explore payroll pipelines, database recovery, financial reconciliation and SQL checks for AI analytics.">
+  <meta property="og:description" content="I build payroll reporting pipelines and check the records behind each total. See how I test a join and recover a failed load.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://narendranathe.github.io/">
   <!-- Share card: ?v= is the file's own content hash, so regenerating the card
        moves it automatically. LinkedIn and Slack cache by URL, and a stale one
        means the old card outlives the new file. -->
-  <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=43d0c344">
+  <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=82b06ae2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Narendranath Edara, Data Engineer. Data platforms that give teams time back. Release cycle 14 days, from three months. 67% less compute on the CDC pipeline.">
+  <meta property="og:image:alt" content="Narendranath Edara, Data Engineer. On synthetic SQL tests, grouping by paycheck matched six gross totals. A direct join matched four.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image:alt" content="Narendranath Edara, Data Engineer. Data platforms that give teams time back.">
+  <meta name="twitter:image:alt" content="Narendranath Edara, Data Engineer. On synthetic SQL tests, grouping by paycheck matched six gross totals. A direct join matched four.">
   <link rel="canonical" href="https://narendranathe.github.io/">
 
   <!-- Favicons: monogram "N" white-on-green for tab (16/32/48); photo on iOS home screen + Android adaptive.
@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="styles-2.css">
   <link rel="stylesheet" href="styles-3.css">
   <link rel="stylesheet" href="styles-4.css">
-  <link rel="stylesheet" href="recruiter.css?v=20261213b">
+  <link rel="stylesheet" href="recruiter.css?v=20261214a">
 
   <!-- LCP candidate: hero portrait, preload to start fetch before body parses.
        Three type-aware preloads in priority order so the browser only
@@ -117,21 +117,19 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#home" class="logo">
-        <span class="logo-name">Narendranath Edara</span>
-        <span class="logo-role">Data Engineer &middot; Dallas TX</span>
+        <span class="logo-name">Naren Edara</span>
+        <span class="logo-role">Data Engineer &middot; Plano TX</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#systems" class="nav-link">Work</a>
-        <a href="#reconciliation" class="nav-link">Finance</a>
-        <a href="#modeling" class="nav-link">AI &amp; SQL</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="/case-studies/" class="nav-link">Case studies</a>
+        <a href="/impact/" class="nav-link">Impact</a>
+        <a href="/writing/" class="nav-link">Writing</a>
+        <a href="/resume/" class="nav-link">Résumé</a>
       </nav>
-      <a href="/static/resume.pdf?v=6187c983"
+      <a href="/static/resume.pdf?v=8acc2894"
          class="btn btn-resume" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=3526658b"
-         data-hover-title="Resume - last updated Dec 12, 2026"
+         data-hover-preview="/static/resume-page1-preview.png?v=f493a483"
+         data-hover-title="Resume - last updated Dec 14, 2026"
          data-hover-caption="One-page PDF"
          onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">
         <i class="fas fa-file-pdf"></i> Resume
@@ -141,16 +139,14 @@
       </button>
     </div>
     <nav class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
-      <a href="#systems" class="mobile-link">Work</a>
-        <a href="#reconciliation" class="mobile-link">Finance</a>
-        <a href="#modeling" class="mobile-link">AI &amp; SQL</a>
-        <a href="#projects" class="mobile-link">Projects</a>
-        <a href="#experience" class="mobile-link">Experience</a>
-        <a href="#contact" class="mobile-link">Contact</a>
-      <a href="/static/resume.pdf?v=6187c983"
+      <a href="/case-studies/" class="mobile-link">Case studies</a>
+        <a href="/impact/" class="mobile-link">Impact</a>
+        <a href="/writing/" class="mobile-link">Writing</a>
+        <a href="/resume/" class="mobile-link">Résumé</a>
+      <a href="/static/resume.pdf?v=8acc2894"
          class="mobile-link" target="_blank" rel="noreferrer"
-         data-hover-preview="/static/resume-page1-preview.png?v=3526658b"
-         data-hover-title="Resume - last updated Dec 12, 2026"
+         data-hover-preview="/static/resume-page1-preview.png?v=f493a483"
+         data-hover-title="Resume - last updated Dec 14, 2026"
          data-hover-caption="One-page PDF">Resume (PDF)</a>
     </nav>
   </header>
@@ -161,21 +157,21 @@
       <div class="container hero-grid">
 
         <div class="hero-copy" data-reveal>
-          <p class="hero-role">Data Engineer at ExponentHR &middot; Dallas, TX</p>
+          <p class="hero-role">Data Engineer at ExponentHR &middot; Plano, TX</p>
           <h1 class="hero-name">Narendranath Edara</h1>
-          <p class="hero-tagline">I build the pipelines behind payroll reports.</p>
-          <p class="hero-brief" data-gt-id="Z-COMP, U-FORECAST">I started out in pricing and demand planning. If a report came in late, we still had to decide what to charge or how much stock to buy.</p>
-          <p class="hero-brief" data-gt-id="E1-CDC">At ExponentHR, our payroll reports needed fresh data every 15 minutes, but each refresh took 30. I switched to SQL Server change data capture so we could load only what changed. A refresh now takes under eight minutes.</p>
-          <ul class="hero-proof" aria-label="Results at ExponentHR">
-            <li data-gt-id="E1-CDC"><strong>Under 8 min</strong>per refresh</li>
-            <li data-gt-id="E1-CDC"><strong>67% lower</strong>compute cost</li>
-            <li data-gt-id="E2-CICD"><strong>14 days</strong>release cycle, down from 3 months</li>
-          </ul>
-          <div class="hero-actions">
-            <a href="/static/resume.pdf?v=6187c983" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="One-page PDF" target="_blank" rel="noopener noreferrer">Read my resume</a>
-            <a href="#reconciliation" class="btn btn-ghost">Try the reconciliation demo</a>
-            <a href="https://github.com/narendranathe" class="plain-link">GitHub</a>
+          <p class="hero-tagline">I build payroll reporting pipelines.</p>
+          <p class="hero-brief" data-gt-id="E-OBS">I check for missing records even when the refresh succeeds.</p>
+          <p class="hero-brief release-intro" data-gt-id="E2-CICD">I own database releases and coordinate review with QA, IT and business owners.</p>
+          <div class="test-intro" data-gt-id="P-PAYCHECK">
+            <span>Synthetic SQL test</span>
+            <a href="/case-studies/paycheck-grain/#results">Which join preserves each paycheck?</a>
+            <p>Grouping deductions by paycheck matched 6 of 6 gross totals. A direct join matched 4 of 6.</p>
           </div>
+          <div class="hero-actions">
+            <a href="/static/resume.pdf?v=8acc2894" class="btn btn-primary" data-hover-preview="/static/resume-page1-preview.png?v=f493a483" data-hover-title="Resume - last updated Dec 14, 2026" data-hover-caption="One-page PDF" target="_blank" rel="noopener noreferrer" download="Naren.pdf">View résumé</a>
+            <a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130" class="plain-link">Inspect the paycheck grader</a>
+          </div>
+          <a class="first-case" data-gt-id="E-PRODUCT" href="/case-studies/which-reviews-count/#decision">Which reviews count?</a>
         </div>
 
         <aside class="hero-visual">
@@ -197,7 +193,7 @@
                    loading="eager" decoding="async" fetchpriority="high">
             </picture>
           </div>
-          <p class="portrait-caption"><b>Data platforms &amp; reliability</b>SQL Server &middot; Python &middot; Azure DevOps<br>Microsoft Fabric &middot; Databricks &middot; Power BI</p>
+          <p class="portrait-caption"><b>Data platforms &amp; reliability</b>SQL Server &middot; Python &middot; Azure DevOps<br>Microsoft Fabric &middot; Power BI</p>
           <a class="role-interest" href="#contact">Open to senior data engineering roles</a>
         </aside>
       </div>
@@ -208,8 +204,8 @@
         <p class="section-index">Production engineering &middot; ExponentHR</p>
         <h2 class="sec-h">How we test payroll changes</h2>
         <div class="story-intro">
-          <p data-gt-id="E-OBS">Customers were often the first to spot missing records or duplicate allocations. I wanted our engineers to catch those errors during testing.</p>
-          <p data-gt-id="E-OBS">I built SQL checks to see whether loading just the changes gave us the same results as reloading everything. The infrastructure team helped me set up a shared test environment. Now any engineer on the team can add a check by entering a rule in a table.</p>
+          <p data-gt-id="E-OBS">A report once included extra reviews and missed others. I fixed the records I could verify and asked product to settle the rule. <a href="/case-studies/which-reviews-count/">See the backfill decision</a>.</p>
+          <p data-gt-id="E-OBS">I built SQL checks to see whether loading just the changes gave us the same results as reloading everything. The infrastructure team helped me set up a shared test environment. Engineers can add a rule to a control table instead of writing a new script for each check.</p>
         </div>
         <div class="outcome-grid">
           <article class="outcome-card" data-gt-id="E1-CDC" id="pipeline">
@@ -222,31 +218,31 @@
           </article>
           <article class="outcome-card" data-gt-id="E-IDEM" id="provisioning">
             <p class="outcome-number">Tools for QA and IT</p>
-            <h3>An hour saved per refresh</h3>
-            <p>With more than 20 database refresh requests a day, QA and IT kept repeating the same steps. I automated restores, permissions and change capture, saving about an hour of hands-on work per request.</p>
+            <h3>A safer refresh for QA and IT</h3>
+            <p>I automated database restores, permissions and change capture in Azure DevOps. A guard blocked production targets. QA and IT used the workflow for tens of requests a day.</p>
             <details><summary>Why old jobs kept running</summary>
-              <p>Clearing the tracking records left the scheduled jobs running. I changed the cleanup step to remove the jobs themselves and added a check for a previous restore still in progress.</p>
+              <p>Developers and IT kept running into trouble with refresh cleanup, so I took the initiative to fix it. We were clearing the tracking records, but the scheduled jobs kept running. I changed cleanup to remove the jobs themselves and check for an unfinished restore before starting another one.</p>
             </details>
           </article>
           <article class="outcome-card" data-gt-id="E2-CICD" id="releases">
             <p class="outcome-number">Release leadership</p>
             <h3>Coordinating releases across teams</h3>
-            <p>After eight release cycles, I took responsibility for CI/CD in Azure DevOps. I worked with QA, IT and business owners to agree on what to test and who would sign off.</p>
+            <p>I took responsibility for database CI/CD in Azure DevOps. I worked with QA, IT and business owners to agree on what to test and who would sign off.</p>
             <details><summary>Automating report deployments</summary>
-              <p>I automated deployments for SSRS and Power BI. Together, those changes helped us cut the release cycle from three months to 14 days.</p>
+              <p>I automated deployments for SSRS and Power BI. QA, IT and business owners still reviewed changes. <a href="/case-studies/decisions/release-approval/#decision">Read the release decision</a>.</p>
             </details>
           </article>
         </div>
-        <article class="maintenance-case" id="maintenance-recovery" aria-labelledby="maintenance-recovery-title" data-gt-id="E-MAINT, E-SCOPE">
+        <article class="maintenance-case" id="maintenance-recovery" aria-labelledby="maintenance-recovery-title" data-gt-id="E-MAINT">
           <div>
-            <p class="section-index">Leading a recovery</p>
-            <h3 id="maintenance-recovery-title">Four hours to rebuild 15 client databases</h3>
-            <p class="time-note">Reporting restored in 2 hours and 30 minutes</p>
+            <p class="section-index">Planned maintenance</p>
+            <h3 id="maintenance-recovery-title">What had to run again?</h3>
+            <p class="time-note">37.5% of the approved window remained at reporting handoff.</p>
           </div>
           <div class="recovery-copy">
-            <p>Our platform spans about 400 databases and 70 TB of data. While investigating a production issue, I checked maintenance records for roughly 250 clients and found that 15 databases had missed updates. I worked with IT, engineering and business owners to schedule four hours of downtime over the weekend.</p>
-            <p>I paused incremental loads and grouped the rebuilds into three waves by workload. The first wave filled the transaction log. I worked with IT to free up space and reran the affected loads before moving on.</p>
-            <p>We had reporting back up with <strong>90 minutes to spare</strong>. I then restarted incremental processing.</p>
+            <p>I found reporting databases that had missed maintenance. I grouped the work by expected load and arranged a review with senior developers and IT.</p>
+            <p>A transaction log filled in the opening wave. After IT freed space, I reran the affected loads, finished the rebuild and handed reporting back. Then I restarted incremental processing.</p>
+            <p><a href="/case-studies/postmortems/failed-reload/#timeline">Follow the recovery timeline</a> · <a href="/case-studies/decisions/retry-scope/#decision">Read the retry decision</a></p>
           </div>
         </article>
       </div>
@@ -292,14 +288,14 @@
     <section class="section" id="modeling">
       <div class="container example-layout">
         <div>
-          <p class="section-index">AI analytics &middot; Databricks AI/BI Genie</p>
+          <p class="section-index">Synthetic SQL &middot; Payroll reporting</p>
           <h2 class="sec-h">When two paychecks look like three</h2>
-          <p data-gt-id="E-GENIE">I’m defining how Databricks AI/BI Genie should join tables across nine business domains. I built this small payroll example to show how an innocent-looking join can inflate a total.</p>
+          <p data-gt-id="P-PAYCHECK">I wrote a small example to see which SQL joins preserve gross pay and which can put a deduction on the wrong check. <a href="/case-studies/paycheck-grain/#results">Inspect the test results</a>.</p>
           <p>Take two paychecks for $2,400 each. The first has two deductions and the second has none. If I use a left join to bring in each deduction, the first paycheck shows up twice. Suddenly the report says we paid $7,200 instead of $4,800.</p>
           <p>For gross pay alone, I’d sum the checks directly. If the report also needs deductions, I group them by paycheck before joining. That keeps one row per check.</p>
           <details class="evaluation-details" open>
             <summary>Comparing three SQL queries</summary>
-            <p>I wrote three queries and tried each on six examples using invented data. Two queries got the gross pay right in four cases. Grouping deductions by paycheck worked in all six. I also check each paycheck separately because a deduction can land on the wrong check without changing either total. The tests run locally without calling Genie.</p>
+            <p>I wrote three queries and tried each on six examples using invented data. Two queries got the gross pay right in four cases. Grouping deductions by paycheck worked in all six. I also check each paycheck separately because a deduction can land on the wrong check without changing either total. The tests run locally with handwritten SQL.</p>
           </details>
           <p class="code-links"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/payroll-grain.sql">Read the SQL</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/evaluate.py">Compare all six cases</a></p>
         </div>
@@ -332,7 +328,7 @@
           <article class="workrow" data-gt-id="P-FRAUD" id="fraud">
             <header><p class="mini-label">Transaction scoring</p><h3>Fraud detection</h3></header>
             <div>
-              <p>I used 100,000 simulated transactions to test a fraud scoring pipeline. Batching API calls and reusing database connections helped the consumer keep up, but there’s still a risk of losing a score.</p>
+              <p>I batched API calls and reused database connections in a simulated fraud scoring pipeline. A crash can still leave a missing score.</p>
               <p>PostgreSQL ignores duplicate transaction IDs. If Kafka marks a transaction as processed before the database saves the score, a crash can leave that transaction unscored.</p>
               <p class="tool-line">Kafka &middot; Python &middot; FastAPI &middot; LightGBM &middot; PostgreSQL</p>
               <p class="code-links"><a href="fraud-detection.html">Read the design</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/src/data_ingestion/kafka_consumer.py">Kafka consumer</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/tests/test_consumer.py">Batch tests</a></p>
@@ -382,11 +378,11 @@
           <article class="career-item">
             <header><h3>ExponentHR</h3><p>Data Engineer</p><p class="dates">Jul 2024 to present &middot; Dallas, TX</p></header>
             <div>
-              <p data-gt-id="E-LEAVE">When four clients reported problems with paid leave, I traced one discrepancy to the way we calculated accruals. I built a table that keeps each version of a plan’s rates and worked with a teammate on the eligibility rules.</p>
-              <p data-gt-id="E3-FABRIC">I moved reporting to Microsoft Fabric semantic models and tuned the SQL Server indexes and stored procedures behind Power BI. Queries that took 12 seconds now return in under four.</p>
+              <p data-gt-id="E-LEAVE">I investigated a leave accrual discrepancy and designed a versioned table to keep rates with the plan they belong to. A teammate implemented the eligibility change.</p>
+              <p data-gt-id="E3-FABRIC">I worked on Fabric semantic models and tuned SQL Server indexes and stored procedures behind Power BI reports.</p>
               <details><summary>How I make changes easier to support</summary>
-                <p data-gt-id="E-DOCS, E5-RECOVERY">I tested and documented how to change a source schema while change data capture (CDC) is active. I also wrote recovery instructions for a failover that can leave capture stopped without an error. Restoring capture took under an hour.</p>
-                <p data-gt-id="E-PRODUCT">When one client saw extra performance reviews and others saw too few, I corrected the immediate reporting issue and shipped a backfill. I brought the underlying question to the product team so we could agree on which review belongs in the report.</p>
+                <p data-gt-id="E-DOCS">I tested and documented how to change a source schema while change data capture (CDC) is active. I also wrote recovery instructions for a failover that can leave capture stopped without an error.</p>
+                <p data-gt-id="E-PRODUCT">I corrected a report that omitted some reviews and included others in error. I sent the underlying selection question to the product team.</p>
                 <figure class="system-diagram-figure">
   <svg class="system-diagram" viewBox="0 0 540 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-az-title" aria-describedby="diagram-az-desc">
     <title id="diagram-az-title">How payroll updates reach a report</title>
@@ -411,29 +407,25 @@
             </div>
           </article>
           <article class="career-item">
-            <header><h3>Missouri S&amp;T</h3><p>Data Engineer</p><p class="dates">Aug 2023 to Jul 2024 &middot; Rolla, MO</p></header>
-            <div>
-              <p data-gt-id="M1, M2">I tuned alert thresholds for each service so a noisy workload wouldn’t drown out problems elsewhere. That removed about 250 unnecessary alerts a week. An anomaly detection pipeline I built flagged a memory leak four hours before a projected outage.</p>
-              <p data-gt-id="M3">I moved the workloads from 20 fixed nodes to Azure Kubernetes Service. The cluster scaled between four and eight nodes, saving $3,200 a month.</p>
-              <p class="career-skills">Python &middot; Azure &middot; Kubernetes &middot; Anomaly detection</p>
-            </div>
-          </article>
-          <article class="career-item">
             <header><h3>C2FO</h3><p>Product Intern</p><p class="dates">Jun to Aug 2023 &middot; Kansas City, KS</p></header>
-            <div><p data-gt-id="C-SQL, C-PRD">I analyzed supplier offers in SQL and interviewed the people who allocated resources. Their feedback shaped a self-service tool I helped design that cut allocation time in half.</p></div>
+            <div><p data-gt-id="C-SQL, C-PRD">I analyzed supplier offers in SQL and interviewed users about withdrawing preferred offers. I reviewed the workflow with operations to help define product requirements.</p></div>
           </article>
           <article class="career-item">
-            <header><h3>Udaan</h3><p>Business Intelligence Analyst</p><p class="dates">Sep 2020 to Mar 2021 &middot; Nashik, India</p></header>
-            <div><p data-gt-id="U-FORECAST, U-FULFILL, U-BCP">As we opened a new market, I worked with the sourcing team to turn demand forecasts into inventory decisions. We maintained 99.3% order fulfillment. I also put a backup process in place to keep deliveries moving during outages.</p></div>
-          </article>
-          <article class="career-item">
-            <header><h3>Zomato</h3><p>Business Analyst</p><p class="dates">Mar 2018 to Sep 2020 &middot; Hyderabad, India</p></header>
-            <div><p data-gt-id="Z-COMP, Z-ES">I replaced week-old competitor reports with a live feed of prices and delivery times. When colleagues kept asking support for the same information, I indexed over 100,000 internal documents in Elasticsearch. Support requests fell by 80%.</p></div>
+            <header><h3>Earlier work</h3><p>Pricing and demand planning</p></header>
+            <div><p data-gt-id="U-FORECAST, U-BCP">At Udaan I used demand forecasts to plan inventory and helped keep deliveries moving during outages.</p>
+            <p data-gt-id="Z-COMP">At Zomato I updated competitor reporting for pricing decisions.</p></div>
           </article>
         </div>
       </div>
     </section>
 
+    <section class="section" id="about"><div class="container about-copy" data-gt-id="E-PRODUCT, E-MAINT, E2-CICD, E-OBS, Z-COMP, U-FORECAST"><h2 class="sec-h">How I got here</h2>
+<p>A report I worked on had two problems that could cancel each other out. Some reviews were missing. Others appeared when they shouldn’t have. Counting rows would have told me very little about who was on the list.</p>
+<p>I corrected the records I could verify and shipped a backfill. Then I took a question to the product team. Which reviews actually belonged in the report? I could have put a filter in SQL, but anyone building the next report would have to discover that rule by reading my code.</p>
+<p>I learned to ask questions like that while working on pricing and demand planning. A team still has to decide what to order when a report arrives late. A report that arrives on time with the wrong numbers can be harder to spot.</p>
+<p>At ExponentHR, I build the SQL Server pipelines behind payroll reports. I wrote checks that compare full and incremental loads, and I took ownership of database releases. I work with QA, IT and business owners to decide what to test before a change goes out. When a reload failed during planned maintenance, I coordinated with IT and reran the affected work.</p>
+<p>Lately I’ve been looking at what a coding assistant needs to know about a payroll table. A foreign key tells it how to join two tables. It takes a business definition to explain why summing gross pay after that join can count a paycheck twice. I use small examples to show exactly where the arithmetic goes wrong.</p>
+<p><a href="/principles/">My engineering principles</a> · <a href="/now/">What I’m testing</a></p></div></section>
     <section class="section" id="research">
       <div class="container credentials">
         <div>
@@ -445,8 +437,8 @@
         <div>
           <p class="section-index">Education &amp; credentials</p>
           <h2 class="sec-h">Background</h2>
-          <p>M.S. in Information Science and Technology<br>Missouri University of Science and Technology<br>GPA 4.0/4.0 &middot; 2023</p>
-          <p data-gt-id="C-CSPO">Microsoft Certified Fabric Data Engineer Associate (DP-700)<br>Certified Scrum Product Owner (CSPO)<br>Microsoft Certified Azure AI Fundamentals (AI-900)</p>
+          <p>M.S. in Information Science and Technology<br>Missouri University of Science and Technology<br>2023</p>
+          <p><a href="/resume/">Read my résumé</a> · <a href="/writing/">Browse my engineering notes</a></p>
         </div>
       </div>
     </section>
@@ -458,12 +450,12 @@
         <div class="contact" data-reveal>
           <span class="contact-avatar"><picture><source type="image/webp" srcset="static/originals/headshot-avatar.webp"><img src="static/originals/headshot-avatar.jpg" alt="Naren Edara" width="512" height="512" loading="lazy"></picture></span>
           <div class="contact-body">
-            <p class="contact-lead">I’m looking for senior data engineering and data platform roles, especially in financial services and AI analytics. I’m based in Dallas, close to Plano, and open to relocating within the US. I’ll need an H-1B transfer.</p>
+            <p class="contact-lead">I’m based in Plano, Texas, and open to senior data engineering roles across the US, including onsite work and relocation. I’ll need an H-1B transfer.</p>
             <p><a href="mailto:edara.narendranath@gmail.com" class="btn btn-primary contact-email">edara.narendranath@gmail.com</a></p>
             <p class="contact-links">
-              <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Dallas TX">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
               <a href="https://github.com/narendranathe" target="_blank" rel="noreferrer">GitHub</a>
-              <a href="/static/resume.pdf?v=6187c983" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=3526658b" data-hover-title="Resume - last updated Dec 12, 2026" data-hover-caption="One-page PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
+              <a href="/static/resume.pdf?v=8acc2894" target="_blank" rel="noreferrer" data-hover-preview="/static/resume-page1-preview.png?v=f493a483" data-hover-title="Resume - last updated Dec 14, 2026" data-hover-caption="One-page PDF" onclick="typeof plausible!=='undefined'&&plausible('Resume Download')">Resume</a>
             </p>
           </div>
         </div>
@@ -477,7 +469,7 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <span class="footer-name">Narendranath Edara</span>
-        <span class="footer-tagline">Data Engineer &middot; Dallas TX</span>
+        <span class="footer-tagline">Data Engineer &middot; Plano TX</span>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#systems">Work</a>
@@ -495,7 +487,7 @@
         <a href="https://www.linkedin.com/in/narendranathe/" target="_blank" rel="noreferrer" aria-label="LinkedIn"
            data-hover-preview="/static/preview-linkedin.png"
            data-hover-title="LinkedIn - Narendranath Edara"
-           data-hover-caption="Data Engineer - Dallas TX"><i class="fab fa-linkedin-in"></i></a>
+           data-hover-caption="Data Engineer - Plano TX"><i class="fab fa-linkedin-in"></i></a>
         <a href="https://narendranathe.substack.com" target="_blank" rel="noreferrer" aria-label="Substack"
            data-hover-preview="/static/preview-substack.png"
            data-hover-embed="substack-feed"
@@ -505,7 +497,7 @@
         <a href="mailto:edara.narendranath@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
       </div>
       <p class="footer-copy">&copy; <span id="footer-year"></span> Narendranath Edara</p>
-      <p class="footer-colophon"><a href="#home">Back to top</a></p>
+      <p class="footer-colophon"><a href="/principles/">Principles</a> · <a href="/now/">Now</a> · <a href="#home">Back to top</a></p>
     </div>
   </footer>
 

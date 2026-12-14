@@ -12,7 +12,7 @@ for pattern in ("*.html", "*.css", "*.js", "robots.txt", "sitemap.xml"):
     for source in ROOT.glob(pattern):
         if source.name != "config.template.js":
             shutil.copy2(source, DEST / source.name)
-for name in ("assets", "static", "content", ".well-known"):
+for name in ("assets", "static", "content", ".well-known", "case-studies", "decisions", "postmortems", "impact", "writing", "now", "principles", "resume", "proof", "examples"):
     source = ROOT / name
     if source.exists():
         shutil.copytree(source, DEST / name)

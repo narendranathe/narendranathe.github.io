@@ -1731,7 +1731,7 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
         'Data Engineer - Payroll-Critical Data Platforms">',
         "<title>Narendranath Edara | Data Engineer - "
         "Payroll-Critical Data Platforms</title>",
-        '<span class="logo-role">Data Engineer &middot; Dallas TX</span>',
+        '<span class="logo-role">Data Engineer &middot; Plano TX</span>',
     ):
         assert required in index_html, f"index.html missing identity anchor: {required!r}"
 
@@ -1764,6 +1764,27 @@ def test_portfolio_experiments() -> None:
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "WRONG_ACCOUNT" in result.stdout and "6/6" in result.stdout
+
+
+def test_case_study_demos() -> None:
+    """Require the exact failure cases the public pages ask readers to reproduce."""
+    import subprocess
+    cases = {
+        "paycheck-grain": ("Totals PASS", "Keyed comparison HOLD", "6/6", "4/6"),
+        "failed-reload": ("Partial writes stayed private", "Completed batches skipped",
+                          "Wrong resume boundary blocked"),
+        "which-reviews-count": ("added = mock-00000-missing", "removed = mock-00000-extra",
+                                "held = mock-00000-held-in, mock-00000-held-out",
+                                "Assertions passed, including replay"),
+    }
+    for case, checks in cases.items():
+        result = subprocess.run(
+            [sys.executable, "-B", str(REPO_ROOT / "proof" / case / "demo.py")],
+            capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode == 0, f"{case}: {result.stdout}{result.stderr}"
+        for marker in checks:
+            assert marker in result.stdout, f"{case}: expected {marker!r} in {result.stdout}"
 
 
 # ------- Test runner -------
@@ -1846,6 +1867,7 @@ TESTS = [
     test_hero_alt_text_includes_role,
     test_public_identity_surfaces_use_canonical_title,
     test_portfolio_experiments,
+    test_case_study_demos,
     # ----- Link verification (issue #43) -----
     test_all_local_links_resolve,
     test_systems_table_reflows_on_narrow_screens,

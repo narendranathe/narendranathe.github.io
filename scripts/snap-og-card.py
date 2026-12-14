@@ -104,13 +104,13 @@ CROWN_TOP = 74  # where the crown sits below the panel's top edge
 
 # ------- Copy -------
 EYEBROW = "NARENDRANATH EDARA  /  DATA ENGINEER"
-TAGLINE = "Data platforms that give teams time back."
+TAGLINE = "Can a balanced report still be wrong?"
 STATS = [
-    ("14 days", "release cycle, from three months"),
-    ("67%", "less compute, CDC pipeline"),
+    ("6 / 6", "Group by paycheck, synthetic gross totals"),
+    ("4 / 6", "Direct join, synthetic gross totals"),
 ]
 FOOTER = "narendranathe.github.io"
-FOOTER_META = "Dallas, TX"
+FOOTER_META = "Plano, TX"
 
 
 # ------- Color checks -------

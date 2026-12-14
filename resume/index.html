@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narendranath Edara · Data engineer résumé</title><meta name="description" content="Payroll reporting, SQL Server change data capture, database releases and supplier workflow analysis. Based in Plano and open to relocation.">
+<link rel="canonical" href="https://narendranathe.github.io/resume/"><meta property="og:title" content="Narendranath Edara · Data Engineer">
+<meta property="og:url" content="https://narendranathe.github.io/resume/"><meta property="og:description" content="Payroll reporting, SQL Server change data capture, database releases and supplier workflow analysis. Based in Plano and open to relocation.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Data Engineer</p>
+<h1>Narendranath Edara</h1>
+<p>Plano, TX · Open to relocation across the US<br><a href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a> · <a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a> · <a href="https://github.com/narendranathe">GitHub</a></p>
+<p><a download="Naren.pdf" href="/static/resume.pdf?v=8acc2894">Download résumé (PDF)</a></p>
+<h2 id="summary">Summary</h2>
+<p>Data engineer at ExponentHR. I build payroll reporting pipelines, compare full and incremental loads with SQL data quality checks and own database releases. I took the initiative to fix refresh cleanup for developers and IT by removing lingering jobs and guarding against overlapping restores. </p>
+<h2 id="experience">Experience</h2>
+<h3>Data Engineer, ExponentHR | Jul 2024-Present</h3>
+<ul>
+<li><a href="/#pipeline">Reworked payroll refreshes</a> with SQL Server change data capture (CDC) and incremental MERGE so retries could revisit partial loads. </li>
+<li><a href="/case-studies/postmortems/failed-reload/#timeline">Planned reloads by workload</a> for an approved rebuild. After IT freed space, reran affected batches and restored reporting with 37.5% of the window left. </li>
+<li><a href="/case-studies/decisions/release-approval/#decision">Owned database CI/CD</a> in Azure DevOps and automated SSRS and Power BI deployments while coordinating release approvals with QA, IT and business owners. </li>
+<li><a href="/#systems">Built configurable SQL checks</a> to compare full and incremental reports, helping QA investigate missing rows without writing a new script for each rule.</li>
+</ul>
+<h3>Product Intern, C2FO | Jun-Aug 2023</h3>
+<ul>
+<li>Analyzed supplier offers in SQL to inform working capital product requirements. </li>
+<li>Interviewed users about withdrawing preferred offers and used their feedback to shape requirements for that workflow. </li>
+<li>Reviewed the withdrawal workflow with operations to distinguish the supplier’s immediate task from the broader planning problem.</li>
+</ul>
+<h2 id="projects">Projects</h2>
+<ul>
+<li><a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">Tested SQL joins</a> on synthetic payroll data. Grouping deductions by paycheck preserved gross pay and passed all six fixtures. </li>
+<li>Built a <a href="/#reconciliation">synthetic settlement reconciliation</a> in SQLite. Matched event IDs, accounts and amounts against an independent statement and held conflicting records for review.</li>
+</ul>
+<h2 id="education">Education</h2>
+<p>Master’s in Information Science and Technology, Missouri University of Science and Technology, 2023<br>Bachelor’s in Mechanical Engineering, 2017</p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/which-reviews-count/#decision">Which reviews count?</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automating deployment and keeping review · Naren Edara</title><meta name="description" content="Which reporting deployment steps I automated and where QA, IT and business owners still needed to make a decision.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/decisions/release-approval/"><meta property="og:title" content="Who approves the release?">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/decisions/release-approval/"><meta property="og:description" content="Which reporting deployment steps I automated and where QA, IT and business owners still needed to make a decision.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Retrospective decision</p>
+<h1>What I automated in a reporting release</h1>
+<h2 id="context">Context</h2>
+<p>A deployment has to answer two questions. Can the system install this version of the report? Has the right person checked what it will show? When I took ownership of database CI/CD, I had to keep both questions visible across engineering, QA, IT and the business.</p>
+<h2 id="alternatives">Alternatives</h2>
+<p>Leaving each step manual would have let the operator adjust to an unusual release. It also meant people had to repeat the same deployment work and remember which handoff came next. At the other extreme, I could imagine treating a successful deployment job as permission to release. That would make the pipeline simpler, but a job can run successfully while a report still leaves out an eligible record.</p>
+<h2 id="decision">Decision</h2>
+<p>I used Azure DevOps to automate deployment steps for SSRS and Power BI. I coordinated with QA, IT and business owners on testing and sign-off. The pipeline could carry out the repeatable work. Reviewers still had to decide whether the change was ready. The alternatives above are a retrospective comparison.</p>
+<h2 id="consequences">Consequences</h2>
+<p>I accepted the need to coordinate people across teams. A reviewer can delay a release, but deployment success alone tells me very little about a change to a business definition. I would track time waiting for review separately from execution time before deciding which step to change.</p>
+<h2 id="revisit-and-test">Revisit and test</h2>
+<p>For a future release rehearsal, I’d run the same package twice, once with an approval missing and once with the complete record. I’d expect the first attempt to stop before publication. I’d compare the second result with a known report and retain the previous version for rollback. If a deployment could reach readers without the required review, I’d revisit the approval boundary before automating another step.</p>
+</article><nav class="next" aria-label="Related work"><a href="/#releases">See the release work</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

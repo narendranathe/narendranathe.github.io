@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which reviews count? · Naren Edara</title><meta name="description" content="I repaired the records I could verify and asked product to resolve the membership rule. Try the example with invented review IDs.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/which-reviews-count/"><meta property="og:title" content="Which reviews count?">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/which-reviews-count/"><meta property="og:description" content="I repaired the records I could verify and asked product to resolve the membership rule. Try the example with invented review IDs.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Work account with invented examples</p>
+<h1>Which reviews count?</h1>
+<h2 id="stakes-and-constraints">Stakes and constraints</h2>
+<p>A reporting discrepancy showed up in both directions. Some reviews appeared when they should have been left out, and others were missing. I corrected the immediate discrepancy and shipped a backfill. The harder question was which reviews the report was supposed to count in the first place. Reporting and product both had a stake in that answer. If I made the choice in ETL, the reporting pipeline could end up enforcing a definition that product never agreed to. I asked product to settle the rule.</p>
+<h2 id="decision">Who decides which reviews belong?</h2>
+<p>I’d compare these retrospective options by how quickly they restore known records, how easily we can undo the change, and who gets to define membership.</p>
+<ol>
+<li><strong>Encode a complete rule in ETL.</strong> This would give reporting one immediate answer and unblock a full rerun. I’d reject it because every disputed record would inherit an engineering assumption, and other reports could still apply a different rule.</li>
+<li><strong>Wait for a product ruling before any repair.</strong> This gives the entire backfill a single approved definition. I’d reserve it for cases where the disputed definition changes which records we can safely repair. Otherwise the known errors sit in the report while we wait.</li>
+<li><strong>Repair known discrepancies and escalate the rule.</strong> I can make this choice when the disputed rule has no bearing on the records I can verify. I can review the change by review ID and keep the product decision visible.</li>
+</ol>
+<h2 id="comparing-the-membership-lists">Comparing the membership lists</h2>
+<p>In the example, I start with the IDs currently in the report and an expected disposition for each source record. I reconcile by review ID because aggregate counts can hide an extra row and a missing one in the same run. Each ID can be in the original list or absent from it. A separate instruction tells the test to include, exclude or hold that ID. The script keeps a held record on whichever side it started. It also returns that ID to a reviewer. That way a question about policy never disappears just because the proposed output happens to match the old one. I’d use the same comparison across full and incremental paths. In separate work, I stored validation rules in a control table so engineers could compare those paths without a new script for each check.</p>
+<figure><svg viewBox="0 0 680 69" role="img" aria-labelledby="flowtitle"><title id="flowtitle">Review IDs split into confirmed additions, confirmed removals and disputed cases for product to decide.</title><rect x="3" y="4" width="207" height="60" rx="4" fill="#e3ede4" stroke="#719384"/><text x="106.5" y="40" text-anchor="middle" fill="#123e30" font-size="17">Compare IDs</text><path d="M211 34h21l-6 -5m6 5l-6 5" stroke="#176447" fill="none" stroke-width="2"/><rect x="236" y="4" width="207" height="60" rx="4" fill="#e3ede4" stroke="#719384"/><text x="339.5" y="40" text-anchor="middle" fill="#123e30" font-size="17">Repair known rows</text><path d="M444 34h21l-6 -5m6 5l-6 5" stroke="#176447" fill="none" stroke-width="2"/><rect x="469" y="4" width="207" height="60" rx="4" fill="#e3ede4" stroke="#719384"/><text x="572.5" y="40" text-anchor="middle" fill="#123e30" font-size="17">Hold disputed IDs</text></svg><figcaption>Review IDs split into confirmed additions, confirmed removals and disputed cases for product to decide.</figcaption></figure><h2 id="limiting-the-scope-of-a-backfill">Limiting the scope of a backfill</h2>
+<p>For a future backfill I’d freeze the input and the affected reporting scope, stage the diff, and verify the expected add and remove sets before publishing. I’d keep a previous snapshot because a failed or overly broad publish could remove legitimate reviews. A second run over the same inputs should yield an empty diff. If an unresolved review appears in the input, I’d retain its prior state in the staged output and surface it in a separate exception list. That keeps the repair reversible while product evaluates the membership rule. If a duplicate ID or unknown status reaches the example, the script rejects the input before proposing a change. I would ask the report owner to approve those checks before using them in a real backfill.</p>
+<h2 id="the-production-issue">The production issue</h2>
+<p>The report had both extra reviews and missing ones. I fixed the immediate data issue, shipped a backfill, and raised the uncertain selection rule with product. I could correct records where the evidence was clear. The remaining definition belonged in a product decision because an ETL filter would introduce a second interpretation.</p>
+<p>The table uses invented IDs and simplified dispositions. It shows the same kind of membership problem in a reproducible example.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Result comparison"><table>
+<thead>
+<tr>
+<th scope="col">Example review</th>
+<th scope="col">Before</th>
+<th scope="col">After the repair</th>
+<th scope="col">Disposition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mock-00000-extra</code></td>
+<td>In</td>
+<td>Out</td>
+<td>Remove a known extra</td>
+</tr>
+<tr>
+<td><code>mock-00000-missing</code></td>
+<td>Out</td>
+<td>In</td>
+<td>Add a known omission</td>
+</tr>
+<tr>
+<td><code>mock-00000-kept</code></td>
+<td>In</td>
+<td>In</td>
+<td>Keep a confirmed member</td>
+</tr>
+<tr>
+<td><code>mock-00000-held-in</code></td>
+<td>In</td>
+<td>In</td>
+<td>Hold existing membership pending a ruling</td>
+</tr>
+<tr>
+<td><code>mock-00000-held-out</code></td>
+<td>Out</td>
+<td>Out</td>
+<td>Hold existing exclusion pending a ruling</td>
+</tr>
+</tbody></table></div>
+<h2 id="results">Results</h2>
+
+<p>In the synthetic fixture, the report includes three reviews before and after. The review-ID comparison finds one missing review and one extra review. Two disputed IDs stay visible in the exception set. The script checks the exact IDs for each outcome and confirms that replay produces an empty change set. A report with the right total can still give a team the wrong list of reviews to act on.</p>
+<h2 id="what-i-d-reuse">What I’d reuse</h2>
+<p>I’d give reporting and product the ID-level diff and the unresolved examples together. It gives engineers a check they can rerun and gives product concrete cases to use when defining the rule. The configurable checks I built in separate work were intended for data engineers and QA. The same approach could give full and incremental loads a shared way to check membership once the policy is defined.</p>
+<h2 id="what-i-d-do-differently">What I’d do differently</h2>
+<p>I’d bring product a small decision table earlier and ask for an owner, an effective date, and examples at the boundary. I’d also capture the expected additions and removals before running the backfill. That would make the acceptance check reproducible when someone revisits the definition months later.</p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/postmortems/failed-reload/#timeline">Read the separate recovery timeline</a><a href="/proof/which-reviews-count/demo.py">Inspect the Python test</a><a href="/proof/which-reviews-count/benchmark.md">Benchmark method</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>
