@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing a retry boundary · Naren Edara</title><meta name="description" content="Revisit the choice to retry affected work and the conditions that would make a full restore worth considering.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/decisions/retry-scope/"><meta property="og:title" content="How much should run again?">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/decisions/retry-scope/"><meta property="og:description" content="Revisit the choice to retry affected work and the conditions that would make a full restore worth considering.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Retrospective decision</p>
+<h1>What should run again after a reload fails?</h1>
+<h2 id="context">Context</h2>
+<p>Reporting was offline for planned maintenance. Several databases needed a reload. A large batch could consume the space needed by its neighbours. My job was to plan the groups, get the work reviewed and coordinate with IT. IT handled the storage intervention. This record reconstructs the trade-off after the event.</p>
+<h2 id="options">Options</h2>
+<p>Running all loads together would have kept every server busy. Without a dependable estimate of peak log demand, that also put more unfinished work at risk. Processing one database at a time would have made the last successful load easy to identify. It would have left other servers idle during each long run.</p>
+<h2 id="decision">Decision</h2>
+<p>I grouped work by expected load and server. When a log filled, I worked with IT to restore capacity and reran only the affected loads. A full restart would have written completed batches again and consumed more of the approved window. We handed reporting back before resuming incremental processing.</p>
+<h2 id="consequences">Consequences</h2>
+<p>The smaller retry came at a price. Someone had to map each workload to a server and distinguish a finished batch from a partially written one. For a future run I would require a manifest with a fixed source boundary. If the batch marker and the staged rows disagree, I would stop promotion even if the totals match.</p>
+<h2 id="revisit-and-test">Revisit and test</h2>
+<p>I would reconsider the retry if the source snapshot expired, the affected writes crossed batch boundaries or the remaining time could no longer cover a restore. In those cases I would bring the service owner and IT into the decision.</p>
+<p>Run <code>python3 demo.py</code> from the proof/failed-reload directory. The rehearsal interrupts a write and tests a stale source boundary. It also confirms that abandoning a candidate preserves the prior view. Those are proposed controls. I built the state machine later to illustrate the retry decision.</p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/postmortems/failed-reload/">Read the recovery account</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

@@ -2,7 +2,15 @@
 
 [Portfolio](https://narendranathe.github.io/) · [Resume (PDF)](https://narendranathe.github.io/static/resume.pdf) · [GitHub profile](https://github.com/narendranathe) · [LinkedIn](https://www.linkedin.com/in/narendranathe/)
 
-I am a Data Engineer working on payroll-critical data at ExponentHR in Dallas. I design pipelines and lead database releases. Before I write a query, I want to know who relies on the result and how we’ll catch a wrong answer.
+I am a Data Engineer working on payroll-critical data at ExponentHR in the Dallas area. I design pipelines and lead database releases. Before I write a query, I want to know who relies on the result and how we’ll catch a wrong answer.
+
+## Production work
+
+- [Pipeline design](https://narendranathe.github.io/#pipeline). I replaced full reloads with change data capture and idempotent merges. A 30-minute refresh now finishes in under eight minutes with 67% lower compute cost.
+- [Release leadership](https://narendranathe.github.io/#releases). After supporting eight releases, I took ownership of CI/CD. Automating deployments and coordinating sign-off cut the release cycle from three months to 14 days.
+- [Maintenance recovery](https://narendranathe.github.io/#maintenance-recovery). I found roughly 15 databases that had missed scheduled work and led a phased rebuild with IT. We restored reporting 90 minutes before the window closed.
+
+These are production results from my work at ExponentHR. [See how I planned the recovery](https://narendranathe.github.io/case-studies/postmortems/failed-reload/), [coordinated approvals](https://narendranathe.github.io/case-studies/decisions/release-approval/) and [fixed database refreshes for QA and IT](https://narendranathe.github.io/#provisioning).
 
 ## Two examples you can run
 
@@ -17,13 +25,17 @@ Run [both experiments](examples/) with Python 3.8+ and no additional packages. T
 python3 examples/evaluate.py
 ```
 
-## Production work
+## Try three more failure cases
 
-- [Pipeline design](https://narendranathe.github.io/#pipeline). I replaced full reloads with change data capture and idempotent merges. A 30-minute refresh now finishes in under eight minutes with 67% lower compute cost.
-- [Release leadership](https://narendranathe.github.io/#releases). After supporting eight releases, I took ownership of CI/CD. Automating deployments and coordinating sign-off cut the release cycle from three months to 14 days.
-- [Maintenance recovery](https://narendranathe.github.io/#maintenance-recovery). I found roughly 15 databases that had missed scheduled work and led a phased rebuild with IT. We restored reporting 90 minutes before the window closed.
+Run these standard-library examples from the repository root. All inputs are synthetic. Each script checks its expected outcome.
 
-These accounts describe my work on a private platform. The [independent projects](https://narendranathe.github.io/#projects) link to code and tests that anyone can inspect.
+~~~sh
+python3 -B proof/paycheck-grain/demo.py
+python3 -B proof/which-reviews-count/demo.py
+python3 -B proof/failed-reload/demo.py
+~~~
+
+The deduction swap preserves totals but fails the per-check comparison. The membership fixture repairs one omission and one extra record without resolving the disputed IDs. A staged reload keeps the previous view after an interrupted write. [Read the cases](https://narendranathe.github.io/case-studies/).
 
 ## Working on this site
 

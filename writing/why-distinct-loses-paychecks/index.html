@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why DISTINCT loses equal paychecks · Naren Edara</title><meta name="description" content="A hands-on SQL example shows why two valid paychecks disappear into one amount and how a keyed comparison catches an allocation error.">
+<link rel="canonical" href="https://narendranathe.github.io/writing/why-distinct-loses-paychecks/"><meta property="og:title" content="When DISTINCT drops a paycheck">
+<meta property="og:url" content="https://narendranathe.github.io/writing/why-distinct-loses-paychecks/"><meta property="og:description" content="A hands-on SQL example shows why two valid paychecks disappear into one amount and how a keyed comparison catches an allocation error.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Engineering notes · December 14, 2026</p>
+<h1>Why <code>DISTINCT</code> loses paychecks</h1>
+<p>A payroll total can be wrong in either direction after a join. I put equal paychecks and repeated deductions in the same fixture to see which fixes held up. A direct join overstated gross pay. Summing distinct gross amounts understated it. When I deliberately swapped the deductions between the checks, even the right totals concealed the wrong answer. Each failure tells me something different about what the report needs to validate. </p>
+<h2 id="follow-the-dollars-through-the-join">Follow the dollars through the join</h2>
+<p>In the teaching example, check 101 pays $2,400 gross and has deductions of $150 and $50. Check 102 also pays $2,400 gross and has no deductions. I expect $4,800 in gross and $200 in deductions, with all $200 attached to check 101. The identifiers and amounts are invented. </p>
+<p>A raw left join produces two rows for check 101, one for each deduction. It also produces a row for check 102 with a null deduction, because the left join keeps the check even when it finds no match. Every joined row carries $2,400 in gross, so the sum reports $7,200. Replacing it with <code>SUM(DISTINCT gross)</code> gives $2,400. That operation sees one unique dollar amount across all the rows. It has no way to distinguish a repeated copy of check 101 from the legitimate gross on check 102. </p>
+<p>For a gross-only question I can skip deductions and sum directly from checks. That gives me an independent baseline. For a report that also needs deduction totals, I first sum deductions by check ID. I left join those totals back to checks so the query carries each parent&#39;s gross once. I use <code>COALESCE</code> to give a check without deduction rows a deduction total of zero. This works because the checks table has a unique primary key and grouping produces at most one matching total per key. </p>
+<p>If consumers also need to see which deductions made up the total, I would keep that detail in a drill-through keyed by check ID. A line-level table can repeat gross as context, but I would avoid exposing it there as a summable measure. I would also confirm how the source identifies a check before using this pattern elsewhere. If the key needs an employer or tenant component, that component belongs in the grouping, the join and the comparison. </p>
+<p>The missing-deduction case prompted a distinction I would keep in a real contract. A check with no deduction lines can legitimately report zero once the source extract is complete. A check whose deductions are still arriving can look identical in a left join. I would validate the input cutoff and check for deduction lines whose keys cannot be found in the eligible checks. Otherwise the join can quietly omit orphaned lines while every output check still has a deduction value. </p>
+<p>I would reconcile gross and deductions against separate inputs at the same cutoff. The gross baseline comes straight from eligible checks. The deduction baseline comes from eligible deduction lines using the agreed ownership rule. Comparing both measures with sums calculated from the report itself leaves the original join error in both sides of the check. An empty snapshot needs its own fixture as well. A gross total of zero has a different meaning when there are offsetting adjustment rows, so I still inspect the expected key set. </p>
+<h2 id="a-failure-the-totals-check-misses">A failure the totals check misses</h2>
+<p>I kept the correct grouped report as a control and wrote a separate SQL candidate with a small mapping that swaps the deduction source for each destination check. It leaves both paycheck IDs and their gross amounts alone. The expected rows are written independently of the candidate. Here is what the comparison sees. </p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Result comparison"><table>
+<thead>
+<tr>
+<th scope="col">Check ID</th>
+<th align="right">Gross</th>
+<th align="right">Expected deductions</th>
+<th align="right">Swapped deductions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>101</td>
+<td align="right">$2,400</td>
+<td align="right">$200</td>
+<td align="right">$0</td>
+</tr>
+<tr>
+<td>102</td>
+<td align="right">$2,400</td>
+<td align="right">$0</td>
+<td align="right">$200</td>
+</tr>
+</tbody></table></div>
+<p>The row count, check IDs, gross and total deductions all agree with the control. The keyed comparison holds the result. It reports each missing expected tuple and the unexpected tuple returned in its place. I count how often each tuple occurs so an extra copy of an otherwise correct row also shows up. Turning the rows into a plain set would silently erase that duplicate. </p>
+<p>The original evaluator already checked gross and deductions per paycheck. I kept its six payroll fixtures intact and added the swap as a direct test of the gate. In a release workflow I would keep the expected rows tied to the same source snapshot and review the expected allocation separately from the report query. If both sides build their answers from the same faulty mapping, the comparison can faithfully approve the wrong output. </p>
+<h2 id="results-and-reproduction">Results and reproduction</h2>
+<p>The six original cases covered a single check, equal gross amounts, multiple deductions, both join traps together, an empty input, and a signed adjustment. The direct join and distinct-amount queries each matched four of six expected gross answers. The grouped query passed all six, and the evaluator independently checked its paycheck rows. The distinct query fails when equal-valued checks share an amount. The direct join fails when a check has multiple deductions. The combined fixture makes both failures visible against the same baseline. </p>
+<p>From a checkout of the linked public revision, run the first command at the repository root. The evaluator prints settlement checks before the payroll scores. From the updated portfolio repository root, run the second command to repeat the original examples and exercise the standalone deduction swap. Its last lines should show <code>Totals PASS</code> and <code>Keyed comparison HOLD</code> for the mutated report. Both commands use Python’s standard library and SQLite. </p>
+<pre><code class="language-sh">python3 examples/evaluate.py
+python3 -B proof/paycheck-grain/demo.py
+</code></pre>
+<p>I also timed the two lab paths with a warm in-memory database. Across 5,000 measured iterations per path, nearest-rank p50 and p95 wall time were 5.208 and 5.459 microseconds for the grouped control, and 6.584 and 6.875 microseconds for the swap. Each timing includes query execution, fetching rows and both comparisons. The swap adds joins, so the timing difference covers the full mutant path. The fixture has two paychecks and two deduction lines. The timings say little about how a warehouse will behave with real data, cold caches or concurrent queries. </p>
+<pre><code class="language-sh">python3 -B proof/paycheck-grain/demo.py --benchmark --runs 5000 --warmups 500
+</code></pre>
+<p>I now look for a fixture where two rows share the measure I&#39;m summing and another where a parent has multiple children. For allocation, I want a test that keeps the totals intact while moving a value to the wrong key. That gives me a concrete way to tell whether the gate protects the record someone will actually read. </p>
+<p><a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/payroll-grain.sql">Original teaching SQL</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">Original evaluator</a> · <a href="/proof/paycheck-grain/results.txt">Replayed results</a> · <a href="/proof/paycheck-grain/benchmark.md">Benchmark method</a></p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/paycheck-grain/#results">Read the case study</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

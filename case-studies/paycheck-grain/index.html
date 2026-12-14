@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which join preserves each paycheck? · Naren Edara</title><meta name="description" content="Compare three SQL queries, then swap deductions between equal checks and see why the totals still pass.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/paycheck-grain/"><meta property="og:title" content="Matching totals, wrong paycheck">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/paycheck-grain/"><meta property="og:description" content="Compare three SQL queries, then swap deductions between equal checks and see why the totals still pass.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Synthetic SQL exercise</p>
+<h1>When payroll totals match and deductions land on the wrong check</h1>
+<h2 id="stakes-and-constraints">Stakes and constraints</h2>
+<p>A payroll report can give you the right gross pay for the period and the wrong deductions for a paycheck. If someone uses that report to explain an employee&#39;s check, the period total gives them no way to spot the mistake. I wanted a small example a reviewer could run locally and verify by hand. I used invented checks, whole-dollar amounts and fixed SQL. I could change which check received a deduction without sharing anyone&#39;s payroll. Both the failure and the fix are local experiments.</p>
+<h2 id="options-considered">Options considered</h2>
+<p>I evaluated the options on whether they kept checks with no deductions, preserved equal-valued checks as separate records, and gave me a way to inspect deductions by check.</p>
+<p>A direct left join was easy to read and exposed each deduction. Each matched deduction produced a row, which repeated the check&#39;s gross pay. On the equal-check example it returned 7,200 in gross. I considered summing distinct gross amounts because the repeated values looked like duplicate dollars. That yielded 2,400. The equal amounts were legitimate checks. The gross total was 4,800.</p>
+<p>I grouped deductions by check ID before joining. That meant I could retain checks with no deductions and give each check exactly its own deduction total. I accepted the extra grouping step because I needed the detail on which check had which amount. I would serve individual deduction lines separately if the report needed a drill-through. <a href="/case-studies/decisions/paycheck-grain/#alternatives">Decision and alternatives</a></p>
+<h2 id="how-the-comparison-works">How the comparison works</h2>
+<figure><svg viewBox="0 0 680 69" role="img" aria-labelledby="flowtitle"><title id="flowtitle">Deductions group by check ID before a left join. A comparison checks each resulting paycheck against expected rows.</title><rect x="3" y="4" width="207" height="60" rx="4" fill="#e3ede4" stroke="#719384"/><text x="106.5" y="40" text-anchor="middle" fill="#123e30" font-size="17">Sum by check ID</text><path d="M211 34h21l-6 -5m6 5l-6 5" stroke="#176447" fill="none" stroke-width="2"/><rect x="236" y="4" width="207" height="60" rx="4" fill="#e3ede4" stroke="#719384"/><text x="339.5" y="40" text-anchor="middle" fill="#123e30" font-size="17">Join to checks</text><path d="M444 34h21l-6 -5m6 5l-6 5" stroke="#176447" fill="none" stroke-width="2"/><rect x="469" y="4" width="207" height="60" rx="4" fill="#e3ede4" stroke="#719384"/><text x="572.5" y="40" text-anchor="middle" fill="#123e30" font-size="17">Verify each row</text></svg><figcaption>Deductions group by check ID before a left join. A comparison checks each resulting paycheck against expected rows.</figcaption></figure><p>The paycheck table sets the row grain. The grouped deductions contribute at most one row per check. The left join keeps checks with no deduction rows, and I fill the missing deduction total with zero. In the original evaluator, I derived expected rows directly from the fixture&#39;s check-to-deduction assignments. In the swap test I wrote the expected rows explicitly and ran the mutated SQL against the same input. That kept the fault in the candidate query.</p>
+<p>The comparison counts how often each combination of check ID, gross and deductions appears. I subtract the observed counts from the expected counts, then reverse the subtraction. That tells me which rows are missing and which arrived unexpectedly. If a row turns up twice, the second copy survives this comparison. A set of unique rows would hide it.</p>
+<h2 id="what-can-still-go-wrong">What can still go wrong</h2>
+<p>A report total can hide offsetting mistakes, even when the number of rows and the ID set both match. I wanted the test to catch missing tuples and unexpected ones so a duplicate or an altered amount would show up in the comparison. In this lab the hold affects only the candidate output. For a publishing workflow I would hold the affected snapshot, retain the last verified release under its freshness rules, and replay the same input against the repaired query. I&#39;d keep the original snapshot and expected rows for the replay because moving inputs could hide what caused the disagreement. <a href="/proof/paycheck-grain/RUNBOOK.md">Runbook</a></p>
+<h2 id="lab-failure">Lab failure</h2>
+<p>I deliberately swapped the deduction totals after grouping. Check 101 should have had 200 in deductions. Check 102 should have had zero. Both checks had the same gross amount. So the swap preserved gross pay, total deductions, the row count and every check ID. The first comparison still passed. The keyed comparison showed the expected and unexpected tuples for both checks and held the result. I kept the altered join as a separate regression so it could demonstrate the failure without changing the public fixture scores. Check numbers below are synthetic identifiers. <a href="/proof/paycheck-grain/postmortem-equal-checks.md">Lab reconstruction</a></p>
+<h2 id="results">Results</h2><div class="allocation"><p class="label">Separate allocation test · Synthetic dollars</p>
+  <p>Two checks, each worth $2,400. Gross pay stays at $4,800 and deductions stay at $200.</p>
+  <details><summary>Swap deductions and compare the checks</summary><table><thead><tr><th>Check</th><th>Expected</th><th>Swapped</th></tr></thead>
+  <tbody><tr><th>101</th><td>$200</td><td>$0</td></tr><tr><th>102</th><td>$0</td><td>$200</td></tr></tbody>
+  <tfoot><tr><th>Total</th><td>$200</td><td>$200</td></tr></tfoot></table><p><b>Hold the report.</b> Both allocations changed. The totals missed the error.</p></details></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Result comparison"><table>
+<thead>
+<tr>
+<th scope="col">Original gross-pay candidates</th>
+<th align="right">Fixtures passed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct join</td>
+<td align="right">4/6</td>
+</tr>
+<tr>
+<td>Distinct gross amounts</td>
+<td align="right">4/6</td>
+</tr>
+<tr>
+<td>Grouped deductions by check</td>
+<td align="right">6/6</td>
+</tr>
+</tbody></table></div>
+<p>I reran the original evaluator against the expected gross answers. It also validates the grouped report&#39;s keyed rows. The separate regression held the wrong allocation even though the totals were correct. A payroll reviewer could identify the affected checks without searching every deduction in a balanced report. <a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/payroll-grain.sql">Original SQL</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">Original evaluator</a> · <a href="/proof/paycheck-grain/results.txt">Reproduced outputs</a></p>
+<h2 id="what-i-carried-into-schema-reviews">What I carried into schema reviews</h2>
+<p>My team used a schema tool I built for a coding assistant. It extracted table relationships from metadata. I added the business definitions, and engineers reviewed the generated SQL. I also wrote join rules for a separate initiative in design. The queries in this demonstration were handwritten.</p>
+<h2 id="what-i-39-d-do-differently">What I&#39;d do differently</h2>
+<p>I&#39;d put the allocation swap in the test plan as soon as I wrote the totals checks. For a new report I&#39;d also ask the report owner to confirm the identity scope of a paycheck and how to handle corrections before I treated either as a stable fixture.</p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/decisions/paycheck-grain/#alternatives">Why group first?</a><a href="/proof/paycheck-grain/demo.py">Inspect the Python test</a><a href="/proof/paycheck-grain/benchmark.md">Benchmark method</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

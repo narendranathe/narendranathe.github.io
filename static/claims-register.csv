@@ -1,34 +1,26 @@
 id,claim,status,evidence,where_used
-C-CSPO,Certified Scrum Product Owner,DOC,Scrum Alliance certification,Research and credentials
-C-PRD,Interviewed stakeholders and contributed to a self-service tool that halved allocation time,STATED,Current resume and C2FO experience,Experience
+C-PRD,Wrote product requirements documents (PRDs) for the preferred-offers tool and reviewed the supplier withdrawal workflow with operations.,STATED,Owner work account,Experience
 C-SQL,SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform,STATED,Employment record; no public artifact,Experience
 E-DOCS,Tested and documented schema changes for CDC sources,STATED,"Work history, Story 4",Experience
-E-GENIE,Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie,STATED,Owner account from November 2026. Work in progress.,AI analytics and SQL
-E-IDEM,Database provisioning made idempotent with failure guards; about one hour of manual work removed per request,STATED,Owner account documented in docs/exponenthr-accomplishments.md; no annual extrapolation,Production systems
+E-IDEM,Automated guarded refreshes for QA and IT. Saved about one hour per request across 20+ daily requests. Initiated cleanup to remove lingering jobs and block overlapping restores.,STATED,"Owner account and resume, December 2026",Production systems
 E-LEAVE,Designed and built the plan-specific paid leave accrual table and advised on eligibility. Team rollout.,STATED,"Work history, Story 2",Experience
 E-LIVEREC,Live CDC incremental-load failure diagnosed and restored in place under production pressure,STATED,Employment record; no public artifact,Production systems
-E-MAINT,"Phased maintenance recovery for about 15 client databases, with reporting handed back in 2.5 hours within an approved four-hour window",STATED,"Owner account in docs/exponenthr-work-item-stories.md, Story 15",Production systems
-E-OBS,SSIS execution history rebuilt in SQL; control-table-driven validation making data drift alertable,STATED,Employment record; no public artifact,Production systems
+E-MAINT,Led phased rebuild of roughly 15 databases with IT. Reporting restored 90 minutes before the window closed.,STATED,"Owner account and resume, December 2026",Experience; Hero; Production systems
+E-OBS,SSIS execution history rebuilt in SQL; control-table-driven validation making data drift alertable,STATED,Employment record; no public artifact,Experience; Production systems
 E-PRODUCT,"Addressed a reporting discrepancy, delivered a backfill and raised the definition with the product team",STATED,"Work history, Story 11",Experience
-E-SCOPE,"Approximate scope of the HR and payroll platform is 400 databases and 70 TB, with a 15-minute refresh target",STATED,Owner estimates from December 2026.,Production systems
 E-SELFHEAL,"Monitored missed, stalled and silently interrupted jobs",STATED,"Work history, Story 14",Production systems
-E1-CDC,"CDC ETL from full reloads to idempotent incremental merge-upserts: 30 min to under 8, compute -67%, freshness SLA held",STATED,Employment record; no public artifact,Hero; Production systems
-E2-CICD,"Supported eight releases, then owned CI/CD and coordinated approvals. Release cycle fell from three months to 14 days.",STATED,"Work history, Story 9 and current resume",Hero; Production systems
-E3-FABRIC,Moved reporting to Fabric and reduced query time from 12 seconds to under four,STATED,"Current resume, ExponentHR",Experience
-E5-RECOVERY,"CDC capture restored under one hour after an availability-group failover, on a documented runbook",STATED,Employment record; no public artifact,Experience
-M1,Flagged a memory leak four hours before a projected outage,STATED,"Current resume, Missouri S&T",Experience
-M2,Filtered about 250 unnecessary alerts a week with per-service thresholds,STATED,"Current resume, Missouri S&T",Experience
-M3,"Static D-series VMs to AKS with horizontal pod autoscaling: -$3,200/mo, CPU 12% to 64%",STATED,Employment record; no public artifact,Experience
+E1-CDC,SQL Server CDC and idempotent merges. Refresh fell from 30 minutes to under eight with 67% lower compute cost.,STATED,"Owner account and resume, December 2026",Hero; Production systems
+E2-CICD,"After supporting eight releases, owned CI/CD. Automated deployments and coordinated sign-off, shortening the cycle from three months to 14 days.",STATED,"Owner account and resume, December 2026",Experience; Hero; Production systems
+E3-FABRIC,Fabric semantic models and SQL Server tuning for Power BI. Reported query time fell from 12 seconds to under four.,STATED,"Owner account and resume, December 2026",Experience
 M4,Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews,DOC,DOI 10.1080/10495142.2025.2525123,Research and credentials
 P-AUTOAPPLY,Personal application drafting prototype using a browser extension and retrieval,STATED,Owner account. Public repository unavailable.,Projects
 P-FINTUNE,Financial sentiment service with post-inference checks and a circuit breaker,DOC,"github.com/narendranathe/fintune, src/serve.py",Projects
 P-FRAUD,"Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits",DOC,"github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py",Projects
 P-HOOKS,"Repository context for coding assistants, fallback tests, signed PyPI releases",DOC,"github.com/narendranathe/repo-context-hooks, tests/test_script_degradation.py and release workflow",Projects; Research and credentials
 P-JOBSCOUT,"JobScout: six ATS API adapters, retries and failure isolation, Flask API, SQLite WAL; configured coverage is not live coverage",DOC,github.com/narendranathe/job-scout backend/config/companies.py,Projects
+P-PAYCHECK,Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.,DOC,examples/evaluate.py and proof/paycheck-grain/demo.py,AI analytics and SQL
 P-RISK,Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.,DOC,"github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py",Projects
 P-TAILOR,"Resume parsing, scoring and rendering pipeline with extraction tests",DOC,"github.com/narendranathe/tailor-resume, tests/test_pdf_extractor_deep.py",Projects
 U-BCP,Business continuity plan devised and executed to keep delivery cycles running through application downtime,DOC,2021 resume,Experience
-U-FORECAST,"Demand-forecasting and inventory models in Power BI, Excel macros, Google Data Studio: allocation ROI +7%",STATED,Employment record; the dollar total is BLOCKED and absent,Experience; Hero
-U-FULFILL,Statistical demand analysis for capacity planning: 99.3% order fulfillment sustained,STATED,Employment record; no public artifact,Experience
-Z-COMP,Replaced week-old reports with a live feed of competitor pricing and delivery times,STATED,"Current resume, Zomato",Experience; Hero
-Z-ES,Elasticsearch index over 100K+ internal documents: support desk volume down ~80%,STATED,Employment record; no public artifact,Experience
+U-FORECAST,Prepared inventory reporting and used demand forecasts for sourcing.,STATED,Owner work account,Experience
+Z-COMP,Updated competitor reporting for pricing decisions.,STATED,Owner work account,Experience

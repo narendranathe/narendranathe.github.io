@@ -9,11 +9,11 @@ const CONFIG = {
     // ── Availability Badge ─────────────────────────────────────────
     status: {
         available: true,
-        tagline: 'Data Engineer · Payroll-Critical Data Platforms · Dallas TX',
+        tagline: 'Data Engineer · Payroll-Critical Data Platforms · Plano TX',
         details: [
             { label: 'Work', value: 'Data platforms and reliability' },
             { label: 'Focus',    value: 'Data Engineer · Data Platform Engineer' },
-            { label: 'Location', value: 'Dallas, Texas' }
+            { label: 'Location', value: 'Plano, Texas' }
         ]
     },
 
@@ -22,31 +22,20 @@ const CONFIG = {
         { type: 'cmd',    text: 'az pipelines run --name db-copydown --parameters env=staging' },
         { type: 'output', text: '[OK] restore · security · CDC instance · AAG listener validated' },
         { type: 'cmd',    text: 'python cdc_merge.py --mode incremental' },
-        { type: 'output', text: '[OK] merge-upsert complete · 30min full reload replaced · -67% compute' },
+        { type: 'output', text: '[OK] incremental merge applied changes by key' },
         { type: 'cmd',    text: 'pytest backend/tests -q' },
         { type: 'warn',   text: 'Run adapter, document, and provider failure checks' },
     ],
 
-    // ── Konami Code Easter Egg ─────────────────────────────────────
+    // Legacy debug display. The current site does not load CONFIG.
+    // The counts below are test outcomes on invented inputs, separate from work metrics.
     metrics: {
-        experience_years:      '6 professional, 3 in data engineering',
-        current_role:          'Data Engineer at ExponentHR, responsible for payroll reporting and releases',
-        gpa:                   4.0,
-        sdlc_speedup:          '3 months to 14 days',
-        etl_runtime:           '~30 min to under 8 min',
-        compute_cost_cut:      '67%',
-        ats_adapters:          11,
-        llm_providers:         6,
-        anomaly_accuracy:      '95%+',
-        azure_savings:         '$3,200/month',
-        node_consolidation:    '20 nodes to 4-8 nodes',
-        udaan_roi:             '+7% ROI on inventory allocation',
-        fulfillment_rate:      '99.3%',
-        zomato_market_share:   '+9%',
-        jobscout_companies:    153,
-        jobscout_resumes:      '95+',
-        publication:           'Taylor and Francis 2025, DOI: 10.1080/10495142.2025.2525123',
-        easter_egg:            true
+        current_role: 'Data Engineer at ExponentHR',
+        grouped_gross_checks: '6/6 synthetic fixtures',
+        direct_gross_checks: '4/6 synthetic fixtures',
+        settlement_checks: '9/9 expected lab outcomes including holds',
+        publication: 'DOI 10.1080/10495142.2025.2525123',
+        easter_egg: true
     },
 
     // ── RSS Feed Sources ───────────────────────────────────────────
@@ -119,7 +108,7 @@ window.PORTFOLIO_CONFIG = {
     ],
     links: {
         home:     'index.html',
-        resume:   '/static/resume.pdf?v=6187c983',
+        resume:   '/static/resume.pdf?v=eb590769',
         linkedin: 'https://www.linkedin.com/in/narendranathe/',
         github:   'https://github.com/narendranathe',
         substack: 'https://narendranathe.substack.com',
@@ -135,6 +124,6 @@ window.PORTFOLIO_CONFIG = {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/narendranathe/' },
         { label: 'GitHub',   href: 'https://github.com/narendranathe' },
         { label: 'Substack', href: 'https://narendranathe.substack.com' },
-        { label: 'Resume',   href: '/static/resume.pdf?v=6187c983' }
+        { label: 'Resume',   href: '/static/resume.pdf?v=eb590769' }
     ]
 };

@@ -201,3 +201,29 @@ details[open] summary {margin-bottom:.4rem}
 @media print {#scenario-label {display:none}}
 @media(min-width:781px) and (max-width:960px){.main-nav,.btn-resume{display:none}.mobile-toggle{display:block}}
 @media(min-width:961px) and (max-width:1080px){.nav-link{padding-inline:.5rem;white-space:nowrap}}
+
+/* Keep the question, tested evidence and resume together. */
+.test-intro {padding:.9rem 0 .9rem 1.1rem;border-left:3px solid var(--accent);margin:1.15rem 0 1.25rem;background:#edf1e9}
+.test-intro>span {display:block;font:600 .74rem/1.5 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#755024;text-transform:uppercase}
+.test-intro>a {display:inline-block;font:500 clamp(1.2rem,2vw,1.45rem)/1.3 var(--display);color:#0a5a3c;margin:.25rem 0}
+.test-intro p {margin:0;font-size:1rem;line-height:1.5;max-width:57ch;padding-right:.8rem}
+.first-case {display:inline-flex;align-items:center;min-height:44px;margin-top:.45rem}
+.hero-copy .hero-actions {margin-top:0}
+.hero-copy .hero-tagline {font-size:clamp(2.4rem,4.25vw,3.8rem);max-width:24ch;margin-bottom:.7rem}
+.hero-copy .plain-link,.hero-copy .first-case {color:var(--accent);text-decoration:underline}
+.about-copy {max-width:52rem;font-size:1.07rem;line-height:1.72}
+.about-copy p {margin:0 0 1.15rem}
+@media(max-width:860px) {
+ .hero {padding-top:5.7rem}
+ .hero-copy {display:flex;flex-direction:column;align-items:stretch}
+ .hero-copy .hero-name {margin-bottom:1rem}
+ .hero-copy .hero-tagline {font-size:clamp(1.88rem,6.6vw,2.65rem)}
+ .release-intro {order:2;margin-top:.7rem}
+ .hero-copy .hero-actions {justify-content:flex-start;gap:.3rem .85rem}
+ .hero-copy .hero-actions a {display:inline-flex;min-height:44px;align-items:center}
+ .test-intro {margin:.45rem 0 .9rem;padding:.7rem .7rem .7rem .9rem}
+ .test-intro p {font-size:.94rem;padding:0}
+ .test-intro>a {font-size:1.2rem}
+ .hero-copy .hero-brief {font-size:1rem;line-height:1.5}
+ .hero-copy .hero-actions .plain-link {font-size:.9rem}
+}

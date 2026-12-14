@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narendranath Edara · Data engineer résumé</title><meta name="description" content="Data engineer at ExponentHR. Payroll reporting, SQL Server, Microsoft Fabric, Azure DevOps, release leadership and production recovery.">
+<link rel="canonical" href="https://narendranathe.github.io/resume/"><meta property="og:title" content="Narendranath Edara · Data Engineer">
+<meta property="og:url" content="https://narendranathe.github.io/resume/"><meta property="og:description" content="Data engineer at ExponentHR. Payroll reporting, SQL Server, Microsoft Fabric, Azure DevOps, release leadership and production recovery.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Data Engineer</p>
+<h1>Narendranath Edara</h1>
+<p>Plano, TX · Open to relocation across the US<br><a href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a> · <a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a> · <a href="https://github.com/narendranathe">GitHub</a></p>
+<p><a download="Naren.pdf" href="/static/resume.pdf?v=eb590769">Download résumé (PDF)</a></p>
+<h2 id="summary">Summary</h2>
+<p>Data Engineer with six years across analytics and engineering. Owns database releases at ExponentHR and designs payroll pipelines that recover from failed batches without reloading every employer's data.</p>
+<h2 id="technical">Technical Skills</h2>
+<p><strong>Data Engineering</strong> · SQL, T-SQL, Python, SQL Server, SSIS, ETL, change data capture (CDC), dimensional modeling, data quality</p>
+<p><strong>Analytics &amp; Streaming</strong> · Microsoft Fabric, Power BI, SSRS, Apache Spark, PySpark, Kafka, Delta Lake, PostgreSQL</p>
+<p><strong>Platform &amp; Delivery</strong> · Azure DevOps, CI/CD, Git, GitHub Actions, SQL Server Always On, Azure Kubernetes Service, Docker</p>
+<h2 id="experience">Experience</h2>
+<h3>Data Engineer · ExponentHR</h3>
+<p>July 2024 - Present · Dallas, TX</p>
+<p>Build and support a multi-tenant payroll reporting platform, from SQL Server ingestion to Microsoft Fabric and Power BI.</p>
+<ul>
+<li>Cut <a href="/#pipeline">payroll refresh time</a> from 30 minutes to under 8 minutes and compute cost by 67%. Replaced full reloads with SQL Server CDC and idempotent MERGE operations to meet a 15-minute refresh target and prevent duplicates on retry.</li>
+<li>Owned <a href="/#releases">database CI/CD</a> after supporting eight releases. Cut the release cycle from three months to 14 days by automating SSRS and Power BI deployments in Azure DevOps and coordinating sign-off with QA, IT and business owners.</li>
+<li>Led a <a href="/case-studies/postmortems/failed-reload/#timeline">phased rebuild</a> of roughly 15 databases that had missed scheduled maintenance. After IT freed space in a full transaction log, reran only the failed loads and restored payroll reporting 90 minutes early.</li>
+<li><a href="/#provisioning">Automated restores</a>, permissions and CDC setup for Contained Always On Availability Groups in Azure DevOps. The workflow saved QA and IT about one hour of manual work per request across 20+ daily refreshes.</li>
+<li>Resolved <a href="/#provisioning">refresh conflicts</a> for developers and IT by removing orphaned jobs and blocking overlapping database restores.</li>
+<li>Built configurable <a href="/case-studies/which-reviews-count/#decision">SQL checks</a> to reconcile full and incremental payroll loads. Added SQL Agent alerts for missed starts, stalls and silent failures so operators could recover changes before CDC history expired.</li>
+<li>Modernized payroll reporting with <a href="/#experience">Microsoft Fabric</a> semantic models. Tuned SQL Server indexes and stored procedures behind Power BI reports, lowering query response time from 12 seconds to under 4 seconds.</li>
+<li>Deployed a tool that extracts table relationships from database metadata and pairs them with business definitions. Engineers use it to review AI-generated SQL for joins that could double-count payroll amounts.</li>
+</ul>
+<h3>Data Engineer · Missouri S&amp;T</h3>
+<p>2023 - 2024 · Rolla, MO</p>
+<p>Monitored university services on Azure and coauthored a study comparing VADER and RoBERTa against museum visitor ratings.</p>
+<ul>
+<li>Tuned Azure anomaly detection by service, filtering roughly 250 alerts a week that required no action from engineers.</li>
+<li>Migrated anomaly detection from 20 fixed nodes to 4-8 autoscaling nodes on Azure Kubernetes Service to match demand.</li>
+</ul>
+<h3>Product Intern · C2FO</h3>
+<p>June 2023 - Aug. 2023 · Remote</p>
+<p>Worked with product and operations on a platform where suppliers offer buyers a discount in exchange for early payment.</p>
+<ul>
+<li>Wrote product requirements documents (PRDs) for the preferred-offers tool. Analyzed supplier offers in SQL and interviewed users to define how suppliers could withdraw an offer, then reviewed the workflow with operations.</li>
+</ul>
+<h3>Business Intelligence Analyst · Udaan</h3>
+<p>Sept. 2020 - Mar. 2021 · Nashik, India</p>
+<p>Managed purchasing and inventory for a new wholesale market, matching warehouse capacity to retailer demand.</p>
+<ul>
+<li>Hired and led a sourcing team of 10+ people and used demand forecasts to sustain 99.3% order fulfillment.</li>
+</ul>
+<h3>Business Analyst · Zomato</h3>
+<p>Mar. 2018 - Sept. 2020 · Hyderabad, India</p>
+<p>Managed 300 restaurant accounts and tracked competitor pricing, delivery coverage and the economics of each order.</p>
+<ul>
+<li>Developed a live feed of competitor prices and delivery times, replacing weekly reports used for pricing decisions.</li>
+</ul>
+<h2 id="projects">Projects</h2>
+<h3><a href="https://github.com/narendranathe/portfolio-risk-analytics">Portfolio Risk Analytics</a></h3>
+<p>Kafka, Spark Structured Streaming, Delta Lake · 2026</p>
+<ul>
+<li>Implemented five-second processing windows in <a href="/#streaming">Spark Structured Streaming</a> to count Kafka market ticks. Stored event, broker and ingestion timestamps in Delta Lake to trace delays between a trade and its arrival.</li>
+</ul>
+<h3><a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks</a></h3>
+<p>Python, GitHub Actions, PyPI · 2026</p>
+<ul>
+<li>Published a <a href="/#hooks">Python package</a> that restores project context between coding sessions. Set an 85% test coverage threshold in GitHub Actions and automated signed PyPI releases without storing a long-lived publishing token.</li>
+</ul>
+<h2 id="education">Education &amp; Certifications</h2>
+<p>Missouri University of Science and Technology - M.S. in Information Science and Technology, GPA 4.0/4.0 · Dec. 2023</p>
+<p>Gayatri Vidya Parishad College of Engineering - B.Tech. in Mechanical Engineering · May 2017</p>
+<p>Microsoft Certified Fabric Data Engineer Associate (DP-700)</p><p><a href="https://doi.org/10.1080/10495142.2025.2525123">Peer-reviewed research on visitor sentiment, 2025</a></p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/which-reviews-count/#decision">Which reviews count?</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

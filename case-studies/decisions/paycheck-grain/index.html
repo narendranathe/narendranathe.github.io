@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group deductions before joining · Naren Edara</title><meta name="description" content="A direct join repeats pay. Distinct amounts erase equal checks. See the alternative and when to revisit it.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/decisions/paycheck-grain/"><meta property="og:title" content="Group by the paycheck">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/decisions/paycheck-grain/"><meta property="og:description" content="A direct join repeats pay. Distinct amounts erase equal checks. See the alternative and when to revisit it.">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<main id="main"><article><p class="label">Lab decision</p>
+<h1>Preserve one row per paycheck</h1>
+<p><strong>Status</strong> · Verified in the synthetic lab. </p>
+<h2 id="context">Context</h2>
+<p>A report needs gross pay and total deductions for each paycheck, including paychecks with no deductions. A deduction record belongs to one check. A check can have multiple deduction records. The example keeps amounts in whole dollars and permits signed adjustments. </p>
+<h2 id="alternatives">Alternatives</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Result comparison"><table>
+<thead>
+<tr>
+<th scope="col">Approach</th>
+<th scope="col">Why I considered it</th>
+<th scope="col">What the fixture showed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Join raw deductions directly</td>
+<td>A left join retains checks with no deductions and exposes line details.</td>
+<td>The gross from check 101 appeared once per deduction. Gross became 7,200.</td>
+</tr>
+<tr>
+<td>Sum distinct gross amounts</td>
+<td>Removing repeated amounts appeared to repair the gross total cheaply.</td>
+<td>Equal gross amounts on checks 101 and 102 collapsed. Gross became 2,400.</td>
+</tr>
+<tr>
+<td>Aggregate deductions by check ID, then left join</td>
+<td>Reduction to the paycheck grain preserves distinct checks and supports missing deductions.</td>
+<td>Gross came to 4,800. Check 101 carried 200 in deductions and check 102 carried zero.</td>
+</tr>
+</tbody></table></div>
+<p>Check IDs are identifiers. All amounts refer to invented whole dollars. <a href="/examples/payroll-grain.sql">Original SQL and inline fixture</a>.</p>
+<h2 id="decision">Decision</h2>
+<p>I grouped deductions by check ID before joining because I needed gross pay to appear once per check while retaining checks without deductions. I used zero for absent deductions. I then compared each keyed amount with an independently written expectation. The separate swap test held the result even though amounts reconciled in aggregate. </p>
+<h2 id="consequences">Consequences</h2>
+<p>The report gives up deduction line detail. I would expose line detail in a separate drill-through keyed to the paycheck. Maintaining exact fixture rows takes effort, especially when business definitions change. An expected result needs its own review because a shared mapping bug could otherwise reach both the query and the comparator. </p>
+<h2 id="revisit-trigger">Revisit trigger</h2>
+<p>I would reopen the decision for any change in report grain, paycheck key scope, identity mapping or treatment of deductions and reversals. I would profile the grouping and keyed comparison once representative data was available. </p>
+<p><a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">Original grader at tested revision</a> · <a href="/proof/paycheck-grain/results.txt">Lab output</a></p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/paycheck-grain/#results">Inspect the SQL results</a><a href="/case-studies/">All case studies</a></nav></main>
+<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

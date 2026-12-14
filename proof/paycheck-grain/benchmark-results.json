@@ -1,0 +1,30 @@
+{
+  "python": "3.13.14",
+  "sqlite": "3.50.4",
+  "os": "Darwin",
+  "os_release": "27.2.0",
+  "machine": "arm64",
+  "warmups_per_case": 500,
+  "percentile_method": "nearest rank",
+  "timed_scope": "execute, fetchall, totals, keyed comparison, verify gate outcome",
+  "cases": [
+    {
+      "label": "grouped control",
+      "samples": 5000,
+      "p50_us": 5.208,
+      "p95_us": 5.459,
+      "p99_us": 6.666,
+      "mean_us": 5.268,
+      "batch_process_cpu_ms": 26.61
+    },
+    {
+      "label": "deduction swap",
+      "samples": 5000,
+      "p50_us": 6.584,
+      "p95_us": 6.875,
+      "p99_us": 7.875,
+      "mean_us": 6.658,
+      "batch_process_cpu_ms": 33.532
+    }
+  ]
+}

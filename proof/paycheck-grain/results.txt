@@ -1,0 +1,24 @@
+Original teaching SQL (inflated gross, distinct gross, check count, correct gross, deductions, status)
+(7200, 2400, 2, 4800, 200, 'PASS')
+
+Original settlement scenarios
+wrong account        HOLD  {'p2': 'WRONG_ACCOUNT'}
+exact replay         PASS
+late reversal        HOLD  {'r1': 'MISSING'}
+reversal received    PASS
+conflicting ID       HOLD  {'p2': 'CONFLICT'}
+unknown ID           HOLD  {'r1': 'UNEXPECTED'}
+offsetting errors    HOLD  {'p1': 'WRONG_AMOUNT', 'p2': 'WRONG_AMOUNT'}
+empty feed           HOLD  {'p1': 'MISSING', 'p2': 'MISSING'}
+one cent             PASS
+
+Original payroll fixture scores
+direct join          4/6  two deductions, both traps
+distinct amounts     4/6  two equal checks, both traps
+one row per check    6/6
+
+Separate lab case (check_id, gross, deductions)
+Expected rows: [(101, 2400, 200), (102, 2400, 0)]
+Swapped rows:  [(101, 2400, 0), (102, 2400, 200)]
+Totals PASS (row count, gross, deductions): (2, 4800, 200)
+Keyed comparison HOLD (missing expected rows: [(101, 2400, 200), (102, 2400, 0)], unexpected rows: [(101, 2400, 0), (102, 2400, 200)])
