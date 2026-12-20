@@ -1,3 +1,5 @@
+import {kv,lstm,rust} from './deep.mjs';
+const additional={kv,lstm,rust};
 import {evaluate} from './engine.mjs';
 import {investigate, classify} from './agent.mjs';
 const $ = id => document.getElementById(id);
@@ -49,6 +51,7 @@ function shell(key,settings){
   <p>${p.limit}</p><a href="${repo+p.source}">View source</a><a href="${repo}checks.mjs">Regression tests</a>${key==='claims'?`<a href="${code}">MCP server</a><a href="races.json">Recorded JSON</a>`:''}
   ${key==='context'?`<a href="${repo}tokenize.mjs">Tokenizer</a><a href="questions.json">Question set</a>`:''}
   <a href="/static/demos/${key}.mp4">Watch MP4</a>
+  <a href="${{agent:'#lstm',claims:'#rust',context:'#kv'}[key]}">${{agent:'Forecast the next delay',claims:'Test the Rust release rule',context:'Inspect the KV cache'}[key]}</a>
   <div id="proof"></div></section>`;
 }
 function buttons(labels,sel=0){
@@ -148,14 +151,23 @@ function showClaims(data){
   update();
 }
 async function render(){
-  const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'agent';
+  const requested=location.hash.slice(1);
+  const key=Object.hasOwn(pages,requested)||Object.hasOwn(additional,requested)?requested:'agent';
   $$('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(Object.hasOwn(additional,key)){
+    $('view').innerHTML='<p>Loading the experiment…</p>';
+    await additional[key]();
+    if(location.hash==='#'+key)window.scrollTo(0,0);
+    return;
+  }
   loaded??=Promise.all(['router','questions','corpus','counts','races'].map(read));
   const [training,q,docs,counts,races]=await loaded;
+  if(location.hash.slice(1)!==requested)return;
   if(key==='agent') showAgent(training);
   if(key==='context') showContext(q,docs,counts);
   if(key==='claims') showClaims(races);
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',render);
-render().catch(()=>{$('view').innerHTML='<h1>Unable to load the data</h1><p><a href="/#projects">Watch the recordings</a> or reload to try again.</p>'});
+function loadView(){return render().catch(()=>{$('view').innerHTML='<h1>Unable to load the data</h1><p><a href="/#projects">Watch the recordings</a> or reload to try again.</p>'});}
+window.addEventListener('hashchange',loadView);
+loadView();

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+The feed is 14 minutes late and rising. The LSTM predicts 15.2.
+
+00:00:05.000 --> 00:00:09.400
+The same 14 minutes on a falling trend predicts 12.9 instead.
+
+00:00:09.400 --> 00:00:13.800
+Clear the memory after each reading. The forecast jumps to 16.4.
+
+00:00:13.800 --> 00:00:18.200
+Even the rising series now predicts 16.4. The trend is gone.
+
+00:00:18.200 --> 00:00:22.600
+Restore memory and the model sees the rising trend again.
+
+00:00:22.600 --> 00:00:27.000
+A sudden spike calls for another reading before acting.
+
+00:00:27.000 --> 00:00:33.000
+On 512 test sequences, linear regression nearly ties the LSTM.

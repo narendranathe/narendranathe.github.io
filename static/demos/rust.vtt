@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.800
+Would you replace a Python release check with this Rust version?
+
+00:00:04.800 --> 00:00:09.600
+One missing equals sign changes 12 checks but only one decision.
+
+00:00:09.600 --> 00:00:15.400
+Skipping reviewer approval changes 16 release decisions.
+
+00:00:15.400 --> 00:00:20.800
+Fix both rules. All 372 cases agree at every checkpoint.
+
+00:00:20.800 --> 00:00:25.600
+Anthropic used checkpoints to compare Python and Rust in its API.
+
+00:00:25.600 --> 00:00:30.400
+Bun used Claude Fable 5 for a separate Zig-to-Rust rewrite.

@@ -13,6 +13,11 @@
 <p>I gave eight questions the same collection of 12 short technical notes. Each question needs one or two specific sources. I wanted to know how much text I could remove before a question lost an essential fact.</p>
 <p>At 90 tokens per question the retriever kept all the required sources. At 60, five questions lost evidence. Take the question about assigning a task. A document that explains who owns the lease can’t tell you whether that worker has permission to finish it. The answer needs the approval rule too.</p>
 <p><a href="/lab/#context">Try a different token limit</a> or <a href="/lab/#claims">watch the approval check run</a>.</p>
+<h2>When an agent asks again</h2>
+<p>Retrieval controls which text reaches the model. I also wanted to know how much work an agent can reuse between questions. In my <a href="/lab/#kv">KV cache experiment</a>, I change one word and compare every output against a clean run.</p>
+<h2>When the data arrives late</h2>
+<p>I trained an <a href="/lab/#lstm">LSTM to forecast delays</a>. Linear regression was nearly as accurate on the test set. To keep predictions separate from permission to publish, I also built a <a href="/lab/#rust">Python and Rust replay</a> that uses the observed delay and the reviewer’s decision.</p>
+<h2>What I’d test next</h2>
 <p>My next test would use questions written by someone who hasn’t seen the corpus. I’d measure the cost per correct answer and track how often the agent asks for clarification when a source is missing.</p>
 </article><nav class="next" aria-label="Related work"><a href="/lab/#agent">Try the agent</a><a href="/case-studies/">All case studies</a></nav></main>
 <footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

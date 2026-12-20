@@ -35,3 +35,5 @@ for (const r of load('races').runs) {
   assert.equal(r.state,'awaiting_approval');
 }
 console.log('PASS: 15 routing examples, 14 tool paths, 3 retrieval budgets, 3 SQLite race traces');
+
+await import("./inference.test.mjs");

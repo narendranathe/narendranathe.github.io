@@ -6,6 +6,9 @@ Lead with an engineering question and a working example. A visitor should be abl
 
 | Engineering question | First example | What to inspect |
 | --- | --- | --- |
+| What work can an inference service reuse? | [KV cache](/lab/#kv) | Edit a prefix and verify output equality alongside the memory cost |
+| Does memory improve a forecast? | [Feed lag](/lab/#lstm) | Compare the recurrent model to a linear baseline and a state reset |
+| Would a rewrite change behavior? | [Rust port](/lab/#rust) | Release decisions and intermediate checks on identical inputs |
 | Can an assistant use a business metric correctly? | [Data quality agent](/lab/#agent) | Which tool runs, what one row means and when the answer is withheld |
 | How much context does a request need? | [Token budget](/lab/#context) | Required sources at 90 and 60 tokens, alongside the amount of text retrieved |
 | Can multiple agents safely share work? | [MCP workers](/lab/#claims) | One owner, rejected duplicates and a separate approval requirement |

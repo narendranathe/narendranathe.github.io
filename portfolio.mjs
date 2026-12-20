@@ -2,7 +2,7 @@ import {evaluate} from './lab/engine.mjs';
 const $=id=>document.getElementById(id);
 const track=(event,label)=>{if(typeof window.plausible==='function') window.plausible(event,{props:{project:label}})};
 const dialog=$('player'), video=$('movie');
-const titles={context:'Context engineering',agent:'Data quality agent',claims:'JobScout MCP workers'};
+const titles={kv:'KV cache',lstm:'LSTM forecasting',rust:'Python to Rust',context:'Context engineering',agent:'Data quality agent',claims:'JobScout MCP workers'};
 let lastFocus;
 for(const a of document.querySelectorAll('[data-watch]')) {
   a.addEventListener('click',event=>{
@@ -33,8 +33,26 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 for(const a of document.querySelectorAll('a[href^="/lab/"],a[href^="/static/resume.pdf"],a[href^="mailto:"]')) {
   a.addEventListener('click',()=>track(a.href.includes('resume.pdf')?'Resume Download':a.protocol==='mailto:'?'Email':'Open demo',a.hash.slice(1)||'portfolio'));
 }
+const chooser=document.querySelector('.project-tabs');
+const filters=[...chooser.querySelectorAll('button')];
+const projects=[...document.querySelectorAll('.project[data-group]')];
+function showProjects(group){
+  for(const b of filters)b.setAttribute('aria-pressed',String(b.dataset.show===group));
+  for(const card of projects)card.hidden=group!=='all'&&card.dataset.group!==group;
+}
+for(const b of filters)b.onclick=()=>{
+  if($(location.hash.slice(1))?.matches('.project'))history.replaceState(null,'','#projects');
+  showProjects(b.dataset.show);
+  track('Filter demos',b.dataset.show);
+};
+chooser.hidden=false;
+showProjects($(location.hash.slice(1))?.dataset.group||'models');
 function followAnchor(){
   const target=$(location.hash.slice(1));
+  if(target?.matches('.project')&&target.hidden){
+    showProjects(target.dataset.group);
+    target.scrollIntoView({block:'start'});
+  }
   if(target?.matches('details')) target.open=true;
 }
 window.addEventListener('hashchange',followAnchor);followAnchor();

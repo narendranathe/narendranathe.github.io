@@ -1,14 +1,33 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data engineering case studies · Naren Edara</title><meta name="description" content="Explore agent tools, retrieval budgets and worker coordination alongside production recovery and SQL decisions.">
+<title>Data engineering case studies · Naren Edara</title><meta name="description" content="Test a KV cache, forecast a delayed feed and verify a Python-to-Rust migration. Explore the tool checks behind an AI agent.">
 <link rel="canonical" href="https://narendranathe.github.io/case-studies/"><meta property="og:title" content="Engineering decisions and working demos">
-<meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Explore agent tools, retrieval budgets and worker coordination alongside production recovery and SQL decisions.">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Test a KV cache, forecast a delayed feed and verify a Python-to-Rust migration. Explore the tool checks behind an AI agent.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/#projects">Demos</a><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Data engineering</p>
 <h1>How the systems work</h1>
-<h2>Independent agent demos</h2>
+<p>These three experiments use synthetic data. Watch the recording, then change the inputs to test the result.</p>
+<section id="kv"><h2>KV cache</h2>
+<p><strong>An agent sends the same tool definitions on every turn. If the beginning stays identical, can the model skip repeated work?</strong></p>
+<video controls playsinline preload="none" poster="/static/demos/kv.webp" aria-label="KV cache demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/kv.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/kv.vtt"><a href="/static/demos/kv.mp4">Open MP4</a></video>
+<p>I saved keys and values at both attention layers, then checked the output at every position against a full run. Appending two words lets the model reuse eight positions. Editing word six leaves five. The final query still looks at all ten positions.</p>
+<p>Keep stable tool definitions first, then measure the memory cost. In a separate 32-layer example, a 128K-token cache takes 16 GiB per sequence. The lab counts projections and estimates memory. To measure response time I would benchmark the serving engine.</p>
+<p><a href="/lab/#kv">Edit the prompt</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.mjs">View code</a> · <a href="/static/demos/kv.mp4">MP4 · 33 s</a></p></section>
+<section id="lstm"><h2>LSTM forecasting</h2>
+<p><strong>A dashboard warns at 15 minutes of delay. Can the last eight readings help an engineer spot trouble sooner?</strong></p>
+<video controls playsinline preload="none" poster="/static/demos/lstm.webp" aria-label="LSTM forecasting demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/lstm.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/lstm.vtt"><a href="/static/demos/lstm.mp4">Open MP4</a></video>
+<p>I trained an eight-unit LSTM on 4,096 synthetic histories. Its gates decide how much memory to keep, how much to write and what to expose. Step through one cell or clear the state between readings. Without that history, both example feeds predict 16.4 minutes.</p>
+<p>Across 512 held-out sequences the mean absolute error was 0.849 minutes for the LSTM and 0.852 for linear regression. I would start with regression, test both on real incidents and use the observed timestamp to decide whether to release the report.</p>
+<p><a href="/lab/#lstm">Compare the trends</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/train_lstm.py">View code</a> · <a href="/static/demos/lstm.mp4">MP4 · 33 s</a></p></section>
+<section id="rust"><h2>Python to Rust</h2>
+<p><strong>How would I verify an AI-assisted rewrite before letting it approve a release?</strong></p>
+<video controls playsinline preload="none" poster="/static/demos/rust.webp" aria-label="Python to Rust demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/rust.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/rust.vtt"><a href="/static/demos/rust.mp4">Open MP4</a></video>
+<p>I borrowed a technique from Anthropic’s Messages API migration. I recorded four checkpoints in Python and compared them with a Rust function running in WebAssembly. One deliberate bug rejects a feed at exactly 15 minutes. Another skips approval, changing 16 decisions.</p>
+<p>The corrected version matches all 372 inputs. Before switching traffic I would test load and latency. The live demo links to the API migration and to the Bun team’s account of using Claude Fable 5 to move from Zig to Rust.</p>
+<p><a href="/lab/#rust">Test the port</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/policy.rs">View code</a> · <a href="/static/demos/rust.mp4">MP4 · 30 s</a></p></section>
+<h2>Agent workflows</h2>
 <p class="entry"><a href="/lab/#agent">Can the agent trust this number?</a></p>
 <p>Change the number of line items on an order. Follow the checks that catch a duplicate before the assistant reports revenue.</p>
 <p class="entry"><a href="/lab/#context">How small can the context get?</a></p>

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.700
+A second request shares eight tokens. Reuse their keys and values.
+
+00:00:04.700 --> 00:00:09.300
+Edit token six. Only the first five positions can be reused.
+
+00:00:09.300 --> 00:00:13.900
+Change the first word and all 40 projections run again.
+
+00:00:13.900 --> 00:00:18.500
+Append instead. Eight projections give the same output as 40.
+
+00:00:18.500 --> 00:00:23.100
+The tradeoff is memory. This 32-layer example needs 4 GiB at 32K.
+
+00:00:23.100 --> 00:00:27.700
+At 128K tokens the cache alone would take 16 GiB per sequence.
+
+00:00:27.700 --> 00:00:33.000
+Put stable instructions first so follow-up requests can share work.

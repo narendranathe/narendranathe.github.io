@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="I build data platforms and tools for AI agents. Try a token budget, investigate a bad join or replay a 20-worker race against one database.">
+  <meta name="description" content="I build data platforms and tools for AI agents. Explore six working demos covering KV caching, forecasting, Rust, retrieval and agent workflows.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Engineering &amp; AI Agents">
-  <meta property="og:description" content="I build data platforms and tools for AI agents. Try a token budget, investigate a bad join or replay a 20-worker race against one database.">
+  <meta property="og:description" content="I build data platforms and tools for AI agents. Explore six working demos covering KV caching, forecasting, Rust, retrieval and agent workflows.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://narendranathe.github.io/">
   <!-- Share card: ?v= is the file's own content hash, so regenerating the card
@@ -140,22 +140,43 @@
 <p class="scope" id="scope">601 of 3,856 document tokens · Synthetic benchmark</p>
 </div></div></section>
 <section id="projects" class="panel"><div class="wrap">
-<div class="heading"><div><p class="label">Independent projects</p><h2>Inside the systems</h2></div><p>Run each example in your browser or watch the short walkthrough. Each one uses sample data.</p></div>
-<article class="project" id="agent" data-gt-id="P-AGENT">
+<div class="heading"><div><p class="label">Independent projects</p><h2>Inside the systems</h2></div><p>Six experiments with sample data. Watch a short demo, then change the inputs and see where the result breaks.</p></div>
+<div class="project-tabs" role="group" aria-label="Choose a set of demos" hidden>
+<button type="button" data-show="models" aria-pressed="true">Models &amp; runtime</button>
+<button type="button" data-show="workflows" aria-pressed="false">Agent workflows</button>
+<button type="button" data-show="all" aria-pressed="false">All six</button>
+</div>
+<article class="project" id="kv" data-gt-id="P-KV" data-group="models">
+<div class="story"><p class="micro">KV cache</p><h3>How much of a prompt can an agent reuse?</h3><p>I ran the same ten tokens through a small attention model twice. Reusing the first eight tokens cut the key and value calculations from 40 to 8. Change the first word and the entire sequence has to be recomputed.</p><p class="stack">Transformer inference · Prefix caching</p>
+<div class="actions"><a href="/lab/#kv" class="solid">Edit the prompt</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.mjs">View code</a></div></div>
+<div class="movie"><a href="/static/demos/kv.mp4" class="still" data-watch="kv" aria-label="Play KV cache walkthrough, 33 seconds"><img src="/static/demos/kv.webp" loading="lazy" width="1280" height="800" alt="The cache reuses eight tokens and only two new tokens need processing"><span><i aria-hidden="true"></i> Play demo · 0:33</span></a></div>
+</article>
+<article class="project" id="lstm" data-gt-id="P-LSTM" data-group="models">
+<div class="story"><p class="micro">LSTM forecasting</p><h3>Two feeds are 14 minutes late. Which one needs attention?</h3><p>One delay is growing. The other is shrinking. I trained a long short-term memory network to predict the next reading. It forecasts 15.2 minutes for the first feed and 12.9 for the second. Clear its memory and both forecasts become identical.</p><p class="stack">Python · NumPy · Time series</p>
+<div class="actions"><a href="/lab/#lstm" class="solid">Compare the trends</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/train_lstm.py">View code</a></div></div>
+<div class="movie"><a href="/static/demos/lstm.mp4" class="still" data-watch="lstm" aria-label="Play LSTM forecasting walkthrough, 33 seconds"><img src="/static/demos/lstm.webp" loading="lazy" width="1280" height="800" alt="A rising lag curve with a forecast just over the 15-minute threshold"><span><i aria-hidden="true"></i> Play demo · 0:33</span></a></div>
+</article>
+<article class="project" id="rust" data-gt-id="P-RUST" data-group="models">
+<div class="story"><p class="micro">Python to Rust</p><h3>One missing equals sign changes a release</h3><p>I ported a reporting rule to Rust and replayed 372 inputs against the Python reference. A strict cutoff changed 12 intermediate checks. Only one changed the final decision. Inspect the failing case, then run the corrected code.</p><p class="stack">Rust · WebAssembly · Differential testing</p>
+<div class="actions"><a href="/lab/#rust" class="solid">Test the port</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/policy.rs">View code</a></div></div>
+<div class="movie"><a href="/static/demos/rust.mp4" class="still" data-watch="rust" aria-label="Play Python to Rust walkthrough, 30 seconds"><img src="/static/demos/rust.webp" loading="lazy" width="1280" height="800" alt="An orange column flags twelve mismatches at the 15-minute boundary"><span><i aria-hidden="true"></i> Play demo · 0:30</span></a></div>
+</article>
+<article class="project" data-group="workflows" id="agent" data-gt-id="P-AGENT">
 <div class="story"><p class="micro">Data quality agent</p><h3>A $1,280 report on $960 in sales</h3><p>Two orders have the same value. A join repeats one of them, and removing duplicate amounts would drop a real sale. I built a local agent that chooses a check, compares order IDs and tells you when to hold the report.</p><p class="stack">Intent classification · Tool routing · JavaScript</p>
 <div class="actions"><a href="/lab/#agent" class="solid">Run the checks</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/agent.mjs">View code</a></div></div>
 <div class="movie"><a href="/static/demos/agent.mp4" class="still" data-watch="agent" aria-label="Play Data quality agent walkthrough, 23 seconds"><img src="/static/demos/agent.webp" loading="lazy" width="1280" height="800" alt="Data quality agent running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:23</span></a></div>
 </article>
-<article class="project" id="context" data-gt-id="P-CONTEXT">
+<article class="project" data-group="workflows" id="context" data-gt-id="P-CONTEXT">
 <div class="story"><p class="micro">Context engineering</p><h3>When fewer tokens still work</h3><p>I built a retrieval benchmark for eight questions. Ranking the documents cut the input from 3,856 to 601 tokens while keeping every required source. At a 60-token limit, five questions lost evidence.</p><p class="stack">BM25 · o200k_base · Retrieval evaluation</p>
 <div class="actions"><a href="/lab/#context" class="solid">Change the budget</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">View code</a></div></div>
 <div class="movie"><a href="/static/demos/context.mp4" class="still" data-watch="context" aria-label="Play Context engineering walkthrough, 20 seconds"><img src="/static/demos/context.webp" loading="lazy" width="1280" height="800" alt="Context engineering running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:20</span></a></div>
 </article>
-<article class="project" id="claims" data-gt-id="P-CLAIMS">
+<article class="project" data-group="workflows" id="claims" data-gt-id="P-CLAIMS">
 <div class="story"><p class="micro">JobScout MCP server</p><h3>20 workers, one task</h3><p>I released 20 Python workers against a single SQLite record. One got the lease. When it tried to mark the task complete without human approval, the tool refused. Replay the captured results at three levels of concurrency.</p><p class="stack">Python · Model Context Protocol · SQLite</p>
 <div class="actions"><a href="/lab/#claims" class="solid">Replay the race</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/record_claims.py">View code</a></div></div>
 <div class="movie"><a href="/static/demos/claims.mp4" class="still" data-watch="claims" aria-label="Play JobScout MCP server walkthrough, 21 seconds"><img src="/static/demos/claims.webp" loading="lazy" width="1280" height="800" alt="JobScout MCP server running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:21</span></a></div>
 </article>
+<p class="study-link"><a href="/case-studies/">Read the case studies</a></p>
 <div class="archive"><h3>More engineering work</h3>
 <a href="portfolio-risk.html" id="streaming" data-gt-id="P-RISK"><b>Market data</b><span>Kafka, Spark and Delta Lake</span></a>
 <a href="fraud-detection.html" id="fraud" data-gt-id="P-FRAUD"><b>Fraud scoring</b><span>Batch inference and recovery</span></a>

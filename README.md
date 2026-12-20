@@ -8,11 +8,14 @@ I build data systems for AI agents. At ExponentHR I integrated MCP into employee
 
 | Open the interactive example | What to change | Watch the recording |
 | --- | --- | --- |
+| [KV cache](https://narendranathe.github.io/lab/#kv) | Edit the prompt. | [MP4 · 33 s](https://narendranathe.github.io/static/demos/kv.mp4) |
+| [LSTM forecasting](https://narendranathe.github.io/lab/#lstm) | Compare the trends. | [MP4 · 33 s](https://narendranathe.github.io/static/demos/lstm.mp4) |
+| [Python to Rust](https://narendranathe.github.io/lab/#rust) | Test the port. | [MP4 · 30 s](https://narendranathe.github.io/static/demos/rust.mp4) |
 | [Data quality agent](https://narendranathe.github.io/lab/#agent) | Add a line item and inspect the duplicate revenue check. | [MP4 · 23 s](https://narendranathe.github.io/static/demos/agent.mp4) |
 | [Context budget](https://narendranathe.github.io/lab/#context) | Switch from 90 to 60 tokens and find five questions that lost evidence. | [MP4 · 20 s](https://narendranathe.github.io/static/demos/context.mp4) |
 | [JobScout MCP](https://narendranathe.github.io/lab/#claims) | Compare 2, 8 and 20 workers in captured SQLite runs. | [MP4 · 21 s](https://narendranathe.github.io/static/demos/claims.mp4) |
 
-These independent projects use synthetic inputs. [Architecture and reproduction steps](lab/README.md) cover the browser code, the token counts and the Python MCP handlers.
+These independent projects use synthetic inputs. [Architecture and reproduction steps](lab/README.md) cover the attention model, training loop, Rust build, retrieval benchmark and Python MCP handlers.
 
 ## Production work
 

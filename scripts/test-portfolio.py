@@ -328,7 +328,7 @@ def test_homepage_has_working_project_assets(html: str) -> None:
     if shutil.which("node"):
         result = subprocess.run(["node", "lab/checks.mjs"], cwd=REPO_ROOT, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
-    for name in ("agent", "claims", "context"):
+    for name in ("agent", "claims", "context", "kv", "lstm", "rust"):
         assert f'href="/lab/#{name}"' in html
         assert f'data-watch="{name}"' in html
         assert f'href="/static/demos/{name}.mp4"' in html

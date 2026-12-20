@@ -59,6 +59,71 @@ PYTHONPATH=../job-scout/backend python3 lab/record_claims.py
 node lab/checks.mjs
 ```
 
+## 4. Which computation can the next request skip?
+
+[Edit a prefix](https://narendranathe.github.io/lab/#kv) · [Attention code](inference.mjs) · [Checks](inference.test.mjs)
+
+Each word is one token in a fixed vocabulary. For every token, each of two causal attention layers projects an eight-dimensional input into a query, key and value. The scaled dot products of the query against the keys determine the weights applied to values. Causality means later words cannot affect an earlier position. The browser saves keys and values per layer. It also keeps the prior output and attention rows so the two runs can be inspected.
+
+| Second request | Reusable positions | New K/V projections | Full run |
+| --- | ---: | ---: | ---: |
+| Append two tokens | 8 | 8 | 40 |
+| Edit position six and append two | 5 | 20 | 40 |
+| Edit position one and append two | 0 | 40 | 40 |
+
+The tests compare every output, attention distribution and cache entry. This small model uses fixed weights to isolate computation. It does not generate natural language. A production serving engine may reuse only full blocks. Token IDs, model configuration, access scope and positions must be compatible.
+
+The separate capacity estimate is `2 × 32 layers × sequence length × 8 KV heads × 128 values × 2 bytes` for one 16-bit sequence. This excludes weights and allocator overhead. Latency, throughput and billed cost need separate benchmarks.
+
+## 5. Does the forecast need a recurrent model?
+
+[Change the trend](https://narendranathe.github.io/lab/#lstm) · [NumPy training](train_lstm.py) · [Model export](lstm.json)
+
+Eight lag observations predict a ninth. A long short-term memory network updates a cell state by combining retained memory and a gated candidate. The output gate passes part of that state to the next step. Move the slider to inspect the actual operands for the first unit. The reset mode clears both hidden and cell state before each reading, using the same learned weights.
+
+The seed is 7103. Training uses 4,096 independent synthetic histories with drift, waves and noise. The three interactive histories illustrate behavior separately from the 512 held-out cases. Smaller mean absolute error is better.
+
+| Method | Average error in minutes |
+| --- | ---: |
+| Last observation | 1.47207 |
+| Linear regression | 0.85220 |
+| Eight-unit LSTM | 0.84871 |
+| Same LSTM with resets | 2.31163 |
+
+The difference between regression and the LSTM averages about 0.21 seconds. I would test regression first on real incident windows, score misses near the warning threshold, and leave the final release gate tied to measured freshness. Run `python3 lab/train_lstm.py` with NumPy to retrain from the repository root. Minor floating-point changes are possible across platforms.
+
+## 6. Can the port preserve the release rule?
+
+[Replay the Rust function](https://narendranathe.github.io/lab/#rust) · [Python reference](replay.py) · [Rust implementation](policy.rs)
+
+The [Bun rewrite](https://bun.com/blog/bun-in-rust) used Claude Fable 5 for Zig to Rust. [Anthropic’s Messages API migration](https://www.anthropic.com/research/migrating-api-to-rust) compared Python and Rust at checkpoints. This exercise applies the second technique to one independent release rule.
+
+```mermaid
+flowchart TD
+  I[372 synthetic inputs] --> P[Python reference]
+  I --> R[Rust compiled to WebAssembly]
+  P --> J[Saved checkpoints]
+  J --> C{Compare each stage}
+  R --> C
+  C -->|Difference| S[Show first failed condition]
+  C -->|Match| T[Consider performance testing]
+```
+
+Each tuple contains a lag of 0 to 30 minutes, a receipt count of 0 to 5 and one of two approval states. The browser compares freshness, completeness, approval and the final action. Both mutations are deliberate. The strict boundary creates 12 differing paths and one changed decision. Ignoring approval creates 186 differing paths and 16 changed decisions. The corrected port matches all 372 inputs within this domain. Nothing is released by the exercise.
+
+Rebuild with Python 3, Rust and the WebAssembly standard library from the repository root. The static site ships the compiled module and the recorded Python results.
+
+```sh
+python3 lab/replay.py
+rustup target add wasm32-unknown-unknown
+rustc --edition 2021 --test lab/policy.rs -o /tmp/naren-policy-tests
+/tmp/naren-policy-tests
+rustc --edition 2021 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=s -C panic=abort -C strip=symbols lab/policy.rs -o lab/policy.wasm
+node lab/checks.mjs
+```
+
 ## Regression checks
+
+The same command checks 12 cold and cached comparisons, six exports from the trained Python model against JavaScript inference and 1,116 Rust results against the Python grid.
 
 `node lab/checks.mjs` validates 15 routing examples, 14 tool paths, all three retrieval budgets and the three saved races. Re-record the relevant walkthrough when its steps change. Include the matching WebP poster and WebVTT captions. Use synthetic data and keep credentials and browser chrome out of the frame.

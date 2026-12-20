@@ -94,6 +94,9 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-MCP": ("Integrated MCP with semantic definitions for employee self-service and onboarding.", "STATED", "Owner work record, December 2026"),
     "E-AICTX": ("Built an internal Claude Code context tool for table relationships, grain and SQL joins.", "STATED", "Owner work record, September 2026"),
     # --- Projects ---
+    "P-KV": ("Reusing eight positions in a ten-token sequence requires 8 K/V projections instead of 40 at two layers.", "DOC", "lab/inference.mjs and lab/inference.test.mjs"),
+    "P-LSTM": ("A trained LSTM forecasts 15.2 and 12.9 minutes from two synthetic histories ending at 14 minutes.", "DOC", "lab/train_lstm.py, lab/lstm.json and lab/inference.test.mjs"),
+    "P-RUST": ("A strict cutoff changes 12 freshness checks and one release decision on a 372-input reference grid.", "DOC", "lab/replay.py, lab/policy.rs and lab/inference.test.mjs"),
     "P-AGENT": ("Local intent classifier routes questions to read-only data checks on synthetic rows.", "DOC", "lab/agent.mjs and lab/checks.mjs"),
     "P-CLAIMS": ("One of 20 workers acquired a synthetic task. An unapproved status change failed.", "DOC", "lab/record_claims.py and lab/races.json"),
     "P-CONTEXT": ("BM25 selected 601 of 3856 document tokens, retaining all required sources on eight synthetic cases at a 90-token cap per question.", "DOC", "lab/engine.mjs, lab/tokenize.mjs and lab/checks.mjs"),

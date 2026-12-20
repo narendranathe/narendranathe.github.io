@@ -8,7 +8,7 @@ Keep workplace results, independent experiments and ongoing work distinct. For a
 
 ## Architecture
 
-The homepage is index.html with portfolio.css and portfolio.mjs. The lab shares its ranking code with the hero. The three experiments run in the browser using static data. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
+The homepage is index.html with portfolio.css and portfolio.mjs. The lab shares its ranking code with the hero. Six experiments run in the browser. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
 
 ## Checks and deployment
 

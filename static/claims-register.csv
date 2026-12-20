@@ -14,7 +14,10 @@ P-CONTEXT,"BM25 selected 601 of 3856 document tokens, retaining all required sou
 P-FRAUD,"Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits",DOC,"github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py",Projects
 P-HOOKS,"Repository context for coding assistants, fallback tests, signed PyPI releases",DOC,"github.com/narendranathe/repo-context-hooks, tests/test_script_degradation.py and release workflow",Projects
 P-JOBSCOUT,"JobScout: six ATS API adapters, retries and failure isolation, Flask API, SQLite WAL; configured coverage is not live coverage",DOC,github.com/narendranathe/job-scout backend/config/companies.py,Projects
+P-KV,Reusing eight positions in a ten-token sequence requires 8 K/V projections instead of 40 at two layers.,DOC,lab/inference.mjs and lab/inference.test.mjs,Projects
+P-LSTM,A trained LSTM forecasts 15.2 and 12.9 minutes from two synthetic histories ending at 14 minutes.,DOC,"lab/train_lstm.py, lab/lstm.json and lab/inference.test.mjs",Projects
 P-PAYCHECK,Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.,DOC,examples/evaluate.py and proof/paycheck-grain/demo.py,Research and credentials
 P-RISK,Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.,DOC,"github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py",Projects
+P-RUST,A strict cutoff changes 12 freshness checks and one release decision on a 372-input reference grid.,DOC,"lab/replay.py, lab/policy.rs and lab/inference.test.mjs",Projects
 U-FORECAST,Prepared inventory reporting and used demand forecasts for sourcing.,STATED,Owner work account,Research and credentials
 Z-COMP,Updated competitor reporting for pricing decisions.,STATED,Owner work account,Research and credentials
