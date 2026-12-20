@@ -340,6 +340,8 @@ def test_runnable_project_links(html: str) -> None:
         card = html.split(f'<article class="project" id="{key}"', 1)[1].split('</article>', 1)[0]
         assert f'href="{url}"' in card and f'href="/case-studies/#{key}"' in card
         section = cases.split(f'<section class="run" id="{key}">', 1)[1].split('</section>', 1)[0]
+        assert f'data-source="{key}"' in card
+        assert re.search(r'src="/portfolio[.]mjs[?]v=[a-z0-9]+"', html)
         assert url in lab and url in section
         assert re.search(root + r'/blob/[0-9a-f]{40}/projects/' + folder + '/example.json', section)
         assert f'{root}/actions/runs/' in section and f'/static/demos/{key}.mp4' in section

@@ -1,4 +1,4 @@
-import {kv,lstm,rust} from './deep.mjs';
+import {kv,lstm,rust} from './deep.mjs?v=75e67feb9';
 const additional={kv,lstm,rust};
 import {evaluate} from './engine.mjs';
 import {investigate, classify} from './agent.mjs';
