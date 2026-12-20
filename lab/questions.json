@@ -1,0 +1,10 @@
+[
+ ["Why is order revenue inflated after a line item join?",["orders","items"]],
+ ["Can workers mark a task applied with a lease but no approval code?",["lease","approval"]],
+ ["How do late trades affect five-second windows and broker latency?",["windows","clocks"]],
+ ["What if the scoring consumer restarts before the Kafka offset commit and events replay?",["offset","replay"]],
+ ["Should a dashboard publish when the feed watermark is stale?",["watermark"]],
+ ["When do different sentiment models lose reviews with disputed labels?",["labels"]],
+ ["How do I replay a payment event without losing refund allocation by account?",["refunds","replay"]],
+ ["Which release checks protect a schema change during incremental loads?",["release"]]
+]

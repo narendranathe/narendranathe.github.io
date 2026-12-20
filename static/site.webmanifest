@@ -1,7 +1,7 @@
 {
   "name": "Narendranath Edara",
   "short_name": "Naren",
-  "description": "Data Engineer on payroll-critical systems in Dallas. Explore financial reconciliation and SQL tests for AI analytics.",
+  "description": "Data engineering and AI agents by Narendranath Edara. Explore MCP tools, retrieval evaluation and production systems.",
   "icons": [
     {
       "src": "/static/favicon-32.png",
@@ -25,8 +25,8 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#116246",
-  "background_color": "#f8f7f1",
+  "theme_color": "#102c2d",
+  "background_color": "#f8faf5",
   "display": "minimal-ui",
   "start_url": "/",
   "scope": "/"

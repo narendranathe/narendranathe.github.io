@@ -16,6 +16,8 @@ Usage
 from __future__ import annotations
 
 import argparse
+import shutil
+import subprocess
 import re
 import sys
 from html.parser import HTMLParser
@@ -322,10 +324,22 @@ def test_index_html_exists() -> None:
     assert INDEX_HTML.exists(), f"missing {INDEX_HTML}"
 
 
-def test_styles_css_has_impact_strip_module() -> None:
-    css = read_page_css()
-    for selector in (".impact-strip", ".impact-stat", ".impact-value", ".impact-label"):
-        assert selector in css, f"styles.css missing {selector}"
+def test_homepage_has_working_project_assets(html: str) -> None:
+    if shutil.which("node"):
+        result = subprocess.run(["node", "lab/checks.mjs"], cwd=REPO_ROOT, capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+    for name in ("agent", "claims", "context"):
+        assert f'href="/lab/#{name}"' in html
+        assert f'data-watch="{name}"' in html
+        assert f'href="/static/demos/{name}.mp4"' in html
+        root = REPO_ROOT / "static" / "demos" / name
+        video = root.with_suffix(".mp4").read_bytes()
+        assert b"ftyp" in video[:32] and b"avc1" in video
+        assert video.index(b"moov") < video.index(b"mdat")
+        assert root.with_suffix(".webp").read_bytes()[8:12] == b"WEBP"
+        assert root.with_suffix(".vtt").read_text().startswith("WEBVTT")
+    assert '<video id="movie" controls playsinline' in html
+    assert 'id="player" aria-labelledby="movie-title"' in html
 
 
 def test_strip_count_matches_expected(strips: list[dict]) -> None:
@@ -450,46 +464,14 @@ def test_hero_claims_carry_ground_truth_ids(html: str) -> None:
     assert not empty, "hero has an empty data-gt-id attribute"
 
 
-def test_fit_blocks_each_name_a_gap(html: str) -> None:
-    """Loop 5 acceptance: every role-fit block ends with an explicit
-    statement of what is missing.
-
-    The gap line is the whole reason the section is defensible. A block
-    that maps evidence onto a requisition without naming what it lacks
-    is a pitch; with the gap it is an honest map. Losing the gap line in
-    a future edit would quietly turn one into the other, so it is
-    checked rather than trusted."""
-    start = html.find('<section class="section" id="fit">')
-    if start == -1:
-        return  # section is optional; only assert its shape when present
-    end = html.find("</section>", start)
-    fit = html[start:end]
-
-    blocks = re.findall(r'<article class="fit-block"[^>]*>', fit)
-    assert len(blocks) >= 3, f"expected >= 3 fit blocks, found {len(blocks)}"
-
-    gaps = re.findall(r'<p class="fit-gap">.*?</p>', fit, flags=re.S)
-    assert len(gaps) == len(blocks), (
-        f"{len(blocks)} fit blocks but {len(gaps)} gap statements; "
-        "every block must name what it is missing"
-    )
-    for g in gaps:
-        text = re.sub(r"<[^>]+>", " ", g)
-        assert len(text.split()) >= 8, (
-            f"fit-gap statement is too short to be a real gap: {text.strip()!r}"
-        )
+def test_positioning_shows_work_first(html: str) -> None:
+    hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
+    assert "AI agents" in hero and "E-MCP" in hero and "P-CONTEXT" in hero
+    assert html.index('id="projects"') < html.index('id="systems"')
+    assert all(f'data-budget="{n}"' in hero for n in ("60", "90", "all"))
+    assert "payroll" not in hero.lower()
 
 
-# Words that make copy read as generated rather than written, and empty
-# intensifiers that stand in for a number. Checked against rendered text
-# on every public surface, because the mechanical cost is real: templated
-# phrasing reaches for broad wording instead of the requisition's own
-# terms, which is exactly what a keyword match scores badly.
-#
-# "dynamic" and "ecosystem" are on the list despite having legitimate
-# technical senses (autoscaled nodes, a Dependabot package-ecosystem).
-# In every case here a more specific word existed and was used instead,
-# so the guard costs nothing and stops the vague sense creeping back.
 BANNED_WORDS: tuple[str, ...] = (
     "delve", "leverage", "robust", "seamless", "cutting-edge", "passionate",
     "dynamic", "innovative", "transformative", "synergy", "utilize",
@@ -864,10 +846,11 @@ def test_no_inline_style_attribute_on_strips(inline_styles: list) -> None:
     )
 
 
-def test_jetbrains_mono_loaded(html: str) -> None:
-    assert "JetBrains+Mono" in html or "JetBrains Mono" in html, (
-        "JetBrains Mono not loaded; impact-value font-family will fall back."
-    )
+def test_local_typography(html: str) -> None:
+    assert 'static/type/fonts.css' in html
+    css = read_page_css()
+    for font in ("DMMono_400Regular", "DMSans_400Regular", "SpaceGrotesk_700Bold"):
+        assert font in css and (REPO_ROOT / "static/type" / (font+".woff")).is_file()
 
 
 def test_css_uses_tabular_nums() -> None:
@@ -878,84 +861,23 @@ def test_css_uses_tabular_nums() -> None:
 
 
 def test_css_has_print_block() -> None:
-    css = read_page_css()
-    has_print = re.search(
-        r"@media\s+print\s*\{[^}]*\.impact-strip", css, flags=re.S
-    )
-    assert has_print, "CSS does not include @media print block for impact-strip"
+    assert "@media print" in read_page_css() and ".movie" in read_page_css().split("@media print")[1]
 
 
-def test_data_reveal_reduced_motion_fallback() -> None:
-    """Issue #86: under prefers-reduced-motion, [data-reveal] elements
-    must override the initial opacity:0 + translateY state so content
-    is visible even when JavaScript / IntersectionObserver hasn't run
-    (reduced-motion users with JS disabled were seeing blank space
-    below the fold). Check both opacity:1 and transform:none are
-    declared inside the reduced-motion media block for [data-reveal]."""
-    css = read_page_css()
-    # Find the prefers-reduced-motion block(s) and look for the
-    # [data-reveal] override inside one of them.
-    blocks = re.findall(
-        r"@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*\{(.+?)\n\}",
-        css,
-        flags=re.S,
-    )
-    found = False
-    for block in blocks:
-        m = re.search(
-            r"\[data-reveal\][^{]*\{[^}]*opacity\s*:\s*1[^}]*transform\s*:\s*none",
-            block,
-            flags=re.S,
-        )
-        if m:
-            found = True
-            break
-    assert found, (
-        "missing [data-reveal] reduced-motion override in styles.css. "
-        "Without `opacity: 1 !important; transform: none !important;` inside "
-        "the @media (prefers-reduced-motion: reduce) block, users with reduced "
-        "motion AND JS disabled see blank space below the fold (the initial "
-        "opacity:0 + translateY state never gets undone). See issue #86."
-    )
+def test_data_reveal_reduced_motion_fallback(html: str) -> None:
+    assert "data-reveal" not in html
+    rules = read_page_css().split("prefers-reduced-motion:reduce")[-1]
+    assert "animation:none!important" in rules and "scroll-behavior:auto!important" in rules
 
 
 def test_css_mobile_breakpoint_at_600px() -> None:
-    """Guard the desktop breakpoint that switches impact-strip values
-    from wrap-allowed (mobile, WCAG 1.4.10 reflow at 320px) to single-
-    line (>=600px). Targets .impact-value specifically — earlier
-    iterations applied nowrap to the whole .impact-stat which caused
-    long labels (e.g. "CAREER PAGES MONITORED") to overflow the grid
-    column."""
-    css = read_page_css()
-    has_breakpoint = re.search(
-        r"@media\s*\(\s*min-width:\s*600px\s*\)\s*\{[^}]*\.impact-value[^}]*white-space\s*:\s*nowrap",
-        css,
-        flags=re.S,
-    )
-    assert has_breakpoint, (
-        "CSS missing @media (min-width: 600px) rule applying "
-        "white-space: nowrap to .impact-value — needed so multi-digit "
-        "values stay single-line on desktop while labels remain free "
-        "to wrap (otherwise labels overflow the grid column)."
-    )
+    rules = read_page_css().split("@media(max-width:600px)")[-1]
+    assert ".options button" in rules and ".wrap" in rules
 
 
-def test_css_uses_warm_palette_tokens() -> None:
-    """v3 visual review: strip must use --accent-warm and --fg/--fg-muted
-    so it ties to the site's existing warm palette rather than introducing
-    cool grays. This is a brand-fit assertion."""
+def test_portfolio_palette() -> None:
     css = read_page_css()
-    impact_block = re.search(
-        r"\.impact-strip[^{]*\{[\s\S]*?(?=/\*={5}|\Z)", css, flags=re.S
-    )
-    assert impact_block, "could not locate .impact-strip CSS block"
-    block = impact_block.group(0)
-    assert "var(--accent-warm" in block, (
-        ".impact-stat must use var(--accent-warm) for the left rule"
-    )
-    assert "var(--fg" in block, (
-        ".impact-value must use var(--fg) for text color"
-    )
+    assert all(name in css for name in ("var(--green)", "var(--ink)", "var(--lime)"))
 
 
 def test_repo_context_hooks_card_present(html: str) -> None:
@@ -1135,7 +1057,7 @@ def test_hover_preview_css_module_present() -> None:
     """styles.css must contain the .hover-preview module (selector + popover-open
     state). Catches accidental deletion of the CSS block during refactors."""
     css = read_page_css()
-    assert ".hover-preview {" in css, ".hover-preview block missing from styles.css"
+    assert ".hover-preview{" in css, ".hover-preview block missing from styles.css"
     assert ".hover-preview:popover-open" in css, ".hover-preview:popover-open state missing"
     assert "(hover: none) and (pointer: coarse)" in css, "touch-device hide rule missing"
     assert "prefers-reduced-motion" in css, "reduced-motion block missing"
@@ -1556,7 +1478,7 @@ def test_skills_tooltip_suppression_css_rule_present() -> None:
     Esc handler must have a matching CSS rule that hides the tooltip
     while focus remains on the tile (APG pattern). Without this rule,
     setting the attribute does nothing — the tooltip stays visible."""
-    css = read_page_css()
+    css = (REPO_ROOT / "styles-4.css").read_text()
     assert "data-tooltip-suppressed" in css, (
         "styles.css missing the .skill-icon[data-tooltip-suppressed] CSS "
         "rule that hides the tooltip while focus remains on the trigger. "
@@ -1591,7 +1513,7 @@ def test_hero_picture_breakpoint_matches_layout() -> None:
         "If the breakpoint moved, update both this test AND the index.html "
         "<source media> + preload imagesizes to match."
     )
-    assert re.search(r'\.hero-grid\s*\{\s*grid-template-columns:\s*1fr', css), (
+    assert re.search(r'\.intro\s*\{\s*grid-template-columns:\s*1fr', css), (
         "expected `.hero-grid { grid-template-columns: 1fr` somewhere in "
         "styles.css (the mobile 1-column rule paired with the 860px breakpoint)"
     )
@@ -1607,7 +1529,7 @@ def test_hero_picture_breakpoint_matches_layout() -> None:
     )
     # Preload imagesizes must use the same 860px breakpoint
     preload_match = re.search(
-        r'imagesizes="\(max-width:\s*860px\)\s+100vw,\s*\d+px"',
+        r'imagesizes="\(max-width:\s*860px\)\s+\d+px,\s*\d+px"',
         html,
     )
     assert preload_match, (
@@ -1683,21 +1605,7 @@ def test_hero_alt_text_includes_role() -> None:
 
 
 def test_public_identity_surfaces_use_canonical_title() -> None:
-    """Issue #129: no public surface may reintroduce a seniority title
-    the employment record does not support, and the key identity
-    anchors must carry the title-accurate Data Engineer positioning.
-
-    Anchors updated 2026-08-15 (Loop 1). The positioning moved from
-    "AI-Enabled Data Platforms" to the payroll-critical correctness
-    thesis, which is what the evidence actually supports and what the
-    target requisitions ask for. The banned-title half of this guard is
-    unchanged in purpose and now covers both stale variants: the second
-    one survived in hover-preview captions for months because the
-    original guard only knew about the first."""
-    # Matched case-insensitively against a substring, because the third
-    # entry is how the claim actually survived: config.js carried
-    # "Senior AI platform engineering" as a footer string, which the
-    # exact-title check walked straight past.
+    """Protect role accuracy while leading with project evidence and data engineering."""
     stale_titles = (
         "senior ai platform engineer",
         "senior ai/ml engineer",
@@ -1728,18 +1636,17 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
     index_html = contents[INDEX_HTML]
     for required in (
         '<meta property="og:title" content="Narendranath Edara | '
-        'Data Engineer - Payroll-Critical Data Platforms">',
-        "<title>Narendranath Edara | Data Engineer - "
-        "Payroll-Critical Data Platforms</title>",
-        '<span class="logo-role">Data Engineer &middot; Plano TX</span>',
+        'Data Engineering &amp; AI Agents">',
+        "<title>Narendranath Edara | Data Engineering &amp; AI Agents</title>",
+        '<span class="logo-role">Data Engineer &middot; Plano, TX</span>',
     ):
         assert required in index_html, f"index.html missing identity anchor: {required!r}"
 
     readme = contents[REPO_ROOT / "README.md"]
-    assert "I am a Data Engineer working on payroll-critical data" in readme
+    assert "Data engineering and AI agents" in readme
 
     manifest = contents[REPO_ROOT / "static" / "site.webmanifest"]
-    assert "Data Engineer on payroll-critical systems" in manifest
+    assert "Data engineering and AI agents" in manifest
 
     post = contents[REPO_ROOT / "content" / "posts" / "repo-context-hooks-supply-chain.html"]
     assert '"jobTitle": "Data Engineer"' in post, (
@@ -1749,10 +1656,9 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
 
 
 def test_systems_table_reflows_on_narrow_screens() -> None:
-    """Current result rows must stack and permit long values to wrap on mobile."""
     css = read_page_css()
-    assert re.search(r"@media\s*\(max-width:\s*860px\)[\s\S]*?\.tr-row\s*\{[^}]*grid-template-columns:\s*1fr", css)
-    assert re.search(r"\.tr-a,\.tr-b\s*\{[^}]*white-space:\s*normal", css)
+    assert ".project,.enterprise,.example-layout,.research-grid{grid-template-columns:1fr" in css
+    assert ".archive,.outcomes{grid-template-columns:1fr;" in css
 
 
 def test_portfolio_experiments() -> None:
@@ -1790,7 +1696,7 @@ def test_case_study_demos() -> None:
 # ------- Test runner -------
 TESTS = [
     test_index_html_exists,
-    test_styles_css_has_impact_strip_module,
+    test_homepage_has_working_project_assets,
     test_strip_count_matches_expected,
     test_each_strip_uses_aria_labelledby,
     test_aria_labelledby_targets_exist,
@@ -1800,7 +1706,7 @@ TESTS = [
     test_no_scrapped_exponenthr_outcomes_in_rendered_text,
     test_no_never_publish_claims_on_public_surfaces,
     test_hero_claims_carry_ground_truth_ids,
-    test_fit_blocks_each_name_a_gap,
+    test_positioning_shows_work_first,
     test_claims_register_in_sync_with_page,
     test_no_banned_words_in_visible_copy,
     test_no_en_or_em_dashes_in_public_copy,
@@ -1811,12 +1717,12 @@ TESTS = [
     test_hero_preload_uses_imagesrcset,
     test_hero_picture_has_avif_and_webp_variants,
     test_no_inline_style_attribute_on_strips,
-    test_jetbrains_mono_loaded,
+    test_local_typography,
     test_css_uses_tabular_nums,
     test_css_has_print_block,
     test_data_reveal_reduced_motion_fallback,
     test_css_mobile_breakpoint_at_600px,
-    test_css_uses_warm_palette_tokens,
+    test_portfolio_palette,
     test_repo_context_hooks_card_present,
     test_no_legacy_system_rail_in_systems_grid,
     test_all_ids_unique,

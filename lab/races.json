@@ -1,0 +1,159 @@
+{
+  "tools": [
+    "list_new_pass",
+    "search_roles",
+    "get_role",
+    "claim_role",
+    "release_role",
+    "heartbeat_claim",
+    "request_approval",
+    "coverage_report",
+    "record_outcome"
+  ],
+  "runs": [
+    {
+      "count": 2,
+      "winner": "W02",
+      "claims": [
+        [
+          "W01",
+          "already_claimed"
+        ],
+        [
+          "W02",
+          "claimed"
+        ]
+      ],
+      "blocked": "approval_required",
+      "state": "awaiting_approval"
+    },
+    {
+      "count": 8,
+      "winner": "W08",
+      "claims": [
+        [
+          "W01",
+          "already_claimed"
+        ],
+        [
+          "W02",
+          "already_claimed"
+        ],
+        [
+          "W03",
+          "already_claimed"
+        ],
+        [
+          "W04",
+          "already_claimed"
+        ],
+        [
+          "W05",
+          "already_claimed"
+        ],
+        [
+          "W06",
+          "already_claimed"
+        ],
+        [
+          "W07",
+          "already_claimed"
+        ],
+        [
+          "W08",
+          "claimed"
+        ]
+      ],
+      "blocked": "approval_required",
+      "state": "awaiting_approval"
+    },
+    {
+      "count": 20,
+      "winner": "W10",
+      "claims": [
+        [
+          "W01",
+          "already_claimed"
+        ],
+        [
+          "W02",
+          "already_claimed"
+        ],
+        [
+          "W03",
+          "already_claimed"
+        ],
+        [
+          "W04",
+          "already_claimed"
+        ],
+        [
+          "W05",
+          "already_claimed"
+        ],
+        [
+          "W06",
+          "already_claimed"
+        ],
+        [
+          "W07",
+          "already_claimed"
+        ],
+        [
+          "W08",
+          "already_claimed"
+        ],
+        [
+          "W09",
+          "already_claimed"
+        ],
+        [
+          "W10",
+          "claimed"
+        ],
+        [
+          "W11",
+          "already_claimed"
+        ],
+        [
+          "W12",
+          "already_claimed"
+        ],
+        [
+          "W13",
+          "already_claimed"
+        ],
+        [
+          "W14",
+          "already_claimed"
+        ],
+        [
+          "W15",
+          "already_claimed"
+        ],
+        [
+          "W16",
+          "already_claimed"
+        ],
+        [
+          "W17",
+          "already_claimed"
+        ],
+        [
+          "W18",
+          "already_claimed"
+        ],
+        [
+          "W19",
+          "already_claimed"
+        ],
+        [
+          "W20",
+          "already_claimed"
+        ]
+      ],
+      "blocked": "approval_required",
+      "state": "awaiting_approval"
+    }
+  ]
+}

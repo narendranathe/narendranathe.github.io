@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Results and measurement · Naren Edara</title><meta name="description" content="Payroll refreshes, database releases and maintenance recovery at ExponentHR, followed by synthetic SQL examples.">
+<title>Results and measurement · Naren Edara</title><meta name="description" content="Production results for incremental processing, release automation and recovery, plus independent agent and retrieval tests.">
 <link rel="canonical" href="https://narendranathe.github.io/impact/"><meta property="og:title" content="What each result measures">
-<meta property="og:url" content="https://narendranathe.github.io/impact/"><meta property="og:description" content="Payroll refreshes, database releases and maintenance recovery at ExponentHR, followed by synthetic SQL examples.">
+<meta property="og:url" content="https://narendranathe.github.io/impact/"><meta property="og:description" content="Production results for incremental processing, release automation and recovery, plus independent agent and retrieval tests.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/#projects">Demos</a><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Engineering practice</p>
 <h1>Production work</h1>
 <p>These figures come from my work at ExponentHR. The examples below use invented data and can be run independently.</p>
@@ -19,7 +19,7 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="/#pipeline">Payroll refresh</a></td>
+<td><a href="/#pipeline">Data refresh</a></td>
 <td>30 minutes to under eight. Compute cost fell 67%.</td>
 <td>Compared full reloads with incremental loads using CDC and idempotent merges.</td>
 <td>15-minute target. The cost comparison was reported separately from elapsed time.</td>
@@ -34,6 +34,9 @@
 <td>Compared reporting handoff with the approved end of the outage.</td>
 <td>Phased rebuild of roughly 15 databases with IT. Incremental processing restarted afterward.</td>
 </tr></tbody></table></div>
+<h2 id="benchmarks">Independent agent tests</h2>
+<p><a href="/lab/#context">Retrieval coverage</a>. Sending all 12 documents for each of eight questions took 3,856 document tokens. A 90-token limit per question used 601 and kept every required source. At 60 tokens, only three questions kept all their sources. The test measures document input and coverage on this synthetic set. It excludes model outputs, billing and answer quality.</p>
+<p><a href="/lab/#claims">Concurrent tools</a>. Twenty workers tried to claim one synthetic task in a temporary SQLite database. One acquired the lease. The other 19 received duplicate-claim errors. A separate approval check stopped the winning worker from recording a final outcome.</p>
 <h2 id="examples">Synthetic SQL tests</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Synthetic results"><table>
 <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Method</th><th scope="col">Scope</th></tr></thead>

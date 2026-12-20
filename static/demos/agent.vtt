@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Two line items make a $960 ledger look like $1,280.
+
+00:00:03.000 --> 00:00:06.500
+Add two more items. The total rises, but the order count stays at four.
+
+00:00:06.500 --> 00:00:09.750
+One row per order brings the report back to $960.
+
+00:00:09.750 --> 00:00:13.150
+The feed is 22 minutes old. Keep the last verified snapshot.
+
+00:00:13.150 --> 00:00:16.150
+At nine minutes, the snapshot meets the freshness target.
+
+00:00:16.150 --> 00:00:19.650
+Five events were committed, but only four predictions arrived.
+
+00:00:19.650 --> 00:00:22.850
+With all five receipts accounted for, the check passes.

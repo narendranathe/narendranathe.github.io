@@ -1,8 +1,18 @@
-# Narendranath Edara | Data engineering
+# Narendranath Edara | Data engineering and AI agents
 
 [Portfolio](https://narendranathe.github.io/) · [Resume (PDF)](https://narendranathe.github.io/static/resume.pdf) · [GitHub profile](https://github.com/narendranathe) · [LinkedIn](https://www.linkedin.com/in/narendranathe/)
 
-I am a Data Engineer working on payroll-critical data at ExponentHR in the Dallas area. I design pipelines and lead database releases. Before I write a query, I want to know who relies on the result and how we’ll catch a wrong answer.
+I build data systems for AI agents. At ExponentHR I integrated MCP into employee self-service and onboarding, built a schema context tool for developers and took ownership of database releases.
+
+## Run the demos
+
+| Open the interactive example | What to change | Watch the recording |
+| --- | --- | --- |
+| [Data quality agent](https://narendranathe.github.io/lab/#agent) | Add a line item and inspect the duplicate revenue check. | [MP4 · 23 s](https://narendranathe.github.io/static/demos/agent.mp4) |
+| [Context budget](https://narendranathe.github.io/lab/#context) | Switch from 90 to 60 tokens and find five questions that lost evidence. | [MP4 · 20 s](https://narendranathe.github.io/static/demos/context.mp4) |
+| [JobScout MCP](https://narendranathe.github.io/lab/#claims) | Compare 2, 8 and 20 workers in captured SQLite runs. | [MP4 · 21 s](https://narendranathe.github.io/static/demos/claims.mp4) |
+
+These independent projects use synthetic inputs. [Architecture and reproduction steps](lab/README.md) cover the browser code, the token counts and the Python MCP handlers.
 
 ## Production work
 
@@ -75,25 +85,7 @@ pip install -r scripts/requirements.txt
 python scripts/snap-favicon.py
 ```
 
-**Share card** - [`scripts/snap-og-card.py`](scripts/snap-og-card.py).
-`static/og-image.jpg` is what LinkedIn, Slack and iMessage render when the URL
-is shared, and it is a layout rather than a crop: a deep green type block
-carrying the hero's own hierarchy, plus the portrait matted off its studio
-backdrop onto a flat cream panel. It is generated separately because a
-face-detection box makes a bad social card - the previous one cut the forehead
-and sat on a flat orange field that matches nothing on the site.
-
-```bash
-# optional: drop a newer photo at scripts/_in/headshot-2026.<ext>
-# fonts: see the script docstring for the curl commands
-python scripts/snap-og-card.py
-```
-
-The script prints a WCAG contrast reading for every ink color on the dark
-block and auto-sizes the tagline to two lines, so a copy edit cannot silently
-reflow the card or drop a color below AA. The portrait is scaled off the head
-the matte measured rather than off the photo's frame, so swapping the source
-photo does not silently change the composition.
+**Share card**. The editable [SVG](scripts/social-card.svg) shows document tokens used by the retrieval benchmark. With Space Grotesk, DM Sans, DM Mono, Node, Inkscape and ImageMagick 7 installed, run `python scripts/snap-og-card.py`. Check the chart and labels against `node lab/checks.mjs` when the benchmark changes. The script regenerates the JPEG and refreshes the versioned URLs.
 
 **Hero portrait** - [`scripts/snap-hero-variants.py`](scripts/snap-hero-variants.py).
 Writes `headshot-hero.{jpg,webp,avif}` at the master's native width and
@@ -107,7 +99,7 @@ width already covers a 3x display.
 
 One master, `static/originals/headshot-2026.<ext>`, committed in whatever
 format it arrived in and byte-identical to the source unless it exceeds the
-long-edge budget. All three scripts prefer `scripts/_in/` and fall back to
+long-edge budget. The avatar and portrait scripts prefer `scripts/_in/` and fall back to
 that committed copy, so a clean checkout regenerates every asset with nothing
 fetched from anywhere. `scripts/_in/` and `scripts/_fonts/` are gitignored.
 

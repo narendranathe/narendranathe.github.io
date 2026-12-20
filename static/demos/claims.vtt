@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.200
+Twenty workers try to claim one task at the same time.
+
+00:00:03.200 --> 00:00:07.200
+Only one worker gets the lease. The database rejects 19 duplicate claims.
+
+00:00:07.200 --> 00:00:11.500
+The winner still needs approval to change the final status.
+
+00:00:11.500 --> 00:00:14.100
+Replay the same test with eight workers.
+
+00:00:14.100 --> 00:00:17.600
+A different worker wins. The same one-owner rule holds.
+
+00:00:17.600 --> 00:00:21.000
+The attempted write fails again. The task stays in review.

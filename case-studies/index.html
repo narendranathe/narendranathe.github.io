@@ -1,13 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data engineering case studies · Naren Edara</title><meta name="description" content="Follow a review backfill, a payroll rebuild and a SQL test that reveals a misplaced deduction.">
-<link rel="canonical" href="https://narendranathe.github.io/case-studies/"><meta property="og:title" content="Three decisions behind a payroll report">
-<meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Follow a review backfill, a payroll rebuild and a SQL test that reveals a misplaced deduction.">
+<title>Data engineering case studies · Naren Edara</title><meta name="description" content="Explore agent tools, retrieval budgets and worker coordination alongside production recovery and SQL decisions.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/"><meta property="og:title" content="Engineering decisions and working demos">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Explore agent tools, retrieval budgets and worker coordination alongside production recovery and SQL decisions.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/#projects">Demos</a><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Data engineering</p>
-<h1>Three questions behind a report</h1>
+<h1>How the systems work</h1>
+<h2>Independent agent demos</h2>
+<p class="entry"><a href="/lab/#agent">Can the agent trust this number?</a></p>
+<p>Change the number of line items on an order. Follow the checks that catch a duplicate before the assistant reports revenue.</p>
+<p class="entry"><a href="/lab/#context">How small can the context get?</a></p>
+<p>Move between two token limits and inspect the sources each question loses. The tighter limit breaks five of the eight examples.</p>
+<p class="entry"><a href="/lab/#claims">What happens when 20 workers claim one task?</a></p>
+<p>Replay the results of a real SQLite race on a synthetic task. Follow the winning worker to a second check that requires human approval.</p>
+<h2>Reporting and recovery</h2>
 <p class="entry"><a href="/case-studies/which-reviews-count/#decision">Which reviews count?</a></p>
 <p><strong>Work account</strong> · I corrected a report and asked product to decide which reviews belonged. The example shows how one omission can cancel out one extra row.</p>
 <p class="entry"><a href="/case-studies/postmortems/failed-reload/#timeline">Which loads needed a retry?</a></p>

@@ -1,0 +1,5 @@
+{
+  "revenue": ["why are sales inflated", "order revenue doubled after a join", "wrong order total from line items", "duplicate sales amounts", "check my revenue calculation", "the report overcounts purchases", "counted twice in the sales report"],
+  "freshness": ["how fresh is the dashboard", "can I publish a stale snapshot", "why is the feed late", "last update is old", "source watermark lag in minutes", "how far behind is our refresh", "check the latest load timestamp"],
+  "receipt": ["which payment scores are missing", "lost a prediction after consumer restart", "check kafka offsets against receipts", "is the fraud queue complete", "some events have no prediction", "reconcile stored scores", "consumer committed early"]
+}

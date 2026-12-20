@@ -91,7 +91,12 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "Z-PNL": ("Portfolio contribution from -18 to +2 rupees per order across 300 restaurants", "DOC", "2021 resume"),
     "Z-GROWTH": ("14% compounded growth in one quarter, campaign coverage lifted to 70%", "DOC", "2021 resume"),
     "Z-LOYALTY": ("200+ partners onboarded to a loyalty program, cutting discount burn 7% for that cohort", "DOC", "2021 resume"),
+    "E-MCP": ("Integrated MCP with semantic definitions for employee self-service and onboarding.", "STATED", "Owner work record, December 2026"),
+    "E-AICTX": ("Built an internal Claude Code context tool for table relationships, grain and SQL joins.", "STATED", "Owner work record, September 2026"),
     # --- Projects ---
+    "P-AGENT": ("Local intent classifier routes questions to read-only data checks on synthetic rows.", "DOC", "lab/agent.mjs and lab/checks.mjs"),
+    "P-CLAIMS": ("One of 20 workers acquired a synthetic task. An unapproved status change failed.", "DOC", "lab/record_claims.py and lab/races.json"),
+    "P-CONTEXT": ("BM25 selected 601 of 3856 document tokens, retaining all required sources on eight synthetic cases at a 90-token cap per question.", "DOC", "lab/engine.mjs, lab/tokenize.mjs and lab/checks.mjs"),
     "P-PAYCHECK": ("Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.", "DOC", "examples/evaluate.py and proof/paycheck-grain/demo.py"),
     "P-HOOKS": ('Repository context for coding assistants, fallback tests, signed PyPI releases', 'DOC', 'github.com/narendranathe/repo-context-hooks, tests/test_script_degradation.py and release workflow'),
     "P-FRAUD": ('Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits', 'DOC', 'github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py'),

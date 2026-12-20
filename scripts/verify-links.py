@@ -34,12 +34,12 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-HTML_GLOBS: tuple[str, ...] = ("*.html", "content/posts/*.html", "case-studies/**/*.html", "writing/**/*.html", "principles/*.html", "impact/*.html", "resume/*.html", "now/*.html", "decisions/*.html", "postmortems/*.html")
+HTML_GLOBS: tuple[str, ...] = ("*.html", "lab/*.html", "content/posts/*.html", "case-studies/**/*.html", "writing/**/*.html", "principles/*.html", "impact/*.html", "resume/*.html", "now/*.html", "decisions/*.html", "postmortems/*.html")
 LINK_TAGS: dict[str, str] = {
     "a": "href",
     "link": "href",
     "img": "src",
-    "script": "src",
+    "script": "src", "video": "src", "track": "src",
 }
 SKIP_SCHEMES: tuple[str, ...] = ("mailto:", "tel:", "javascript:", "sms:", "data:")
 EXTERNAL_TIMEOUT_S = 10

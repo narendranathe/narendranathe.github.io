@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.200
+Sending all 12 documents costs 3,856 input tokens across eight questions.
+
+00:00:03.200 --> 00:00:07.200
+At 90 tokens per question, all eight keep their evidence in 601 tokens.
+
+00:00:07.200 --> 00:00:10.900
+A 60-token cap loses a required source on five questions.
+
+00:00:10.900 --> 00:00:14.100
+For question three, the trade window alone cannot explain latency.
+
+00:00:14.100 --> 00:00:17.700
+At 90 tokens, the retriever also keeps the clock definitions.
+
+00:00:17.700 --> 00:00:20.400
+Both the order definition and the join rule now fit.

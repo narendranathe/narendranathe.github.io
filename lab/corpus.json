@@ -1,0 +1,14 @@
+[
+ ["orders","Order revenue","Revenue is the sum of paid order amounts at one row per order ID. Count each order once in the reporting currency. Two orders may have the same amount. Leave cancelled orders out of the sales total."],
+ ["items","Line item joins","Joining an order to its line items repeats the parent amount for each product. For an inflated sales total after a join, group line items by order ID first. Compare the matched IDs with the original orders."],
+ ["watermark","Feed freshness","Check the source watermark before publishing a dashboard. A lag over 15 minutes makes the feed stale. Display the last complete snapshot and its timestamp while the next batch is being validated."],
+ ["replay","Event replay","A restart can replay a payment event. Deduplicate by event ID and sequence number. Keep only the latest version and quarantine conflicting values for the same key and version before writing any balance."],
+ ["offset","Consumer offsets","A scoring consumer should commit its Kafka offset only after every prediction in that partition has a durable receipt. Committing early creates a gap if the database write fails during a restart."],
+ ["lease","Worker claims","Concurrent workers must claim a task inside a transaction. Only one active lease is allowed per task key. Reject a second worker while the lease is active. Expired claims may be recovered."],
+ ["approval","Human approval","A worker lease is separate from human approval. Moving a task from pending review to applied requires a valid single-use approval code for that task. Reject a missing code and leave the task pending."],
+ ["windows","Trade windows","Use event time to assign trades to five-second windows on a market chart. Processing time tracks worker throughput. A late trade can fall into different windows depending on which clock is used."],
+ ["clocks","Latency clocks","Keep the trade timestamp, broker timestamp and ingestion timestamp together. Subtract the first from the last for end-to-end delay. A latency increase before the broker has a different owner than a consumer backlog."],
+ ["labels","Review labels","When evaluating sentiment against visitor ratings, use the same review identifiers for each model. Identify dropped reviews and disputed labels before comparing scores. Equal sample counts can hide different members."],
+ ["refunds","Refund allocation","Allocate a refund to the original payment and account. A reversal belongs to the account that received the credit. Verify balances per account even if the grand total matches the ledger."],
+ ["release","Release checks","Before a database release, verify the schema change against both initial and incremental loads. Compare primary keys and row counts. Keep the previous reporting version available until the new one passes validation."]
+]

@@ -1,13 +1,18 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What I’m testing · Naren Edara</title><meta name="description" content="A payroll allocation test passes the totals check and fails by paycheck. Next I’ll check what happens when employers reuse IDs.">
-<link rel="canonical" href="https://narendranathe.github.io/now/"><meta property="og:title" content="Beyond matching totals">
-<meta property="og:url" content="https://narendranathe.github.io/now/"><meta property="og:description" content="A payroll allocation test passes the totals check and fails by paycheck. Next I’ll check what happens when employers reuse IDs.">
+<title>What I’m testing · Naren Edara</title><meta name="description" content="Testing how much evidence an agent can keep as its document budget shrinks.">
+<link rel="canonical" href="https://narendranathe.github.io/now/"><meta property="og:title" content="When a smaller context loses evidence">
+<meta property="og:url" content="https://narendranathe.github.io/now/"><meta property="og:description" content="Testing how much evidence an agent can keep as its document budget shrinks.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/#projects">Demos</a><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Engineering practice</p>
 <h1>What I’m testing</h1>
-<p>December 14, 2026. I’m testing what payroll queries miss when a reviewer checks only the total. The <a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">original SQL examples</a> compare three handwritten queries. In a <a href="/proof/paycheck-grain/results.txt">separate test</a>, I swapped the deductions on two paychecks. Both totals still matched. Comparing the individual checks caught the swap. Next I want to test what happens when different employers reuse a check ID in the same report. That’s the mistake I’d want a team to catch before trusting an assistant’s answer about pay.</p>
-</article><nav class="next" aria-label="Related work"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">Inspect the paycheck grader</a><a href="/case-studies/">All case studies</a></nav></main>
+<p>December 20, 2026</p>
+<h2>When a smaller context loses evidence</h2>
+<p>I gave eight questions the same collection of 12 short technical notes. Each question needs one or two specific sources. I wanted to know how much text I could remove before a question lost an essential fact.</p>
+<p>At 90 tokens per question the retriever kept all the required sources. At 60, five questions lost evidence. Take the question about assigning a task. A document that explains who owns the lease can’t tell you whether that worker has permission to finish it. The answer needs the approval rule too.</p>
+<p><a href="/lab/#context">Try a different token limit</a> or <a href="/lab/#claims">watch the approval check run</a>.</p>
+<p>My next test would use questions written by someone who hasn’t seen the corpus. I’d measure the cost per correct answer and track how often the agent asks for clarification when a source is missing.</p>
+</article><nav class="next" aria-label="Related work"><a href="/lab/#agent">Try the agent</a><a href="/case-studies/">All case studies</a></nav></main>
 <footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>
