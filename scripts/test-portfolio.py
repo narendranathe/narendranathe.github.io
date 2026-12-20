@@ -337,7 +337,18 @@ def test_homepage_has_working_project_assets(html: str) -> None:
         assert b"ftyp" in video[:32] and b"avc1" in video
         assert video.index(b"moov") < video.index(b"mdat")
         assert root.with_suffix(".webp").read_bytes()[8:12] == b"WEBP"
-        assert root.with_suffix(".vtt").read_text().startswith("WEBVTT")
+        captions = root.with_suffix(".vtt").read_text()
+        assert captions.startswith("WEBVTT")
+        # Read the MP4 movie timebase, including v1 files with 64-bit durations.
+        start = video.index(b"mvhd") + 4
+        size = 8 if video[start] == 1 else 4
+        pos = start + 4 + 2 * size
+        scale = int.from_bytes(video[pos:pos + 4], "big")
+        seconds = int.from_bytes(video[pos + 4:pos + 4 + size], "big") / scale
+        final_cue = re.findall(r"--> (\d+):(\d+):(\d+\.\d+)", captions)[-1]
+        h, m, last = map(float, final_cue)
+        assert abs(seconds - (h * 3600 + m * 60 + last)) < 0.1, f"{name} captions out of sync"
+        assert f'walkthrough, {round(seconds)} seconds"' in html
     assert '<video id="movie" controls playsinline' in html
     assert 'id="player" aria-labelledby="movie-title"' in html
 
