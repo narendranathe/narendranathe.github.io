@@ -57,6 +57,9 @@ em{font-style:normal;color:var(--green)}
 .project-tabs button:hover{border-color:var(--green)}
 .project-tabs [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--lime)}
 .project[hidden]{display:none}
+.story .actions:has([data-source]){gap:14px 20px}.story .actions [data-source]{padding-inline:18px}
+.story .actions a{min-height:42px;display:inline-flex;align-items:center}
+@media(max-width:640px){.story .actions:has([data-source]){gap:6px 14px;font-size:.94rem}.story .actions [data-source]{padding-inline:12px}.playerbar:has(#open-source){gap:8px 12px;flex-wrap:wrap;font-size:.87rem;padding-inline:12px}}
 .study-link{text-align:right;margin:0 0 32px}
 @media(max-width:500px){.project-tabs button{font-size:.85rem;padding:10px 8px;flex:auto}.project-tabs:not([hidden]){gap:4px}}
 .story h3,.enterprise h3,.research-grid h3{margin:14px 0 17px}

@@ -3,30 +3,52 @@
 <title>Data engineering case studies · Naren Edara</title><meta name="description" content="Test a KV cache, forecast a delayed feed and verify a Python-to-Rust migration. Explore the tool checks behind an AI agent.">
 <link rel="canonical" href="https://narendranathe.github.io/case-studies/"><meta property="og:title" content="Engineering decisions and working demos">
 <meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Test a KV cache, forecast a delayed feed and verify a Python-to-Rust migration. Explore the tool checks behind an AI agent.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css"><link rel="stylesheet" href="/case-studies/runs.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/#projects">Demos</a><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Data engineering</p>
-<h1>How the systems work</h1>
-<p>These three experiments use synthetic data. Watch the recording, then change the inputs to test the result.</p>
-<section id="kv"><h2>KV cache</h2>
-<p><strong>An agent sends the same tool definitions on every turn. If the beginning stays identical, can the model skip repeated work?</strong></p>
+<h1>Three decisions behind a data platform</h1>
+<nav class="jump" aria-label="Jump to a project"><a href="#kv">Job search</a><a href="#lstm">Feed alerts</a><a href="#rust">Fraud operations</a></nav>
+<section class="run" id="kv">
+<p class="label">JobScout · KV caching</p><h2>Can JobScout process listings with less repeated work?</h2>
+<p>JobScout needs pay, location and skills for each of nine listings. An AI worker can reuse the start of its last prompt. Should it finish one listing at a time or check pay across all nine first?</p>
+<div class="run-links"><a class="repo-link" href="https://github.com/narendranathe/job-scout/tree/main/projects/prefix-cache">GitHub project</a><a href="/lab/#kv">Edit the prompt</a><a href="https://github.com/narendranathe/job-scout/actions/runs/50662046515">Test run</a></div>
+<figure class="report"><strong>Key and value calculations</strong><div class="metric"><span>Arrival order</span><div class="rail" aria-hidden="true"><i style="width:100.00%"></i></div><b>24,684</b></div><div class="metric"><span>Grouped · 64 tokens</span><div class="rail" aria-hidden="true"><i style="width:75.63%"></i></div><b>18,668</b></div><div class="metric"><span>Grouped · 512 tokens</span><div class="rail" aria-hidden="true"><i style="width:55.86%"></i></div><b>13,788</b></div><figcaption>44.14% fewer calculations at 512 cached positions. All 27 outputs matched.</figcaption></figure>
+<p>I ran the same 27 requests in two orders and compared every output against an uncached run. Grouping similar tasks reused more of the opening instructions. I restored the original order before comparing answers.</p><p>I would batch background jobs first. Someone waiting for a single answer could lose time in a queue. The next check is end-to-end latency on a serving model. These measurements cover the attention calculations in a small CPU model.</p>
+<p><a href="https://github.com/narendranathe/job-scout/blob/5e137c76967bcaa8befc642ac56719019f16e44a/projects/prefix-cache/example.json">Saved results</a> · <a href="https://github.com/narendranathe/job-scout/blob/5e137c76967bcaa8befc642ac56719019f16e44a/projects/prefix-cache/small-cache.json">64-position run</a></p>
+<details class="local"><summary>Run this project locally</summary><p>Use Node 20 or newer. The repository includes the sample inputs.</p><pre><code>git clone https://github.com/narendranathe/job-scout.git
+cd job-scout
+node projects/prefix-cache/replay.mjs</code></pre></details>
+<p class="watch-note">Edit one word to see why the cached prefix gets shorter. <a href="/static/demos/kv.mp4">MP4 · 33 s</a></p>
 <video controls playsinline preload="none" poster="/static/demos/kv.webp" aria-label="KV cache demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/kv.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/kv.vtt"><a href="/static/demos/kv.mp4">Open MP4</a></video>
-<p>I saved keys and values at both attention layers, then checked the output at every position against a full run. Appending two words lets the model reuse eight positions. Editing word six leaves five. The final query still looks at all ten positions.</p>
-<p>Keep stable tool definitions first, then measure the memory cost. In a separate 32-layer example, a 128K-token cache takes 16 GiB per sequence. The lab counts projections and estimates memory. To measure response time I would benchmark the serving engine.</p>
-<p><a href="/lab/#kv">Edit the prompt</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.mjs">View code</a> · <a href="/static/demos/kv.mp4">MP4 · 33 s</a></p></section>
-<section id="lstm"><h2>LSTM forecasting</h2>
-<p><strong>A dashboard warns at 15 minutes of delay. Can the last eight readings help an engineer spot trouble sooner?</strong></p>
+</section>
+<section class="run" id="lstm">
+<p class="label">Market data · LSTM forecasting</p><h2>Can we catch a stale market feed in time?</h2>
+<p>A dashboard can keep showing the last price when a feed goes quiet. An operator needs to distinguish a delayed record from a symbol that has stopped reporting.</p>
+<div class="run-links"><a class="repo-link" href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch">GitHub project</a><a href="/lab/#lstm">Compare trends</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50662172384">Test run</a></div>
+<figure class="report"><strong>Mean absolute error on the test set</strong><div class="metric"><span>Last reading</span><div class="rail" aria-hidden="true"><i style="width:100.00%"></i></div><b>3.491 ms</b></div><div class="metric"><span>Median of eight</span><div class="rail" aria-hidden="true"><i style="width:70.53%"></i></div><b>2.462 ms</b></div><div class="metric"><span>LSTM</span><div class="rail" aria-hidden="true"><i style="width:85.48%"></i></div><b>2.985 ms</b></div><div class="metric"><span>Linear regression</span><div class="rail" aria-hidden="true"><i style="width:69.26%"></i></div><b>2.418 ms</b></div><figcaption>A low average error still missed all six spikes.</figcaption></figure>
+<p>I used the arrival times of 2,063 simulated ticks captured through Kinesis. The first 1,233 prediction targets trained the models, the next 411 selected a model and the final 411 tested it. Each prediction used only the previous eight arrivals.</p><p>Linear regression had the lowest average error. Every method missed all six test spikes above the 110 ms example limit. I kept the alarm tied to observed delay and added a timer for silent symbols. Advancing the clock after the capture flags three of five symbols.</p>
+<p><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json">Saved results</a> · <a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/watch.json">Silence test</a></p>
+<details class="local"><summary>Run this project locally</summary><p>Use Python 3.11 or newer and NumPy. The repository includes the sample inputs.</p><pre><code>git clone https://github.com/narendranathe/portfolio-risk-analytics.git
+cd portfolio-risk-analytics
+python3 -m pip install -r projects/feed-watch/requirements.txt
+python3 projects/feed-watch/feed_watch.py</code></pre></details>
+<p class="watch-note">The video uses a separate example in minutes to show how an LSTM remembers a trend. <a href="/static/demos/lstm.mp4">MP4 · 33 s</a></p>
 <video controls playsinline preload="none" poster="/static/demos/lstm.webp" aria-label="LSTM forecasting demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/lstm.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/lstm.vtt"><a href="/static/demos/lstm.mp4">Open MP4</a></video>
-<p>I trained an eight-unit LSTM on 4,096 synthetic histories. Its gates decide how much memory to keep, how much to write and what to expose. Step through one cell or clear the state between readings. Without that history, both example feeds predict 16.4 minutes.</p>
-<p>Across 512 held-out sequences the mean absolute error was 0.849 minutes for the LSTM and 0.852 for linear regression. I would start with regression, test both on real incidents and use the observed timestamp to decide whether to release the report.</p>
-<p><a href="/lab/#lstm">Compare the trends</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/train_lstm.py">View code</a> · <a href="/static/demos/lstm.mp4">MP4 · 33 s</a></p></section>
-<section id="rust"><h2>Python to Rust</h2>
-<p><strong>How would I verify an AI-assisted rewrite before letting it approve a release?</strong></p>
+</section>
+<section class="run" id="rust">
+<p class="label">Fraud operations · Python to Rust</p><h2>50 transactions. 50 receipts. One missing score.</h2>
+<p>A scoring pipeline retries one transaction and skips another. The totals balance. How would an operations team know a score was missing?</p>
+<div class="run-links"><a class="repo-link" href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation">GitHub project</a><a href="/lab/#rust">Test the port</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50662178086">Test run</a></div>
+<figure class="report"><strong>Release audit</strong><div class="batches" aria-hidden="true"><i class="held"></i><i class="held"></i><i class="held"></i><i class="held"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="color-key" aria-hidden="true"><span>Ready</span><span>Held</span></div><figcaption>86 batches ready · 4 held for review. Each square represents a batch of 50.</figcaption></figure>
+<p>I replayed 4,500 synthetic transaction IDs in 90 batches. SQL checked identity and model version. Python and Rust independently evaluated freshness, completeness and approval. I deliberately introduced four failures and one harmless replay.</p><p>The audit held the duplicate that masked a missing ID, a stale result, a batch without approval and a wrong model version. An exact retry with all IDs present passed. The Rust and Python decisions agreed across all 90 batches and 372 additional test cases.</p>
+<p><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json">Saved results</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-reconciliation/audit.sql">Reconciliation SQL</a></p>
+<details class="local"><summary>Run this project locally</summary><p>Use Python 3.11 or newer and the Rust compiler. The repository includes the sample inputs.</p><pre><code>git clone https://github.com/narendranathe/fraud-detection-ml-platform.git
+cd fraud-detection-ml-platform
+python3 projects/score-reconciliation/reconcile.py --verify-rust</code></pre></details>
+<p class="watch-note">The smaller browser example shows how one boundary error can change a release. <a href="/static/demos/rust.mp4">MP4 · 30 s</a></p>
 <video controls playsinline preload="none" poster="/static/demos/rust.webp" aria-label="Python to Rust demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/rust.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/rust.vtt"><a href="/static/demos/rust.mp4">Open MP4</a></video>
-<p>I borrowed a technique from Anthropic’s Messages API migration. I recorded four checkpoints in Python and compared them with a Rust function running in WebAssembly. One deliberate bug rejects a feed at exactly 15 minutes. Another skips approval, changing 16 decisions.</p>
-<p>The corrected version matches all 372 inputs. Before switching traffic I would test load and latency. The live demo links to the API migration and to the Bun team’s account of using Claude Fable 5 to move from Zig to Rust.</p>
-<p><a href="/lab/#rust">Test the port</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/policy.rs">View code</a> · <a href="/static/demos/rust.mp4">MP4 · 30 s</a></p></section>
+</section>
 <h2>Agent workflows</h2>
 <p class="entry"><a href="/lab/#agent">Can the agent trust this number?</a></p>
 <p>Change the number of line items on an order. Follow the checks that catch a duplicate before the assistant reports revenue.</p>

@@ -4,6 +4,14 @@
 
 I build data systems for AI agents. At ExponentHR I integrated MCP into employee self-service and onboarding, built a schema context tool for developers and took ownership of database releases.
 
+## Projects with reproducible results
+
+| GitHub project | What the run showed | Evidence |
+| --- | --- | --- |
+| [JobScout prompt cache](https://github.com/narendranathe/job-scout/tree/main/projects/prefix-cache) | Grouping requests cut K/V projections from 24,684 to 13,788 across 27 fixture requests. All outputs matched. | [Results](https://github.com/narendranathe/job-scout/blob/5e137c76967bcaa8befc642ac56719019f16e44a/projects/prefix-cache/example.json) · [Test run](https://github.com/narendranathe/job-scout/actions/runs/50662046515) · [Case study](https://narendranathe.github.io/case-studies/#kv) |
+| [Market feed monitor](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch) | Four models missed six late records in a 411-target Kinesis holdout. A separate watchdog flags delays and silence. | [Results](https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json) · [Test run](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50662172384) · [Case study](https://narendranathe.github.io/case-studies/#lstm) |
+| [Fraud score reconciliation](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation) | The Rust release rule agreed with Python on 90 synthetic batches. Four were held, including a missing score masked by a duplicate. | [Results](https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json) · [Test run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50662178086) · [Case study](https://narendranathe.github.io/case-studies/#rust) |
+
 ## Run the demos
 
 | Open the interactive example | What to change | Watch the recording |

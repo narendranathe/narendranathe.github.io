@@ -140,25 +140,25 @@
 <p class="scope" id="scope">601 of 3,856 document tokens · Synthetic benchmark</p>
 </div></div></section>
 <section id="projects" class="panel"><div class="wrap">
-<div class="heading"><div><p class="label">Independent projects</p><h2>Inside the systems</h2></div><p>Six experiments with sample data. Watch a short demo, then change the inputs and see where the result breaks.</p></div>
+<div class="heading"><div><p class="label">Independent projects</p><h2>Inside the systems</h2></div><p>Open the GitHub projects to run the tests. Watch a short walkthrough or try the underlying technique in your browser.</p></div>
 <div class="project-tabs" role="group" aria-label="Choose a set of demos" hidden>
-<button type="button" data-show="models" aria-pressed="true">Models &amp; runtime</button>
+<button type="button" data-show="models" aria-pressed="true">Applied projects</button>
 <button type="button" data-show="workflows" aria-pressed="false">Agent workflows</button>
 <button type="button" data-show="all" aria-pressed="false">All six</button>
 </div>
 <article class="project" id="kv" data-gt-id="P-KV" data-group="models">
-<div class="story"><p class="micro">KV cache</p><h3>How much of a prompt can an agent reuse?</h3><p>I ran the same ten tokens through a small attention model twice. Reusing the first eight tokens cut the key and value calculations from 40 to 8. Change the first word and the entire sequence has to be recomputed.</p><p class="stack">Transformer inference · Prefix caching</p>
-<div class="actions"><a href="/lab/#kv" class="solid">Edit the prompt</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.mjs">View code</a></div></div>
+<div class="story"><p class="micro">JobScout · KV caching</p><h3>Can JobScout process listings with less repeated work?</h3><p>JobScout asks the same questions about pay, location and skills for each opening. I grouped 27 requests by task. The test model ran 44.14% fewer key and value calculations, and every output matched a clean run.</p><p class="stack">Node.js · Causal attention · Batch scheduling</p>
+<div class="actions"><a href="https://github.com/narendranathe/job-scout/tree/main/projects/prefix-cache" class="solid" data-source="kv" aria-label="JobScout prompt cache on GitHub">GitHub project</a><a href="/case-studies/#kv">Results</a><a href="/lab/#kv">Edit the prompt</a></div></div>
 <div class="movie"><a href="/static/demos/kv.mp4" class="still" data-watch="kv" aria-label="Play KV cache walkthrough, 33 seconds"><img src="/static/demos/kv.webp" loading="lazy" width="1280" height="800" alt="The cache reuses eight tokens and only two new tokens need processing"><span><i aria-hidden="true"></i> Play demo · 0:33</span></a></div>
 </article>
 <article class="project" id="lstm" data-gt-id="P-LSTM" data-group="models">
-<div class="story"><p class="micro">LSTM forecasting</p><h3>Two feeds are 14 minutes late. Which one needs attention?</h3><p>One delay is growing. The other is shrinking. I trained a long short-term memory network to predict the next reading. It forecasts 15.2 minutes for the first feed and 12.9 for the second. Clear its memory and both forecasts become identical.</p><p class="stack">Python · NumPy · Time series</p>
-<div class="actions"><a href="/lab/#lstm" class="solid">Compare the trends</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/train_lstm.py">View code</a></div></div>
+<div class="story"><p class="micro">Market data · LSTM forecasting</p><h3>Can we catch a stale market feed in time?</h3><p>I tested four forecasts on 2,063 simulated ticks recorded through Kinesis. All four missed the six late records in the test window. I built a separate monitor to flag delays and detect when a symbol goes quiet.</p><p class="stack">Kinesis · NumPy · Time series</p>
+<div class="actions"><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch" class="solid" data-source="lstm" aria-label="Market feed monitor on GitHub">GitHub project</a><a href="/case-studies/#lstm">Results</a><a href="/lab/#lstm">Compare trends</a></div></div>
 <div class="movie"><a href="/static/demos/lstm.mp4" class="still" data-watch="lstm" aria-label="Play LSTM forecasting walkthrough, 33 seconds"><img src="/static/demos/lstm.webp" loading="lazy" width="1280" height="800" alt="A rising lag curve with a forecast just over the 15-minute threshold"><span><i aria-hidden="true"></i> Play demo · 0:33</span></a></div>
 </article>
 <article class="project" id="rust" data-gt-id="P-RUST" data-group="models">
-<div class="story"><p class="micro">Python to Rust</p><h3>One missing equals sign changes a release</h3><p>I ported a reporting rule to Rust and replayed 372 inputs against the Python reference. A strict cutoff changed 12 intermediate checks. Only one changed the final decision. Inspect the failing case, then run the corrected code.</p><p class="stack">Rust · WebAssembly · Differential testing</p>
-<div class="actions"><a href="/lab/#rust" class="solid">Test the port</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/policy.rs">View code</a></div></div>
+<div class="story"><p class="micro">Fraud operations · Python to Rust</p><h3>50 transactions. 50 receipts. One missing score.</h3><p>A duplicate receipt hid a missing score. I checked transaction IDs across 4,500 synthetic events and tested the release rule in Rust against Python. Both held the same four batches and cleared the other 86.</p><p class="stack">Python · SQLite · Rust · Differential testing</p>
+<div class="actions"><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation" class="solid" data-source="rust" aria-label="Fraud score reconciliation on GitHub">GitHub project</a><a href="/case-studies/#rust">Results</a><a href="/lab/#rust">Test the port</a></div></div>
 <div class="movie"><a href="/static/demos/rust.mp4" class="still" data-watch="rust" aria-label="Play Python to Rust walkthrough, 30 seconds"><img src="/static/demos/rust.webp" loading="lazy" width="1280" height="800" alt="An orange column flags twelve mismatches at the 15-minute boundary"><span><i aria-hidden="true"></i> Play demo · 0:30</span></a></div>
 </article>
 <article class="project" data-group="workflows" id="agent" data-gt-id="P-AGENT">
@@ -297,6 +297,6 @@
 <footer class="wrap"><span>© <span id="footer-year">2026</span> Narendranath Edara</span><a href="/case-studies/">Case studies</a><a href="/now/">Now</a><a href="#home">Back to top</a></footer>
 <dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
 <video id="movie" controls playsinline preload="none"></video>
-<div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
+<div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" href="https://github.com/narendranathe/narendranathe.github.io/tree/main/lab">GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
 <script src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs"></script>
 </body></html>

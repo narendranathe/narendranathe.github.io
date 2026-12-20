@@ -23,6 +23,7 @@
       <h1>Which window gets a late market tick?</h1>
       <p class="lede">I built two ways to inspect a simulated market feed. One shows what Spark processed in the last five seconds. The other saves the original events so I can revisit them later.</p>
       <p class="stack">Kafka, Spark Structured Streaming, Delta Lake, FastAPI and Streamlit</p>
+      <p><strong>Related project</strong> · <a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch">Market feed monitor on GitHub</a> · <a href="/case-studies/#lstm">View results</a> · <a href="/lab/#lstm">Interactive demo</a></p>
       <section>
         <h2>The clock changes the answer</h2>
         <p>Imagine a tick generated at 10:00:04 that reaches Spark at 10:00:07. An event-time calculation would place it in the window starting at 10:00:00. My processing-time job places it in the next window.</p>

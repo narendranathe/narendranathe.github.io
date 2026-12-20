@@ -1,0 +1,29 @@
+.jump{margin-bottom:2.3rem;gap:.6rem 1.5rem;font-weight:600}
+.run{padding:2.3rem 0 3.3rem;border-top:1px solid var(--rule)}
+.run h2{font-size:clamp(1.95rem,4.5vw,2.8rem);margin:.4rem 0 1.2rem}
+.run-links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;font-size:1rem;font-weight:650}
+.run-links a{display:inline-flex;align-items:center;min-height:44px}
+.repo-link{color:#fff;background:#153938;border-radius:.55rem;text-decoration:none;padding:.55rem 1rem}
+.repo-link:hover{background:var(--link)}
+.report{margin:1.8rem 0;padding:clamp(1.05rem,4.5vw,2rem);background:#0c282b;color:#fcfcf5;border-radius:14px;font-variant-numeric:tabular-nums}
+.report strong{display:block;margin-bottom:1.3rem;font-size:1.08rem}
+.report figcaption{color:#d6e4e1;font-size:1rem;line-height:1.55;margin:1.4rem 0 0;border-top:1px solid #42615f;padding-top:1rem}
+.metric{display:grid;grid-template-columns:10rem 1fr 5rem;align-items:center;gap:1rem;font-size:.96rem;margin:.85rem 0}
+.metric b{text-align:right}.rail{height:12px;border-radius:3px;background:#2a4c4c}
+.rail i{display:block;border-radius:3px;height:100%;background:#83bcaf}
+.metric:last-of-type .rail i{background:#c6fa71}
+.batches{display:grid;grid-template-columns:repeat(18,1fr);gap:clamp(3px,.5vw,7px)}
+.batches i,.color-key span:before{background:#94d9c8;border-radius:2px}
+.batches i{height:clamp(14px,3vw,21px)}
+.color-key{display:flex;gap:1.2rem;font-size:.94rem;margin-top:1rem}
+.color-key span:before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.45rem}
+.batches .held,.color-key span+span:before{background:repeating-linear-gradient(135deg,#ffb579,#ffb579 4px,#b96632 4px,#b96632 6px)}
+.local{border-block:1px solid var(--rule);padding:.8rem 0}
+.local summary{cursor:pointer;font-weight:650;color:var(--link)}
+.local p{margin-top:1rem}.local pre{padding:1rem;background:#e9eee7;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+.watch-note{margin:1.6rem 0 1rem;font-size:1rem}
+@media(max-width:540px){
+ .metric{grid-template-columns:1fr auto;gap:.25rem .6rem}
+ .metric .rail{grid-area:2/1/3/3;height:9px}.metric b{grid-area:1/2}
+ .run-links{gap:.4rem 1rem}.run{padding:1.7rem 0 2.2rem}
+}

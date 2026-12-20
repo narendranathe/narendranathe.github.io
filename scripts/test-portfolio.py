@@ -324,6 +324,27 @@ def test_index_html_exists() -> None:
     assert INDEX_HTML.exists(), f"missing {INDEX_HTML}"
 
 
+
+def test_runnable_project_links(html: str) -> None:
+    """Each card, lab and case study must lead back to its source project."""
+    cases = (REPO_ROOT / 'case-studies/index.html').read_text()
+    lab = (REPO_ROOT / 'lab/deep.mjs').read_text()
+    repos = {
+        'kv': ('job-scout', 'prefix-cache'),
+        'lstm': ('portfolio-risk-analytics', 'feed-watch'),
+        'rust': ('fraud-detection-ml-platform', 'score-reconciliation'),
+    }
+    for key, (repo, folder) in repos.items():
+        root = f'https://github.com/narendranathe/{repo}'
+        url = f'{root}/tree/main/projects/{folder}'
+        card = html.split(f'<article class="project" id="{key}"', 1)[1].split('</article>', 1)[0]
+        assert f'href="{url}"' in card and f'href="/case-studies/#{key}"' in card
+        section = cases.split(f'<section class="run" id="{key}">', 1)[1].split('</section>', 1)[0]
+        assert url in lab and url in section
+        assert re.search(root + r'/blob/[0-9a-f]{40}/projects/' + folder + '/example.json', section)
+        assert f'{root}/actions/runs/' in section and f'/static/demos/{key}.mp4' in section
+        assert 'git clone ' + root + '.git' in section
+
 def test_homepage_has_working_project_assets(html: str) -> None:
     if shutil.which("node"):
         result = subprocess.run(["node", "lab/checks.mjs"], cwd=REPO_ROOT, capture_output=True, text=True)
@@ -1708,6 +1729,7 @@ def test_case_study_demos() -> None:
 TESTS = [
     test_index_html_exists,
     test_homepage_has_working_project_assets,
+    test_runnable_project_links,
     test_strip_count_matches_expected,
     test_each_strip_uses_aria_labelledby,
     test_aria_labelledby_targets_exist,

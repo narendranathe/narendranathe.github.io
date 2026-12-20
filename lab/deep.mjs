@@ -15,13 +15,19 @@ function bind(id,fn){
     fn(k);
   });
 }
+const projects={
+  "kv": "https://github.com/narendranathe/job-scout/tree/main/projects/prefix-cache",
+  "lstm": "https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch",
+  "rust": "https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation"
+};
 function scaffold(key,title,tag,intro,left,story,links) {
   document.title=title+' | Naren Edara';
   $('view').innerHTML=`<section class="deep ${key}"><div class="flex"><h1>${title}</h1><span class="flag">${tag}</span></div>
   <p class="lead">${intro}</p>
   <div class="grid"><div class="settings">${left}</div><div class="display" id="display" aria-live="polite" aria-atomic="true"></div></div>
+  <nav class="lab-project" aria-label="Applied project"><a href="${projects[key]}">GitHub project</a><a href="/case-studies/#${key}">Business case &amp; results</a><a href="/static/demos/${key}.mp4">Watch MP4</a></nav>
   <div class="investigate">${story}</div>
-  <div class="resources"><a href="/static/demos/${key}.mp4">Watch MP4</a>${links.map(([label,url])=>`<a href="${url}">${label}</a>`).join('')}</div></section>`;
+  <div class="resources">${links.map(([label,url])=>`<a href="${url}">${label}</a>`).join('')}</div></section>`;
 }
 const stats=(a,x,b,y)=>`<div class="twins"><div><strong>${a}</strong><span>${x}</span></div><div><strong>${b}</strong><span>${y}</span></div></div>`;
 const alertBox=(title,detail,warning=false)=>`<div class="takeaway${warning?' warning':''}"><strong>${title}</strong><p>${detail}</p></div>`;

@@ -4,6 +4,8 @@
 
 Lead with data systems for AI agents and a question the visitor can test. Offer a working example, a short captioned MP4 and a source link for each featured project. Put the engineering decision first. Bring in the business domain where it helps explain a consequence. See [positioning](docs/career-positioning-2026.md) and [lab methods](lab/README.md).
 
+For applied projects, make the first action a link to the runnable GitHub directory. Link to a pinned output, a passing workflow and a short lab example. Show which measurements come from a larger replay and which come from the teaching example. Link back from each project README.
+
 Keep workplace results, independent experiments and ongoing work distinct. For a new claim, record its source and measurement scope in the claims register. A document token count measures the retrieved text only. Test both the useful result and the failure case. Update the public PDF, HTML résumé, metadata and social preview together when the headline changes.
 
 ## Architecture

@@ -13,6 +13,8 @@ for(const a of document.querySelectorAll('[data-watch]')) {
     $('movie-title').textContent=titles[name];
     $('open-lab').href='/lab/#'+name;
     $('open-mp4').href=a.href;
+    $('open-source').href=$(name)?.querySelector('.story .actions a[href^="https://github.com/"]')?.href||
+      'https://github.com/narendranathe/narendranathe.github.io/tree/main/lab';
     video.poster='/static/demos/'+name+'.webp';
     video.src=a.href;
     const captions=document.createElement('track');

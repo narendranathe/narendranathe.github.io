@@ -23,6 +23,7 @@
       <h1>What happens when Kafka delivers the same transaction twice?</h1>
       <p class="lede">I built a fraud scoring pipeline with 100,000 synthetic transactions. The most useful result came from following a transaction all the way from Kafka to a stored prediction.</p>
       <p class="stack">Kafka, Python, LightGBM, FastAPI, PostgreSQL, MLflow, Prometheus and Grafana</p>
+      <p><strong>Related project</strong> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation">Fraud score reconciliation on GitHub</a> · <a href="/case-studies/#rust">View results</a> · <a href="/lab/#rust">Interactive demo</a></p>
       <section>
         <h2>A fast API can still leave a queue behind</h2>
         <p>In my first local run, the producer sent events much faster than the consumer could store predictions. The consumer made a separate HTTP call and opened a database connection for every transaction. Measuring only model latency hid the cost of both steps.</p>

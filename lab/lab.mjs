@@ -153,7 +153,7 @@ function showClaims(data){
 async function render(){
   const requested=location.hash.slice(1);
   const key=Object.hasOwn(pages,requested)||Object.hasOwn(additional,requested)?requested:'agent';
-  $$('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('nav[aria-label="Experiments"] a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(Object.hasOwn(additional,key)){
     $('view').innerHTML='<p>Loading the experiment…</p>';
     await additional[key]();
