@@ -1,17 +1,18 @@
-# Data engineering for AI agents
+# Reliable data platforms and applied AI
 
-December 20, 2026
+December 21, 2026
 
-Lead with an engineering question and a working example. A visitor should be able to change the inputs, see what fails and find the code that explains the result.
+Lead with operational ownership. Show what happens under load, how data is reconciled and who decides when a release can go ahead. Keep personal job-search tools separate from featured engineering work. A visitor should be able to change the inputs, see what fails and find the code that explains the result.
 
 | Engineering question | First example | What to inspect |
 | --- | --- | --- |
+| Which facts were available at the cutoff? | [Filing Lens](/case-studies/#filings) | Concept, unit, filing date, citation and abstention |
+| Who was paid incorrectly? | [Settlement Control](/case-studies/#settlement) | Matched totals, merchant exceptions, duplicate IDs and escalation |
 | What work can an inference service reuse? | [KV cache](/lab/#kv) | Edit a prefix and verify output equality alongside the memory cost |
 | Does memory improve a forecast? | [Feed lag](/lab/#lstm) | Compare the recurrent model to a linear baseline and a state reset |
 | Would a rewrite change behavior? | [Rust port](/lab/#rust) | Release decisions and intermediate checks on identical inputs |
 | Can an assistant use a business metric correctly? | [Data quality agent](/lab/#agent) | Which tool runs, what one row means and when the answer is withheld |
 | How much context does a request need? | [Token budget](/lab/#context) | Required sources at 90 and 60 tokens, alongside the amount of text retrieved |
-| Can multiple agents safely share work? | [MCP workers](/lab/#claims) | One owner, rejected duplicates and a separate approval requirement |
 | Can the data platform recover? | [Production results](/impact/) | Incremental refreshes, validation, release ownership and the maintenance recovery timeline |
 | How did we evaluate language models? | [Published research](https://doi.org/10.1080/10495142.2025.2525123) | Model scores compared with visitor ratings |
 
@@ -24,3 +25,11 @@ Start with actual responsibilities in current data and AI engineering openings. 
 Employer work covers MCP integration, schema context for developers, data reliability, Microsoft Fabric and release ownership. Databricks AI/BI Genie semantic modeling is ongoing. The [independent lab](../lab/README.md) uses synthetic examples. Keep the row-level SQL exercises available where a specific domain example clarifies the problem.
 
 Carry the same scope through the headline, GitHub profile, résumé and recordings. Preserve actual titles. Report the denominator, baseline, intervention and observed result with each number. Keep assumptions, API bills and estimates of staff time separate from measured outcomes.
+
+## Employer problems that informed the design
+
+- [BlackRock Aladdin](https://careers.blackrock.com/job/new-york/data-product-solutions-lead-aladdin-data-aso/45831/103530090704) connects semantic definitions to governed AI workflows. Show the actual metric ontology and the agent tool boundary.
+- [Jane Street](https://www.janestreet.com/join-jane-street/position/6558007002/) emphasizes reliable research inputs. Demonstrate historical filing visibility and late-feed detection.
+- [Stripe](https://stripe.com/careers/listing/integration-reliability-engineer-technical-operations/8282171) describes payment reconciliation and issue diagnosis. Show an exception, the source event and the owner of the next step.
+
+These examples inform independent projects. They imply no employer relationship or endorsement.

@@ -1,26 +1,48 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data engineering case studies · Naren Edara</title><meta name="description" content="Test a KV cache, forecast a delayed feed and verify a Python-to-Rust migration. Explore the tool checks behind an AI agent.">
+<title>Data engineering case studies · Naren Edara</title><meta name="description" content="Trace an SEC filing, audit merchant payouts and investigate delayed market data. See the inputs, checks, limits and code behind each decision.">
 <link rel="canonical" href="https://narendranathe.github.io/case-studies/"><meta property="og:title" content="Engineering decisions and working demos">
-<meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Test a KV cache, forecast a delayed feed and verify a Python-to-Rust migration. Explore the tool checks behind an AI agent.">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Trace an SEC filing, audit merchant payouts and investigate delayed market data. See the inputs, checks, limits and code behind each decision.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css"><link rel="stylesheet" href="/case-studies/runs.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/#projects">Demos</a><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Data engineering</p>
-<h1>Three decisions behind a data platform</h1>
-<nav class="jump" aria-label="Jump to a project"><a href="#kv">Job search</a><a href="#lstm">Feed alerts</a><a href="#rust">Fraud operations</a></nav>
-<section class="run" id="kv">
-<p class="label">JobScout · KV caching</p><h2>Can JobScout process listings with less repeated work?</h2>
-<p>JobScout needs pay, location and skills for each of nine listings. An AI worker can reuse the start of its last prompt. Should it finish one listing at a time or check pay across all nine first?</p>
-<div class="run-links"><a class="repo-link" href="https://github.com/narendranathe/job-scout/tree/main/projects/prefix-cache">GitHub project</a><a href="/lab/#kv">Edit the prompt</a><a href="https://github.com/narendranathe/job-scout/actions/runs/50662046515">Test run</a></div>
-<figure class="report"><strong>Key and value calculations</strong><div class="metric"><span>Arrival order</span><div class="rail" aria-hidden="true"><i style="width:100.00%"></i></div><b>24,684</b></div><div class="metric"><span>Grouped · 64 tokens</span><div class="rail" aria-hidden="true"><i style="width:75.63%"></i></div><b>18,668</b></div><div class="metric"><span>Grouped · 512 tokens</span><div class="rail" aria-hidden="true"><i style="width:55.86%"></i></div><b>13,788</b></div><figcaption>44.14% fewer calculations at 512 cached positions. All 27 outputs matched.</figcaption></figure>
-<p>I ran the same 27 requests in two orders and compared every output against an uncached run. Grouping similar tasks reused more of the opening instructions. I restored the original order before comparing answers.</p><p>I would batch background jobs first. Someone waiting for a single answer could lose time in a queue. The next check is end-to-end latency on a serving model. These measurements cover the attention calculations in a small CPU model.</p>
-<p><a href="https://github.com/narendranathe/job-scout/blob/5e137c76967bcaa8befc642ac56719019f16e44a/projects/prefix-cache/example.json">Saved results</a> · <a href="https://github.com/narendranathe/job-scout/blob/5e137c76967bcaa8befc642ac56719019f16e44a/projects/prefix-cache/small-cache.json">64-position run</a></p>
-<details class="local"><summary>Run this project locally</summary><p>Use Node 20 or newer. The repository includes the sample inputs.</p><pre><code>git clone https://github.com/narendranathe/job-scout.git
-cd job-scout
-node projects/prefix-cache/replay.mjs</code></pre></details>
-<p class="watch-note">Edit one word to see why the cached prefix gets shorter. <a href="/static/demos/kv.mp4">MP4 · 33 s</a></p>
-<video controls playsinline preload="none" poster="/static/demos/kv.webp" aria-label="KV cache demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/kv.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/kv.vtt"><a href="/static/demos/kv.mp4">Open MP4</a></video>
+<h1>Can you trust the number?</h1>
+<nav class="jump" aria-label="Jump to a project"><a href="#filings">SEC filings</a><a href="#settlement">Payouts</a><a href="#lstm">Feed alerts</a><a href="#rust">Fraud operations</a></nav>
+<section class="run" id="filings">
+<p class="label">Equity research · Filing Lens</p><h2>Why did one year have two EPS figures?</h2>
+<div class="run-links"><a class="repo-link" href="https://financial-data-lab.narendranath9.chatgpt.site/">Compare filings ↗</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens">GitHub project</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50835258877">Test run</a></div>
+<p>Using a later filing in an earlier screen introduces information the analyst did not have. I kept each observation with its accession, fiscal interval, filing date, concept and unit. The cutoff applies to the filing day, even when the reported fiscal year is much earlier.</p>
+<figure class="report"><strong>NVIDIA · Fiscal year ended January 28, 2024</strong>
+<p>February 20, 2024 &nbsp; · &nbsp; <b>Hold</b> &nbsp; No annual filing yet</p>
+<p>February 21, 2024 &nbsp; · &nbsp; <b>$11.93</b> &nbsp; Original diluted EPS</p>
+<p>February 26, 2025 &nbsp; · &nbsp; <b>$1.19</b> &nbsp; Later comparison after a <a href="https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2025/">10-for-1 split</a></p></figure>
+<h3>How I keep the answer traceable</h3><p>I imported 117 annual observations for three issuers from SEC Companyfacts. A linear SVM routes short questions to six metrics. The ontology sets the allowed units, tags and formula. The retrieval step filters by date and selects supporting facts. Three read-only MCP tools let an agent inspect the metric definitions, retrieve an annual figure or investigate a payout.</p>
+<p>Try Apple free cash flow. The calculation subtracts $12.715 billion in equipment and property purchases from $111.482 billion in operating cash. If the two inputs come from different reports, the tool holds the answer. The same control blocks NVIDIA cash flow calculations when the required tag is missing.</p>
+<p>I ran 46 regression checks and validated 72 live requests across both tools. At six concurrent clients the 24-request sample had a p95 of 100.44 ms. The sample is small and uses one client region. Historical intraday decisions would also need filing acceptance timestamps.</p>
+<p><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/61b505caee1477c28db2898ac3753c030705ba3f/projects/filing-lens/facts.json">Versioned data</a> · <a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens#flow-of-evidence">Architecture &amp; tests</a></p>
+<details class="local"><summary>Run this project locally</summary><p>Use Node 22.13 or later.</p><pre><code>git clone https://github.com/narendranathe/portfolio-risk-analytics.git
+cd portfolio-risk-analytics/projects/filing-lens
+node --test tests.mjs</code></pre></details>
+<p class="watch-note"><a href="/static/demos/filings.mp4">Watch MP4 · 22 s</a></p>
+<video controls playsinline preload="none" poster="/static/demos/filings.webp" aria-label="NVIDIA 2024 diluted EPS and the SEC accession behind it" style="display:block;width:100%;aspect-ratio:1280/900"><source src="/static/demos/filings.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/static/demos/filings.vtt"></video>
+</section>
+<section class="run" id="settlement">
+<p class="label">Payments · Settlement Control</p><h2>Who’s short when the batch balances?</h2>
+<div class="run-links"><a class="repo-link" href="https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement">Audit a batch ↗</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control">GitHub project</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50834905598">Test run</a></div>
+<p>The processor’s aggregate matches the ledger. If the operations team closes the batch on that check alone, Harbor’s missing payout will show up as a support ticket later.</p>
+<figure class="report"><strong>Simulated settlement · Batch B-071</strong><p>Harbor &nbsp; · &nbsp; $1,050 charged − $60 refunded − $30 in fees = <b>$960 due</b>. Paid $820.</p><p>Birch &nbsp; · &nbsp; $560 charged − $20 in fees = <b>$540 due</b>. Paid $680.</p><p><b>$140 misallocated</b> &nbsp; · &nbsp; One discrepancy with two sides.</p></figure>
+<h3>What should stop the close?</h3><p>I deduplicate by processor event ID. Identical deliveries count once. A conflicting amount quarantines the batch before aggregation. SQL computes the net amount due in cents for each merchant, batch and currency. Operations can trace an exception back to the event and ask the processor for the original record.</p>
+<p>All five browser scenarios matched an independent SQLite implementation. I tested late arrivals, ordering, invalid inputs and separate currencies. Three local runs on 100,000 synthetic events took 0.58 to 1.20 seconds including validation and SQL. Persistence and network costs are outside this measurement.</p>
+<p>The control cannot detect a missing entire batch or confirm bank settlement. It exposes a potential shortfall in simulated data. No money was moved or recovered.</p>
+<p><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/99d15b9f03a9912d763d4fd855710e0e0e4ea1f3/projects/settlement-control/cases.json">Versioned data</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control#architecture">Architecture &amp; tests</a></p>
+<details class="local"><summary>Run this project locally</summary><p>Use Python 3.11+ and Node 22.13+.</p><pre><code>git clone https://github.com/narendranathe/fraud-detection-ml-platform.git
+cd fraud-detection-ml-platform/projects/settlement-control
+python3 -m unittest -v
+python3 reconcile.py --bench
+node parity.mjs</code></pre></details>
+<p class="watch-note"><a href="/static/demos/settlement.mp4">Watch MP4 · 22 s</a></p>
+<video controls playsinline preload="none" poster="/static/demos/settlement.webp" aria-label="Merchant ledger showing offsetting $140 differences" style="display:block;width:100%;aspect-ratio:1280/900"><source src="/static/demos/settlement.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/static/demos/settlement.vtt"></video>
 </section>
 <section class="run" id="lstm">
 <p class="label">Market data · LSTM forecasting</p><h2>Can we catch a stale market feed in time?</h2>
@@ -54,8 +76,6 @@ python3 projects/score-reconciliation/reconcile.py --verify-rust</code></pre></d
 <p>Change the number of line items on an order. Follow the checks that catch a duplicate before the assistant reports revenue.</p>
 <p class="entry"><a href="/lab/#context">How small can the context get?</a></p>
 <p>Move between two token limits and inspect the sources each question loses. The tighter limit breaks five of the eight examples.</p>
-<p class="entry"><a href="/lab/#claims">What happens when 20 workers claim one task?</a></p>
-<p>Replay the results of a real SQLite race on a synthetic task. Follow the winning worker to a second check that requires human approval.</p>
 <h2>Reporting and recovery</h2>
 <p class="entry"><a href="/case-studies/which-reviews-count/#decision">Which reviews count?</a></p>
 <p><strong>Work account</strong> · I corrected a report and asked product to decide which reviews belonged. The example shows how one omission can cancel out one extra row.</p>

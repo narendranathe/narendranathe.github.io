@@ -6,7 +6,8 @@
 
 | GitHub project | What the run showed | Evidence |
 | --- | --- | --- |
-| [JobScout prompt cache](https://github.com/narendranathe/job-scout/tree/main/projects/prefix-cache) | Grouping requests cut K/V projections from 24,684 to 13,788 across 27 fixture requests. All outputs matched. | [Results](https://github.com/narendranathe/job-scout/blob/5e137c76967bcaa8befc642ac56719019f16e44a/projects/prefix-cache/example.json) · [Test run](https://github.com/narendranathe/job-scout/actions/runs/50662046515) · [Case study](https://narendranathe.github.io/case-studies/#kv) |
+| [Filing Lens](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens) | 117 SEC observations. A filing cutoff distinguishes two reported values for the same period. | [Live](https://financial-data-lab.narendranath9.chatgpt.site/) · [CI](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50835258877) |
+| [Settlement Control](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control) | Detected a simulated $140 shortfall in a batch that balances. | [Live](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) · [CI](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50834905598) |
 | [Market feed monitor](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch) | Four models missed six late records in a 411-target Kinesis holdout. A separate watchdog flags delays and silence. | [Results](https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json) · [Test run](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50662172384) · [Case study](https://narendranathe.github.io/case-studies/#lstm) |
 | [Fraud score reconciliation](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation) | The Rust release rule agreed with Python on 90 synthetic batches. Four were held, including a missing score masked by a duplicate. | [Results](https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json) · [Test run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50662178086) · [Case study](https://narendranathe.github.io/case-studies/#rust) |
 
@@ -54,20 +55,7 @@ node lab/tokenize.mjs ../o200k_base.tiktoken
 node lab/checks.mjs
 ```
 
-## 3. Can two workers own one task?
-
-[Replay the race](https://narendranathe.github.io/lab/#claims) · [Capture script](record_claims.py) · [Captured results](races.json) · [JobScout MCP handlers](https://github.com/narendranathe/job-scout/tree/f4c4051a5ed25a055d54aea00dcd8b0eaaf34aff/backend/direct/mcp_server)
-
-A temporary SQLite database contains one synthetic task. Python workers wait on a barrier and call the same claim handler. Only one acquires the lease. That worker requests review. A final write without an approval code fails and the task remains pending. The browser replays the recorded outcomes for 2, 8 and 20 workers. The display timing is illustrative.
-
-For a fresh capture, check out JobScout at `f4c4051a5ed25a055d54aea00dcd8b0eaaf34aff` in a sibling directory and use its Python environment. This exercises the MCP tool handlers directly. It never starts a network transport, logs into an account or submits an application. The winning worker can differ on each run.
-
-```sh
-PYTHONPATH=../job-scout/backend python3 lab/record_claims.py
-node lab/checks.mjs
-```
-
-## 4. Which computation can the next request skip?
+## 3. Which computation can the next request skip?
 
 [Edit a prefix](https://narendranathe.github.io/lab/#kv) · [Attention code](inference.mjs) · [Checks](inference.test.mjs)
 
@@ -83,7 +71,7 @@ The tests compare every output, attention distribution and cache entry. This sma
 
 The separate capacity estimate is `2 × 32 layers × sequence length × 8 KV heads × 128 values × 2 bytes` for one 16-bit sequence. This excludes weights and allocator overhead. Latency, throughput and billed cost need separate benchmarks.
 
-## 5. Does the forecast need a recurrent model?
+## 4. Does the forecast need a recurrent model?
 
 [Change the trend](https://narendranathe.github.io/lab/#lstm) · [NumPy training](train_lstm.py) · [Model export](lstm.json)
 
@@ -100,7 +88,7 @@ The seed is 7103. Training uses 4,096 independent synthetic histories with drift
 
 The difference between regression and the LSTM averages about 0.21 seconds. I would test regression first on real incident windows, score misses near the warning threshold, and leave the final release gate tied to measured freshness. Run `python3 lab/train_lstm.py` with NumPy to retrain from the repository root. Minor floating-point changes are possible across platforms.
 
-## 6. Can the port preserve the release rule?
+## 5. Can the port preserve the release rule?
 
 [Replay the Rust function](https://narendranathe.github.io/lab/#rust) · [Python reference](replay.py) · [Rust implementation](policy.rs)
 

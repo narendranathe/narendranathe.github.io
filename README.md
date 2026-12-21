@@ -1,14 +1,15 @@
-# Narendranath Edara | Data engineering and AI agents
+# Narendranath Edara | Data platforms and applied AI
 
 [Portfolio](https://narendranathe.github.io/) · [Resume (PDF)](https://narendranathe.github.io/static/resume.pdf) · [GitHub profile](https://github.com/narendranathe) · [LinkedIn](https://www.linkedin.com/in/narendranathe/)
 
-I build data systems for AI agents. At ExponentHR I integrated MCP into employee self-service and onboarding, built a schema context tool for developers and took ownership of database releases.
+I own data pipelines from source ingestion through semantic modeling, deployment and incident recovery. The live examples show how I investigate a number before a research analyst, payments operator or AI agent acts on it.
 
 ## Projects with reproducible results
 
 | GitHub project | What the run showed | Evidence |
 | --- | --- | --- |
-| [JobScout prompt cache](https://github.com/narendranathe/job-scout/tree/main/projects/prefix-cache) | Grouping requests cut K/V projections from 24,684 to 13,788 across 27 fixture requests. All outputs matched. | [Results](https://github.com/narendranathe/job-scout/blob/5e137c76967bcaa8befc642ac56719019f16e44a/projects/prefix-cache/example.json) · [Test run](https://github.com/narendranathe/job-scout/actions/runs/50662046515) · [Case study](https://narendranathe.github.io/case-studies/#kv) |
+| [Filing Lens](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens) | 117 SEC observations. A filing cutoff distinguishes two reported values for the same period. | [Live](https://financial-data-lab.narendranath9.chatgpt.site/) · [CI](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50835258877) |
+| [Settlement Control](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control) | Detected a simulated $140 shortfall in a batch that balances. | [Live](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) · [CI](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50834905598) |
 | [Market feed monitor](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch) | Four models missed six late records in a 411-target Kinesis holdout. A separate watchdog flags delays and silence. | [Results](https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json) · [Test run](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50662172384) · [Case study](https://narendranathe.github.io/case-studies/#lstm) |
 | [Fraud score reconciliation](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation) | The Rust release rule agreed with Python on 90 synthetic batches. Four were held, including a missing score masked by a duplicate. | [Results](https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json) · [Test run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50662178086) · [Case study](https://narendranathe.github.io/case-studies/#rust) |
 
@@ -16,14 +17,15 @@ I build data systems for AI agents. At ExponentHR I integrated MCP into employee
 
 | Open the interactive example | What to change | Watch the recording |
 | --- | --- | --- |
+| [Filing Lens](https://financial-data-lab.narendranath9.chatgpt.site/) | Change the date to compare reported values. | [MP4 · 22 s](https://narendranathe.github.io/static/demos/filings.mp4) |
+| [Settlement Control](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) | Compare offsetting errors, retries and conflicts. | [MP4 · 22 s](https://narendranathe.github.io/static/demos/settlement.mp4) |
 | [KV cache](https://narendranathe.github.io/lab/#kv) | Edit the prompt. | [MP4 · 33 s](https://narendranathe.github.io/static/demos/kv.mp4) |
 | [LSTM forecasting](https://narendranathe.github.io/lab/#lstm) | Compare the trends. | [MP4 · 33 s](https://narendranathe.github.io/static/demos/lstm.mp4) |
 | [Python to Rust](https://narendranathe.github.io/lab/#rust) | Test the port. | [MP4 · 30 s](https://narendranathe.github.io/static/demos/rust.mp4) |
 | [Data quality agent](https://narendranathe.github.io/lab/#agent) | Add a line item and inspect the duplicate revenue check. | [MP4 · 23 s](https://narendranathe.github.io/static/demos/agent.mp4) |
 | [Context budget](https://narendranathe.github.io/lab/#context) | Switch from 90 to 60 tokens and find five questions that lost evidence. | [MP4 · 20 s](https://narendranathe.github.io/static/demos/context.mp4) |
-| [JobScout MCP](https://narendranathe.github.io/lab/#claims) | Compare 2, 8 and 20 workers in captured SQLite runs. | [MP4 · 21 s](https://narendranathe.github.io/static/demos/claims.mp4) |
 
-These independent projects use synthetic inputs. [Architecture and reproduction steps](lab/README.md) cover the attention model, training loop, Rust build, retrieval benchmark and Python MCP handlers.
+Filing Lens uses public SEC data. The merchant cases use simulated transactions. [Lab methods](lab/README.md) cover the local experiments.
 
 ## Production work
 

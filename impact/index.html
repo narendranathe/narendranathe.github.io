@@ -36,7 +36,7 @@
 </tr></tbody></table></div>
 <h2 id="benchmarks">Independent agent tests</h2>
 <p><a href="/lab/#context">Retrieval coverage</a>. Sending all 12 documents for each of eight questions took 3,856 document tokens. A 90-token limit per question used 601 and kept every required source. At 60 tokens, only three questions kept all their sources. The test measures document input and coverage on this synthetic set. It excludes model outputs, billing and answer quality.</p>
-<p><a href="/lab/#claims">Concurrent tools</a>. Twenty workers tried to claim one synthetic task in a temporary SQLite database. One acquired the lease. The other 19 received duplicate-claim errors. A separate approval check stopped the winning worker from recording a final outcome.</p>
+<p><a href="/case-studies/#settlement">Settlement Control</a>. A simulated $1,500 batch balanced despite a $140 merchant shortfall. I checked all five web scenarios against SQL and measured the batch path on 100,000 synthetic events.</p>
 <h2 id="examples">Synthetic SQL tests</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Synthetic results"><table>
 <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Method</th><th scope="col">Scope</th></tr></thead>

@@ -106,3 +106,28 @@ dialog::backdrop{background:#001b20d6}dialog video{width:100%;max-height:calc(95
 .hover-preview:popover-open{pointer-events:auto}
 .hp-feed-header{font-weight:bold;padding:5px}.hp-feed-item{margin-bottom:7px}.hp-feed-title{font-weight:bold}.hp-feed-meta,.hp-feed-empty{color:var(--muted);font-size:.88rem}
 @media (hover: none) and (pointer: coarse){.hover-preview{display:none}}
+
+#allocation{--paid:54.6667%;margin-top:23px}
+#allocation .line{display:flex;justify-content:space-between;font-size:.92rem;gap:8px}
+#allocation .line small{font:normal .77rem var(--mono);color:#c1d6cf;text-transform:uppercase}
+#allocation .band{position:relative;display:flex;height:26px;margin:7px 0 14px;gap:3px}
+.band i,.band b{display:block;background:var(--lime);border-radius:4px}.band i{width:64%}.band b{flex:1;background:#7fbbb9}
+#allocation .paid i{width:var(--paid)}
+#allocation:not(.balanced) .paid:after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--paid);right:36%;background:repeating-linear-gradient(120deg,#c76c35,#c76c35 4px,#ffd2ae 4px,#ffd2ae 8px);border:2px solid #ffbb89;border-radius:3px}
+#allocation .stats b{font-size:clamp(1.75rem,3.2vw,2.8rem)}#allocation:not(.balanced) #delta{color:#ffc491}
+#allocation-decision{min-height:3em;font-size:.93rem;line-height:1.4;color:white}
+#allocation .stats{padding-top:14px;margin:14px 0}
+#allocation .stats>div+div{padding-left:6%}
+#allocation .scope{font-size:.76rem}
+@media(max-width:550px){#allocation .stats b{font-size:1.5rem}.bench .options button{padding-inline:9px}.bench .line{font-size:.8rem}}
+
+.hero .intro{padding-block:clamp(38px,3.6vw,62px)}
+.track-record{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);gap:3%;padding-block:28px 37px}
+.track-record a{color:var(--ink);text-decoration:none;line-height:1.35}
+.track-record a+a{padding-left:8%;border-left:1px solid var(--line)}
+.track-record strong{display:block;font:700 clamp(1.28rem,2vw,1.7rem)/1.2 var(--title);letter-spacing:-.04em}
+.track-record span{display:block;margin-top:6px;font-size:.97rem;color:var(--muted);font-weight:400}
+.track-record a:hover strong{text-decoration:underline;color:var(--green)}
+@media(min-width:861px){.hero h1{font-size:clamp(3.1rem,5.75vw,5.05rem)}}
+@media(max-width:860px){.track-record{grid-template-columns:1fr;gap:18px}.track-record a+a{padding:0;border:0}.hero .intro{padding-block:30px}.track-record span{margin-top:2px}}
+@media(max-width:440px){.hero h1{font-size:clamp(2.55rem,11vw,3.2rem)}}

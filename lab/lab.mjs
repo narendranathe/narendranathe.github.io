@@ -1,4 +1,4 @@
-import {kv,lstm,rust} from './deep.mjs?v=75e67feb9';
+import {kv,lstm,rust} from './deep.mjs?v=314f171e6';
 const additional={kv,lstm,rust};
 import {evaluate} from './engine.mjs';
 import {investigate, classify} from './agent.mjs';
@@ -10,7 +10,6 @@ const read = async name => {
   return r.json();
 };
 const repo='https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/';
-const code='https://github.com/narendranathe/job-scout/tree/f4c4051a5ed25a055d54aea00dcd8b0eaaf34aff/backend/direct/mcp_server';
 const pages={
  agent: {
   title:'Can I trust this report?',lead:'Ask a question, change the data and follow the checks a local agent chooses.',
@@ -30,15 +29,7 @@ const pages={
     ['Evaluation','Check whether the selected set includes every required source.']],
   limit:'The baseline includes all 12 documents for every question. Input counts cover retrieved text only, including headings and separators. Labels are used only after selection. These eight synthetic cases measure evidence coverage. They do not measure generated answers, latency or a change in an API bill.'
  },
- claims:{
-  title:'Who gets the task?',lead:'Replay a real SQLite race between independent workers calling the same JobScout MCP tool.',
-  source:'record_claims.py',tag:'Recorded trace',steps:[
-    ['Queue','Seed one synthetic task in a new SQLite database.'],
-    ['Concurrent clients','Release worker threads together. Each opens its own connection.'],
-    ['Lease','One worker claims the task. The rest see an active lease.'],
-    ['Approval','The winner requests approval. An unapproved status change fails.']],
-  limit:'These are captured outputs of the Python functions behind the MCP server. The test uses a temporary local database and bypasses network transport. It never contacts an employer or submits an application. Each button replays the corresponding trace.'
- }
+
 };
 function shell(key,settings){
   const p=pages[key];
@@ -48,10 +39,10 @@ function shell(key,settings){
   <div class="grid"><div class="settings">${settings}</div><div id="display" class="display" aria-live="polite" aria-atomic="true"></div></div>
   <section class="copy"><h2>How it works</h2>
   <div class="legs">${p.steps.map(([title,detail])=>`<div><b>${title}</b><p>${detail}</p></div>`).join('')}</div>
-  <p>${p.limit}</p><a href="${repo+p.source}">View source</a><a href="${repo}checks.mjs">Regression tests</a>${key==='claims'?`<a href="${code}">MCP server</a><a href="races.json">Recorded JSON</a>`:''}
+  <p>${p.limit}</p><a href="${repo+p.source}">View source</a><a href="${repo}checks.mjs">Regression tests</a>
   ${key==='context'?`<a href="${repo}tokenize.mjs">Tokenizer</a><a href="questions.json">Question set</a>`:''}
   <a href="/static/demos/${key}.mp4">Watch MP4</a>
-  <a href="${{agent:'#lstm',claims:'#rust',context:'#kv'}[key]}">${{agent:'Forecast the next delay',claims:'Test the Rust release rule',context:'Inspect the KV cache'}[key]}</a>
+  <a href="${{agent:'#lstm',context:'#kv'}[key]}">${{agent:'Forecast the next delay',context:'Inspect the KV cache'}[key]}</a>
   <div id="proof"></div></section>`;
 }
 function buttons(labels,sel=0){
@@ -127,29 +118,6 @@ function showContext(q,docs,counts){
   $('slider').oninput=()=>update(Number($('slider').value));
   update(90);
 }
-function showClaims(data){
-  let active=2, stage=2;
-  shell('claims',`<p class="eyebrow">Concurrent workers</p>${buttons(['2 workers','8 workers','20 workers'],2)}
-    <div class="trace"><article><span class="index">01</span><div><b>claim_role</b><p>One queue item, one active lease.</p></div></article>
-    <article><span class="index">02</span><div><b>request_approval</b><p>The winner asks for human review.</p></div></article>
-    <article><span class="index">03</span><div><b>record_outcome</b><p>Try to change status without a code.</p></div></article></div>
-    <button class="action" id="advance">Restart replay</button>`);
-  function update(){
-    const r=data.runs[active], done=stage>0;
-    select(active);
-    $('advance').textContent=['Replay race','Test approval gate','Restart replay'][stage];
-    const x=(r.claims.findIndex(c=>c[0]===r.winner)%10+.5)*100/r.count*(r.count===20?2:1);
-    $('display').innerHTML=`<div class="flex"><p class="eyebrow">SQLite · One task</p><span class="mono">${done?'Lease active':'Ready'}</span></div>
-      <div class="lanes" style="--columns:${Math.min(r.count,10)}">${r.claims.map(([id,code])=>`<div class="worker ${done&&id===r.winner?'winner':''}" aria-label="${id} ${done?code:'waiting'}">${id}</div>`).join('')}</div>
-      <svg class="bus" viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0V22H500V0 M250 22V60" fill="none" stroke="#547977" stroke-width="1.5"/>${done?`<path d="M${(x-5)*500/90} 0V22H250V60" fill="none" stroke="var(--lime)" stroke-width="2.5"/>`:''}</svg>
-      <div class="route">${done?r.winner+' owns the lease':'No worker owns the lease'}</div>
-      <div class="split" style="margin:20px 0"><div><div class="large">${done?1:0}</div><p>claim accepted</p></div><div><div class="large" style="color:var(--ink)">${done?r.count-1:0}</div><p>duplicates blocked</p></div></div>
-      ${stage===2?outcome(true,'Approval required','The write failed. The task stays in review until a human approves it.'):stage===1?outcome(false,'One winner','The lease lets '+r.winner+' prepare the task. Can it mark the work complete?'):outcome(false,'Same key, same start','Each worker opens its own database connection.') }`;
-  }
-  $$('.choices button').forEach((b,i)=>b.onclick=()=>{active=i;stage=0;update()});
-  $('advance').onclick=()=>{stage=(stage+1)%3;update();focusResult()};
-  update();
-}
 async function render(){
   const requested=location.hash.slice(1);
   const key=Object.hasOwn(pages,requested)||Object.hasOwn(additional,requested)?requested:'agent';
@@ -160,12 +128,11 @@ async function render(){
     if(location.hash==='#'+key)window.scrollTo(0,0);
     return;
   }
-  loaded??=Promise.all(['router','questions','corpus','counts','races'].map(read));
-  const [training,q,docs,counts,races]=await loaded;
+  loaded??=Promise.all(['router','questions','corpus','counts'].map(read));
+  const [training,q,docs,counts]=await loaded;
   if(location.hash.slice(1)!==requested)return;
   if(key==='agent') showAgent(training);
   if(key==='context') showContext(q,docs,counts);
-  if(key==='claims') showClaims(races);
   window.scrollTo(0,0);
 }
 function loadView(){return render().catch(()=>{$('view').innerHTML='<h1>Unable to load the data</h1><p><a href="/#projects">Watch the recordings</a> or reload to try again.</p>'});}

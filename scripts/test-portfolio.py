@@ -330,10 +330,13 @@ def test_runnable_project_links(html: str) -> None:
     cases = (REPO_ROOT / 'case-studies/index.html').read_text()
     lab = (REPO_ROOT / 'lab/deep.mjs').read_text()
     repos = {
-        'kv': ('job-scout', 'prefix-cache'),
+        'filings': ('portfolio-risk-analytics', 'filing-lens'),
+        'settlement': ('fraud-detection-ml-platform', 'settlement-control'),
         'lstm': ('portfolio-risk-analytics', 'feed-watch'),
         'rust': ('fraud-detection-ml-platform', 'score-reconciliation'),
     }
+    for page in [html, cases, (REPO_ROOT / 'resume/index.html').read_text(), lab, (REPO_ROOT / 'lab/lab.mjs').read_text()]:
+        assert not re.search(r'job-?scout|role radar|/lab/#claims',page,re.I)
     for key, (repo, folder) in repos.items():
         root = f'https://github.com/narendranathe/{repo}'
         url = f'{root}/tree/main/projects/{folder}'
@@ -342,8 +345,15 @@ def test_runnable_project_links(html: str) -> None:
         section = cases.split(f'<section class="run" id="{key}">', 1)[1].split('</section>', 1)[0]
         assert f'data-source="{key}"' in card
         assert re.search(r'src="/portfolio[.]mjs[?]v=[a-z0-9]+"', html)
-        assert url in lab and url in section
-        assert re.search(root + r'/blob/[0-9a-f]{40}/projects/' + folder + '/example.json', section)
+        assert url in section
+        if key in ('filings','settlement'):
+            endpoint = 'https://financial-data-lab.narendranath9.chatgpt.site/' + ('?view=settlement' if key == 'settlement' else '')
+            assert f'href="{endpoint}"' in card and f'href="{endpoint}"' in section
+            assert endpoint in (REPO_ROOT / 'portfolio.mjs').read_text()
+        else:
+            assert url in lab
+        sample = {'filings':'facts.json','settlement':'cases.json'}.get(key,'example.json')
+        assert re.search(root + r'/blob/[0-9a-f]{40}/projects/' + folder + '/' + re.escape(sample), section)
         assert f'{root}/actions/runs/' in section and f'/static/demos/{key}.mp4' in section
         assert 'git clone ' + root + '.git' in section
 
@@ -351,8 +361,9 @@ def test_homepage_has_working_project_assets(html: str) -> None:
     if shutil.which("node"):
         result = subprocess.run(["node", "lab/checks.mjs"], cwd=REPO_ROOT, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
-    for name in ("agent", "claims", "context", "kv", "lstm", "rust"):
-        assert f'href="/lab/#{name}"' in html
+    for name in ("agent", "filings", "context", "settlement", "lstm", "rust"):
+        if name not in ("filings","settlement"):
+            assert f'href="/lab/#{name}"' in html
         assert f'data-watch="{name}"' in html
         assert f'href="/static/demos/{name}.mp4"' in html
         root = REPO_ROOT / "static" / "demos" / name
@@ -500,9 +511,10 @@ def test_hero_claims_carry_ground_truth_ids(html: str) -> None:
 
 def test_positioning_shows_work_first(html: str) -> None:
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
-    assert "AI agents" in hero and "E-MCP" in hero and "P-CONTEXT" in hero
+    assert all(token in hero for token in ("E1-CDC","E2-CICD","E-MCP","P-SETTLEMENT","MCP","release","recovery"))
     assert html.index('id="projects"') < html.index('id="systems"')
-    assert all(f'data-budget="{n}"' in hero for n in ("60", "90", "all"))
+    assert all(f'data-payout="{n}"' in hero for n in ("offset","clear"))
+    assert "$140 short" in hero and "$1,500" in hero
     assert "payroll" not in hero.lower()
 
 
@@ -569,7 +581,7 @@ def test_no_en_or_em_dashes_in_public_copy() -> None:
 
 
 def test_sitemap_covers_every_public_page() -> None:
-    """Every shipped HTML page must appear in sitemap.xml, and every
+    """Every indexable HTML page must appear in sitemap.xml, and every
     sitemap entry must point at a file that exists.
 
     Both directions matter: a page missing from the sitemap does not get
@@ -590,7 +602,12 @@ def test_sitemap_covers_every_public_page() -> None:
         str(p.relative_to(REPO_ROOT))
         for p in (REPO_ROOT / "content" / "posts").glob("*.html")
     }
-    missing = shipped - listed
+    archived = {"jobscout.html","autoapply-ai.html","tailor-resume.html"}
+    for page in archived:
+        assert '<meta name="robots" content="noindex,follow">' in (REPO_ROOT/page).read_text()
+        assert page not in listed
+        assert page not in INDEX_HTML.read_text()
+    missing = shipped - archived - listed
     assert not missing, f"public pages absent from sitemap.xml: {sorted(missing)}"
 
     robots = REPO_ROOT / "robots.txt"
@@ -1670,17 +1687,17 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
     index_html = contents[INDEX_HTML]
     for required in (
         '<meta property="og:title" content="Narendranath Edara | '
-        'Data Engineering &amp; AI Agents">',
-        "<title>Narendranath Edara | Data Engineering &amp; AI Agents</title>",
+        'Data Platforms &amp; Applied AI">',
+        "<title>Narendranath Edara | Data Platforms &amp; Applied AI</title>",
         '<span class="logo-role">Data Engineer &middot; Plano, TX</span>',
     ):
         assert required in index_html, f"index.html missing identity anchor: {required!r}"
 
     readme = contents[REPO_ROOT / "README.md"]
-    assert "Data engineering and AI agents" in readme
+    assert "Data platforms and applied AI" in readme
 
     manifest = contents[REPO_ROOT / "static" / "site.webmanifest"]
-    assert "Data engineering and AI agents" in manifest
+    assert "Data platforms and applied AI" in manifest
 
     post = contents[REPO_ROOT / "content" / "posts" / "repo-context-hooks-supply-chain.html"]
     assert '"jobTitle": "Data Engineer"' in post, (

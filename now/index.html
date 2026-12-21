@@ -1,18 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What I’m testing · Naren Edara</title><meta name="description" content="Testing how much evidence an agent can keep as its document budget shrinks.">
-<link rel="canonical" href="https://narendranathe.github.io/now/"><meta property="og:title" content="When a smaller context loses evidence">
-<meta property="og:url" content="https://narendranathe.github.io/now/"><meta property="og:description" content="Testing how much evidence an agent can keep as its document budget shrinks.">
+<title>What I’m testing · Naren Edara</title><meta name="description" content="Tracing filing dates, finding misallocated payments and testing how much evidence an agent needs.">
+<link rel="canonical" href="https://narendranathe.github.io/now/"><meta property="og:title" content="Financial data and agent evaluation">
+<meta property="og:url" content="https://narendranathe.github.io/now/"><meta property="og:description" content="Tracing filing dates, finding misallocated payments and testing how much evidence an agent needs.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/#projects">Demos</a><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
 <main id="main"><article><p class="label">Engineering practice</p>
 <h1>What I’m testing</h1>
-<p>December 20, 2026</p>
+<p>December 21, 2026</p>
+<h2>Can the same year have two correct earnings figures?</h2>
+<p>I built <a href="/case-studies/#filings">Filing Lens</a> to trace a financial answer to its source and the day it became available. NVIDIA’s fiscal 2024 diluted earnings appear on two different share bases. A date-aware lookup makes that difference visible.</p>
+<h2>Who owns a payment discrepancy?</h2>
+<p>My <a href="/case-studies/#settlement">settlement control</a> distinguishes identical retries from conflicting amounts. That distinction tells operations when to request the original processor record.</p>
 <h2>When a smaller context loses evidence</h2>
 <p>I gave eight questions the same collection of 12 short technical notes. Each question needs one or two specific sources. I wanted to know how much text I could remove before a question lost an essential fact.</p>
 <p>At 90 tokens per question the retriever kept all the required sources. At 60, five questions lost evidence. Take the question about assigning a task. A document that explains who owns the lease can’t tell you whether that worker has permission to finish it. The answer needs the approval rule too.</p>
-<p><a href="/lab/#context">Try a different token limit</a> or <a href="/lab/#claims">watch the approval check run</a>.</p>
+<p><a href="/lab/#context">Try a different token limit</a>.</p>
 <h2>When an agent asks again</h2>
 <p>Retrieval controls which text reaches the model. I also wanted to know how much work an agent can reuse between questions. In my <a href="/lab/#kv">KV cache experiment</a>, I change one word and compare every output against a clean run.</p>
 <h2>When the data arrives late</h2>
