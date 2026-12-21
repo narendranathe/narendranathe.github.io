@@ -221,4 +221,3 @@ dialog::backdrop{background:#001b20d6}dialog video{width:100%;max-height:calc(95
 }
 @media(max-width:350px){.brand svg{display:none}.profiles{gap:13px;font-size:.88rem}.hero .actions{gap:12px}.project-tabs button{padding:10px 4px}}
 @media print{.hero-visual{max-width:120px}.chapters,.paper,.today{display:block}.timeline li{padding-bottom:10px}.try-batch{display:none}}
-

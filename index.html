@@ -39,29 +39,14 @@
 
   <title>Narendranath Edara | Data Platforms &amp; Applied AI</title>
   <link rel="stylesheet" href="static/type/fonts.css">
-  <link rel="stylesheet" href="portfolio.css?v=b395c1732">
+  <link rel="stylesheet" href="portfolio.css?v=87710347e">
   <link rel="preload" as="font" href="/static/type/SpaceGrotesk_700Bold.woff" crossorigin>
-  <!-- LCP candidate: hero portrait, preload to start fetch before body parses.
-       Three type-aware preloads in priority order so the browser only
-       fetches the format it will render via <picture>. The `type=` filter
-       is honored by Chrome 91+, Safari 17+, Firefox; older browsers ignore
-       the type attribute and would fetch all three preloads - that tail
-       is microscopic in 2026 evergreen, and they fall through to the JPEG
-       <picture> source anyway. imagesrcset + imagesizes mirror the
-       <picture>'s mobile (max-width: 860px) breakpoint. -->
-  <link rel="preload" as="image" type="image/avif"
-        imagesrcset="static/originals/headshot-hero-800.avif 800w, static/originals/headshot-hero.avif 1122w"
-        imagesizes="(max-width: 860px) 108px, (max-width: 1200px) 32vw, 380px"
-        fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp"
-        imagesrcset="static/originals/headshot-hero-800.webp 800w, static/originals/headshot-hero.webp 1122w"
-        imagesizes="(max-width: 860px) 108px, (max-width: 1200px) 32vw, 380px"
-        fetchpriority="high">
-  <link rel="preload" as="image" type="image/jpeg"
-        href="static/originals/headshot-hero.jpg"
-        imagesrcset="static/originals/headshot-hero-800.jpg 800w, static/originals/headshot-hero.jpg 1122w"
-        imagesizes="(max-width: 860px) 108px, (max-width: 1200px) 32vw, 380px"
-        fetchpriority="high">
+  <link rel="preload" as="font" href="/static/type/DMSans_400Regular.woff" crossorigin>
+  <!-- Start only the preferred format. The picture supplies WebP and JPEG fallbacks. -->
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 860px)"
+        href="static/originals/headshot-hero-800.avif" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="not all and (max-width: 860px)"
+        href="static/originals/headshot-hero.avif" fetchpriority="high">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,7 +113,7 @@
               <source type="image/avif" srcset="static/originals/headshot-hero.avif">
               <!-- WebP second (universal modern; covers every evergreen browser) -->
               <source type="image/webp" srcset="static/originals/headshot-hero.webp">
-              <!-- JPEG fallback for the long tail; also matches the preload `href` -->
+              <!-- JPEG fallback for browsers without WebP or AVIF. -->
               <img src="static/originals/headshot-hero.jpg"
                    alt="Naren Edara, Data Engineer"
                    class="profile-photo"
@@ -337,5 +322,5 @@
 <dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
-<script src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=65a814a9c"></script>
+<script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=65a814a9c"></script>
 </body></html>

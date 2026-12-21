@@ -805,66 +805,26 @@ def test_hero_picture_has_mobile_variant(html: str) -> None:
     )
 
 
-def test_hero_preload_uses_imagesrcset(html: str) -> None:
-    """Hero photo (issues #79 + #83): there must be a `type`-aware
-    preload PER format (AVIF + WebP + JPEG) so each browser only
-    fetches the format it will render via <picture>. A single
-    untyped JPEG preload would force a high-priority JPEG fetch
-    even on AVIF-supporting browsers, causing a double-fetch
-    (preloaded JPEG + picture-rendered AVIF) and defeating the
-    perf goal of the variant work.
+def test_one_matching_portrait_preload(html: str) -> None:
+    """A browser that supports several formats would preload every one.
 
-    Each preload must:
-    - Carry `type="image/<fmt>"` (Chrome 91+/Safari 17+/Firefox
-      respect the type filter; older browsers ignore it harmlessly)
-    - Carry `imagesrcset` referencing both the 800w and 1200w files
-    - Carry `imagesizes` matching the <picture>'s 860px breakpoint
-    - Carry `fetchpriority="high"` so the LCP candidate races the
-      stylesheet on cold loads."""
-    head_end = html.find("</head>")
-    assert head_end != -1
-    head = html[:head_end]
-    preloads = re.findall(
-        r'<link[^>]+rel="preload"[^>]+as="image"[^>]+>',
-        head,
-        flags=re.S,
-    )
-    assert len(preloads) >= 3, (
-        f"expected >= 3 hero preloads (AVIF + WebP + JPEG), found {len(preloads)}. "
-        "Single-format preload causes double-fetch on AVIF/WebP browsers."
-    )
-
-    found_fmts: set[str] = set()
-    for preload in preloads:
-        # Skip non-hero preloads (none today, but defensive)
-        if "headshot-hero" not in preload:
-            continue
-        for fmt, ext in (("image/avif", "avif"), ("image/webp", "webp"), ("image/jpeg", "jpg")):
-            if f'type="{fmt}"' in preload:
-                # Per-format invariants
-                assert "imagesrcset" in preload, (
-                    f"{fmt} preload missing imagesrcset"
-                )
-                assert "imagesizes" in preload, (
-                    f"{fmt} preload missing imagesizes"
-                )
-                assert 'fetchpriority="high"' in preload, (
-                    f"{fmt} preload missing fetchpriority=\"high\""
-                )
-                assert f"-800.{ext}" in preload and f"headshot-hero.{ext}" in preload, (
-                    f"{fmt} preload imagesrcset must include both the 800px and 1200px {ext} variants"
-                )
-                assert "(max-width: 860px)" in preload, (
-                    f"{fmt} preload imagesizes must use the 860px breakpoint"
-                )
-                found_fmts.add(fmt)
-
-    missing = {"image/avif", "image/webp", "image/jpeg"} - found_fmts
-    assert not missing, (
-        f"missing type-aware preloads for: {sorted(missing)}. Each format the "
-        "<picture> serves must have a matching preload so the browser only "
-        "fetches what it will render."
-    )
+    Only preload the first picture choice. The media queries partition desktop
+    and phone widths with no overlap, including fractional CSS pixel widths.
+    """
+    head, body = html.split('</head>', 1)
+    picture = body.split('<aside class="hero-visual">', 1)[1].split("</picture>", 1)[0]
+    tags = [tag for tag in re.findall(r"<link\b[^>]*>", head)
+            if 'rel="preload"' in tag and 'as="image"' in tag and 'headshot-hero' in tag]
+    assert len(tags) == 2, "Only the two mutually exclusive AVIF hints belong in the head"
+    hints = [dict(re.findall(r'([a-z]+)="([^"]+)"', tag)) for tag in tags]
+    for hint in hints:
+        assert hint["type"] == "image/avif" and hint["fetchpriority"] == "high"
+        assert 'srcset="' + hint["href"] + '"' in picture
+        assert (REPO_ROOT / hint["href"]).is_file()
+    assert {hint["media"]: hint["href"] for hint in hints} == {
+        "(max-width: 860px)": "static/originals/headshot-hero-800.avif",
+        "not all and (max-width: 860px)": "static/originals/headshot-hero.avif",
+    }
 
 
 def test_hero_picture_has_avif_and_webp_variants(html: str) -> None:
@@ -1578,27 +1538,12 @@ def test_skills_tooltip_suppression_css_rule_present() -> None:
 
 
 def test_hero_picture_breakpoint_matches_layout() -> None:
-    """Issue #79: the <source media> + preload imagesizes breakpoint
-    must match the actual hero layout breakpoint in styles.css:307
-    (@media max-width: 860px). An off-by-80px mismatch means viewports
-    781-860px get the desktop variant served despite the layout being
-    in mobile single-column mode at max-width:300px — wasted bytes."""
+    """Keep the compact layout and both stages of image selection in sync."""
     html = INDEX_HTML.read_text(encoding="utf-8")
     css = read_page_css()
-    # Confirm the 860px hero layout breakpoint still exists in CSS.
-    # Nested rules (`.hero { ... } .hero-grid { ... }`) make a single
-    # regex over `[^}]*` unreliable, so check both invariants
-    # separately: the @media rule + a `.hero-grid` 1-column rule.
-    assert re.search(r'@media\s*\(\s*max-width:\s*860px\s*\)', css), (
-        "expected @media (max-width: 860px) in styles.css for hero layout. "
-        "If the breakpoint moved, update both this test AND the index.html "
-        "<source media> + preload imagesizes to match."
+    assert re.search(r'@media\s*\(\s*max-width:\s*860px\s*\)\s*\{[^@]*?\.hero \.intro\s*\{grid-template-columns:1fr 112px', css), (
+        "Check the portrait breakpoint in portfolio.css, the preload and the picture."
     )
-    assert re.search(r'\.intro\s*\{\s*grid-template-columns:\s*1fr', css), (
-        "expected `.hero-grid { grid-template-columns: 1fr` somewhere in "
-        "styles.css (the mobile 1-column rule paired with the 860px breakpoint)"
-    )
-    # Picture <source> media must use the same 860px breakpoint
     source_match = re.search(
         r'<source\s+media="\(max-width:\s*860px\)"\s+srcset="static/originals/headshot-hero-800',
         html,
@@ -1608,16 +1553,9 @@ def test_hero_picture_breakpoint_matches_layout() -> None:
         "hero layout breakpoint. Found different value — re-check index.html "
         "+ styles.css alignment."
     )
-    # Preload imagesizes must use the same 860px breakpoint
-    preload_match = re.search(
-        r'imagesizes="\(max-width:\s*860px\)\s+\d+px,\s*\(max-width:\s*1200px\)\s+32vw,\s*380px"',
-        html,
-    )
-    assert preload_match, (
-        "preload imagesizes must use (max-width: 860px) as its breakpoint to "
-        "match the mobile photo. On larger screens we use 32vw and a cap of "
-        "380px."
-    )
+    # Check the phone preload against the media condition of the first source.
+    head = html.split("</head>", 1)[0]
+    assert 'type="image/avif" media="(max-width: 860px)"' in head
 
 
 def test_hero_img_has_width_and_height() -> None:
@@ -1797,7 +1735,7 @@ TESTS = [
     test_hero_uses_local_photo_not_external_cdn,
     test_hero_aside_no_data_reveal,
     test_hero_picture_has_mobile_variant,
-    test_hero_preload_uses_imagesrcset,
+    test_one_matching_portrait_preload,
     test_hero_picture_has_avif_and_webp_variants,
     test_no_inline_style_attribute_on_strips,
     test_local_typography,
