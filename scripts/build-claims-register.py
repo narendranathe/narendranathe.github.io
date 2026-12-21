@@ -69,7 +69,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     # --- Missouri S&T ---
     "M1": ('Flagged a memory leak four hours before a projected outage', 'STATED', 'Current resume, Missouri S&T'),
     "M2": ('Filtered about 250 unnecessary alerts a week with per-service thresholds', 'STATED', 'Current resume, Missouri S&T'),
-    "M3": ("Static D-series VMs to AKS with horizontal pod autoscaling: -$3,200/mo, CPU 12% to 64%", "STATED", "Employment record; no public artifact"),
+    "M3": ("Moved workloads from 20 fixed nodes to an autoscaling Azure Kubernetes Service cluster of 4 to 8 nodes", "STATED", "Employment record; no public artifact"),
     "M4": ("Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews", "DOC", "DOI 10.1080/10495142.2025.2525123"),
     # --- C2FO ---
     "C-SQL": ("SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform", "STATED", "Employment record; no public artifact"),
@@ -121,13 +121,14 @@ WITHHELD: dict[str, tuple[str, str]] = {
 }
 
 SECTION_LABELS = {
-    "hero": "Hero",
+    "hero": "Introduction",
+    "about": "Career history",
     "proof": "Measured outcomes",
     "experience": "Experience",
     "systems": "Production systems",
     "projects": "Projects",
     "fit": "Where this fits",
-    "research": "Research and credentials",
+    "research": "Research and writing",
     "modeling": "AI analytics and SQL",
     "reconciliation": "Financial reconciliation",
 }

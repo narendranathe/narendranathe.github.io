@@ -37,7 +37,7 @@ Outputs (relative to repo root)
 - static/resume-page1-preview.png  — 240x320 portrait PNG of page 1 (#67)
 - static/resume.schema.json        — JSON Schema draft 2020-12
 - .well-known/resume.json          — discovery sidecar
-- index.html                       — auto-rewritten in place: ?v=<new-hash>
+- Portfolio pages                  — update the PDF version in download links
 
 Usage
 -----
@@ -413,11 +413,15 @@ def main(argv: list[str] | None = None) -> int:
         + ")"
     )
 
-    # 5. Auto-rewrite index.html cache-bust (PDF only — preview markup
+    # 5. Update all reader pages (PDF only — preview markup
     # is owned by issue #70's hover-preview UI, not this script).
     if not args.no_rewrite_html and INDEX_HTML.exists():
-        n = rewrite_index_html_cache_bust(INDEX_HTML, sidecar["version_hash"])
-        print(f"  index.html ({n} cache-bust occurrences updated)")
+        pages = list(REPO_ROOT.glob("*.html"))
+        for directory in ("lab", "case-studies", "content", "principles", "resume", "impact", "now", "writing"):
+            pages.extend((REPO_ROOT / directory).rglob("*.html"))
+        n = sum(rewrite_index_html_cache_bust(page, sidecar["version_hash"]) for page in pages
+                if page == INDEX_HTML or 'class="naren-bar"' in page.read_text(encoding="utf-8"))
+        print(f"  {n} PDF links checked across the portfolio")
 
     return 0
 

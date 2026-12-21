@@ -3,16 +3,21 @@
 <title>Engineering notes · Naren Edara</title><meta name="description" content="Reproduce a SQL join error and walk through a decision to retry a failed reload.">
 <link rel="canonical" href="https://narendranathe.github.io/writing/"><meta property="og:title" content="Payroll SQL and recovery notes">
 <meta property="og:url" content="https://narendranathe.github.io/writing/"><meta property="og:description" content="Reproduce a SQL join error and walk through a decision to retry a failed reload.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
-<main id="main"><article><p class="label">Engineering notes</p>
-<h1>Writing</h1>
-<p class="entry"><a href="/writing/why-distinct-loses-paychecks/">Why DISTINCT loses equal paychecks</a></p>
-<p>Work through the arithmetic and reproduce a join that drops a valid amount. Then try a harder failure where all the totals agree.</p>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=3ea153a66"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<a href="/" class="naren-name">Naren Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#systems" class="desktop-portfolio">Current work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a class="download-file" href="/static/resume.pdf?v=39e4b530" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#systems" class="mobile-portfolio">Current work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+</div></header>
+<main id="main"><article><p class="label">Writing</p>
+<h1>Notes from my work</h1>
+<p>Sometimes the first fix makes a problem harder to see. These are my notes on a SQL query that dropped a paycheck, a reload that needed more disk space and a bug my tests missed.</p>
+<p class="entry"><a href="/writing/why-distinct-loses-paychecks/">How DISTINCT can make a paycheck disappear</a></p>
+<p>Two people each earn $2,400. One query pays them $7,200 on paper. A common fix drops the total to $2,400. I walk through both mistakes, row by row.</p>
 <p class="entry"><a href="/writing/when-to-retry-a-reload/">When to retry a reload</a></p>
-<p>Follow a failed batch through recovery and use a checklist to decide whether a second attempt is safe.</p>
+<p>A transaction log filled up during a weekend rebuild. I explain why I waited for IT before retrying the failed loads.</p>
 <p class="entry"><a href="/content/posts/repo-context-hooks-supply-chain.html">How I reviewed a Python release</a></p>
-<p>A review of the tests and release process behind my developer tool.</p>
+<p>My unit tests passed even though the sampling code was wrong. Here’s the test that caught it and what I changed before publishing.</p>
 </article><nav class="next" aria-label="Related work"><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>
+<footer><p>Naren Edara · Data Engineer · Plano, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>

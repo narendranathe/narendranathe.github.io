@@ -1,22 +1,26 @@
 id,claim,status,evidence,where_used
-C-PRD,Wrote product requirements documents (PRDs) for the preferred-offers tool and reviewed the supplier withdrawal workflow with operations.,STATED,Owner work account,Research and credentials
+C-PRD,Wrote product requirements documents (PRDs) for the preferred-offers tool and reviewed the supplier withdrawal workflow with operations.,STATED,Owner work account,Career history
+C-SQL,SQL-driven product and user-behavior analysis on a B2B fintech working-capital platform,STATED,Employment record; no public artifact,Career history
 E-AICTX,"Built an internal Claude Code context tool for table relationships, grain and SQL joins.",STATED,"Owner work record, September 2026",Production systems
-E-GENIE,Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie,STATED,Owner account from November 2026. Work in progress.,Production systems
+E-GENIE,Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie,STATED,Owner account from November 2026. Work in progress.,Introduction; Production systems
 E-IDEM,Automated guarded refreshes for QA and IT. Saved about one hour per request across 20+ daily requests. Initiated cleanup to remove lingering jobs and block overlapping restores.,STATED,"Owner account and resume, December 2026",Production systems
-E-MAINT,Led phased rebuild of roughly 15 databases with IT. Reporting restored 90 minutes before the window closed.,STATED,"Owner account and resume, December 2026",Hero; Production systems
-E-MCP,Integrated MCP with semantic definitions for employee self-service and onboarding.,STATED,"Owner work record, December 2026",Hero; Production systems
-E1-CDC,SQL Server CDC and idempotent merges. Refresh fell from 30 minutes to under eight with 67% lower compute cost.,STATED,"Owner account and resume, December 2026",Hero; Production systems
-E2-CICD,"After supporting eight releases, owned CI/CD. Automated deployments and coordinated sign-off, shortening the cycle from three months to 14 days.",STATED,"Owner account and resume, December 2026",Hero; Production systems
-M4,Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews,DOC,DOI 10.1080/10495142.2025.2525123,Research and credentials
+E-MAINT,Led phased rebuild of roughly 15 databases with IT. Reporting restored 90 minutes before the window closed.,STATED,"Owner account and resume, December 2026",Career history; Production systems
+E-MCP,Integrated MCP with semantic definitions for employee self-service and onboarding.,STATED,"Owner work record, December 2026",Introduction; Production systems
+E1-CDC,SQL Server CDC and idempotent merges. Refresh fell from 30 minutes to under eight with 67% lower compute cost.,STATED,"Owner account and resume, December 2026",Career history; Introduction; Production systems
+E2-CICD,"After supporting eight releases, owned CI/CD. Automated deployments and coordinated sign-off, shortening the cycle from three months to 14 days.",STATED,"Owner account and resume, December 2026",Career history; Introduction; Production systems
+M2,Filtered about 250 unnecessary alerts a week with per-service thresholds,STATED,"Current resume, Missouri S&T",Career history
+M3,Moved workloads from 20 fixed nodes to an autoscaling Azure Kubernetes Service cluster of 4 to 8 nodes,STATED,Employment record; no public artifact,Career history
+M4,Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews,DOC,DOI 10.1080/10495142.2025.2525123,Career history; Research and writing
 P-AGENT,Local intent classifier routes questions to read-only data checks on synthetic rows.,DOC,lab/agent.mjs and lab/checks.mjs,Projects
 P-CONTEXT,"BM25 selected 601 of 3856 document tokens, retaining all required sources on eight synthetic cases at a 90-token cap per question.",DOC,"lab/engine.mjs, lab/tokenize.mjs and lab/checks.mjs",Projects
 P-FILINGS,117 SEC facts for three companies. NVIDIA FY2024 diluted EPS was $11.93 in the original filing and $1.19 in a later comparative.,DOC,https://github.com/narendranathe/portfolio-risk-analytics/blob/61b505caee1477c28db2898ac3753c030705ba3f/projects/filing-lens/facts.json,Projects
 P-FRAUD,"Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits",DOC,"github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py",Projects
 P-HOOKS,"Repository context for coding assistants, fallback tests, signed PyPI releases",DOC,"github.com/narendranathe/repo-context-hooks, tests/test_script_degradation.py and release workflow",Projects
 P-LSTM,Four models missed six late records in a 411-target Kinesis holdout. A separate watchdog flags delays and silence.,DOC,https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json,Projects
-P-PAYCHECK,Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.,DOC,examples/evaluate.py and proof/paycheck-grain/demo.py,Research and credentials
+P-PAYCHECK,Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.,DOC,examples/evaluate.py and proof/paycheck-grain/demo.py,Research and writing
 P-RISK,Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.,DOC,"github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py",Projects
 P-RUST,"The Rust release rule agreed with Python on 90 synthetic batches. Four were held, including a missing score masked by a duplicate.",DOC,https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json,Projects
-P-SETTLEMENT,"Simulated batch B-071 balances at $1,500 with $140 allocated to the wrong merchant. Five web replays agree with SQLite.",DOC,https://github.com/narendranathe/fraud-detection-ml-platform/blob/99d15b9f03a9912d763d4fd855710e0e0e4ea1f3/projects/settlement-control/cases.json,Hero; Projects
-U-FORECAST,Prepared inventory reporting and used demand forecasts for sourcing.,STATED,Owner work account,Research and credentials
-Z-COMP,Updated competitor reporting for pricing decisions.,STATED,Owner work account,Research and credentials
+P-SETTLEMENT,"Simulated batch B-071 balances at $1,500 with $140 allocated to the wrong merchant. Five web replays agree with SQLite.",DOC,https://github.com/narendranathe/fraud-detection-ml-platform/blob/99d15b9f03a9912d763d4fd855710e0e0e4ea1f3/projects/settlement-control/cases.json,Projects
+U-FORECAST,Prepared inventory reporting and used demand forecasts for sourcing.,STATED,Owner work account,Career history; Introduction
+U-FULFILL,Statistical demand analysis for capacity planning: 99.3% order fulfillment sustained,STATED,Employment record; no public artifact,Career history
+Z-COMP,Updated competitor reporting for pricing decisions.,STATED,Owner work account,Career history

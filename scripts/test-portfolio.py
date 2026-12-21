@@ -509,13 +509,43 @@ def test_hero_claims_carry_ground_truth_ids(html: str) -> None:
     assert not empty, "hero has an empty data-gt-id attribute"
 
 
-def test_positioning_shows_work_first(html: str) -> None:
+def test_reader_navigation() -> None:
+    """Keep contact details and résumé access on deep links, including the demos."""
+    pages = [REPO_ROOT / name for name in (
+        "portfolio-risk.html", "fraud-detection.html", "fintune.html", "lab/index.html",
+        "content/posts/repo-context-hooks-supply-chain.html",
+    )]
+    for directory in ("case-studies", "impact", "now", "principles", "resume", "writing"):
+        pages.extend((REPO_ROOT / directory).rglob("index.html"))
+    pdf = re.search(r'/static/resume[.]pdf[?]v=[0-9a-f]{8}', INDEX_HTML.read_text()).group()
+    for page in pages:
+        contents = page.read_text(encoding="utf-8")
+        assert contents.count('<header class="naren-bar"') == 1, page
+        nav = contents.split('<header class="naren-bar"', 1)[1].split("</header>", 1)[0]
+        for token in (pdf, 'download="Naren.pdf"', "mailto:", "linkedin.com/in/narendranathe",
+                      "github.com/narendranathe", "narendranathe.substack.com", '/#about', '/#projects'):
+            assert token in nav, f"{page.name} missing {token}"
+
+
+def test_personal_intro_and_project_navigation(html: str) -> None:
+    """Put the person and career before the projects, keep the payment exercise runnable."""
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
-    assert all(token in hero for token in ("E1-CDC","E2-CICD","E-MCP","P-SETTLEMENT","MCP","release","recovery"))
-    assert html.index('id="projects"') < html.index('id="systems"')
-    assert all(f'data-payout="{n}"' in hero for n in ("offset","clear"))
-    assert "$140 short" in hero and "$1,500" in hero
-    assert "payroll" not in hero.lower()
+    assert all(token in hero for token in ("Naren", "Data Engineer", "ExponentHR", "E1-CDC", "E2-CICD", "E-MCP"))
+    assert "payroll" not in hero.lower() and "data-payout" not in hero
+    positions = [html.index(f'id="{key}"') for key in ("hero", "about", "systems", "projects", "research", "contact")]
+    assert positions == sorted(positions)
+    career = html[positions[1]:positions[2]]
+    periods = [career.index(f"<h3>{name}") for name in ("Zomato","Udaan","C2FO","Missouri","ExponentHR")]
+    assert periods == sorted(periods)
+    for section in (hero, html[positions[-1]:].split("</section>")[0]):
+        for destination in ("mailto:", "linkedin.com/in/narendranathe", "github.com/narendranathe", "narendranathe.substack.com", 'download="Naren.pdf"'):
+            assert destination in section, destination
+    masthead = html.split('<header class="mast"',1)[1].split('</header>',1)[0]
+    assert 'download="Naren.pdf"' in masthead
+    assert masthead.count('href="#contact"') == 2
+    project = html.split('<article class="project" id="settlement"',1)[1].split("</article>",1)[0]
+    assert all(f'data-payout="{n}"' in project for n in ("offset","clear"))
+    assert "$140 short" in project and "$1,500" in project and "P-SETTLEMENT" in project
 
 
 BANNED_WORDS: tuple[str, ...] = (
@@ -1580,13 +1610,13 @@ def test_hero_picture_breakpoint_matches_layout() -> None:
     )
     # Preload imagesizes must use the same 860px breakpoint
     preload_match = re.search(
-        r'imagesizes="\(max-width:\s*860px\)\s+\d+px,\s*\d+px"',
+        r'imagesizes="\(max-width:\s*860px\)\s+\d+px,\s*\(max-width:\s*1200px\)\s+32vw,\s*380px"',
         html,
     )
     assert preload_match, (
         "preload imagesizes must use (max-width: 860px) as its breakpoint to "
-        "match the <source media> + layout breakpoint. The desktop width that "
-        "follows tracks the master and is not pinned here."
+        "match the mobile photo. On larger screens we use 32vw and a cap of "
+        "380px."
     )
 
 
@@ -1758,7 +1788,8 @@ TESTS = [
     test_no_scrapped_exponenthr_outcomes_in_rendered_text,
     test_no_never_publish_claims_on_public_surfaces,
     test_hero_claims_carry_ground_truth_ids,
-    test_positioning_shows_work_first,
+    test_personal_intro_and_project_navigation,
+    test_reader_navigation,
     test_claims_register_in_sync_with_page,
     test_no_banned_words_in_visible_copy,
     test_no_en_or_em_dashes_in_public_copy,

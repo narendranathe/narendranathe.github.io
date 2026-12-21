@@ -1,8 +1,10 @@
-# Reliable data platforms and applied AI
+# Naren’s portfolio
 
 December 21, 2026
 
-Lead with operational ownership. Show what happens under load, how data is reconciled and who decides when a release can go ahead. Keep personal job-search tools separate from featured engineering work. A visitor should be able to change the inputs, see what fails and find the code that explains the result.
+Introduce Naren in the first person. Say where he works, what he looks after and how he got here. Follow his early work in operations through product, university engineering and today’s production responsibilities. Then show independent experiments and the published research. Keep the owner’s job search separate.
+
+Start each article with the issue a reader would have faced. Describe how it showed up, what Naren checked, what he changed with others and what he still doesn’t know. Use plain language before a technical term. Keep the source of each result clear, especially where the data is simulated. Never turn a test result into a customer story. Keep the résumé download, contact details and profiles available on a phone as well as a desktop.
 
 | Engineering question | First example | What to inspect |
 | --- | --- | --- |

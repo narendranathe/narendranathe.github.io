@@ -14,14 +14,19 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="recruiter.css?v=20261213">
-</head>
+<link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=3ea153a66"><script src="/reader-nav.js?v=b54331077" defer></script></head>
 <body>
+<header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<a href="/" class="naren-name">Naren Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#systems" class="desktop-portfolio">Current work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a class="download-file" href="/static/resume.pdf?v=39e4b530" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#systems" class="mobile-portfolio">Current work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+</div></header>
   <div class="note">
-    <nav aria-label="Portfolio"><a href="index.html">Narendranath Edara</a><a href="index.html#projects">All projects</a></nav>
+    
     <main>
       <p class="mini-label">FinTune &middot; Machine learning systems</p>
       <h1>When should a model service stop taking requests?</h1>
-      <p class="lede">I built FinTune to study the decisions around serving a financial sentiment model. What should a caller see if the model is unavailable, uncertain or repeatedly failing?</p>
+      <p class="lede">Imagine asking whether a piece of financial news is positive or negative and getting no answer. Was the article ambiguous, or was the model down? I built FinTune to see how a service could tell its callers the difference.</p>
       <p class="stack">Python, Mistral-7B, QLoRA, FastAPI and PyTorch</p>
       <section>
         <h2>Make failure visible to the caller</h2>

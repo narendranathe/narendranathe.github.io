@@ -32,7 +32,7 @@ function scaffold(key,title,tag,intro,left,story,links) {
 const stats=(a,x,b,y)=>`<div class="twins"><div><strong>${a}</strong><span>${x}</span></div><div><strong>${b}</strong><span>${y}</span></div></div>`;
 const alertBox=(title,detail,warning=false)=>`<div class="takeaway${warning?' warning':''}"><strong>${title}</strong><p>${detail}</p></div>`;
 export function kv(){
-  scaffold('kv','What can a model reuse?','KV caching','A model already read eight tokens. Change the next request and see which keys and values it can keep.',
+  scaffold('kv','What does a model remember between requests?','KV caching','Start a second request with the same eight tokens. Now edit one of them. The KV cache shows how much of the earlier work the model can reuse.',
     `<p class="eyebrow">Second request</p>${controls('edit',['Append','Edit #6','Edit #1'])}
     <p class="quick" aria-hidden="true" id="quick"></p>
     <p class="hint" id="editText"></p>
@@ -85,7 +85,7 @@ export async function lstm(){
   const model=await resource('lstm.json');
   if(location.hash!=='#lstm')return;
   const errors=model.mae;
-  scaffold('lstm','What comes after 14 minutes?','LSTM forecasting','Three feeds end with the same delay. A long short-term memory network uses the previous readings to predict the next one.',
+  scaffold('lstm','Is the delay getting better or worse?','LSTM forecasting','All three feeds are 14 minutes behind. One is catching up. Switch between their histories to see how a long short-term memory network (LSTM) predicts the next delay.',
     `<p class="eyebrow">Feed history</p>${controls('trend',['Rising','Falling','Spike'])}
     <div class="sequence" id="seriesValues"></div>
     <div class="subcase"><p class="eyebrow">Recurrent state</p>${controls('memory',['Keep history','Reset each step'])}
@@ -127,7 +127,7 @@ export async function lstm(){
 export async function rust(){
   const [reference,wasm]=await Promise.all([resource('reference.json'),resource('policy.wasm')]);
   if(location.hash!=='#rust')return;
-  scaffold('rust','Can the Rust port replace Python?','Rust · WebAssembly','Replay 372 synthetic requests against a release rule. Find the first disagreement before switching implementations.',
+  scaffold('rust','Can the Rust port replace Python?','Rust · WebAssembly','A rewrite has to make the same decision as the original. Try 372 sample requests and see which one makes the Rust and Python versions disagree.',
     `<p class="eyebrow">Rust candidate</p>${controls('version',['Boundary bug','Approval bug','Fixed'])}
     <div id="patch" class="calculation"></div>
     <p class="quick" aria-hidden="true" id="quick"></p>

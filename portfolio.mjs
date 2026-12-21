@@ -50,14 +50,19 @@ for(const b of filters)b.onclick=()=>{
   track('Filter demos',b.dataset.show);
 };
 chooser.hidden=false;
-showProjects($(location.hash.slice(1))?.dataset.group||'models');
+showProjects($(location.hash.slice(1))?.dataset.group||'all');
 function followAnchor(){
   const target=$(location.hash.slice(1));
   if(target?.matches('.project')&&target.hidden){
     showProjects(target.dataset.group);
     target.scrollIntoView({block:'start'});
   }
-  if(target?.matches('details')) target.open=true;
+  if(target?.matches('details')) {
+    const card=target.closest('.project');
+    if(card?.hidden)showProjects(card.dataset.group);
+    target.open=true;
+    if(card)target.scrollIntoView({block:'start'});
+  }
 }
 window.addEventListener('hashchange',followAnchor);followAnchor();
 

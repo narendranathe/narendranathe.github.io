@@ -3,13 +3,17 @@
 <title>Which reviews count? · Naren Edara</title><meta name="description" content="I repaired the records I could verify and asked product to resolve the membership rule. Try the example with invented review IDs.">
 <link rel="canonical" href="https://narendranathe.github.io/case-studies/which-reviews-count/"><meta property="og:title" content="Which reviews count?">
 <meta property="og:url" content="https://narendranathe.github.io/case-studies/which-reviews-count/"><meta property="og:description" content="I repaired the records I could verify and asked product to resolve the membership rule. Try the example with invented review IDs.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
-<main id="main"><article><p class="label">Work account with invented examples</p>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=3ea153a66"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<a href="/" class="naren-name">Naren Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#systems" class="desktop-portfolio">Current work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a class="download-file" href="/static/resume.pdf?v=39e4b530" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#systems" class="mobile-portfolio">Current work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+</div></header>
+<main id="main"><article><p class="label">Reporting at work · Sample records</p>
 <h1>Which reviews count?</h1>
-<h2 id="stakes-and-constraints">Stakes and constraints</h2>
-<p>A reporting discrepancy showed up in both directions. Some reviews appeared when they should have been left out, and others were missing. I corrected the immediate discrepancy and shipped a backfill. The harder question was which reviews the report was supposed to count in the first place. Reporting and product both had a stake in that answer. If I made the choice in ETL, the reporting pipeline could end up enforcing a definition that product never agreed to. I asked product to settle the rule.</p>
+<h2 id="stakes-and-constraints">The two errors I found</h2>
+<p>The report included some reviews that didn’t belong there and left out others that did. I could fix the records where the rule was clear. For the cases in between, I needed the product team to tell me whose reviews should appear.</p>
 <h2 id="decision">Who decides which reviews belong?</h2>
 <p>I’d compare these retrospective options by how quickly they restore known records, how easily we can undo the change, and who gets to define membership.</p>
 <ol>
@@ -72,4 +76,4 @@
 <h2 id="what-i-d-do-differently">What I’d do differently</h2>
 <p>I’d bring product a small decision table earlier and ask for an owner, an effective date, and examples at the boundary. I’d also capture the expected additions and removals before running the backfill. That would make the acceptance check reproducible when someone revisits the definition months later.</p>
 </article><nav class="next" aria-label="Related work"><a href="/case-studies/postmortems/failed-reload/#timeline">Read the separate recovery timeline</a><a href="/proof/which-reviews-count/demo.py">Inspect the Python test</a><a href="/proof/which-reviews-count/benchmark.md">Benchmark method</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>
+<footer><p>Naren Edara · Data Engineer · Plano, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>

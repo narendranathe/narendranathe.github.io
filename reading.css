@@ -43,3 +43,14 @@ footer{padding-block:1.5rem 3rem;font-size:.91rem}
 footer p{margin:0}
 @media(max-width:620px){body{font-size:1rem;line-height:1.64}header{gap:0;padding-block:.4rem}nav{column-gap:.95rem;font-size:.88rem}.allocation{padding:.9rem}td,th{padding:.6rem .5rem}.table-wrap table{min-width:31rem}.table-wrap table:has(th:nth-child(2):last-child){min-width:0}main{padding-bottom:2rem}figure svg{display:none}figcaption{border-left:3px solid var(--link);padding-left:.85rem}}
 @media print{header,footer,.next,.skip{display:none}main{padding:0;max-width:none}a{color:inherit}h2,h3{break-after:avoid}li,tr{break-inside:avoid}}
+
+:root{--bg:#faf9f4;--link:#136048;--ink:#102c2d}
+body{font-family:DM,system-ui,sans-serif}
+body main h1,body main h2{font-family:Space,DM,system-ui,sans-serif;font-weight:700;letter-spacing:-.05em}
+main .label, main .entry{color:var(--link)}
+main h1{margin-bottom:1.35rem}
+article>h1+p:not(.entry){font-size:1.1em;line-height:1.58}
+article .entry{font-family:Space,system-ui,sans-serif;font-size:1.45rem;line-height:1.28;margin-top:1.5em}
+main p{max-width:69ch}
+main .label{font-family:Mono,monospace;font-size:.82rem;letter-spacing:.075em}
+@media(max-width:600px){body main h1{font-size:2.25rem}body main h2{font-size:1.6rem}main article .entry{font-size:1.3rem}}

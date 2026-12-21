@@ -3,15 +3,20 @@
 <title>Recovering a payroll reload · Naren Edara</title><meta name="description" content="A log filled during approved maintenance. Here is how IT and I got reporting back within the window.">
 <link rel="canonical" href="https://narendranathe.github.io/case-studies/postmortems/failed-reload/"><meta property="og:title" content="Which loads needed a retry?">
 <meta property="og:url" content="https://narendranathe.github.io/case-studies/postmortems/failed-reload/"><meta property="og:description" content="A log filled during approved maintenance. Here is how IT and I got reporting back within the window.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
-<main id="main"><article><p class="label">Work account · Personal reconstruction</p>
-<h1>Restoring payroll reporting after the transaction log filled</h1>
-<h2 id="stakes-amp-constraints">Stakes &amp; constraints</h2>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=3ea153a66"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<a href="/" class="naren-name">Naren Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#systems" class="desktop-portfolio">Current work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a class="download-file" href="/static/resume.pdf?v=39e4b530" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#systems" class="mobile-portfolio">Current work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+</div></header>
+<main id="main"><article><p class="label">Incident review · ExponentHR</p>
+<h1>The weekend our reporting reload ran out of space</h1>
+<p>The first group of reloads was still running when one of them failed. Reporting was offline, the transaction log was full and people were expecting their reports back before the maintenance window closed.</p>
+<h2 id="stakes-amp-constraints">Why we had to take reporting offline</h2>
 <p>Roughly 15 reporting databases had missed maintenance. I found them while looking into a production issue. To catch them up, we had to take payroll reporting offline. The business had approved a maintenance window, and every minute we spent on a failed load would leave less time to restore service.</p>
 <p>I led the investigation and mapped the affected work to the resources it shared. My teammate and I had to plan the rebuild around competing writes. I brought senior developers and IT into the review so we could agree on the sequence and arrange support.</p>
-<h2 id="options-considered">Options considered</h2>
+<h2 id="options-considered">How much could we run at once?</h2>
 <p>I split the reloads into waves by workload. Looking back, I’d judge the alternatives by peak demand for transaction log space, time to finish and how much work a failure would force us to repeat.</p>
 <p><strong>Run everything together.</strong> This could finish fastest if every server had capacity to spare. But several heavy loads writing at once could exhaust available space before any of them finished. A failure could leave us sorting through overlapping work.</p>
 <p><strong>Run each database in sequence.</strong> This makes it easier to identify a failed load and limits simultaneous writes. It also leaves capacity idle on other servers while the longest load runs. The weekend deadline made that expensive.</p>
@@ -24,16 +29,16 @@
 <p>Before the weekend, I planned around the risk that simultaneous loads would fill a transaction log. Spreading the work limited concurrent demand. It could still leave a single heavy load with too little space. The groups also limited how much work we would have to repeat if a load failed.</p>
 <p>I preferred retrying the affected loads because we could isolate the work that failed. Before another window I’d verify which backup we could restore, who could authorize it and how we’d recover changes made since that backup.</p>
 <p>For a future rehearsal, I’d interrupt a load after a write but before completion. I’d compare paycheck keys and amounts at a common source boundary to catch duplicate deductions or missing changes before reopening reports.</p>
-<h2 id="what-stopped-the-opening-wave">What stopped the opening wave</h2>
+<h2 id="what-stopped-the-opening-wave">What IT and I did when the log filled</h2>
 <p>A load failed during the opening wave. I traced the error to a full transaction log. Retrying straight away would have sent the same work back into a system that had already run out of room. I needed IT to make space available before another attempt.</p>
 <p>I coordinated with IT while they freed space. I could then rerun the affected loads without repeating completed work. I finished the remaining waves, handed reporting back to the business and restarted incremental processing.</p>
 <p>IT later increased disk capacity. That gave future loads more room to grow, though a larger disk alone cannot tell an operator when the next wave will exceed available space.</p>
-<h2 id="results-at-handoff">Results at handoff</h2>
+<h2 id="results-at-handoff">When customers could read reports again</h2>
 <p>Customers regained access to reporting within the agreed downtime limit. We restored reporting <strong>90 minutes early</strong>, with 37.5% of the approved window left. I divided the time left when reports reopened by the approved duration. I restarted incremental processing after handing back the reports.</p>
 <p>That distinction matters when someone asks how long recovery took. The handoff measures when the business could read the reports. I would need a separate observation to say when the first new change reached a reader.</p>
-<h2 id="what-another-engineer-could-reuse">What another engineer could reuse</h2>
+<h2 id="what-another-engineer-could-reuse">What I wrote down for the next engineer</h2>
 <p>The workload plan gave me a concrete way to explain the proposed reload sequence to senior developers and coordinate production support with IT. In related work, I wrote a recovery runbook for change data capture. New engineers used my guides to set up development environments and manage branches. I’d test the plan by having another engineer lead a rehearsal independently.</p>
 <h2 id="what-i-d-do-differently">What I’d do differently</h2>
 <p>I’d measure peak log use during a rehearsal and check available space before each wave. A check at the start of the outage can miss growth from earlier loads. I’d agree with IT on a minimum reserve and pause the next wave if its expected demand would consume that reserve.</p>
 </article><nav class="next" aria-label="Related work"><a href="/case-studies/decisions/retry-scope/#decision">Read the retry decision</a><a href="/proof/failed-reload/demo.py">Inspect the Python test</a><a href="/proof/failed-reload/benchmark.md">Benchmark method</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>
+<footer><p>Naren Edara · Data Engineer · Plano, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>

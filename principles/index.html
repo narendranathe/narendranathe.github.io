@@ -3,11 +3,16 @@
 <title>Data engineering principles · Naren Edara</title><meta name="description" content="Five decisions I make about joins, business definitions, recovery, release review and conflicting events.">
 <link rel="canonical" href="https://narendranathe.github.io/principles/"><meta property="og:title" content="When I put a report on hold">
 <meta property="og:url" content="https://narendranathe.github.io/principles/"><meta property="og:description" content="Five decisions I make about joins, business definitions, recovery, release review and conflicting events.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a class="name" href="/">Naren Edara</a><nav aria-label="Primary"><a href="/case-studies/">Case studies</a><a href="/impact/">Impact</a><a href="/writing/">Writing</a><a href="/resume/">Résumé</a></nav></header>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=3ea153a66"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<a href="/" class="naren-name">Naren Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#systems" class="desktop-portfolio">Current work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a class="download-file" href="/static/resume.pdf?v=39e4b530" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#systems" class="mobile-portfolio">Current work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+</div></header>
 <main id="main"><article><p class="label">Engineering practice</p>
 <h1>How I make a release decision</h1>
+<p>A report can pass every test and still include the wrong people. Before I sign off, I want to be able to explain one row to the person it affects. These are the checks I come back to.</p>
 <ul>
 <li><a href="/case-studies/decisions/paycheck-grain/#alternatives">Define the row</a> before writing the join. Check equal amounts on different paychecks.</li>
 <li>When records are disputed, <a href="/case-studies/which-reviews-count/#decision">ask who owns the rule</a> before encoding it in SQL.</li>
@@ -16,4 +21,4 @@
 <li><a href="/#reconciliation">Hold conflicting events</a> until an independent record settles which version belongs.</li>
 </ul>
 </article><nav class="next" aria-label="Related work"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/254fac66e476402b9b0517586e9931ba871b2a65/examples/evaluate.py#L60-L130">Inspect the paycheck grader</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Based in Plano, TX · Open to relocation across the US</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">Now</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>
+<footer><p>Naren Edara · Data Engineer · Plano, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>

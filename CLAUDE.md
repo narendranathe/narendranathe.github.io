@@ -2,7 +2,7 @@
 
 ## What visitors should see
 
-Lead with production ownership, scalability, reliability and accountability. Show the engineering decision and a result a reader can verify. Keep personal job-search automation out of featured work. Offer a working example, a short captioned MP4 and a source link for each featured project. Put the engineering decision first. Bring in the business domain where it helps explain a consequence. See [positioning](docs/career-positioning-2026.md) and [lab methods](lab/README.md).
+Introduce Naren, his current role and the work that brought him here. Follow the career timeline with production responsibilities, independent projects, research and writing. Make contact details, social profiles and a résumé download easy to reach throughout. Keep personal job-search automation out of featured work. Offer a working example, a short captioned MP4 and a source link for each featured project. Start a project with the problem the reader can recognize. Explain how Naren investigated it and what changed. See [positioning](docs/career-positioning-2026.md) and [lab methods](lab/README.md).
 
 For applied projects, provide a live action and the runnable GitHub directory. Link to a pinned output, a passing workflow and a short lab example. Show which measurements come from a larger replay and which come from the teaching example. Link back from each project README.
 
@@ -10,7 +10,7 @@ Keep workplace results, independent experiments and ongoing work distinct. For a
 
 ## Architecture
 
-The homepage is index.html with portfolio.css and portfolio.mjs. The hero illustrates the settlement fixture. Five experiments run in the browser. The two financial tools share a public read-only API. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
+The homepage is index.html with portfolio.css and portfolio.mjs. The introduction is personal. The interactive payment comparison lives in the Settlement Control project. Five experiments run in the browser. The two financial tools share a public read-only API. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
 
 ## Checks and deployment
 

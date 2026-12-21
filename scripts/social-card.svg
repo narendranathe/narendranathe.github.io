@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<title>Narendranath Edara · Reliable data platforms</title>
+<title>Narendranath Edara · Data Engineer</title>
 <desc>Reporting refresh time fell from 30 minutes to less than eight after change data capture and retry-safe merges.</desc>
 <rect width="1200" height="630" fill="#0c282b"/>
 <g fill="#f8faf5" font-family="Space Grotesk, sans-serif" font-weight="700">
 <path d="M70 65h30v30H70z" fill="#c6fa71"/><path d="M78 87V73l14 14V73" stroke="#0c282b" stroke-width="3" fill="none"/>
 <text x="116" y="92" font-size="33" letter-spacing="-1">Narendranath Edara</text>
-<g font-size="76" letter-spacing="-4">
-<text x="64" y="239">I build data</text><text x="64" y="331">systems you</text><text x="64" y="423" fill="#c6fa71">can trust.</text>
+<g font-size="66" letter-spacing="-3">
+<text x="64" y="239">Hi, I’m Naren.</text><text x="64" y="331">Data Engineer</text><text x="64" y="423" fill="#c6fa71">at ExponentHR</text>
 </g>
 <rect x="625" y="133" width="505" height="346" rx="25" fill="#153a3a" stroke="#42615d"/>
 <g transform="translate(659 184)">
@@ -20,5 +20,5 @@
 </g>
 </g>
 <path d="M70 512H1130" stroke="#42615d"/>
-<g font-size="23" font-weight="400" font-family="DM Sans, sans-serif"><text x="70" y="570">narendranathe.github.io</text><text x="1130" y="570" text-anchor="end" fill="#c4d8ce">SQL Server · Microsoft Fabric · MCP</text></g>
+<g font-size="23" font-weight="400" font-family="DM Sans, sans-serif"><text x="70" y="570">narendranathe.github.io</text><text x="1130" y="570" text-anchor="end" fill="#c4d8ce">Plano, Texas</text></g>
 </g></svg>
