@@ -18,7 +18,7 @@ function expandLink(id){
     p.open=true;opened=true;
   }
   const page=dest.closest('.detail-view');
-  if(page && (opened || related || dest.matches('.chapter, .chapter>section, #about, #research, #decisions, #definitions, #refresh'))) {
+  if(page && (opened || related || dest.matches('.chapter, .chapter>section:first-child, #about, #research, #decisions, #definitions, #refresh'))) {
     const top=opened || (dest.matches('#definitions') && innerWidth<760) ? dest : page;
     requestAnimationFrame(()=>top.scrollIntoView({block:'start',behavior:'instant'}));
   }

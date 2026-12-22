@@ -75,7 +75,7 @@
 <link rel="stylesheet" href="case-studies/routes.css">
   <link rel="stylesheet" href="workshop.css?v=1222b">
 <link rel="stylesheet" fetchpriority="high" href="trace/site.css?v=p3">
-<link rel="stylesheet" href="personal.css?v=4">
+<link rel="stylesheet" href="personal.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
@@ -116,7 +116,7 @@
 <strong>30 min <i aria-hidden="true">→</i> &lt;8 min</strong>
 <p>I switched to change data capture. We can rerun a batch without duplicating rows.</p>
 <b>Pipeline design <i aria-hidden="true">↗</i></b></a>
-<a href="#rollout" data-gt-id="E2-CICD, E-OWN, E-PLAN"><span>ExponentHR · 2026 incl. hotfixes</span>
+<a href="#rollout" data-gt-id="E2-CICD, E-OWN, E-PLAN"><span>ExponentHR · 2026, including hotfixes</span>
 <strong>15 releases</strong>
 <p>I started our weekly planning meeting, wrote IT’s deployment runbook and coordinated sign-off across seven repositories.</p>
 <b>Rollout plan <i aria-hidden="true">↗</i></b></a>
@@ -132,16 +132,16 @@
 <div class="section-line"><h2 id="projects-title">Independent AI projects</h2><a href="#videos">All demos <span aria-hidden="true">↗</span></a></div>
 <div class="studies">
 <article data-gt-id="P-TRACE, P-QWEN">
-<h3>The payout agent</h3>
-<p>Two shops got the wrong amounts, yet the total matched. In nine simulated batches, my read-only agent’s rules flagged all seven problems and cleared both valid batches.</p>
+<h3>A payout agent that checks each shop</h3>
+<p>Two shops got the wrong amounts, yet the total matched. In nine simulated batches, my read-only agent’s rules flagged all seven unsafe cases and cleared both valid ones.</p>
 <div class="reading"><div>Unsafe batches cleared</div>
 <div>Totals alone<span class="ticks" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>6 of 7</b></div>
 <div>Agent rules<span class="ticks safe" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>0 of 7</b></div></div>
 <div class="tools"><a href="#agent-demo">Try the agent <i aria-hidden="true">↗</i></a><a href="/static/demos/browser.mp4" data-watch="browser" aria-label="Play the agent walkthrough, 37 seconds"><i aria-hidden="true">▶</i> 37s</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code</a></div>
 </article>
 <article data-gt-id="P-CONTEXT">
-<h3>The cost of context</h3>
-<p>I tested BM25 retrieval on eight questions. At 90 tokens per question, it kept every required source. At 60, five questions lost a source.</p>
+<h3>How much context is enough?</h3>
+<p>I tested BM25 retrieval on eight questions. A 90-token budget per question kept every required source. At 60 tokens, five questions lost a source.</p>
 <div class="reading"><div>Document tokens across eight questions</div>
 <div>All documents<span class="meter" aria-hidden="true"></span><b>3,856</b></div>
 <div>Selected text<span class="meter slim" aria-hidden="true"></span><b>601</b></div></div>
@@ -155,7 +155,7 @@
 <p data-gt-id="Z-COMP">At Zomato in Hyderabad, prices changed faster than my weekly report could reach restaurant owners. I replaced it with a live feed.</p>
 <p>Outside work, I paint and take street photos.</p></div>
 <div><h2>Get in touch</h2>
-<p>I’m looking for a senior data engineering role where I can help design a system and stay responsible for running it.</p>
+<p>I’m looking for a senior data engineering role where I can design systems and stay responsible for running them.</p>
 <a class="mail-link" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com <i aria-hidden="true">↗</i></a>
 <div class="contact-links"><a href="/static/resume.pdf?v=7961707a" class="text-pdf" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Download résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a><a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
 <a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
@@ -640,7 +640,7 @@
 <dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
-<script type="module" src="/lifecycle.mjs?v=4"></script>
+<script type="module" src="/lifecycle.mjs?v=5"></script>
 <script type="module" src="/trace/ui.mjs?v=p2"></script>
 <script type="module" src="/workshop.mjs?v=1222b"></script>
 <script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace5"></script>

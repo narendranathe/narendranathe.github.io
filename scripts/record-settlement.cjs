@@ -29,6 +29,11 @@ async function main(){
     console.log(width, metrics);
     assert(metrics.words<=360 && metrics.screens <= (width<700 ? 4.5 : 2.8));
     assert(metrics.refresh < 800 && metrics.overflow<=1);
+    const labels = page.locator('#projects .reading b');
+    assert.equal(await labels.count(),4);
+    assert(await labels.evaluateAll(values=>values.every(el=>
+      el.scrollWidth<=el.clientWidth+1 && el.clientHeight < parseFloat(getComputedStyle(el).lineHeight)*1.5
+    )), 'Chart values should fit in one line');
     await page.locator('#work a[href="#rollout"]').click();
     await page.locator('#rollout').waitFor();
     for (const id of ['priorities','rollout','design']) {
