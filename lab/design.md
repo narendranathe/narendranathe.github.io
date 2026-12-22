@@ -6,6 +6,28 @@ The dashboard says $1,280. The order ledger says $960. I’d want the assistant 
 
 At ExponentHR I built a Claude Code tool to help check table joins. I recreated a common trap with fictional orders. Both 81 and 82 are worth $320. Only 81 appears twice after the join. Which field should an assistant trust? [How I work with data and AI tools](https://narendranathe.github.io/#skills)
 
+## At the camera shop
+
+[Try all three decisions](https://narendranathe.github.io/#try). I use one order ledger to illustrate two different ways to get the wrong number. Joining to items can duplicate revenue at read time. Accepting a repeated correction can change a balance twice at write time. The retrieval exercise tests a different question. Will the assistant even see the definition of revenue?
+
+| Stage | Input and rule | What the visitor can inspect |
+| --- | --- | --- |
+| Read | Keep one paid amount per order ID. Two people can spend the same amount. | Four distinct IDs sum to $960 even when a join produces five rows. |
+| Correct | Order 84 changes from $80 at version 1 to $110 at version 2. | The ledger becomes $990 with one order write. |
+| Restart | Match order ID and version, then compare the payload. Ignore an exact repeat. | Four duplicate events and zero order writes. |
+| Dispute | Stage incoming records before committing. Different amounts for the same version reject the batch. | Send the conflicting batch before applying the correction. The ledger stays at $960. After the clean correction it stays at $990. |
+| Check context | Rank whole passages, then compare selected IDs with the labels. | At 88 tokens, the 45-token join passage fits but the 44-token revenue rule does not. At 89 both fit. |
+
+The read-only reporting tool never updates the replay ledger. Each exercise starts from the same four orders. The retrieval check uses a separate static corpus. It measures the presence of evidence, with no generated text.
+
+### What scales and what changes
+
+I chose a JavaScript Map because an interviewer can run the example in a browser without a database. The tradeoff is that I keep every version in memory and rebuild the latest state on each batch. Time and extra space grow with retained history and batch size. Order writes count changed business keys, excluding the version log and in-memory copies. I use whole USD for the example. For a payments service I would store amounts in minor units with explicit currency.
+
+The [10,000-ID regression](release.test.mjs) checks an out-of-order arrival and a complete replay. It tests correctness in one process. For concurrent writers, I would enforce a database key on source, order and version, compare payloads inside a transaction and commit a checkpoint only with the accepted data. I would track lag, duplicate rate, conflicts and the timestamp of the last reconciled snapshot. To reuse this approach for inventory, I would replace the order key with a stock movement ID and reconcile by location and SKU.
+
+Run `node lab/checks.mjs` from the repository root. [Merge implementation](release.mjs) · [Payment examples and cost model](https://narendranathe.github.io/case-studies/payments/)
+
 ## Who would use this?
 
 An analytics team could use this as a release check when it changes runbooks, routing examples or the token budget for a support assistant.
@@ -41,7 +63,7 @@ Counting each amount once would drop a real $320 order. The check groups by iden
 
 ### Limit what a question can trigger
 
-JavaScript scores the words against labeled examples. Weak matches and close ties ask for clarification. Three fixed read-only checks are easy to inspect in the browser. The user’s question never becomes executable SQL.
+JavaScript scores the words against labeled examples. Mixed requests for sales and freshness, weak matches and close ties ask for clarification. Three fixed read-only checks are easy to inspect in the browser. The user’s question never becomes executable SQL.
 
 ### Test coverage before paying for generation
 

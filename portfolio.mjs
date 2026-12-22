@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const track=(event,label)=>{if(typeof window.plausible==='function') window.plausible(event,{props:{project:label}})};
 const dialog=$('player'), video=$('movie');
-const titles={filings:'Filing Lens',lstm:'LSTM forecasting',rust:'Python to Rust',context:'Context engineering',agent:'Data quality agent',settlement:'Settlement Control'};
+const titles={kv:'KV caching',filings:'Filing Lens',lstm:'Forecasting exercise',rust:'Release-rule comparison',context:'Context engineering',agent:'Data quality agent',settlement:'Settlement Control'};
 let lastFocus;
 for(const a of document.querySelectorAll('[data-watch]')) {
   a.addEventListener('click',event=>{
@@ -17,12 +17,15 @@ for(const a of document.querySelectorAll('[data-watch]')) {
     const sourceLink=$('open-source');
     sourceLink.hidden=!source;
     if(source)sourceLink.href=source.href;
+    const file={lstm:'train_lstm.py',rust:'policy.rs'}[name];
+    if(file)sourceLink.href='https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/'+file;
     video.poster='/static/demos/'+name+'.webp';
     video.src=a.href;
     const captions=document.createElement('track');
     captions.kind='captions';captions.label='English';captions.srclang='en';
     captions.src='/static/demos/'+name+'.vtt';
     video.replaceChildren(captions);
+    captions.default=true;
     dialog.showModal();
     video.play().catch(()=>{ /* Native controls remain available. */ });
     track('Play demo',name);
@@ -43,6 +46,8 @@ const projects=[...document.querySelectorAll('.project[data-group]')];
 function showProjects(group){
   for(const b of filters)b.setAttribute('aria-pressed',String(b.dataset.show===group));
   for(const card of projects)card.hidden=group!=='all'&&card.dataset.group!==group;
+  const visible=projects.filter(card=>!card.hidden);
+  for(const card of projects)card.classList.toggle('wide-feature',visible.length%2===1 && card===visible.at(-1));
 }
 for(const b of filters)b.onclick=()=>{
   if($(location.hash.slice(1))?.matches('.project'))history.replaceState(null,'','#projects');

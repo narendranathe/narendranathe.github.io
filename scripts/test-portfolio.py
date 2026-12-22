@@ -364,7 +364,7 @@ def test_homepage_has_working_project_assets(html: str) -> None:
     if shutil.which("node"):
         result = subprocess.run(["node", "lab/checks.mjs"], cwd=REPO_ROOT, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
-    for name in ("agent", "filings", "context", "settlement", "lstm", "rust"):
+    for name in ("agent", "filings", "context", "settlement", "lstm", "rust", "kv"):
         if name not in ("filings","settlement"):
             assert f'href="/lab/#{name}"' in html
         assert f'data-watch="{name}"' in html
@@ -531,20 +531,26 @@ def test_reader_navigation() -> None:
 
 
 def test_personal_intro_and_project_navigation(html: str) -> None:
-    """Put the person and career before the projects, keep the payment exercise runnable."""
+    """Make the challenges and videos discoverable before the technical and career detail."""
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
     assert all(token in hero for token in ("Naren", "Data Engineer", "ExponentHR", "E1-CDC", "E2-CICD", "P-AGENT"))
     assert "payroll" not in hero.lower() and "data-payout" not in hero
-    positions = [html.index(f'id="{key}"') for key in ("hero", "about", "systems", "skills", "projects", "research", "contact")]
+    positions = [html.index(f'id="{key}"') for key in ("hero", "try", "projects", "systems", "skills", "about", "research", "contact")]
     assert positions == sorted(positions)
-    career = html[positions[1]:positions[2]]
+    exercise = html[positions[1]:positions[2]]
+    assert 'href="#try"' in hero and 'data-watch="agent"' in hero
+    for name in ("audit", "retry", "budget"):
+        assert f'data-task="{name}"' in exercise and f'id="{name}"' in exercise
+    assert 'id="progress"' in exercise and "P-RELEASE" in exercise
+    assert 'src="/workshop.mjs?' in html and 'href="workshop.css?' in html
+    career = html[positions[5]:positions[6]]
     roles = ("exponent", "missouri", "c2fo", "udaan", "zomato")
     periods = [career.index(f'id="role-{key}"') for key in roles]
     links = [career.index(f'href="#role-{key}"') for key in roles]
     assert links == sorted(links)
     assert 'class="brand"' in html and 'Narendranath Edara</span>' in html
     assert '"alternateName": "Naren"' in html
-    skills = html[positions[3]:positions[4]]
+    skills = html[positions[4]:positions[5]]
     for token in ("PostgreSQL", "Redis", "NoSQL", "Snowflake SQL", "DuckDB", "PySpark", "Apache Spark",
                   "Delta tables", "Microsoft Fabric", "T-SQL", "SSIS", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",
                   'id="data-platforms"', "score-coverage", "data-case=\"outage\""):

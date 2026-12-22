@@ -4,6 +4,10 @@
 
 I keep the code for each project with its data and tests. Pick a question below to read the implementation, inspect a change or check the output on GitHub.
 
+## Three small experiments at the same shop
+
+[Review the sales total](https://narendranathe.github.io/#audit), [resend a batch](https://narendranathe.github.io/#retry) or [change the document budget](https://narendranathe.github.io/#budget). The [order ledger](lab/release.mjs) supplies the original orders for the join check and the replay exercise. The [retrieval test](lab/engine.mjs) uses separate labeled questions. [Run the tests](lab/release.test.mjs) with `node --test lab/release.test.mjs`.
+
 ## Follow a business decision
 
 Each row links to an extension of an existing repository. The walkthroughs include a recorded demo, the design, limits and an editable cost scenario.

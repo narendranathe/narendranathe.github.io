@@ -1,12 +1,20 @@
 # Narendranath Edara
 
-**[Find a project on GitHub](PROJECTS.md)** · Open the implementation, test suite, GitHub Actions run and original commits for each project.
+I’m Naren, a data engineer at ExponentHR. I build reporting pipelines, coordinate production releases and work on the definitions behind AI answers. A 30-minute refresh now takes under eight minutes. Getting the retry right was the harder part.
 
-[Four design walkthroughs](https://narendranathe.github.io/case-studies/) · [How the assistant checks its sources](lab/design.md) · [Cost calculations](case-studies/guide.mjs) · [Regression tests](scripts/check-guides.mjs)
+**[Try the three challenges](https://narendranathe.github.io/#try)** · [Watch the sales check · 23 seconds](https://narendranathe.github.io/static/demos/agent.mp4) · [Browse the projects](PROJECTS.md)
+
+The camera shop is fictional. Each challenge runs in the browser with the same JavaScript I test in CI. The assistant uses a local classifier and fixed read-only tools. No API key, hosted model or client data is involved.
+
+| Try it | Follow the decision | Inspect the implementation |
+| --- | --- | --- |
+| [Check a sales report](https://narendranathe.github.io/#audit) | Four orders, five items. Count order IDs to catch the extra $320. | [Tool routing](lab/agent.mjs) |
+| [Replay a correction](https://narendranathe.github.io/#retry) | One order changes. Identical retries write nothing to the ledger. A conflicting amount blocks the entire batch. | [Versioned merge](lab/release.mjs) · [Failure tests](lab/release.test.mjs) |
+| [Trim the prompt](https://narendranathe.github.io/#budget) | Find the smallest document budget that keeps all required passages across eight questions. | [BM25 retrieval](lab/engine.mjs) · [Labeled queries](lab/questions.json) |
+
+[Architecture and limits](lab/design.md) · [Four design walkthroughs](https://narendranathe.github.io/case-studies/) · [Cost assumptions](case-studies/guide.mjs) · [Regression tests](scripts/check-guides.mjs)
 
 [About me](https://narendranathe.github.io/) · [Résumé (PDF)](https://narendranathe.github.io/static/resume.pdf) · [Four case studies (PDF)](https://narendranathe.github.io/static/cases.pdf) · [Email](mailto:edara.narendranath@gmail.com) · [LinkedIn](https://www.linkedin.com/in/narendranathe/) · [GitHub](https://github.com/narendranathe) · [Substack](https://narendranathe.substack.com/)
-
-I’m Naren, a data engineer at ExponentHR in Texas. This repository holds my website, including the code behind the interactive examples, their test cases and the short recordings you can watch on the site.
 
 [My timeline](https://narendranathe.github.io/#about) starts at ExponentHR and goes back through Missouri S&T, C2FO and Udaan to Zomato, where a weekly pricing report first got me interested in whether numbers reached people in time to act.
 
@@ -72,9 +80,11 @@ The deduction swap preserves totals but fails the per-check comparison. The memb
 
 ## Working on this site
 
-The site uses static HTML, CSS and JavaScript. The homepage contains the career narrative and the modeling example. Separate project pages explain design decisions and link to source files. No build is required to serve the repository root.
+The site uses static HTML, CSS and JavaScript. The homepage runs the sales, replay and retrieval challenges in workshop.mjs. Separate project pages explain design decisions and link to source files. No build is required to serve the repository root.
 
 ```sh
+node lab/checks.mjs
+node --test scripts/check-guides.mjs
 python3 scripts/test-portfolio.py --self-test
 python3 scripts/build-claims-register.py --check
 python3 -m http.server 8080

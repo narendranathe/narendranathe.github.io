@@ -55,6 +55,7 @@
 <h2 id="measurements">Other work at ExponentHR</h2>
 <p>These figures come from my work and release records through December 22, 2026. I’ve separated changes that reached clients from designs we tested before release.</p>
 <div class="table-wrap cardrows" tabindex="0" role="region" aria-label="Result comparison"><table><thead><tr><th scope="col">Work</th><th scope="col">Result</th><th scope="col">How I checked it</th></tr></thead><tbody>
+<tr><td>Reporting refresh</td><td>30 minutes to under eight</td><td>The old job reloaded every row. I used SQL Server change data capture to read just the changes and merged by key so a retry could run safely. <a href="/#retry">Try the same idea on sample orders</a>.</td></tr>
 <tr><td>Missing updates</td><td>3 reported, 8 restored</td><td>I checked every client for a nightly job ending early. IT fixed the jobs. We reloaded all eight in 23 minutes and resolved two remaining issues the next morning.</td></tr>
 <tr><td><a href="/case-studies/postmortems/failed-reload/">Recovery</a></td><td>15 databases in one day</td><td>I compared active loads against 13 maintenance batches. After three phases and three retries, all 15 resumed scheduled loads that evening.</td></tr>
 <tr><td>Releases</td><td>15 production releases and hotfixes</td><td>I ran or coordinated the rollouts with QA, IT and business owners. I counted seven live repair and reload sessions separately.</td></tr>

@@ -47,6 +47,10 @@ REGISTER_CSV = REPO_ROOT / "static" / "claims-register.csv"
 # artifact that settles each one. AutoApply is STATED precisely because
 # it is private: no amount of confidence makes a closed repo checkable.
 EVIDENCE: dict[str, tuple[str, str, str]] = {
+    "E-REFRESH": ("Switched from full loads to replay-safe incremental merges. Refresh runtime fell from 30 minutes to under eight.", "STATED", "Owner-supplied résumé, December 22, 2026 and docs/exponenthr-work-item-stories.md, story 3"),
+    "M-COST": ("Moving from fixed nodes to autoscaling at Missouri S&T saved $3,200 a month.", "STATED", "Owner-supplied résumé, December 22, 2026. Separate from ExponentHR costs."),
+    "P-RELEASE": ("Synthetic ledger ignores matching replays, rejects conflicting versions and tests 10,000 IDs. Eight retrieval cases keep all required evidence at 89 tokens, seven at 88.", "DOC", "lab/release.mjs, lab/engine.mjs and lab/release.test.mjs"),
+    "P-KV": ("Fixed two-layer example computes 8 new KV projections instead of 40 after a two-token append.", "DOC", "lab/inference.mjs and lab/inference.test.mjs"),
     # --- ExponentHR ---
     "E1-CDC": ('Compared source records, captured changes and job timestamps. Repaired the stale reports in under two days. Documented the shared marker separately.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E2-CICD": ('Data Engineer I from August 2024. Release owner for a warehouse serving hundreds of companies. Ran or coordinated 15 production releases including hotfixes across four environments in 2026.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
@@ -116,6 +120,7 @@ WITHHELD: dict[str, tuple[str, str]] = {
 
 SECTION_LABELS = {
     "hero": "Introduction",
+    "try": "Interactive challenges",
     "about": "Career history",
     "skills": "Technical skills and score coverage",
     "proof": "Measured outcomes",

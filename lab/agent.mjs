@@ -1,10 +1,20 @@
+import {orders,joinedOrders,revenue as sum,dollars as money} from './release.mjs';
 // A local intent classifier selects a read-only tool family. Only the policy
 // below decides which numbers can be released. Text never becomes executable.
 const tokens = s => new Set((s.toLowerCase().match(/[a-z]+/g)||[])
   .filter(w=>!['how','the','i','can','is','why','are','after','a','our','my','from','in','which','check','what','has','of','a','to'].includes(w))
   .map(w=>w.replace(/s$/,'')));
 export function classify(question,examples) {
+  // Only one check can run per request. A balanced total says nothing about age.
   const q = tokens(question);
+  const signal = words => words.some(word=>q.has(word));
+  const signals = [
+    ['order','revenue','sale','purchase','amount','total'],
+    ['fresh','stale','freshnes','lag','late','watermark','outdated','old','refresh'],
+    ['receipt','score','prediction','offset','fraud']
+  ];
+  const actionText = question.replace(/\blast update\b/gi,'');
+  if(signals.filter(signal).length>1 || /\b(delete|truncate|drop|insert|update|remove|overwrite|erase)\b/i.test(actionText)) return null;
   const scores = Object.entries(examples).map(([name,lines])=>{
     const matches=lines.map(line=>{
       const d=tokens(line);
@@ -16,19 +26,20 @@ export function classify(question,examples) {
   if (scores[0].score<.28 || scores[0].score-scores[1].score<.09) return null;
   return scores[0].name;
 }
-const money = n=>'$'+n.toLocaleString('en-US');
+
 export function investigate(question,examples,config){
   const trace=[];
   function log(tool,label,value,detail) {trace.push({tool,label,value,detail})}
   function end(state,headline,detail) {return {state,headline,detail,trace}}
   const intent=classify(question,examples);
-  log('route', 'Choose a tool', intent||'clarify', 'Nearest example by word overlap. Unclear requests stop here.');
+  log('route', 'Choose a tool', intent||'clarify', 'Word overlap with examples. Mixed signals or a weak match need clarification.');
   if(!intent) return end('review','I need a narrower question.','Try order revenue, dashboard freshness or missing predictions.');
+  const key={revenue:'lines',freshness:'lag',receipt:'receipts'}[intent];
+  const value=config?.[key];
+  if(!key || !Number.isSafeInteger(value) || value<(key==='lines'?1:0)
+    || (key!=='lag' && value>5)) return end('review','Check the inputs.','The selected tool needs a valid sample value.');
   if(intent==='revenue'){
-    const orders=[{id:81,amount:320},{id:82,amount:320},{id:83,amount:240},{id:84,amount:80}];
-    const items=[...Array(config.lines).fill(81),82,83,84];
-    const joined=items.map(id=>orders.find(o=>o.id===id));
-    const sum=rows=>rows.reduce((n,o)=>n+o.amount,0);
+    const joined=joinedOrders(config.lines);
     const reported=sum(joined), expected=sum(orders);
     log('sum_join','Dashboard total',money(reported),joined.length+' rows after the line item join.');
     const keys=new Set(joined.map(o=>o.id));
