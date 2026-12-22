@@ -8,13 +8,11 @@ I’m Naren, a data engineer at ExponentHR in Texas. This repository holds my we
 
 ## Data platforms and applied AI
 
-I look after the [reporting pipelines at ExponentHR](https://narendranathe.github.io/#systems). Switching from full reloads to change data capture brought refresh time down from 30 minutes to less than eight and cut compute costs by 67%. I also automated deployments and [coordinated approvals](https://narendranathe.github.io/case-studies/decisions/release-approval/), shortening the release cycle from three months to 14 days.
+I’m a Data Engineer I and the reporting release owner at ExponentHR. A tester once found a client that had missed a fix. I checked the maintenance batches and found 15 affected databases. IT and I brought them back on schedule in a day. [Read the recovery timeline](https://narendranathe.github.io/case-studies/postmortems/failed-reload/).
 
-One weekend, a transaction log filled up while we were rebuilding 15 reporting databases. We had the reports back online 90 minutes before our maintenance window closed. I wrote about [which loads we retried and what IT had to fix first](https://narendranathe.github.io/case-studies/postmortems/failed-reload/).
+[Try the reporting example](https://narendranathe.github.io/impact/#rename). Two payments add up to $300. A join that ignores the year doubles the total. The example uses fictional records. I explain how I checked the real model on a test server and brought query time from 66 seconds to 1.4 seconds without changing any result. [View the teaching code](impact/history.mjs) or run `node scripts/check-history.mjs`.
 
-These days I’m working on how AI assistants interpret the tables behind a report. You can [try a small example with orders and line items](https://narendranathe.github.io/lab/#agent) or read [my research with David Bojanic and Jane Zhang](https://doi.org/10.1080/10495142.2025.2525123) on how language models interpret visitor reviews.
-
-[My skills section](https://narendranathe.github.io/#skills) connects Microsoft Fabric, Power BI, MCP and Databricks AI/BI Genie with the problems I work on. In my own [PySpark projects](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/src/streaming) I track when a Kafka message was created and when it reached a Delta table.
+My work with AI assistants covers an MCP integration for onboarding, schema context for Claude Code and ongoing semantic modeling in Databricks AI/BI Genie. [Try the independent agent demo](https://narendranathe.github.io/lab/#agent) to see how counting rows at the wrong level changes a sales figure.
 
 ## Independent finance projects
 

@@ -23,32 +23,32 @@
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
-<a class="download-file" href="/static/resume.pdf?v=fef20d6a" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=5890f3f0" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article class="cv"><p class="label">Data Engineer</p>
 <h1>Narendranath Edara</h1>
 <p>Plano, TX · Open to relocation across the US<br><a href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a> · <a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a> · <a href="https://github.com/narendranathe">GitHub</a></p>
-<p><a download="Naren.pdf" href="/static/resume.pdf?v=fef20d6a">Download résumé (PDF)</a></p>
+<p><a download="Naren.pdf" href="/static/resume.pdf?v=5890f3f0">Download résumé (PDF)</a></p>
 <h2 id="summary">Summary</h2>
-<p><strong>Data Engineer</strong> at ExponentHR. I build reporting pipelines, manage database releases and help AI assistants interpret business data. My work on incremental processing cut refresh time from <strong>30 minutes to under 8</strong> and reduced compute cost by <strong>67%</strong>.</p>
+<p><strong>Data Engineer</strong> and release owner for a SQL Server warehouse serving hundreds of companies. I investigate missing data, design reporting models and coordinate production releases. My independent AI projects test financial answers against public filings.</p>
 <h2 id="technical">Technical Skills</h2>
 <div class="cv-lines">
-<div class="cv-line"><strong>Data engineering</strong><span>Python, SQL, T-SQL, SQL Server, CDC, ETL, star schemas, Microsoft Fabric, OneLake, Power BI</span></div>
-<div class="cv-line"><strong>AI systems</strong><span>Databricks AI/BI Genie, semantic modeling, AI agents, MCP, tool calling, retrieval evaluation, Claude Code</span></div>
-<div class="cv-line"><strong>Delivery</strong><span>Azure DevOps, CI/CD, Docker, Azure Kubernetes Service (AKS), GitHub Actions, data quality, incident recovery</span></div>
-<div class="cv-line"><strong>Project pipelines</strong><span>Apache Spark, PySpark, Spark Structured Streaming, Kafka, Delta Lake, Delta tables</span></div>
-<div class="cv-line"><strong>Project databases</strong><span>PostgreSQL (Postgres), Redis (NoSQL), SQLite, Snowflake SQL (query tested in DuckDB)</span></div>
+<div class="cv-line"><strong>Data engineering</strong><span>SQL Server, T-SQL, SSIS, ETL, change data capture (CDC), dimensional modeling, query tuning</span></div>
+<div class="cv-line"><strong>Delivery</strong><span>Azure DevOps, Azure Pipelines, YAML, Git, CI/CD, SSDT, DACPAC, SQL Server Agent, incident recovery</span></div>
+<div class="cv-line"><strong>Analytics</strong><span>Microsoft Fabric, OneLake, Power BI, Databricks AI/BI Genie, semantic modeling, data quality</span></div>
+<div class="cv-line"><strong>AI and retrieval</strong><span>Python, AI agents, Model Context Protocol (MCP), tool calling, retrieval evaluation, scikit-learn, Claude Code</span></div>
+<div class="cv-line"><strong>Project stack</strong><span>Apache Spark, PySpark, Kafka, Delta Lake, PostgreSQL, Redis (NoSQL), Snowflake SQL tested in DuckDB</span></div>
 </div>
 <h2 id="experience">Experience</h2>
-<div class="cv-role"><h3>Data Engineer · ExponentHR</h3><p class="cv-when">Jul 2024 - Present · Dallas, TX</p>
+<div class="cv-role"><h3>Data Engineer I · ExponentHR</h3><p class="cv-when">Aug 2024 - Present · Dallas, TX</p>
 <ul>
-<li>Replaced full reloads with SQL Server change data capture and idempotent merges. Checked incremental results against full reloads to confirm that retries preserved totals and refreshes met the 15-minute target.</li>
-<li>Moved reporting to Microsoft Fabric semantic models and cut SQL Server query time from 12 seconds to under 4. Currently defining joins and aggregation rules across nine business domains for Databricks AI/BI Genie.</li>
-<li>Connected an employee onboarding assistant to business definitions and table relationships through the <strong>Model Context Protocol (MCP)</strong>. Built a Claude Code tool that helps engineers spot joins that double-count amounts.</li>
-<li>Took ownership of database CI/CD after eight releases. Automated deployments in Azure DevOps and coordinated sign-off with QA, IT and business teams to shorten the release cycle from <strong>three months to 14 days</strong>.</li>
-<li>Monitored missed starts and stalled jobs so the team could recover changes before SQL Server discarded CDC history.</li>
-<li>Led a phased rebuild of 15 databases with IT and restored reporting 90 minutes before the maintenance window closed.</li>
+<li>Redesigned reporting tables so renaming a pay code preserves each year's description. Rewrote the query with set-based joins, cutting runtime from <strong>66 seconds to 1.4 seconds</strong> on a test server with about 280,000 rows. Verified identical results.</li>
+<li>Traced three reports of stale data to nightly jobs that stopped after the first step. Checked every client in SQL and found five more. Worked with IT to restore all eight within two days, including follow-up fixes the next morning.</li>
+<li>Ran or coordinated <strong>15 production releases and hotfixes</strong> in 2026. Authored 132 of 186 merged code pull requests across seven warehouse and ETL repositories and coordinated sign-off with QA, IT and business owners.</li>
+<li>Found 15 databases missing from maintenance and led a phased recovery with IT. All 15 resumed scheduled loads that day.</li>
+<li>Rebuilt a database copy tool for SQL Server availability groups. Automated disk checks, cleanup and email alerts in Azure Pipelines so QA could request its own test copies. The pipeline ran about 70 times in 2026.</li>
+<li>Connected an onboarding assistant to business definitions through MCP and built a Claude Code tool for checking joins. Currently defining relationships and metrics across nine business domains in Databricks AI/BI Genie.</li>
 </ul></div>
 <div class="cv-role"><h3>Data Engineer · Missouri S&amp;T</h3><p class="cv-when">Aug 2023 - Jul 2024 · Rolla, MO</p>
 <ul>
@@ -70,7 +70,7 @@
 <h2 id="projects">Independent Projects</h2>
 <div class="cv-role"><h3><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens">Filing Lens</a></h3><p class="cv-when">Python, scikit-learn, SEC XBRL, MCP · 2026</p>
 <ul>
-<li>Mapped investor questions to six metrics and retrieved evidence from 117 SEC facts. Tested the metric ontology, citations and missing evidence to keep later filings out of answers about earlier dates.</li>
+<li>Mapped investor questions to six metrics and 117 public filing facts. Tested whether the agent cited the right SEC filing, excluded later disclosures and flagged missing evidence. Exposed the results through MCP.</li>
 </ul></div>
 <div class="cv-role"><h3><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">Fraud Score Coverage</a></h3><p class="cv-when">PostgreSQL, Redis, Snowflake SQL · 2026</p>
 <ul>
@@ -78,7 +78,7 @@
 </ul></div>
 <div class="cv-role"><h3><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/src/streaming">Portfolio Risk Analytics</a></h3><p class="cv-when">PySpark, Kafka, Delta Lake · 2026</p>
 <ul>
-<li>Grouped Kafka ticks in five-second Spark windows and wrote event, broker and ingestion times to a Delta table.</li>
+<li>Grouped Kafka ticks in five-second Spark windows and preserved event, broker and ingestion times in Delta tables.</li>
 </ul></div>
 <p class="cv-extra"><a href="/#data-platforms">Replay the missing score</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247">Review the database tests</a> · <a href="/#projects">Watch the demos</a></p>
 <h2 id="education">Education &amp; Certifications</h2>

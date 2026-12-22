@@ -7,14 +7,16 @@
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
-<a class="download-file" href="/static/resume.pdf?v=fef20d6a" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=5890f3f0" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article><p class="label">Engineering practice</p>
 <h1>What I’m working on</h1>
-<p>At ExponentHR I’m defining how Databricks Genie should join tables and calculate metrics across nine business areas. Outside work, I’ve been looking at what an assistant needs to know before it can answer a financial question.</p><p>Updated December 21, 2026</p>
+<p>At ExponentHR I’m defining how Databricks AI/BI Genie should join and aggregate data across nine business areas. I’ve also been checking a reporting design against two independent answers. <small>Updated December 22, 2026</small></p>
+<h2>When is a table too large to justify?</h2>
+<p>One proposed schedule table grew to 5.7 million rows for just eight pay groups. At another client, I projected about 42 million. I replaced the design with a view that calculates the answer on demand. It matched the prototype and a separate source calculation across 572,140 rows. The change is approved and merged, awaiting release.</p>
 <h2>How should an assistant count orders?</h2>
-<p>At ExponentHR I’m defining metrics and joins across nine business areas in Databricks AI/BI Genie. A small example from my <a href="/lab/#agent">independent agent demo</a> shows how joining orders to their items can inflate a total.</p>
+<p>In my <a href="/lab/#agent">independent agent demo</a>, an extra line in a join adds $320 to the sales total. A similar question came up in a <a href="/impact/#rename">reporting model I changed at work</a>. What makes one row unique?</p>
 <h2>Can a late score get stuck in a cache?</h2>
 <p>I tested what a reviewer sees when a missing prediction arrives while an older result is still in Redis. <a href="/#data-platforms">Try the three cases</a> or <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">run the PostgreSQL tests</a>.</p>
 <h2>Can the same year have two correct earnings figures?</h2>

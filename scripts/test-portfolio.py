@@ -485,7 +485,7 @@ def test_hero_claims_carry_ground_truth_ids(html: str) -> None:
     assert len(cards) == 3, f"expected 3 production outcome cards, found {len(cards)}"
     evidence = {re.search(r'data-gt-id="([^"]+)"', card).group(1)
                 for card in cards if re.search(r'data-gt-id="([^"]+)"', card)}
-    assert evidence == {"E1-CDC", "E-IDEM", "E2-CICD"}, (
+    assert evidence == {"E-HISTORY", "E-IDEM", "E2-CICD"}, (
         f"production outcomes must cite their verified source IDs, found {evidence}"
     )
     unsourced = [c for c in chips if "data-gt-id=" not in c]
@@ -533,7 +533,7 @@ def test_reader_navigation() -> None:
 def test_personal_intro_and_project_navigation(html: str) -> None:
     """Put the person and career before the projects, keep the payment exercise runnable."""
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
-    assert all(token in hero for token in ("Naren", "Data Engineer", "ExponentHR", "E1-CDC", "E2-CICD", "E-MCP"))
+    assert all(token in hero for token in ("Naren", "Data Engineer", "ExponentHR", "E1-CDC", "E2-CICD", "P-AGENT"))
     assert "payroll" not in hero.lower() and "data-payout" not in hero
     positions = [html.index(f'id="{key}"') for key in ("hero", "about", "systems", "skills", "projects", "research", "contact")]
     assert positions == sorted(positions)
@@ -546,9 +546,12 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     assert '"alternateName": "Naren"' in html
     skills = html[positions[3]:positions[4]]
     for token in ("PostgreSQL", "Redis", "NoSQL", "Snowflake SQL", "DuckDB", "PySpark", "Apache Spark",
-                  "Delta tables", "Microsoft Fabric", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",
+                  "Delta tables", "Microsoft Fabric", "T-SQL", "SSIS", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",
                   'id="data-platforms"', "score-coverage", "data-case=\"outage\""):
         assert token in skills, token
+    assert "August 2024 to present" in career and "Data Engineer I</h3>" in career
+    assert "66 s to 1.4 s" in html and "on the test server" in html
+    assert "67%" not in html and "90 minutes early" not in html
     assert periods == sorted(periods)
     for section in (hero, html[positions[-1]:].split("</section>")[0]):
         for destination in ("mailto:", "linkedin.com/in/narendranathe", "github.com/narendranathe", "narendranathe.substack.com", 'download="Naren.pdf"'):

@@ -1,43 +1,54 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Results and measurement · Narendranath Edara</title><meta name="description" content="Production results for incremental processing, release automation and recovery, plus independent agent and retrieval tests.">
+<title>Results and measurement · Narendranath Edara</title><meta name="description" content="See how a renamed code can double a total, how I checked a SQL rewrite and which results came from production.">
 <link rel="canonical" href="https://narendranathe.github.io/impact/"><meta property="og:title" content="What each result measures">
-<meta property="og:url" content="https://narendranathe.github.io/impact/"><meta property="og:description" content="Production results for incremental processing, release automation and recovery, plus independent agent and retrieval tests.">
+<meta property="og:url" content="https://narendranathe.github.io/impact/"><meta property="og:description" content="See how a renamed code can double a total, how I checked a SQL rewrite and which results came from production.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script><style>
+#history-lab{margin:1.3rem auto 2rem;padding:clamp(14px,3.1vw,26px);background:#10332e;border-radius:18px;color:#f6faf7}
+#history-lab p{margin:.6em 0;font-size:1rem}#history-lab .label{color:#cbfa7c;font-size:.78rem;margin-top:0}
+#history-lab .buttons{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
+#history-lab button{border:1px solid #92b9ab;color:inherit;font:bold .97rem/1.3 DM,system-ui,sans-serif;padding:.7rem .94rem;border-radius:9px;background:none;min-height:44px;cursor:pointer}
+#history-lab button[aria-pressed=true]{color:#10332e;background:#cbfa7c;border-color:#cbfa7c}#history-lab button:focus-visible{outline:3px solid white}
+#history-lab code{background:transparent;padding:0;color:#c0e2d8;font-size:.9rem;white-space:normal}
+#history-lab table{min-width:0;color:inherit;background:none;margin:1rem 0}
+#history-lab td,#history-lab th{border-color:#48665f;background:none;color:inherit;font-size:clamp(.78rem,2.8vw,.96rem);padding:.5rem .35rem;white-space:normal;overflow-wrap:normal}
+#history-lab tr.wrong{color:#ffd295}#history-lab output{font:700 1.6rem/1.4 Space,system-ui;color:#cbfa7c}
+#measurements,#rename{scroll-margin-top:6rem}
+@media(max-width:560px){#history-lab{margin-inline:-.4rem}#history-lab .buttons button{font-size:.88rem;padding:.6rem}.cardrows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cardrows table,.cardrows tbody,.cardrows td,.cardrows tr{display:block;min-width:0;width:100%;white-space:normal}.cardrows tr{border-block-start:1px solid var(--rule);padding-block:.85rem}.cardrows td{padding:.19rem 0;border:0}.cardrows td:first-child{font-weight:700;color:var(--link)}}
+</style>
+<script type="module" src="history.mjs"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
-<a class="download-file" href="/static/resume.pdf?v=fef20d6a" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=5890f3f0" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article><p class="label">Engineering practice</p>
-<h1>What changed at ExponentHR</h1>
-<p>When I say we restored reporting 90 minutes early, I mean that people could open their reports again. The next data refresh was a separate step. Here’s what I measured for each change, along with a few examples you can run on sample data.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Result comparison"><table>
-<thead>
-<tr>
-<th scope="col">Outcome</th>
-<th scope="col">Result</th>
-<th scope="col">How I checked</th>
-<th scope="col">Scope</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a href="/#pipeline">Data refresh</a></td>
-<td>30 minutes to under eight. Compute cost fell 67%.</td>
-<td>Compared full reloads with incremental loads using CDC and idempotent merges.</td>
-<td>15-minute target. The cost comparison was reported separately from elapsed time.</td>
-</tr><tr>
-<td><a href="/#releases">Database release cycle</a></td>
-<td>Three months to 14 days</td>
-<td>Compared the release cycle before and after automating deployment and coordinating sign-off.</td>
-<td>Owned CI/CD after supporting eight releases. The interval covers the release cycle, including review.</td>
-</tr><tr>
-<td><a href="/case-studies/postmortems/failed-reload/#timeline">Reporting recovery</a></td>
-<td>90 minutes before the window closed</td>
-<td>Compared reporting handoff with the approved end of the outage.</td>
-<td>Phased rebuild of roughly 15 databases with IT. Incremental processing restarted afterward.</td>
-</tr></tbody></table></div>
+<h1>When a rename changes the total</h1>
+<p>I was tracing a missing employee through a report when I found a second problem. Renaming a pay code could give an old payment a new label, or make the payment appear twice.</p>
+<h2 id="rename">Which description belongs to this payment?</h2>
+<p>Try it with two fictional payments, $120 in 2024 and $180 in 2025. Both use code B7. In 2025, “Bonus” became “Shift bonus.” The total should still be $300.</p>
+<section id="history-lab" aria-label="Try two SQL joins" hidden>
+<p class="label">Interactive example · Sample data</p>
+<div class="buttons" role="group" aria-label="Match payments to descriptions by"><button data-key="code" aria-pressed="true">Code only</button><button data-key="year" aria-pressed="false">Code and year</button></div>
+<code></code>
+<table aria-label="Payments after the join"><thead><tr><th scope="col">Year</th><th scope="col">Label</th><th scope="col">Paid</th><th scope="col">Check</th></tr></thead><tbody></tbody></table>
+<div aria-live="polite" aria-atomic="true"><output></output><p class="finding"></p></div>
+</section>
+<noscript><p>Joining on code alone gives four rows and $600. Adding the year returns two rows and $300.</p></noscript>
+<h2>How I checked the real change</h2>
+<p>I mapped 29 places in existing reports that would be affected. The business chose to keep the name that applied in each year. I moved the year to the table that stores descriptions, updated the full and incremental loads and built a repair for older records.</p>
+<p>My first correct query took <strong>66 seconds</strong> on a test server with about 280,000 rows. I kept that version as a reference and rewrote it with set-based joins. It ran in <strong>1.4 seconds</strong>. I compared every row and got the same result. We released the change in November 2026.</p>
+<p>The figures above are timings from testing at ExponentHR. The two payments in the example are invented so you can reproduce the mistake without client data.</p>
+<h2 id="measurements">Other work at ExponentHR</h2>
+<p>These figures come from my work and release records through December 22, 2026. I’ve separated changes that reached clients from designs we tested before release.</p>
+<div class="table-wrap cardrows" tabindex="0" role="region" aria-label="Result comparison"><table><thead><tr><th scope="col">Work</th><th scope="col">Result</th><th scope="col">How I checked it</th></tr></thead><tbody>
+<tr><td>Missing updates</td><td>3 reported, 8 restored</td><td>I checked every client for a nightly job ending early. IT fixed the jobs. We reloaded all eight in 23 minutes and resolved two remaining issues the next morning.</td></tr>
+<tr><td><a href="/case-studies/postmortems/failed-reload/">Recovery</a></td><td>15 databases in one day</td><td>I compared active loads against 13 maintenance batches. After three phases and three retries, all 15 resumed scheduled loads that evening.</td></tr>
+<tr><td>Releases</td><td>15 production releases and hotfixes</td><td>I ran or coordinated the rollouts with QA, IT and business owners. I counted seven live repair and reload sessions separately.</td></tr>
+<tr><td>Code ownership</td><td>132 of 186 merged code changes</td><td>My share of code pull requests across seven repositories was 71%. I excluded merges used only to move code between environments.</td></tr>
+<tr><td>Schedule model</td><td>572,140 rows, zero differences</td><td>I tested a view against the prototype and a separate source calculation. The table would have reached a projected 42 million rows at one client. The view is approved and merged, awaiting release.</td></tr>
+</tbody></table></div>
 <h2 id="benchmarks">Independent agent tests</h2>
 <p><a href="/lab/#context">Retrieval coverage</a>. Sending all 12 documents for each of eight questions took 3,856 document tokens. A 90-token limit per question used 601 and kept every required source. At 60 tokens, only three questions kept all their sources. The test measures document input and coverage on this synthetic set. It excludes model outputs, billing and answer quality.</p>
 <p><a href="/case-studies/#settlement">Settlement Control</a>. A simulated $1,500 batch balanced despite a $140 merchant shortfall. I checked all five web scenarios against SQL and measured the batch path on 100,000 synthetic events.</p>

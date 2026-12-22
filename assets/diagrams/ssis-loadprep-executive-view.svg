@@ -23,7 +23,7 @@
   <text x="105" y="208" class="label" font-size="15">BEFORE</text>
   <text x="105" y="245" class="text" font-size="28" font-weight="800">Manual handoffs</text>
   <rect class="soft" x="105" y="295" width="300" height="95"/>
-  <text x="255" y="325" class="text" font-size="20" text-anchor="middle" font-weight="800"><tspan x="255" dy="0">20+ daily refresh</tspan><tspan x="255" dy="26">or copy-down requests</tspan></text>
+  <text x="255" y="325" class="text" font-size="20" text-anchor="middle" font-weight="800"><tspan x="255" dy="0">Test database</tspan><tspan x="255" dy="26">copy requests</tspan></text>
   <rect class="soft" x="105" y="420" width="300" height="95"/>
   <text x="255" y="450" class="text" font-size="20" text-anchor="middle" font-weight="800"><tspan x="255" dy="0">Restore, security,</tspan><tspan x="255" dy="26">AAG listener checks</tspan></text>
   <rect class="amber" x="105" y="545" width="300" height="110"/>
@@ -45,16 +45,16 @@
   <text x="1195" y="208" class="label" font-size="15">AFTER</text>
   <text x="1195" y="245" class="text" font-size="28" font-weight="800">Controlled platform</text>
   <rect class="soft" x="1195" y="292" width="300" height="90"/>
-  <text x="1225" y="333" class="metric" font-size="32">~1 hr</text>
-  <text x="1320" y="325" class="text" font-size="18" font-weight="800">saved per</text>
-  <text x="1320" y="349" class="text" font-size="18" font-weight="800">copy-down</text>
+  <text x="1225" y="333" class="metric" font-size="32">~70</text>
+  <text x="1320" y="325" class="text" font-size="18" font-weight="800">pipeline runs</text>
+  <text x="1320" y="349" class="text" font-size="18" font-weight="800">in 2026</text>
   <rect class="soft" x="1195" y="412" width="300" height="90"/>
-  <text x="1225" y="454" class="metric" font-size="32">-67%</text>
-  <text x="1320" y="447" class="text" font-size="18" font-weight="800">CDC ETL</text>
-  <text x="1320" y="471" class="text" font-size="18" font-weight="800">compute</text>
+  <text x="1225" y="454" class="metric" font-size="32">~30</text>
+  <text x="1320" y="447" class="text" font-size="18" font-weight="800">test databases</text>
+  <text x="1320" y="471" class="text" font-size="18" font-weight="800">set up in 2026</text>
   <rect class="soft" x="1195" y="532" width="300" height="100"/>
-  <text x="1225" y="574" class="metric" font-size="32">3mo→14d</text>
-  <text x="1225" y="604" class="text" font-size="18" font-weight="800">deployment cycle</text>
+  <text x="1225" y="574" class="metric" font-size="32">15 in 2026</text>
+  <text x="1225" y="604" class="text" font-size="18" font-weight="800">releases incl. hotfixes</text>
 
   <path class="arrow" d="M440 440 C490 440 515 440 565 440"/>
   <path class="arrow" d="M1035 440 C1085 440 1110 440 1160 440"/>

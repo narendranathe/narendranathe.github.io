@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <title>Narendranath Edara · Data Engineer</title>
-<desc>Reporting refresh time fell from 30 minutes to less than eight after change data capture and retry-safe merges.</desc>
+<desc>The same SQL results in 1.4 seconds instead of 66 seconds on a test server.</desc>
 <rect width="1200" height="630" fill="#0c282b"/>
 <g fill="#f8faf5" font-family="Space Grotesk, sans-serif" font-weight="700">
 <path d="M70 65h30v30H70z" fill="#c6fa71"/><path d="M78 87V73l14 14V73" stroke="#0c282b" stroke-width="3" fill="none"/>
@@ -10,13 +10,13 @@
 </g>
 <rect x="625" y="133" width="505" height="346" rx="25" fill="#153a3a" stroke="#42615d"/>
 <g transform="translate(659 184)">
-<text font-size="19" font-family="DM Mono, monospace" font-weight="400" letter-spacing="1.5" fill="#c6fa71">REPORTING REFRESH</text>
+<text font-size="19" font-family="DM Mono, monospace" font-weight="400" letter-spacing="1.5" fill="#c6fa71">SQL QUERY  ·  TEST SERVER</text>
 <g font-size="24" font-family="DM Sans, sans-serif">
-<text y="62">Full reload</text><text x="430" y="62" text-anchor="end">30 min</text>
+<text y="62">Reference query</text><text x="430" y="62" text-anchor="end">66 s</text>
 <rect y="80" width="430" height="15" rx="5" fill="#91b8af"/>
-<text y="151">Incremental load</text><text x="430" y="151" text-anchor="end">&lt;8 min</text>
-<rect y="169" width="430" height="15" rx="5" fill="#294e4c"/><rect y="169" width="113" height="15" rx="5" fill="#c6fa71"/>
-<text y="244" fill="#c6fa71">67% lower compute cost</text>
+<text y="151">Set-based joins</text><text x="430" y="151" text-anchor="end">1.4 s</text>
+<rect y="169" width="430" height="15" rx="5" fill="#294e4c"/><rect y="169" width="9.12" height="15" rx="5" fill="#c6fa71"/>
+<text y="244" fill="#c6fa71">Same result, row for row</text>
 </g>
 </g>
 <path d="M70 512H1130" stroke="#42615d"/>
