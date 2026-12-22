@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" fetchpriority="high" href="static/type/fonts.css">
+  <link rel="stylesheet" fetchpriority="high" href="portfolio.css?v=fb0738ac2">
+  <link rel="preload" as="font" href="/static/type/SpaceGrotesk_700Bold.woff" crossorigin fetchpriority="high">
+  <link rel="preload" as="font" href="/static/type/DMSans_400Regular.woff" crossorigin fetchpriority="high">
+  <!-- Start only the preferred format. The picture supplies WebP and JPEG fallbacks. -->
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 860px)"
+        href="static/originals/headshot-hero-800.avif" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="not all and (max-width: 860px)"
+        href="static/originals/headshot-hero.avif" fetchpriority="high">
   <meta name="description" content="I’m Narendranath Edara, a data engineer at ExponentHR. I build reporting pipelines, manage releases and help AI agents use the right business definitions.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Platforms &amp; Applied AI">
@@ -34,19 +43,7 @@
   <meta name="theme-color" content="#176447">
   <meta name="msapplication-TileColor" content="#176447">
 
-  <!-- Telemetry: privacy-respecting, no cookies, your view only -->
-  <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script>
-
   <title>Narendranath Edara | Data Platforms &amp; Applied AI</title>
-  <link rel="stylesheet" href="static/type/fonts.css">
-  <link rel="stylesheet" href="portfolio.css?v=fb0738ac2">
-  <link rel="preload" as="font" href="/static/type/SpaceGrotesk_700Bold.woff" crossorigin>
-  <link rel="preload" as="font" href="/static/type/DMSans_400Regular.woff" crossorigin>
-  <!-- Start only the preferred format. The picture supplies WebP and JPEG fallbacks. -->
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 860px)"
-        href="static/originals/headshot-hero-800.avif" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="not all and (max-width: 860px)"
-        href="static/originals/headshot-hero.avif" fetchpriority="high">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -218,7 +215,7 @@
 <div role="status" aria-live="polite" aria-atomic="true"><strong id="score-count">49 of 50 scored</strong><p id="score-note">Transaction 1 appears twice. Transaction 50 has no score. Counting receipts hides the gap.</p><p id="score-source">Revision 1 · Redis cache hit</p></div></div>
 </article></div></section>
 <section id="projects" class="panel"><div class="wrap">
-<div class="heading"><div><p class="label">Independent projects</p><h2>Experiments in finance and AI</h2></div><p>These are projects I work on outside my job. You can try each one, watch a short recording or go straight to the code.</p></div>
+<div class="heading"><div><p class="label">Independent projects</p><h2>Experiments in finance and AI</h2></div><p>Try the <a href="#data-platforms">PostgreSQL replay</a> to find a missing score, or pick a walkthrough below. Each one links to the code and tests.</p></div>
 <div class="project-tabs" role="group" aria-label="Choose a set of demos" hidden>
 <button type="button" data-show="all" aria-pressed="true">All six</button>
 <button type="button" data-show="models" aria-pressed="false">Finance &amp; trading</button>
@@ -254,7 +251,7 @@
 <div class="movie"><a href="/static/demos/lstm.mp4" class="still" data-watch="lstm" aria-label="Play LSTM forecasting walkthrough, 33 seconds"><img src="/static/demos/lstm.webp" loading="lazy" width="1280" height="800" alt="A rising lag curve with a forecast just over the 15-minute threshold"><span><i aria-hidden="true"></i> Play demo · 0:33</span></a></div>
 </article>
 <article class="project" id="rust" data-gt-id="P-RUST" data-group="models">
-<div class="story"><p class="micro">Score reconciliation · Fraud screening</p><h3>The missing fraud score</h3><p>The system sent back 50 receipts for 50 payments. One payment got two receipts and another got none. I wrote a Python check that matches each receipt by ID, then tested a Rust version against it. Both stopped the same four batches out of 90 in the simulation.</p><p class="stack">Python · SQLite · Rust · Differential testing</p>
+<div class="story"><p class="micro">Score reconciliation · Fraud screening</p><h3>The missing fraud score</h3><p>The system sent back 50 receipts for 50 payments. One payment got two receipts and another got none. I wrote a Python check that matches each receipt by ID, then tested a Rust version against it. Both stopped the same four batches out of 90 in the simulation. <a href="#data-platforms">See what happens when the last score arrives.</a></p><p class="stack">Python · SQLite · Rust · Differential testing</p>
 <div class="actions"><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation" class="solid" data-source="rust" aria-label="Fraud score reconciliation on GitHub">GitHub</a><a href="/case-studies/#rust">Case study</a><a href="/lab/#rust">Compare the checks</a></div></div>
 <div class="movie"><a href="/static/demos/rust.mp4" class="still" data-watch="rust" aria-label="Play Python to Rust walkthrough, 30 seconds"><img src="/static/demos/rust.webp" loading="lazy" width="1280" height="800" alt="An orange column flags twelve mismatches at the 15-minute boundary"><span><i aria-hidden="true"></i> Play demo · 0:30</span></a></div>
 </article>
@@ -270,8 +267,8 @@
 </article>
 <p class="study-link"><a href="/case-studies/">Read the case studies</a></p>
 <div class="archive"><h3>More from the projects</h3>
-<a href="portfolio-risk.html" id="streaming" data-gt-id="P-RISK"><b>Market data</b><span>Kafka, Spark and Delta Lake</span></a>
-<a href="fraud-detection.html" id="fraud" data-gt-id="P-FRAUD"><b>Fraud scoring</b><span>Batch inference and recovery</span></a>
+<a href="portfolio-risk.html" id="streaming" data-gt-id="P-RISK"><b>Market data</b><span>Kafka, PySpark and Delta Lake</span></a>
+<a href="fraud-detection.html" id="fraud" data-gt-id="P-FRAUD"><b>Fraud scoring</b><span>Kafka, PostgreSQL and Redis</span></a>
 <a href="content/posts/repo-context-hooks-supply-chain.html" id="hooks" data-gt-id="P-HOOKS"><b>repo-context-hooks</b><span>Python tools for coding agents</span></a>
 <a href="/case-studies/postmortems/failed-reload/"><b>Incident review</b><span>Recovery and release controls</span></a>
 </div></div></section>
@@ -369,4 +366,6 @@
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
 <script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=b9ebad288"></script>
+  <!-- Telemetry: privacy-respecting, no cookies, your view only -->
+  <script async fetchpriority="low" data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script>
 </body></html>

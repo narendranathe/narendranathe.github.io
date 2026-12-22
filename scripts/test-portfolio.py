@@ -346,6 +346,9 @@ def test_runnable_project_links(html: str) -> None:
         assert f'data-source="{key}"' in card
         assert re.search(r'src="/portfolio[.]mjs[?]v=[a-z0-9]+"', html)
         assert url in section
+        if key == 'rust':
+            assert 'href="#data-platforms"' in card
+            assert 'href="/#data-platforms"' in section and 'projects/score-coverage' in section
         if key in ('filings','settlement'):
             endpoint = 'https://financial-data-lab.narendranath9.chatgpt.site/' + ('?view=settlement' if key == 'settlement' else '')
             assert f'href="{endpoint}"' in card and f'href="{endpoint}"' in section
