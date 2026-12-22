@@ -19,9 +19,12 @@
 #history-lab button[aria-pressed=true]{color:#10332e;background:#cbfa7c;border-color:#cbfa7c}#history-lab button:focus-visible{outline:3px solid white}
 #history-lab code{background:transparent;padding:0;color:#c0e2d8;font-size:.9rem;white-space:normal}
 #history-lab table{min-width:0;color:inherit;background:none;margin:1rem 0}
+#history-lab thead{background:#254e46;color:#ebfff6}
 #history-lab td,#history-lab th{border-color:#48665f;background:none;color:inherit;font-size:clamp(.78rem,2.8vw,.96rem);padding:.5rem .35rem;white-space:normal;overflow-wrap:normal}
+#history-lab td:nth-child(3),#history-lab th:nth-child(3){text-align:right;padding-right:1.2rem}
+@media(max-width:420px){#history-lab td:nth-child(3),#history-lab th:nth-child(3){padding-right:.5rem}#history-lab td,#history-lab th{padding-inline:.25rem}}
 #history-lab tr.wrong{color:#ffd295}#history-lab output{font:700 1.6rem/1.4 Space,system-ui;color:#cbfa7c}
-#measurements,#rename{scroll-margin-top:6rem}
+#measurements,#rename{scroll-margin-top:.75rem}
 @media(max-width:560px){#history-lab{margin-inline:-.4rem}#history-lab .buttons button{font-size:.88rem;padding:.6rem}.cardrows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cardrows table,.cardrows tbody,.cardrows td,.cardrows tr{display:block;min-width:0;width:100%;white-space:normal}.cardrows tr{border-block-start:1px solid var(--rule);padding-block:.85rem}.cardrows td{padding:.19rem 0;border:0}.cardrows td:first-child{font-weight:700;color:var(--link)}}
 </style>
 <script type="module" src="history.mjs"></script></head>
