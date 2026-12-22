@@ -1,6 +1,6 @@
 # Narendranath Edara
 
-[About me](https://narendranathe.github.io/) · [Résumé (PDF)](https://narendranathe.github.io/static/resume.pdf) · [Email](mailto:edara.narendranath@gmail.com) · [LinkedIn](https://www.linkedin.com/in/narendranathe/) · [GitHub](https://github.com/narendranathe) · [Substack](https://narendranathe.substack.com/)
+[About me](https://narendranathe.github.io/) · [Résumé (PDF)](https://narendranathe.github.io/static/resume.pdf) · [Four case studies (PDF)](https://narendranathe.github.io/static/cases.pdf) · [Email](mailto:edara.narendranath@gmail.com) · [LinkedIn](https://www.linkedin.com/in/narendranathe/) · [GitHub](https://github.com/narendranathe) · [Substack](https://narendranathe.substack.com/)
 
 I’m Naren, a data engineer at ExponentHR in Texas. This repository holds my website, including the code behind the interactive examples, their test cases and the short recordings you can watch on the site.
 
