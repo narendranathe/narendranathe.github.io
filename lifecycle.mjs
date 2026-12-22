@@ -1,5 +1,5 @@
-// Native disclosure sections remain usable without JavaScript. Preserve direct links to
-// the project tools, the timeline, and the established public case-study anchors.
+// A fragment selects a detail view in CSS. Reveal the right decision or
+// nested disclosure for readers who open a deep link or use browser history.
 const controls=document.querySelector('.choices');
 const switches=[...controls.querySelectorAll('button')];
 function choose(button){
@@ -17,9 +17,16 @@ function expandLink(id){
   for(let p=dest;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open){
     p.open=true;opened=true;
   }
-  if(opened||related)requestAnimationFrame(()=>(related?controls:dest).scrollIntoView({block:'start',behavior:'instant'}));
+  const page=dest.closest('.detail-view');
+  if(page && (opened || related || dest.matches('.chapter, .chapter>section, #about, #research, #decisions, #definitions, #refresh'))) {
+    const top=opened || (dest.matches('#definitions,#refresh') && innerWidth<760) ? dest : page;
+    requestAnimationFrame(()=>top.scrollIntoView({block:'start',behavior:'instant'}));
+  }
 }
-for(const b of switches)b.addEventListener('click',()=>choose(b));
+for(const b of switches)b.addEventListener('click',()=>{
+  choose(b);
+  history.replaceState(null,'','#'+b.getAttribute('aria-controls'));
+});
 controls.hidden=false;
 choose(switches[0]);
 const reveal=()=>expandLink(location.hash.slice(1));

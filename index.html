@@ -8,10 +8,10 @@
   <link rel="preload" as="font" href="/static/type/SpaceGrotesk_700Bold.woff" crossorigin fetchpriority="high">
   <link rel="preload" as="font" href="/static/type/DMSans_400Regular.woff" crossorigin fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" href="static/originals/headshot-hero-800.avif" fetchpriority="high">
-  <meta name="description" content="I’m Naren, a data engineer in Plano. I work with my team on architecture, priorities and releases. See the pipelines, developer tools and AI projects I build.">
+  <meta name="description" content="I design reporting pipelines and own warehouse releases at ExponentHR. See how I cut a 30-minute refresh to under eight and how I test AI agents.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | Data Engineer in Plano, TX">
-  <meta property="og:description" content="I’m Naren, a data engineer in Plano. I work with my team on architecture, priorities and releases. See the pipelines, developer tools and AI projects I build.">
+  <meta property="og:description" content="I design reporting pipelines and own warehouse releases at ExponentHR. See how I cut a 30-minute refresh to under eight and how I test AI agents.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://narendranathe.github.io/">
   <!-- Share card: ?v= is the file's own content hash, so regenerating the card
@@ -46,7 +46,7 @@
   "@type": "Person",
   "name": "Narendranath Edara",
   "alternateName": "Naren",
-  "jobTitle": "Data Engineer I",
+  "jobTitle": "Data Engineer",
   "worksFor": {
     "@type": "Organization",
     "name": "ExponentHR"
@@ -75,43 +75,97 @@
 <link rel="stylesheet" href="case-studies/routes.css">
   <link rel="stylesheet" href="workshop.css?v=1222b">
 <link rel="stylesheet" fetchpriority="high" href="trace/site.css?v=p3">
-<link rel="stylesheet" href="personal.css?v=2">
+<link rel="stylesheet" href="personal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="mast" id="site-header"><div class="wrap bar">
-<a class="brand" href="#home"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#133c33"/><path d="M10 30V10L30 30V10" stroke="#c6f979" stroke-width="4.3" stroke-linejoin="round" fill="none"/></svg><span>Narendranath Edara</span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
-<a href="/static/resume.pdf?v=5890f3f0" class="pdf" data-hover-preview="/static/resume-page1-preview.png?v=4b6ddd4a" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
+<a class="brand" href="#home" aria-label="Narendranath Edara, home"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#133c33"/><path d="M10 30V10L30 30V10" stroke="#c6f979" stroke-width="4.3" stroke-linejoin="round" fill="none"/></svg><span>Narendranath Edara</span></a>
+<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">AI projects</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
+<a href="/static/resume.pdf?v=7961707a" class="pdf" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
 <button class="mobile-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
 </div>
 <nav id="menu" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
-<a class="mobile-link" href="#work">Work</a><a class="mobile-link" href="#projects">Projects</a><a class="mobile-link" href="#about">Experience</a><a class="mobile-link" href="#research">Writing</a><a class="mobile-link" href="#contact">Contact</a><a href="mailto:edara.narendranath@gmail.com" class="mobile-link">Email me</a><a class="mobile-link" href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
+<a href="/static/resume.pdf?v=7961707a" class="mobile-link" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Download résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
+<a class="mobile-link" href="#work">Work</a><a class="mobile-link" href="#projects">AI projects</a><a class="mobile-link" href="#about">Experience</a><a class="mobile-link" href="#research">Writing</a><a class="mobile-link" href="#contact">Contact</a><a href="mailto:edara.narendranath@gmail.com" class="mobile-link">Email me</a><a class="mobile-link" href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
 <a class="mobile-link" href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
 <a class="mobile-link" href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a>
 </nav></header>
 <main id="home">
-<section class="hero" id="hero"><div class="wrap intro">
-<div class="bio">
-<span class="logo-role">Data Engineer &middot; Plano, TX</span>
-<h1>Hi, I’m <em>Naren.</em></h1>
-<p class="lede" data-gt-id="E-PLAN">My teammates come to me to talk through architecture. We compare a few ways to solve the problem and decide what to build first. I plan the rollout with QA and IT.</p>
-<p data-gt-id="E-OWN, E2-CICD, E-GENIE, E-AICTX">At <strong>ExponentHR</strong>, I build data pipelines and own warehouse releases across seven repositories. I also built a tool for Claude Code that helps engineers check SQL joins against our data model.</p>
-<div class="actions"><a class="solid" href="#work">How I work <span aria-hidden="true">↓</span></a><a class="second" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a></div>
-<div class="profiles"><a href="mailto:edara.narendranath@gmail.com">Email</a><a href="/static/resume.pdf?v=5890f3f0" class="text-pdf" data-hover-preview="/static/resume-page1-preview.png?v=4b6ddd4a" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
-<a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
-<a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
-<a href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a></div>
-</div>
+<div id="overview">
+<section class="hero" id="hero"><div class="wrap cover">
+<div class="identity"><p>Data Engineer <span>Plano, Texas</span></p>
+<h1>Naren Edara</h1></div>
 <aside class="hero-visual"><picture>
 <source type="image/avif" srcset="static/originals/headshot-hero-800.avif">
 <source type="image/webp" srcset="static/originals/headshot-hero-800.webp">
 <img src="static/originals/headshot-hero-800.jpg" alt="Narendranath Edara, Data Engineer" class="profile-photo" width="800" height="1000" loading="eager" decoding="async" fetchpriority="high">
-</picture><p class="aside-note"><svg viewBox="0 0 40 32" width="36" height="29" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h8l3-5h10l3 5h8q2 0 2 3v15q0 3-3 3H5q-3 0-3-3V11q0-3 2-3z"/><circle cx="20" cy="18" r="7"/><path d="M30 12h3M6 5h4M17 18q0-3 3-3"/></svg><span>I’m usually on the other side of the camera.</span></p></aside>
+</picture></aside>
+<div class="summary-copy">
+<p data-gt-id="E-OWN, E2-CICD, E-PLAN">At <strong>ExponentHR</strong>, I design reporting pipelines and own releases for a SQL Server warehouse that serves hundreds of companies.</p>
+<p data-gt-id="E-AICTX, E-GENIE">I built a Claude Code tool to help our developers check SQL joins. Now I’m <a href="#definitions">defining metrics for Databricks Genie</a> across nine business areas.</p>
+<div class="profiles"><a href="mailto:edara.narendranath@gmail.com">Email</a>
+<a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
+<a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
+</div></div>
 </div></section>
-
-<section class="decisions" id="work" aria-labelledby="work-title"><div class="wrap">
-<div class="section-top"><div><p class="label">On the job · ExponentHR</p><h2 id="work-title">How I work</h2></div><a href="#about">My path into engineering ↓</a></div>
+<section class="wrap results" id="work" aria-labelledby="production-title">
+<div class="section-line"><h2 id="production-title">Production work</h2><a href="#about">Full experience <span aria-hidden="true">↗</span></a></div>
+<div class="ledger">
+<a href="#refresh" data-gt-id="E-REFRESH, E1-CDC"><span>ExponentHR · Refresh time</span>
+<strong>30 min <i aria-hidden="true">→</i> &lt;8 min</strong>
+<p>I switched from full reloads to change data capture. We can rerun a batch without duplicating rows.</p>
+<b>Pipeline design <i aria-hidden="true">↗</i></b></a>
+<a href="#rollout" data-gt-id="E2-CICD, E-OWN, E-PLAN"><span>ExponentHR · 2026 incl. hotfixes</span>
+<strong>15 releases</strong>
+<p>I worked with QA and IT to set priorities, schedule deployments and sign off on changes across seven repositories.</p>
+<b>Rollout plan <i aria-hidden="true">↗</i></b></a>
+<a href="#role-missouri" data-gt-id="M-COST, M2"><span>Missouri S&amp;T · Cloud savings</span>
+<strong>$3,200<span> / month</span></strong>
+<p>I moved workloads off 20 fixed nodes. With autoscaling on Azure Kubernetes Service, we ran on four to eight.</p>
+<b>Infrastructure changes <i aria-hidden="true">↗</i></b></a>
+</div>
+<aside class="incident" data-gt-id="E-SCOPE"><span class="dotline" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
+<p>Three clients reported stale data. My SQL check found five more.</p><a href="#priorities">How we caught up <i aria-hidden="true">↗</i></a></aside>
+</section>
+<section id="projects" aria-labelledby="projects-title"><div class="wrap" id="agent-work">
+<div class="section-line"><h2 id="projects-title">Independent AI projects</h2><a href="#videos">All demos <span aria-hidden="true">↗</span></a></div>
+<div class="studies">
+<article data-gt-id="P-TRACE, P-QWEN">
+<h3>When the totals match and the payouts don’t</h3>
+<p>I built a read-only agent that checks each merchant’s share. I tested the guardrails on seven simulated batches that should have been blocked.</p>
+<div class="reading"><div>Unsafe batches cleared</div>
+<div>Totals alone<span class="ticks" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>6 of 7</b></div>
+<div>With checks<span class="ticks safe" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>0 of 7</b></div></div>
+<div class="tools"><a href="#agent-demo">Try the agent <i aria-hidden="true">↗</i></a><a href="/static/demos/browser.mp4" data-watch="browser" aria-label="Play the agent walkthrough, 37 seconds"><i aria-hidden="true">▶</i> 37s</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code</a></div>
+</article>
+<article data-gt-id="P-CONTEXT">
+<h3>How much context does an answer need?</h3>
+<p>I used BM25 to select passages for eight test questions. At a budget of 90 tokens per question, the retriever kept every required source.</p>
+<div class="reading"><div>Document tokens across all eight questions</div>
+<div>All documents<span class="meter" aria-hidden="true"></span><b>3,856</b></div>
+<div>Selected text<span class="meter slim" aria-hidden="true"></span><b>601</b></div></div>
+<div class="tools"><a href="/lab/#context">Change the budget <i aria-hidden="true">↗</i></a><a href="/static/demos/context.mp4" data-watch="context" aria-label="Play the retrieval walkthrough, 20 seconds"><i aria-hidden="true">▶</i> 20s</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">Code</a></div>
+</article>
+</div>
+<div class="further"><a href="#filings">Filing Lens · MCP</a><a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks · Python</a><a href="#try">Try three engineering challenges <i aria-hidden="true">↗</i></a></div>
+</div></section>
+<section class="wrap closing" id="contact">
+<div><h2>How I got into data</h2>
+<p data-gt-id="Z-COMP">At Zomato in Hyderabad, I worked with 300 restaurant accounts. A competitor could change prices before my weekly report reached the owner. I replaced it with a live feed.</p>
+<p>These days I’m in Plano. Outside work I paint, play pickleball and take street photos.</p></div>
+<div><h2>Get in touch</h2>
+<p>I’m looking for senior data engineering roles where I can help design the product and stay responsible for how it runs.</p>
+<a class="mail-link" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com <i aria-hidden="true">↗</i></a>
+<div class="contact-links"><a href="/static/resume.pdf?v=7961707a" class="text-pdf" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Download résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a><a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
+<a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
+<a href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a></div></div>
+</section>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#work">← Production work</a>
+<section class="decisions" id="decisions" aria-labelledby="work-title"><div class="wrap">
+<div class="section-top"><div><p class="label">On the job · ExponentHR</p><h2 id="work-title">How I work</h2></div><a href="#about">Full experience ↗</a></div>
 <div class="choices" role="group" aria-label="Explore my role" hidden>
 <button type="button" aria-pressed="true" aria-controls="design">Architecture</button>
 <button type="button" aria-pressed="false" aria-controls="priorities">Priorities</button>
@@ -128,22 +182,25 @@
 </article>
 <article class="decision" id="priorities" data-gt-id="E-SCOPE">
 <div><h3>Three clients called. I wanted to know who hadn’t.</h3>
-<p>Their reports had stopped updating. I checked the load history for every client. I looked for jobs that ended after the first step.</p>
+<p>Their reports had stopped updating. I queried every client’s load history for jobs that stopped after the first step.</p>
 <p>That query found five more clients with the same problem. IT fixed the jobs and we brought all eight up to date within two days.</p>
-<a href="#systems">How I traced a different missed update ↓</a></div>
-<figure class="illustration"><figcaption>Clients with stale reports</figcaption><div class="people-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<a href="#systems">A separate incident with a shared timestamp ↗</a></div>
+<figure class="illustration"><figcaption>Clients with stale reports</figcaption><div class="people-dots" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
 <div class="dot-key"><span>3 reported</span><span>5 found in SQL</span></div><p><strong>8 clients</strong> back up to date</p></figure>
 </article>
 <article class="decision" id="rollout" data-gt-id="E-PLAN, E2-CICD, E-OWN">
-<div><h3>I started out writing queries. Now I plan the releases.</h3>
-<p>I started our weekly sprint meeting and wrote the runbook IT uses for deployments. I work with QA, IT and business owners to prioritize changes, set a release date and agree on what to check.</p>
+<div><h3>How we decide what ships first</h3>
+<p>Teammates come to me to compare designs and decide what we should tackle first. I started our weekly planning meeting and wrote the runbook IT uses for deployments. I work with QA, IT and business owners to prioritize changes, set a release date and agree on what to check.</p>
 <p>For one rollout we started with a small client. That gave us a chance to see the change in production before we moved on to the others.</p>
 <a href="/case-studies/postmortems/failed-reload/">How we recovered a rollout that missed 15 databases ↗</a></div>
 <figure class="illustration"><figcaption>Warehouse releases · 2026</figcaption>
 <div class="release-fig"><strong>15</strong><span>releases and hotfixes<br>I ran or coordinated</span></div><p>7 repositories &nbsp;·&nbsp; 4 environments</p></figure>
 </article>
-</div></section>
-<details class="chapter" id="incidents"><summary><span class="wrap">Production work, incident recovery and release results</span></summary>
+<nav class="more-work" aria-label="Related work"><a href="#systems">Trace a missed update</a><a href="#skills">Data architecture</a><a href="/impact/">Measurements</a></nav></div></section>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#work">← Production work</a>
+<div class="chapter" id="incidents">
 <section id="systems" class="panel dark"><div class="wrap">
 <div class="heading" id="experience"><div><p class="label">Current work · ExponentHR</p><h2>A report was months behind. Every job said it had run.</h2></div><p><a href="/impact/">Results and measurements</a><br><a href="/static/cases.pdf">Four short case studies (PDF)</a></p></div>
 <div class="enterprise"><div>
@@ -177,17 +234,20 @@
 <div id="maintenance-recovery" data-gt-id="E-MAINT"><h3>A fix missed 15 databases</h3><p>I compared active loads with 13 maintenance batches. Fifteen databases were missing. IT and I reloaded all 15 in one day, including three that needed a retry after a transaction log filled up.</p><a href="/case-studies/postmortems/failed-reload/">How we planned the recovery</a></div>
 <div data-gt-id="E-VIEW"><h3>Why I proposed a SQL view</h3><p>I projected 42 million rows for one client. We chose a SQL view so we could calculate those results on demand. The code is merged and awaiting release. I checked 572,140 rows against the prototype and a separate calculation from the source. Both comparisons matched.</p><a href="/impact/#measurements">See what we tested before release</a></div>
 </div></div></section>
-</details>
-<details class="chapter" id="engineering"><summary><span class="wrap">Data pipelines, semantic models and engineering decisions</span></summary>
+</div>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#work">← Production work</a>
+<div class="chapter" id="engineering">
 <section class="panel" id="skills" aria-labelledby="skills-title"><div class="wrap">
 <div class="heading"><div><p class="label">Engineering decisions</p><h2 id="skills-title">What I build and why</h2></div></div>
 <div class="skill-grid">
-<article data-gt-id="E-MCP, E-AICTX, E-GENIE"><p class="label">At ExponentHR</p><h3>A shared definition for each metric</h3>
+<article id="definitions" data-gt-id="E-MCP, E-AICTX, E-GENIE"><p class="label">At ExponentHR</p><h3>A shared definition for each metric</h3>
 <p>I’m building a semantic layer in <strong>Databricks AI/BI Genie</strong> across nine business areas. I specify how tables join and which rows count toward each metric. I also connected an onboarding assistant to definitions through the <strong>Model Context Protocol (MCP)</strong> and built a Claude Code tool for checking joins.</p>
-<a href="/lab/#agent">Try a separate demo with sample orders</a></article>
-<article data-gt-id="E1-CDC, E3-FABRIC, E2-CICD, E-MAINT, E-REFRESH"><p class="label">At ExponentHR</p><h3>A refresh we can rerun</h3>
+<a href="/lab/#agent">Try a demo with sample orders</a></article>
+<article id="refresh" data-gt-id="E1-CDC, E3-FABRIC, E2-CICD, E-MAINT, E-REFRESH"><p class="label">At ExponentHR</p><h3>A refresh we can rerun</h3>
 <p>I cut a 30-minute refresh to <strong>under eight minutes</strong>. Before switching to SQL Server change data capture (CDC), I checked what would happen if the source schema changed. Now SSIS picks up changed rows and a <strong>T-SQL</strong> merge makes retries idempotent. I manage CI/CD across four environments in Azure DevOps. I’ve also added primary keys to reporting tables to prepare them for mirroring into <strong>Microsoft Fabric</strong>.</p>
-<a href="/case-studies/postmortems/failed-reload/">Read the recovery timeline</a></article>
+<a href="/case-studies/postmortems/failed-reload/">Read about a separate recovery</a></article>
 <article data-gt-id="P-FILINGS, P-CONTEXT, P-AGENT"><p class="label">Independent projects</p><h3>A filing date is part of the answer</h3>
 <p>In Filing Lens, AI agents can request a metric and its filing citation through the <strong>Model Context Protocol (MCP)</strong>. I used <strong>Python</strong> and <strong>scikit-learn</strong> to map questions to an ontology of six financial metrics. The retrieval step checks what was public on the date you choose. A number published later can change a backtest.</p>
 <div class="skill-links"><a href="#filings">Explore Filing Lens</a><a href="/lab/#context">Test retrieval</a><a href="/lab/#kv">Explore KV caching</a></div></article>
@@ -209,20 +269,11 @@
 <div id="score-grid" aria-hidden="true"></div>
 <div role="status" aria-live="polite" aria-atomic="true"><strong id="score-count">49 of 50 scored</strong><p id="score-note">Transaction 1 appears twice. Transaction 50 has no score. Counting receipts hides the gap.</p><p id="score-source">Revision 1 · Redis cache hit</p></div></div>
 </article></div></section>
-</details>
-<section id="projects" class="selected"><div class="wrap" id="agent-work">
-<div class="section-top"><div><p class="label">Independent projects</p><h2>What I build on my own</h2></div><a href="https://github.com/narendranathe?tab=repositories">All repositories ↗</a></div>
-<article class="selection" data-gt-id="P-HOOKS"><div><h3>repo-context-hooks</h3><p>Python · Developer tools</p></div>
-<p>I wanted to pick up where I’d left off without explaining the project all over again. I built a Python package to carry those notes into the next session.</p>
-<div><a href="https://github.com/narendranathe/repo-context-hooks">Source &amp; install ↗</a><a href="/content/posts/repo-context-hooks-supply-chain.html">How I checked five Claude agents’ reviews</a></div></article>
-<article class="selection" data-gt-id="P-FILINGS"><div><h3>Filing Lens</h3><p>Python · MCP · SEC filings</p></div>
-<p>I wanted to know what an analyst could have seen on a specific day. I wrote tools that give an AI assistant the figure and the filing available on that date.</p>
-<div><a href="https://financial-data-lab.narendranath9.chatgpt.site/">Open the app ↗</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens">Source &amp; tests ↗</a></div></article>
-<article class="selection" data-gt-id="P-QWEN, P-TRACE"><div><h3>Settlement agent</h3><p>JavaScript · Python · Qwen</p></div>
-<p>I used an existing language model to choose which records to read. I wrote the tools and a separate check that stops an incomplete investigation. The payments are simulated.</p>
-<div><a href="#agent-demo">Try the agent ↓</a><a href="/static/demos/browser.mp4" data-watch="browser" aria-label="Play the browser test walkthrough, 37 seconds">Watch the screen recording · 37s</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Source &amp; tests ↗</a></div></article>
-</div></section>
-<details class="chapter" id="agent-lab"><summary><span class="wrap">Try the settlement agent and inspect its tool calls</span></summary>
+</div>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#projects">← AI projects</a>
+<div class="chapter" id="agent-lab">
 <section class="agent-lab" id="agent-demo"><div class="wrap lab-layout">
 <div><p class="label">Independent project · Simulated data</p>
 <h2>Settlement agent</h2>
@@ -270,8 +321,11 @@
 <p class="research-note"><strong>Why keep a working baseline?</strong> A fixed sequence can solve this case, too. I’d keep the cheaper policy until a model can show where it helps. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s guide to evaluating agents</a> makes a useful distinction between the steps an agent took and the result it left behind. I test both.</p>
 <div class="reader-links"><a data-source="planner" href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/benchmark.mjs">Model runner</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/EVAL.md">Evaluation method</a><a href="/case-studies/payments/">Payment pipeline and costs</a><a href="#try">Try three challenges</a></div>
 </section>
-</details>
-<details class="chapter" id="gallery"><summary><span class="wrap">Watch seven demos, from KV caching to market data</span></summary>
+</div>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#projects">← AI projects</a>
+<div class="chapter" id="gallery">
 <section id="videos" class="panel"><div class="wrap">
 <div class="heading"><div><p class="label">Independent projects</p><h2>Seven short demos</h2></div><p>Watch a walkthrough, change the inputs or <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/PROJECTS.md">check the code and tests</a>.</p></div>
 <div class="project-tabs" role="group" aria-label="Choose a set of demos" hidden>
@@ -312,9 +366,9 @@
 <div class="options" role="group" aria-label="Payout allocation"><button data-payout="offset" aria-pressed="true">Wrong merchant</button><button data-payout="clear" aria-pressed="false">Corrected</button></div>
 <div id="allocation" aria-live="polite">
 <div class="line"><span>Harbor $960</span><small>Due</small><span>Birch $540</span></div>
-<div class="band" aria-hidden="true"><i></i><b></b></div>
+<div class="band" aria-hidden="true"><i aria-hidden="true"></i><b></b></div>
 <div class="line"><span>Harbor <strong id="harbor">$820</strong></span><small>Paid</small><span>Birch <strong id="birch">$680</strong></span></div>
-<div class="band paid" aria-hidden="true"><i></i><b></b></div>
+<div class="band paid" aria-hidden="true"><i aria-hidden="true"></i><b></b></div>
 <div class="stats"><div><b>$1,500</b><span>Total paid</span></div><div><b id="delta">$140 short</b><span>Harbor</span></div></div>
 <p id="allocation-decision">Review Harbor’s payout. Birch received the difference.</p>
 <p class="scope">Simulated ledger · <a href="https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement" style="color:#c6fa71">Audit the events</a></p>
@@ -346,8 +400,11 @@
 <a href="content/posts/repo-context-hooks-supply-chain.html" id="hooks" data-gt-id="P-HOOKS"><b>repo-context-hooks</b><span>Python tools for coding agents</span></a>
 <a href="/case-studies/postmortems/failed-reload/"><b>Incident review</b><span>Recovery and release controls</span></a>
 </div></div></section>
-</details>
-<details class="chapter" id="challenges"><summary><span class="wrap">Try three challenges with retries, SQL and token budgets</span></summary>
+</div>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#projects">← AI projects</a>
+<div class="chapter" id="challenges">
 <section class="workshop" id="try" aria-labelledby="try-title" data-gt-id="P-RELEASE, P-AGENT, P-CONTEXT">
 <div class="wrap">
   <div class="labbar">
@@ -430,7 +487,10 @@
   <div class="labfoot"><span>Independent demo · Runs in your browser</span><button type="button" id="next-demo" hidden>Next challenge</button><a id="finish-demo" href="#projects" hidden>Explore the projects</a><button type="button" id="reset-demo">Start over</button></div>
 </div>
 </section>
-</details>
+</div>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#hero">← Overview</a>
 <section class="panel career" id="about" aria-labelledby="career-title"><div class="wrap chapters">
 <div class="chapter-title"><p class="label">Experience</p><h2 id="career-title">How I got here</h2>
 <p class="offclock">I got into data engineering in Hyderabad, working with restaurant owners. A competitor could change prices before my weekly report reached them. I wanted to get them the numbers while they could still do something about it.</p>
@@ -444,7 +504,7 @@
 <a href="/resume/">View my full résumé</a></div>
 <ol class="timeline" role="list">
 <li id="role-exponent" data-gt-id="E2-CICD, E-OWN, E-REFRESH, E1-CDC, E-GENIE"><span>August 2024 to present</span>
-<h3>Data Engineer I</h3><strong>ExponentHR · Dallas, TX</strong>
+<h3>Data Engineer</h3><strong>ExponentHR · Dallas, TX</strong>
 <p>I replaced full reloads with change data capture and made it safe to rerun the same changes. A refresh that used to take 30 minutes now finishes in under eight.</p>
 <p>I’m now defining metrics and joins across nine business areas for Databricks AI/BI Genie.</p>
 <a href="#systems">How I traced a missed update</a></li>
@@ -464,6 +524,9 @@
 
 <a href="#role-exponent">Back to my current role</a></li>
 </ol></div></section>
+</div>
+<div class="detail-view">
+<a class="wrap return" href="#hero">← Overview</a>
 <section class="panel" id="research"><div class="wrap">
 <div class="heading"><div><p class="label">Research and writing</p><h2>What a star rating leaves out</h2></div></div>
 <div class="paper" data-gt-id="M4"><div><p>A visitor loved the exhibition and spent half an hour looking for parking. How many stars did they give the museum?</p>
@@ -545,22 +608,16 @@
         </div>
       </div>
 </details></div></div></section>
-<section class="panel contact" id="contact"><div class="wrap">
-<p class="label">Contact</p><h2>Let’s talk</h2>
-<p>I’d like to work on a team where I can help design a product and stay responsible for how it runs. I’m especially interested in data platforms and AI tools for engineers. I’m based in Plano, Texas, and open to moving within the US.</p><p>Outside work I paint, play pickleball and take street photos. If you know a good place to walk with a camera, I’d like to hear about that too.</p>
-<div class="actions"><a class="solid" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a><a href="/static/resume.pdf?v=5890f3f0" class="text-pdf" data-hover-preview="/static/resume-page1-preview.png?v=4b6ddd4a" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Download résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a><a href="/resume/">Read online</a></div>
-<div class="profiles"><a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
-<a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
-<a href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a></div></div></section>
+</div>
 </main>
 <footer class="wrap"><span>© <span id="footer-year">2026</span> Narendranath Edara</span><a href="/case-studies/">Case studies</a><a href="/now/">What I’m working on</a><a href="#home">Back to top</a></footer>
 <dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
-<script type="module" src="/lifecycle.mjs?v=2"></script>
+<script type="module" src="/lifecycle.mjs?v=3"></script>
 <script type="module" src="/trace/ui.mjs?v=p2"></script>
 <script type="module" src="/workshop.mjs?v=1222b"></script>
-<script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace4"></script>
+<script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace5"></script>
   <!-- Telemetry: privacy-respecting, no cookies, your view only -->
   <script async fetchpriority="low" data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script>
 </body></html>

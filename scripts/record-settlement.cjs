@@ -14,18 +14,35 @@ async function main(){
   page.setDefaultTimeout(6500);
   await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
   await page.goto(origin, {waitUntil:'domcontentloaded'});
-  await page.locator('#work .choices button').first().waitFor();
+  await page.locator('#overview').waitFor();
   await page.evaluate(()=>document.fonts.ready);
   for (const width of [390,1280]) {
     await page.setViewportSize({width,height:800});
     assert(await page.locator('#hero h1').isVisible());
     assert.equal(await page.locator('#agent-screen').isVisible(),false);
+    const metrics=await page.evaluate(()=>({
+      screens: document.documentElement.scrollHeight / innerHeight,
+      words: document.body.innerText.trim().split(/\s+/).length,
+      refresh: document.querySelector('#work strong').getBoundingClientRect().bottom,
+      overflow: document.documentElement.scrollWidth - innerWidth
+    }));
+    console.log(width, metrics);
+    assert(metrics.words<=360 && metrics.screens <= (width<700 ? 4.5 : 2.8));
+    assert(metrics.refresh < 800 && metrics.overflow<=1);
+    await page.locator('#work a[href="#rollout"]').click();
+    await page.locator('#rollout').waitFor();
     for (const id of ['priorities','rollout','design']) {
       await page.locator('[aria-controls="'+id+'"]').click();
       assert(await page.locator('#'+id).isVisible());
       assert.equal(await page.locator('.decision:visible').count(),1);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+width+' '+id);
     }
+    await page.locator('.detail-view:visible .return').click();
+    await page.locator('#overview').waitFor();
+    await page.locator('#work a[href="#refresh"]').click();
+    await page.locator('#refresh').waitFor();
+    await page.goBack();
+    await page.locator('#overview').waitFor();
   }
   await page.locator('a[href="#agent-demo"]').click();
   await page.waitForURL(origin+'/#agent-demo');

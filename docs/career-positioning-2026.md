@@ -38,7 +38,7 @@ Start with actual responsibilities in current data and AI engineering openings. 
 
 ## Scope of the work
 
-Use Data Engineer I at ExponentHR, August 2024 to present. Release owner describes the responsibility. State that the SQL comparison was measured on a test server and preserve the identical-result check. Separate the eight-client recovery from the 15-database reload. Use observed results instead of dollar or labor estimates. The proposed schedule table size was a projection. The view was approved and merged for release as of December 22.
+Use Data Engineer at ExponentHR, August 2024 to present. Release owner describes the responsibility. State that the SQL comparison was measured on a test server and preserve the identical-result check. Separate the eight-client recovery from the 15-database reload. Use observed results instead of dollar or labor estimates. The proposed schedule table size was a projection. The view was approved and merged for release as of December 22.
 
 Employer work covers MCP integration, schema context for developers, data reliability, Microsoft Fabric and release ownership. Databricks AI/BI Genie semantic modeling is ongoing. The [independent lab](../lab/README.md) uses synthetic examples. Keep the row-level SQL exercises available where a specific domain example clarifies the problem.
 

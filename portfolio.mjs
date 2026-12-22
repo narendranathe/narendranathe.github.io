@@ -51,7 +51,7 @@ function showProjects(group){
   for(const card of projects)card.classList.toggle('wide-feature',visible.length%2===1 && card===visible.at(-1));
 }
 for(const b of filters)b.onclick=()=>{
-  if($(location.hash.slice(1))?.matches('.project'))history.replaceState(null,'','#projects');
+  if($(location.hash.slice(1))?.matches('.project'))history.replaceState(null,'','#videos');
   showProjects(b.dataset.show);
   track('Filter demos',b.dataset.show);
 };
@@ -110,6 +110,7 @@ if(careers.length && careers.every(Boolean)){
   addEventListener('scroll',requestRole,{passive:true});
   addEventListener('resize',requestRole);
   addEventListener('pageshow',requestRole);
+  addEventListener('hashchange',requestRole);
   requestRole();
 }
 

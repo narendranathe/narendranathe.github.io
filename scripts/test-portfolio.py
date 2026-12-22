@@ -538,9 +538,15 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
     assert all(token in hero for token in ("Naren", "Data Engineer", "E-PLAN", "ExponentHR", "releases"))
     assert not any(token in hero for token in ("Qwen", "agent-screen", "data-payout", "payroll", "data-watch"))
-    positions = [html.index(f'id="{key}"') for key in ("hero", "work", "systems", "skills", "projects", "try", "about", "research", "contact")]
+    positions = [html.index(f'id="{key}"') for key in ("hero", "work", "projects", "contact", "decisions", "systems", "skills", "agent-lab", "videos", "try", "about", "research")]
     assert positions == sorted(positions)
-    assert 'href="#work"' in hero and 'href="#projects"' in hero
+    summary = html[positions[0]:positions[4]]
+    for ref in ("refresh", "rollout", "role-missouri", "priorities", "definitions", "agent-demo", "videos", "try"):
+        assert f'href="#{ref}"' in summary and html.count(f'id="{ref}"') == 1
+    assert "30 min" in summary and "&lt;8 min" in summary and "15 releases" in summary and "$3,200" in summary
+    assert "Independent AI projects" in summary and 'data-watch="browser"' in summary
+    assert "3,856" in summary and "601" in summary and "simulated" in summary
+    assert 'class="detail-view"' in html and 'class="wrap return"' in html
     assert 'src="/lifecycle.mjs?' in html
     for key in ('design','priorities','rollout'):
         assert html.count(f'aria-controls="{key}"')==html.count(f'id="{key}"')==1
@@ -550,29 +556,34 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     for item in ('id="model"', 'id="evaluation"', 'id="flow"', 'id="prompts"', 'id="cases"', 'data-source="trace"', 'id="agent-screen"', 'Qwen', 'decision tree', 'P-TRACE','P-QWEN'):
         assert item in lab, item
     assert 'src="/trace/ui.mjs?' in html and 'href="trace/site.css?' in html
-    exercise=html[positions[5]:positions[6]]
+    exercise=html[positions[9]:positions[10]]
     for name in ("audit", "retry", "budget"):
         assert f'data-task="{name}"' in exercise and f'id="{name}"' in exercise
     assert 'id="progress"' in exercise and "P-RELEASE" in exercise
     assert 'src="/workshop.mjs?' in html and 'href="workshop.css?' in html
-    career = html[positions[6]:positions[7]]
+    career = html[positions[10]:positions[11]]
     roles = ("exponent", "missouri", "c2fo", "udaan", "zomato")
     periods = [career.index(f'id="role-{key}"') for key in roles]
     links = [career.index(f'href="#role-{key}"') for key in roles]
     assert links == sorted(links)
     assert 'class="brand"' in html and 'Narendranath Edara</span>' in html
     assert '"alternateName": "Naren"' in html
-    skills = html[positions[3]:positions[4]]
+    skills = html[positions[6]:positions[7]]
     for token in ("PostgreSQL", "Redis", "NoSQL", "Snowflake SQL", "DuckDB", "PySpark", "Apache Spark",
                   "Delta tables", "Microsoft Fabric", "T-SQL", "SSIS", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",
                   'id="data-platforms"', "score-coverage", "data-case=\"outage\""):
         assert token in skills, token
-    assert "August 2024 to present" in career and "Data Engineer I</h3>" in career
+    assert "August 2024 to present" in career and "Data Engineer</h3><strong>ExponentHR" in career
+    assert '"jobTitle": "Data Engineer"' in html
+    for body in (html, (REPO_ROOT / "resume/index.html").read_text()):
+        assert not re.search(r'\bData Engineer (?:1|I)\b', body)
     assert "66 s to 1.4 s" in html and "on the test server" in html
     assert "67%" not in html and "90 minutes early" not in html
     assert periods == sorted(periods)
-    for section in (hero, html[positions[-1]:].split("</section>")[0]):
-        for destination in ("mailto:", "linkedin.com/in/narendranathe", "github.com/narendranathe", "narendranathe.substack.com", 'download="Naren.pdf"'):
+    contact = html[positions[3]:positions[4]]
+    assert "narendranathe.substack.com" in contact and 'download="Naren.pdf"' in contact
+    for section in (hero, contact):
+        for destination in ("mailto:", "linkedin.com/in/narendranathe", "github.com/narendranathe"):
             assert destination in section, destination
     masthead = html.split('<header class="mast"',1)[1].split('</header>',1)[0]
     assert 'download="Naren.pdf"' in masthead
@@ -1470,9 +1481,9 @@ def test_skills_tooltip_suppression_css_rule_present() -> None:
 
 def test_avatar_matches_layout() -> None:
     css = (REPO_ROOT / 'personal.css').read_text()
-    assert 'min(32vw,360px)' in css and 'aspect-ratio:4 / 4.55' in css
-    mobile = css.split('@media(max-width:860px)',1)[1]
-    assert 'min(24vw,160px)' in mobile and 'aspect-ratio:1;' in mobile
+    assert 'max-width:246px' in css and 'aspect-ratio:4/4.72' in css
+    mobile = css.split('@media(max-width:760px)',1)[1]
+    assert 'max-width:130px' in mobile and 'aspect-ratio:1;' in mobile
 
 
 def test_hero_img_has_width_and_height() -> None:
@@ -1574,7 +1585,7 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
         '<meta property="og:title" content="Narendranath Edara | '
         'Data Engineer in Plano, TX">',
         "<title>Narendranath Edara | Data Engineer in Plano, TX</title>",
-        '<span class="logo-role">Data Engineer &middot; Plano, TX</span>',
+        '<p>Data Engineer <span>Plano, Texas</span></p>',
     ):
         assert required in index_html, f"index.html missing identity anchor: {required!r}"
 
