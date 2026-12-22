@@ -1,8 +1,20 @@
 # Naren’s portfolio
 
-December 21, 2026
+December 22, 2026
 
-Use Narendranath Edara in full and Naren alone in conversation. Introduce his current work in the first person. Begin with his data engineering roles at ExponentHR and Missouri S&T, then C2FO, Udaan and Zomato. Keep the employer index and the job dates in the same order. Link each skill to a production account or an independent implementation. Describe the Snowflake SQL query as tested in DuckDB. Keep the owner’s job search separate.
+## What the first screen must answer
+
+What did Naren build for an agent? What could go wrong? Can someone reproduce the decision? Lead with one real run, its measured cost or failure, an editable test and the source. Preserve the distinction between recorded model inference, live browser logic and production experience. Give a direct path to operating responsibility. Keep employer history chronological within the experience section.
+
+When changing the site, inspect the role first. Prefer a working artifact that closes a gap over a list of technologies. For agent applications, prioritize bounded tools, traceable observations, evaluation, recovery and measurable inference overhead. Link to the [settlement system](../trace/) and its [regression cases](../trace/EVAL.md). For production scope, show the MCP integration, ongoing Genie semantic modeling, cross-team release ownership and incident response. Keep payroll details in case studies. Keep the writing in Naren’s voice.
+
+### Design references
+
+- [JPMorganChase, agentic data quality](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1002/job/210780856/) described agents on data platforms, MCP and release controls. Show tools and an actual permission boundary.
+- [JPMorganChase, Python and AI](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210817215) called for retrieval, cost and latency observation, regression sets and safe failures. Show failed runs as well as the final outcome.
+- [Cohere, agentic analytics](https://jobs.ashbyhq.com/cohere/39cab400-c976-41d9-9002-880ac6985b64) emphasized provenance and the option to decline. Show the stale-data case and the IDs that support a result.
+
+These are references for project design. Openings may change.
 
 Start each article with the issue a reader would have faced. Describe how it showed up, what Naren checked, what he changed with others and what he still doesn’t know. Use plain language before a technical term. Keep the source of each result clear, especially where the data is simulated. Never turn a test result into a customer story. Keep the résumé download, contact details and profiles available on a phone as well as a desktop.
 

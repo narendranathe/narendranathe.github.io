@@ -1,6 +1,19 @@
-# Narendranath Edara
+# Narendranath Edara · AI agents and data platforms
 
-I’m Naren, a data engineer at ExponentHR. I build reporting pipelines, coordinate production releases and work on the definitions behind AI answers. A 30-minute refresh now takes under eight minutes. Getting the retry right was the harder part.
+I build agents for financial data. I gave Qwen a synthetic batch that balanced to the cent and still left a shop $140 short. It stopped before checking the shop. I changed the task and tool descriptions, kept the verdict in a separate verifier, and tested what I could leave out of the prompt.
+
+**[Run the settlement agent](https://narendranathe.github.io/#investigate)** · [24-second demo](https://narendranathe.github.io/static/demos/trace.mp4) · [Model replay](https://narendranathe.github.io/static/demos/planner.mp4) · [Architecture and reproduction](trace/)
+
+[![Interactive settlement agent showing the $140 exception](static/demos/trace.jpg)](https://narendranathe.github.io/#trace)
+
+- [Qwen2.5 7B](trace/qwen.json) made four constrained tool choices. Compact history used 456 input tokens instead of 595 on this batch. I also [reversed the choices](trace/reverse.json).
+- [15 labeled cases](trace/EVAL.md) check the browser agent. Totals alone missed six of seven unsafe cases. The read-only workflow cleared none.
+- [Filing Lens](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens) gives an agent SEC facts as of a chosen date through MCP. [Try the live application](https://financial-data-lab.narendranath9.chatgpt.site/).
+- I wrote [repo-context-hooks](https://github.com/narendranathe/repo-context-hooks) for coding assistants and [used five Claude reviewers](https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html) to inspect a release.
+
+At work I build the data behind reporting and AI assistants and coordinate releases across seven repositories. [Production work](https://narendranathe.github.io/#systems) · [Project directory](PROJECTS.md) · [Research](https://narendranathe.github.io/#research)
+
+## More experiments
 
 **[Try the three challenges](https://narendranathe.github.io/#try)** · [Watch the sales check · 23 seconds](https://narendranathe.github.io/static/demos/agent.mp4) · [Browse the projects](PROJECTS.md)
 
@@ -80,9 +93,11 @@ The deduction swap preserves totals but fails the per-check comparison. The memb
 
 ## Working on this site
 
-The site uses static HTML, CSS and JavaScript. The homepage runs the sales, replay and retrieval challenges in workshop.mjs. Separate project pages explain design decisions and link to source files. No build is required to serve the repository root.
+The site uses static HTML, CSS and JavaScript. The homepage opens with the settlement agent in trace/ui.mjs. The optional camera shop challenges run in workshop.mjs. Separate project pages explain design decisions and link to source files. No build is required to serve the repository root.
 
 ```sh
+node --test trace/*.test.mjs
+node trace/eval.mjs
 node lab/checks.mjs
 node --test scripts/check-guides.mjs
 python3 scripts/test-portfolio.py --self-test

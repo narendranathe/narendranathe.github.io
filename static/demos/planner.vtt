@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+I asked Qwen to investigate a payment.
+
+00:00:03.000 --> 00:00:06.000
+It stopped early. The verifier withheld the result.
+
+00:00:06.000 --> 00:00:09.000
+I rewrote the task and tool descriptions.
+
+00:00:09.000 --> 00:00:12.000
+Now Qwen checks the amount for each shop.
+
+00:00:12.000 --> 00:00:15.000
+The verifier finds a $140 shortfall.
+
+00:00:15.000 --> 00:00:18.000
+I removed IDs and amounts from the prompt.
+
+00:00:18.000 --> 00:00:21.000
+Reversing the options gave the same result.
+
+00:00:21.000 --> 00:00:24.000
+On this batch I used 456 input tokens instead of 595.

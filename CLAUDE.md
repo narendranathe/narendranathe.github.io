@@ -2,7 +2,9 @@
 
 ## What visitors should see
 
-Use Narendranath Edara for the full name and Naren alone for the greeting. Open with his current data engineering work. Keep the timeline in reverse chronological order from ExponentHR through Missouri S&T, C2FO and Udaan to Zomato. Follow with production responsibilities, technical skills linked to implementations, independent projects, research and writing. Make contact details, social profiles and a résumé download easy to reach throughout. Keep personal job-search automation out of featured work. Offer a working example, a short captioned MP4 and a source link for each featured project. Start a project with the problem the reader can recognize. Explain how Naren investigated it and what changed. See [positioning](docs/career-positioning-2026.md) and [lab methods](lab/README.md).
+Lead with applied AI engineering. Before changing the opening, compare the target roles with what a visitor can run and verify. Keep a real model trace, a runnable workflow, a captioned film, measured output and the source within one interaction. Preserve the distinction between an offline LLM replay, a live local policy and workplace experience. Record failed attempts and fixes. An employer name or a quiz must not displace the agent.
+
+Use Narendranath Edara for the full name and Naren in conversation. Write as the engineer who made the decision. Give one concrete reason for the tradeoff. Show real work on semantic models, MCP, code review, reliability and ownership. Keep payroll examples in deeper case studies. Use job dates and titles as recorded. Keep the camera-shop exercises optional, keep personal job-search automation off the showcase and preserve [career guidance](docs/career-positioning-2026.md).
 
 For applied projects, provide a live action and the runnable GitHub directory. Link to a pinned output, a passing workflow and a short lab example. Show which measurements come from a larger replay and which come from the teaching example. Link back from each project README.
 
@@ -10,13 +12,15 @@ Keep workplace results, independent experiments and ongoing work distinct. For a
 
 ## Architecture
 
-The homepage is index.html with portfolio.css and portfolio.mjs. The introduction is personal. The interactive payment comparison lives in the Settlement Control project. Five experiments run in the browser. The two financial tools share a public read-only API. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
+The main agent lives in trace/ with trace/ui.mjs and trace/site.css loaded by index.html. Keep the saved model runs, the browser entry point and the recorded-screen component in sync. The gallery uses portfolio.css and portfolio.mjs. The interactive payment comparison lives in the Settlement Control project. Five experiments run in the browser. The two financial tools share a public read-only API. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
 
 ## Checks and deployment
 
 Serve the root with `python3 -m http.server 8080`. Check the mobile layout, keyboard input, modal close, captions and demo links. Run the following from the repository root.
 
 ```sh
+node --test trace/*.test.mjs
+node trace/eval.mjs
 node lab/checks.mjs
 python3 scripts/test-portfolio.py --self-test
 python3 scripts/verify-links.py

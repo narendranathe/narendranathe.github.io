@@ -47,6 +47,8 @@ REGISTER_CSV = REPO_ROOT / "static" / "claims-register.csv"
 # artifact that settles each one. AutoApply is STATED precisely because
 # it is private: no amount of confidence makes a closed repo checkable.
 EVIDENCE: dict[str, tuple[str, str, str]] = {
+    "P-TRACE": ("Read-only settlement workflow, 4 tools, 15 synthetic regression cases. Six false clears with totals only and zero with the browser policy on seven unsafe cases.", "DOC", "trace/engine.mjs, trace/eval.mjs, trace/EVAL.md and trace/engine.test.mjs"),
+    "P-QWEN": ("Local Qwen2.5 7B constrained action selection on B-071. First prompt stopped early. Revised replay used 595 or 456 input tokens with identical payout finding.", "DOC", "trace/benchmark.mjs, trace/score_cpu.py, trace/first.json, trace/qwen.json and trace/reverse.json"),
     "E-REFRESH": ("Switched from full loads to replay-safe incremental merges. Refresh runtime fell from 30 minutes to under eight.", "STATED", "Owner-supplied résumé, December 22, 2026 and docs/exponenthr-work-item-stories.md, story 3"),
     "M-COST": ("Moving from fixed nodes to autoscaling at Missouri S&T saved $3,200 a month.", "STATED", "Owner-supplied résumé, December 22, 2026. Separate from ExponentHR costs."),
     "P-RELEASE": ("Synthetic ledger ignores matching replays, rejects conflicting versions and tests 10,000 IDs. Eight retrieval cases keep all required evidence at 89 tokens, seven at 88.", "DOC", "lab/release.mjs, lab/engine.mjs and lab/release.test.mjs"),
@@ -99,7 +101,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "P-AGENT": ("Local intent classifier routes questions to read-only data checks on synthetic rows.", "DOC", "lab/agent.mjs and lab/checks.mjs"),
     "P-CONTEXT": ("BM25 selected 601 of 3856 document tokens, retaining all required sources on eight synthetic cases at a 90-token cap per question.", "DOC", "lab/engine.mjs, lab/tokenize.mjs and lab/checks.mjs"),
     "P-PAYCHECK": ("Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.", "DOC", "examples/evaluate.py and proof/paycheck-grain/demo.py"),
-    "P-HOOKS": ('Repository context for coding assistants, fallback tests, signed PyPI releases', 'DOC', 'github.com/narendranathe/repo-context-hooks, tests/test_script_degradation.py and release workflow'),
+    "P-HOOKS": ('Coding assistant context, signed PyPI releases and a five-agent review with 51 findings and 41 distinct issues', 'DOC', 'github.com/narendranathe/repo-context-hooks, release workflow and content/posts/repo-context-hooks-supply-chain.html'),
     "P-FRAUD": ('Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits', 'DOC', 'github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py'),
     "P-FINTUNE": ('Financial sentiment service with post-inference checks and a circuit breaker', 'DOC', 'github.com/narendranathe/fintune, src/serve.py'),
     "P-TAILOR": ('Resume parsing, scoring and rendering pipeline with extraction tests', 'DOC', 'github.com/narendranathe/tailor-resume, tests/test_pdf_extractor_deep.py'),

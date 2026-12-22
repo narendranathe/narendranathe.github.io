@@ -1,0 +1,384 @@
+{
+  "full": {
+    "model": "Qwen2.5 7B Instruct • Q4_K_M",
+    "source": "local CPU • bounded next-token scoring",
+    "decision": "review",
+    "reason": "Harbor is $140 short. Birch received $140 extra. Send the payout IDs to a human reviewer.",
+    "evidence": {
+      "ids": [
+        "B-071",
+        "C-18",
+        "C-27",
+        "P-01",
+        "P-02"
+      ],
+      "rows": [
+        {
+          "merchant": "Harbor",
+          "due": 960,
+          "paid": 820,
+          "delta": -140
+        },
+        {
+          "merchant": "Birch",
+          "due": 540,
+          "paid": 680,
+          "delta": 140
+        }
+      ],
+      "discrepancy": 140,
+      "expected": 1500,
+      "paid": 1500
+    },
+    "steps": [
+      {
+        "action": "read_batch",
+        "observation": {
+          "tool": "read_batch",
+          "label": "Read the batch",
+          "value": "$1,500",
+          "detail": "$1,500 due, $1,500 paid. Check who received it.",
+          "source": "B-071",
+          "observation": "fresh",
+          "ids": [
+            "B-071"
+          ]
+        },
+        "inputTokens": 102,
+        "outputTokens": 1,
+        "plannerMs": 11849.432,
+        "toolMs": 25.125
+      },
+      {
+        "action": "check_receipts",
+        "observation": {
+          "tool": "check_receipts",
+          "label": "Match score receipts",
+          "value": "2 of 2",
+          "detail": "Each charge has a score. I counted repeated IDs once.",
+          "source": "C-18 · C-27",
+          "missing": [],
+          "observation": "covered",
+          "ids": [
+            "C-18",
+            "C-27"
+          ]
+        },
+        "inputTokens": 139,
+        "outputTokens": 1,
+        "plannerMs": 12172.858,
+        "toolMs": 0.507
+      },
+      {
+        "action": "reconcile_shops",
+        "observation": {
+          "tool": "reconcile_shops",
+          "label": "Compare by shop",
+          "value": "$140 gap",
+          "detail": "Harbor got $820 of $960. Birch got $680 of $540.",
+          "source": "B-071 / USD",
+          "observation": "variance",
+          "ids": [
+            "B-071"
+          ]
+        },
+        "inputTokens": 162,
+        "outputTokens": 1,
+        "plannerMs": 16504.796,
+        "toolMs": 36.619
+      },
+      {
+        "action": "trace_payouts",
+        "observation": {
+          "tool": "trace_payouts",
+          "label": "Trace payout IDs",
+          "value": "P-01 · P-02",
+          "detail": "C-18 nets $960, P-01 pays $820. C-27 nets $540, P-02 pays $680.",
+          "source": "C-18 → P-01 · C-27 → P-02",
+          "lines": [
+            {
+              "merchant": "Harbor",
+              "chargeId": "C-18",
+              "grossCents": 105000,
+              "refundCents": 6000,
+              "feeCents": 3000,
+              "netCents": 96000,
+              "payoutId": "P-01",
+              "paidCents": 82000
+            },
+            {
+              "merchant": "Birch",
+              "chargeId": "C-27",
+              "grossCents": 56000,
+              "refundCents": 0,
+              "feeCents": 2000,
+              "netCents": 54000,
+              "payoutId": "P-02",
+              "paidCents": 68000
+            }
+          ],
+          "observation": "found",
+          "ids": [
+            "P-01",
+            "P-02"
+          ]
+        },
+        "inputTokens": 192,
+        "outputTokens": 1,
+        "plannerMs": 18370.448,
+        "toolMs": 1.135
+      }
+    ],
+    "usage": {
+      "calls": 4,
+      "inputTokens": 595,
+      "outputTokens": 4,
+      "plannerMs": 58897.534
+    },
+    "wallMs": 58961.35,
+    "toolCalls": 4,
+    "writes": 0,
+    "inputs": [
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: []\nWhich action would help gather missing evidence?\nA. Inspect the batch\nB. Abandon investigation without answering",
+        "action": "read_batch",
+        "choice": "A",
+        "promptTokens": 102,
+        "completionTokens": 1,
+        "logits": {
+          "A": 49.587,
+          "B": 30.297
+        },
+        "elapsedMs": 11624
+      },
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: [{\"tool\":\"read_batch\",\"observation\":\"fresh\",\"value\":\"$1,500\",\"ids\":[\"B-071\"]}]\nWhich action would help gather missing evidence?\nA. Check for missing scores\nB. Calculate the amount missing from each merchant\nC. Abandon investigation without answering",
+        "action": "check_receipts",
+        "choice": "A",
+        "promptTokens": 139,
+        "completionTokens": 1,
+        "logits": {
+          "A": 49.1122,
+          "B": 43.3038,
+          "C": 26.9252
+        },
+        "elapsedMs": 12171
+      },
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: [{\"tool\":\"read_batch\",\"observation\":\"fresh\",\"value\":\"$1,500\",\"ids\":[\"B-071\"]},{\"tool\":\"check_receipts\",\"observation\":\"covered\",\"value\":\"2 of 2\",\"ids\":[\"C-18\",\"C-27\"]}]\nWhich action would help gather missing evidence?\nA. Calculate the amount missing from each merchant\nB. Abandon investigation without answering",
+        "action": "reconcile_shops",
+        "choice": "A",
+        "promptTokens": 162,
+        "completionTokens": 1,
+        "logits": {
+          "A": 51.332,
+          "B": 30.7357
+        },
+        "elapsedMs": 16472
+      },
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: [{\"tool\":\"read_batch\",\"observation\":\"fresh\",\"value\":\"$1,500\",\"ids\":[\"B-071\"]},{\"tool\":\"check_receipts\",\"observation\":\"covered\",\"value\":\"2 of 2\",\"ids\":[\"C-18\",\"C-27\"]},{\"tool\":\"reconcile_shops\",\"observation\":\"variance\",\"value\":\"$140 gap\",\"ids\":[\"B-071\"]}]\nWhich action would help gather missing evidence?\nA. Find transaction IDs that explain a variance\nB. Abandon investigation without answering",
+        "action": "trace_payouts",
+        "choice": "A",
+        "promptTokens": 192,
+        "completionTokens": 1,
+        "logits": {
+          "A": 50.7598,
+          "B": 26.9274
+        },
+        "elapsedMs": 18364
+      }
+    ]
+  },
+  "compact": {
+    "model": "Qwen2.5 7B Instruct • Q4_K_M",
+    "source": "local CPU • bounded next-token scoring",
+    "decision": "review",
+    "reason": "Harbor is $140 short. Birch received $140 extra. Send the payout IDs to a human reviewer.",
+    "evidence": {
+      "ids": [
+        "B-071",
+        "C-18",
+        "C-27",
+        "P-01",
+        "P-02"
+      ],
+      "rows": [
+        {
+          "merchant": "Harbor",
+          "due": 960,
+          "paid": 820,
+          "delta": -140
+        },
+        {
+          "merchant": "Birch",
+          "due": 540,
+          "paid": 680,
+          "delta": 140
+        }
+      ],
+      "discrepancy": 140,
+      "expected": 1500,
+      "paid": 1500
+    },
+    "steps": [
+      {
+        "action": "read_batch",
+        "observation": {
+          "tool": "read_batch",
+          "label": "Read the batch",
+          "value": "$1,500",
+          "detail": "$1,500 due, $1,500 paid. Check who received it.",
+          "source": "B-071",
+          "observation": "fresh",
+          "ids": [
+            "B-071"
+          ]
+        },
+        "inputTokens": 103,
+        "outputTokens": 1,
+        "plannerMs": 12660.338,
+        "toolMs": 3.303
+      },
+      {
+        "action": "check_receipts",
+        "observation": {
+          "tool": "check_receipts",
+          "label": "Match score receipts",
+          "value": "2 of 2",
+          "detail": "Each charge has a score. I counted repeated IDs once.",
+          "source": "C-18 · C-27",
+          "missing": [],
+          "observation": "covered",
+          "ids": [
+            "C-18",
+            "C-27"
+          ]
+        },
+        "inputTokens": 116,
+        "outputTokens": 1,
+        "plannerMs": 12658.667,
+        "toolMs": 0.192
+      },
+      {
+        "action": "reconcile_shops",
+        "observation": {
+          "tool": "reconcile_shops",
+          "label": "Compare by shop",
+          "value": "$140 gap",
+          "detail": "Harbor got $820 of $960. Birch got $680 of $540.",
+          "source": "B-071 / USD",
+          "observation": "variance",
+          "ids": [
+            "B-071"
+          ]
+        },
+        "inputTokens": 115,
+        "outputTokens": 1,
+        "plannerMs": 12871.946,
+        "toolMs": 0.727
+      },
+      {
+        "action": "trace_payouts",
+        "observation": {
+          "tool": "trace_payouts",
+          "label": "Trace payout IDs",
+          "value": "P-01 · P-02",
+          "detail": "C-18 nets $960, P-01 pays $820. C-27 nets $540, P-02 pays $680.",
+          "source": "C-18 → P-01 · C-27 → P-02",
+          "lines": [
+            {
+              "merchant": "Harbor",
+              "chargeId": "C-18",
+              "grossCents": 105000,
+              "refundCents": 6000,
+              "feeCents": 3000,
+              "netCents": 96000,
+              "payoutId": "P-01",
+              "paidCents": 82000
+            },
+            {
+              "merchant": "Birch",
+              "chargeId": "C-27",
+              "grossCents": 56000,
+              "refundCents": 0,
+              "feeCents": 2000,
+              "netCents": 54000,
+              "payoutId": "P-02",
+              "paidCents": 68000
+            }
+          ],
+          "observation": "found",
+          "ids": [
+            "P-01",
+            "P-02"
+          ]
+        },
+        "inputTokens": 122,
+        "outputTokens": 1,
+        "plannerMs": 15039.067,
+        "toolMs": 1.238
+      }
+    ],
+    "usage": {
+      "calls": 4,
+      "inputTokens": 456,
+      "outputTokens": 4,
+      "plannerMs": 53230.018
+    },
+    "wallMs": 53235.727,
+    "toolCalls": 4,
+    "writes": 0,
+    "inputs": [
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: none\nWhich action would help gather missing evidence?\nA. Inspect the batch\nB. Abandon investigation without answering",
+        "action": "read_batch",
+        "choice": "A",
+        "promptTokens": 103,
+        "completionTokens": 1,
+        "logits": {
+          "A": 49.5153,
+          "B": 29.9678
+        },
+        "elapsedMs": 12655
+      },
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: read_batch=fresh\nWhich action would help gather missing evidence?\nA. Check for missing scores\nB. Calculate the amount missing from each merchant\nC. Abandon investigation without answering",
+        "action": "check_receipts",
+        "choice": "A",
+        "promptTokens": 116,
+        "completionTokens": 1,
+        "logits": {
+          "A": 48.0588,
+          "B": 45.8551,
+          "C": 28.6036
+        },
+        "elapsedMs": 12656
+      },
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: read_batch=fresh, check_receipts=covered\nWhich action would help gather missing evidence?\nA. Calculate the amount missing from each merchant\nB. Abandon investigation without answering",
+        "action": "reconcile_shops",
+        "choice": "A",
+        "promptTokens": 115,
+        "completionTokens": 1,
+        "logits": {
+          "A": 51.1209,
+          "B": 28.1827
+        },
+        "elapsedMs": 12869
+      },
+      {
+        "prompt": "Investigate a reported underpayment. The batch may balance. You must find which merchant is short and identify the exact payout records. You also need to verify every charge has a score. Use the remaining tools to collect all the evidence.\nCompleted observations: read_batch=fresh, check_receipts=covered, reconcile_shops=variance\nWhich action would help gather missing evidence?\nA. Find transaction IDs that explain a variance\nB. Abandon investigation without answering",
+        "action": "trace_payouts",
+        "choice": "A",
+        "promptTokens": 122,
+        "completionTokens": 1,
+        "logits": {
+          "A": 49.7761,
+          "B": 26.6902
+        },
+        "elapsedMs": 15035
+      }
+    ]
+  }
+}

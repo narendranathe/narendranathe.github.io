@@ -364,8 +364,8 @@ def test_homepage_has_working_project_assets(html: str) -> None:
     if shutil.which("node"):
         result = subprocess.run(["node", "lab/checks.mjs"], cwd=REPO_ROOT, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
-    for name in ("agent", "filings", "context", "settlement", "lstm", "rust", "kv"):
-        if name not in ("filings","settlement"):
+    for name in ("agent", "filings", "context", "settlement", "lstm", "rust", "kv", "trace", "planner"):
+        if name not in ("filings","settlement","trace","planner"):
             assert f'href="/lab/#{name}"' in html
         assert f'data-watch="{name}"' in html
         assert f'href="/static/demos/{name}.mp4"' in html
@@ -373,7 +373,10 @@ def test_homepage_has_working_project_assets(html: str) -> None:
         video = root.with_suffix(".mp4").read_bytes()
         assert b"ftyp" in video[:32] and b"avc1" in video
         assert video.index(b"moov") < video.index(b"mdat")
-        assert root.with_suffix(".webp").read_bytes()[8:12] == b"WEBP"
+        if name in ("trace","planner"):
+            assert root.with_suffix(".jpg").read_bytes().startswith(b"\xff\xd8")
+        else:
+            assert root.with_suffix(".webp").read_bytes()[8:12] == b"WEBP"
         captions = root.with_suffix(".vtt").read_text()
         assert captions.startswith("WEBVTT")
         # Read the MP4 movie timebase, including v1 files with 64-bit durations.
@@ -533,12 +536,17 @@ def test_reader_navigation() -> None:
 def test_personal_intro_and_project_navigation(html: str) -> None:
     """Make the challenges and videos discoverable before the technical and career detail."""
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
-    assert all(token in hero for token in ("Naren", "Data Engineer", "ExponentHR", "E1-CDC", "E2-CICD", "P-AGENT"))
+    assert all(token in hero for token in ("Naren", "AI agents", "Qwen", "P-QWEN", "P-TRACE", "agent-screen", "Run agent"))
     assert "payroll" not in hero.lower() and "data-payout" not in hero
-    positions = [html.index(f'id="{key}"') for key in ("hero", "try", "projects", "systems", "skills", "about", "research", "contact")]
+    positions = [html.index(f'id="{key}"') for key in ("hero", "projects", "try", "systems", "skills", "about", "research", "contact")]
     assert positions == sorted(positions)
-    exercise = html[positions[1]:positions[2]]
-    assert 'href="#try"' in hero and 'data-watch="agent"' in hero
+    exercise = html[positions[2]:positions[3]]
+    assert 'href="#trace"' in hero and 'data-watch="trace"' in hero
+    assert 'ExponentHR' not in hero and 'id="replay-qwen"' in hero
+    opening=html[:positions[1]]
+    for item in ('id="model"', 'id="evaluation"', 'id="flow"', 'id="prompts"', 'id="cases"', 'data-source="trace"', 'Claude agents', 'MCP'):
+        assert item in opening, item
+    assert 'src="/trace/ui.mjs?' in html and 'href="trace/site.css?' in html
     for name in ("audit", "retry", "budget"):
         assert f'data-task="{name}"' in exercise and f'id="{name}"' in exercise
     assert 'id="progress"' in exercise and "P-RELEASE" in exercise
@@ -1677,17 +1685,17 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
     index_html = contents[INDEX_HTML]
     for required in (
         '<meta property="og:title" content="Narendranath Edara | '
-        'Data Platforms &amp; Applied AI">',
-        "<title>Narendranath Edara | Data Platforms &amp; Applied AI</title>",
+        'AI Agents &amp; Data Platforms">',
+        "<title>Narendranath Edara | AI Agents &amp; Data Platforms</title>",
         '<span class="logo-role">Data Engineer &middot; Plano, TX</span>',
     ):
         assert required in index_html, f"index.html missing identity anchor: {required!r}"
 
     readme = contents[REPO_ROOT / "README.md"]
-    assert "Data platforms and applied AI" in readme
+    assert "AI agents and data platforms" in readme
 
     manifest = contents[REPO_ROOT / "static" / "site.webmanifest"]
-    assert "Data platforms and applied AI" in manifest
+    assert "AI agents and data platforms" in manifest
 
     post = contents[REPO_ROOT / "content" / "posts" / "repo-context-hooks-supply-chain.html"]
     assert '"jobTitle": "Data Engineer"' in post, (

@@ -4,6 +4,14 @@
 
 I keep the code for each project with its data and tests. Pick a question below to read the implementation, inspect a change or check the output on GitHub.
 
+## AI agents and developer tools
+
+[Settlement agent](https://narendranathe.github.io/#trace) · [Watch a test](static/demos/trace.mp4) · [Watch Qwen](static/demos/planner.mp4) · [Code](trace/) · [Evaluation](trace/EVAL.md)
+
+I built four read-only tools for a payout investigation. The browser uses a small decision tree. The recorded Qwen runs use the same tools, with the language model choosing the next read. I kept the [failed attempts](trace/first.json) and the [order sensitivity check](trace/reverse.json) alongside the [successful runs](trace/qwen.json).
+
+[Five coding agents reviewed my Python package](https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html) · [Source](https://github.com/narendranathe/repo-context-hooks)
+
 ## Three small experiments at the same shop
 
 [Review the sales total](https://narendranathe.github.io/#audit), [resend a batch](https://narendranathe.github.io/#retry) or [change the document budget](https://narendranathe.github.io/#budget). The [order ledger](lab/release.mjs) supplies the original orders for the join check and the replay exercise. The [retrieval test](lab/engine.mjs) uses separate labeled questions. [Run the tests](lab/release.test.mjs) with `node --test lab/release.test.mjs`.

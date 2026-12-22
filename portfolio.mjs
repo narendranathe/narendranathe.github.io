@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const track=(event,label)=>{if(typeof window.plausible==='function') window.plausible(event,{props:{project:label}})};
 const dialog=$('player'), video=$('movie');
-const titles={kv:'KV caching',filings:'Filing Lens',lstm:'Forecasting exercise',rust:'Release-rule comparison',context:'Context engineering',agent:'Data quality agent',settlement:'Settlement Control'};
+const titles={planner:'Qwen tool selection',trace:"Settlement agent",kv:'KV caching',filings:'Filing Lens',lstm:'Forecasting exercise',rust:'Release-rule comparison',context:'Context engineering',agent:'Data quality agent',settlement:'Settlement Control'};
 let lastFocus;
 for(const a of document.querySelectorAll('[data-watch]')) {
   a.addEventListener('click',event=>{
@@ -10,7 +10,7 @@ for(const a of document.querySelectorAll('[data-watch]')) {
     const name=a.dataset.watch;
     lastFocus=a;
     $('movie-title').textContent=titles[name];
-    $('open-lab').href=({filings:'https://financial-data-lab.narendranath9.chatgpt.site/',settlement:'https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement'})[name] || '/lab/#'+name;
+    $('open-lab').href=({planner:'/#model',trace:'/#investigate',filings:'https://financial-data-lab.narendranath9.chatgpt.site/',settlement:'https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement'})[name] || '/lab/#'+name;
     $('open-mp4').href=a.href;
     const source=document.querySelector('[data-source="'+name+'"]') ??
       $(name)?.querySelector('.story .actions a[href^="https://github.com/"]');
@@ -19,7 +19,7 @@ for(const a of document.querySelectorAll('[data-watch]')) {
     if(source)sourceLink.href=source.href;
     const file={lstm:'train_lstm.py',rust:'policy.rs'}[name];
     if(file)sourceLink.href='https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/'+file;
-    video.poster='/static/demos/'+name+'.webp';
+    video.poster='/static/demos/'+name+(['trace','planner'].includes(name)?'.jpg':'.webp');
     video.src=a.href;
     const captions=document.createElement('track');
     captions.kind='captions';captions.label='English';captions.srclang='en';

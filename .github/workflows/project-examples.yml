@@ -11,6 +11,7 @@ on:
       - 'index.html'
       - 'examples/**'
       - 'lab/**'
+      - 'trace/**'
       - 'proof/**'
       - 'scripts/check-history.mjs'
       - 'scripts/test_history_sql.py'
@@ -37,6 +38,10 @@ jobs:
           node scripts/check-history.mjs
       - name: Check agent routing, retrieval, KV reuse, LSTM and Rust results
         run: node lab/checks.mjs
+      - name: Verify settlement tools, recorded model choices and failure cases
+        run: |
+          node --test trace/*.test.mjs
+          node trace/eval.mjs
       - name: Replay allocation, recovery and reporting examples
         run: |
           python3 -B examples/evaluate.py
