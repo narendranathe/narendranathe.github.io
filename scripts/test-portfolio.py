@@ -534,31 +534,35 @@ def test_reader_navigation() -> None:
 
 
 def test_personal_intro_and_project_navigation(html: str) -> None:
-    """Make the challenges and videos discoverable before the technical and career detail."""
+    """Keep the personal introduction separate from the opt-in lab and project gallery."""
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
-    assert all(token in hero for token in ("Naren", "AI agents", "Qwen", "P-QWEN", "P-TRACE", "agent-screen", "Run agent"))
-    assert "payroll" not in hero.lower() and "data-payout" not in hero
-    positions = [html.index(f'id="{key}"') for key in ("hero", "projects", "try", "systems", "skills", "about", "research", "contact")]
+    assert all(token in hero for token in ("Naren", "Data Engineer", "E-PLAN", "ExponentHR", "releases"))
+    assert not any(token in hero for token in ("Qwen", "agent-screen", "data-payout", "payroll", "data-watch"))
+    positions = [html.index(f'id="{key}"') for key in ("hero", "work", "systems", "skills", "projects", "try", "about", "research", "contact")]
     assert positions == sorted(positions)
-    exercise = html[positions[2]:positions[3]]
-    assert 'href="#trace"' in hero and 'data-watch="trace"' in hero
-    assert 'ExponentHR' not in hero and 'id="replay-qwen"' in hero
-    opening=html[:positions[1]]
-    for item in ('id="model"', 'id="evaluation"', 'id="flow"', 'id="prompts"', 'id="cases"', 'data-source="trace"', 'Claude agents', 'MCP'):
-        assert item in opening, item
+    assert 'href="#work"' in hero and 'href="#projects"' in hero
+    assert 'src="/lifecycle.mjs?' in html
+    for key in ('design','priorities','rollout'):
+        assert html.count(f'aria-controls="{key}"')==html.count(f'id="{key}"')==1
+    assert 'href="#agent-demo"' in html and 'data-watch="trace"' in html
+    assert 'id="replay-qwen"' in html and 'data-watch="browser"' in html
+    lab=html.split('id="agent-lab"',1)[1].split('id="gallery"',1)[0]
+    for item in ('id="model"', 'id="evaluation"', 'id="flow"', 'id="prompts"', 'id="cases"', 'data-source="trace"', 'id="agent-screen"', 'Qwen', 'decision tree', 'P-TRACE','P-QWEN'):
+        assert item in lab, item
     assert 'src="/trace/ui.mjs?' in html and 'href="trace/site.css?' in html
+    exercise=html[positions[5]:positions[6]]
     for name in ("audit", "retry", "budget"):
         assert f'data-task="{name}"' in exercise and f'id="{name}"' in exercise
     assert 'id="progress"' in exercise and "P-RELEASE" in exercise
     assert 'src="/workshop.mjs?' in html and 'href="workshop.css?' in html
-    career = html[positions[5]:positions[6]]
+    career = html[positions[6]:positions[7]]
     roles = ("exponent", "missouri", "c2fo", "udaan", "zomato")
     periods = [career.index(f'id="role-{key}"') for key in roles]
     links = [career.index(f'href="#role-{key}"') for key in roles]
     assert links == sorted(links)
     assert 'class="brand"' in html and 'Narendranath Edara</span>' in html
     assert '"alternateName": "Naren"' in html
-    skills = html[positions[4]:positions[5]]
+    skills = html[positions[3]:positions[4]]
     for token in ("PostgreSQL", "Redis", "NoSQL", "Snowflake SQL", "DuckDB", "PySpark", "Apache Spark",
                   "Delta tables", "Microsoft Fabric", "T-SQL", "SSIS", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",
                   'id="data-platforms"', "score-coverage", "data-case=\"outage\""):
@@ -740,8 +744,8 @@ def test_hero_uses_local_photo_not_external_cdn(html: str) -> None:
     end = html.find("</aside>", start)
     assert end != -1, "hero-visual <aside> block not closed"
     hero_block = html[start:end]
-    assert "static/originals/headshot-avatar.jpg" in hero_block, (
-        "hero <img> must reference static/originals/headshot-avatar.jpg"
+    assert "static/originals/headshot-hero-800.jpg" in hero_block, (
+        "hero <img> must reference static/originals/headshot-hero-800.jpg"
     )
     forbidden = (
         "raw.githubusercontent.com",
@@ -777,11 +781,11 @@ def test_hero_aside_no_data_reveal(html: str) -> None:
 
 
 def test_avatar_transfer_budget(html: str) -> None:
-    """The portrait now occupies 49–60 CSS pixels. Both encodings must stay small."""
+    """Budget the displayed portrait, including its fallback formats."""
     pic = html.split('<aside class="hero-visual">',1)[1].split('</picture>',1)[0]
-    assert 'headshot-hero' not in pic
-    for ext, limit in [('webp', 20), ('jpg', 36)]:
-        path = 'static/originals/headshot-avatar.' + ext
+    assert 'headshot-hero.avif' not in pic
+    for ext, limit in [('avif', 48), ('webp', 58), ('jpg', 75)]:
+        path = 'static/originals/headshot-hero-800.' + ext
         assert path in pic
         assert 0 < (REPO_ROOT / path).stat().st_size <= limit * 1024
 
@@ -792,17 +796,17 @@ def test_one_matching_portrait_preload(html: str) -> None:
              if 'rel="preload"' in s and 'as="image"' in s]
     assert len(hints) == 1
     hint = dict(re.findall(r'([a-z]+)="([^"]+)"', hints[0]))
-    assert hint['type'] == 'image/webp' and hint['fetchpriority'] == 'high'
+    assert hint['type'] == 'image/avif' and hint['fetchpriority'] == 'high'
     pic = after.split('<aside class="hero-visual">',1)[1].split('</picture>',1)[0]
     assert 'srcset="' + hint['href'] + '"' in pic
 
 
 def test_avatar_has_webp_and_jpeg(html: str) -> None:
     pic = html.split('<aside class="hero-visual">',1)[1].split('</picture>',1)[0]
-    assert pic.count('<source ') == 1
-    assert pic.index('type="image/webp"') < pic.index('headshot-avatar.jpg')
-    webp = (REPO_ROOT / 'static/originals/headshot-avatar.webp').read_bytes()
-    jpeg = (REPO_ROOT / 'static/originals/headshot-avatar.jpg').read_bytes()
+    assert pic.count('<source ') == 2
+    assert pic.index('type="image/avif"') < pic.index('type="image/webp"') < pic.index('headshot-hero-800.jpg')
+    webp = (REPO_ROOT / 'static/originals/headshot-hero-800.webp').read_bytes()
+    jpeg = (REPO_ROOT / 'static/originals/headshot-hero-800.jpg').read_bytes()
     assert webp[8:12] == b'WEBP' and jpeg.startswith(bytes([255, 216]))
     assert len(webp) < len(jpeg)
 
@@ -1465,11 +1469,10 @@ def test_skills_tooltip_suppression_css_rule_present() -> None:
 
 
 def test_avatar_matches_layout() -> None:
-    css = (REPO_ROOT / 'trace/site.css').read_text()
-    assert re.search(r'\.person \.hero-visual\{[^}]*width:60px;', css)
+    css = (REPO_ROOT / 'personal.css').read_text()
+    assert 'min(32vw,360px)' in css and 'aspect-ratio:4 / 4.55' in css
     mobile = css.split('@media(max-width:860px)',1)[1]
-    assert '.person .hero-visual{width:49px}' in mobile
-    assert re.search(r'\.person \.hero-visual img\{[^}]*aspect-ratio:1;', css)
+    assert 'min(24vw,160px)' in mobile and 'aspect-ratio:1;' in mobile
 
 
 def test_hero_img_has_width_and_height() -> None:
@@ -1481,14 +1484,14 @@ def test_hero_img_has_width_and_height() -> None:
     assert start != -1, "hero-visual <aside> not found"
     end = html.find("</aside>", start)
     hero = html[start:end]
-    img_match = re.search(r'<img\s+src="static/originals/headshot-avatar\.jpg"[^>]*>', hero, flags=re.S)
+    img_match = re.search(r'<img\s+src="static/originals/headshot-hero-800\.jpg"[^>]*>', hero, flags=re.S)
     assert img_match, "hero <img> not found"
     img_tag = img_match.group(0)
-    assert 'width="512"' in img_tag, (
-        "hero <img> must declare width=\"512\" (CLS=0 guard)"
+    assert 'width="800"' in img_tag, (
+        "hero <img> must declare width=\"800\" (CLS=0 guard)"
     )
-    assert 'height="512"' in img_tag, (
-        "hero <img> must declare height=\"512\" (CLS=0 guard)"
+    assert 'height="1000"' in img_tag, (
+        "hero <img> must declare height=\"1000\" (CLS=0 guard)"
     )
 
 
@@ -1502,7 +1505,7 @@ def test_hero_img_has_lcp_attributes() -> None:
     assert start != -1, "hero-visual <aside> not found"
     end = html.find("</aside>", start)
     hero = html[start:end]
-    img_match = re.search(r'<img\s+src="static/originals/headshot-avatar\.jpg"[^>]*>', hero, flags=re.S)
+    img_match = re.search(r'<img\s+src="static/originals/headshot-hero-800\.jpg"[^>]*>', hero, flags=re.S)
     assert img_match, "hero <img> not found"
     img_tag = img_match.group(0)
     for attr in ('fetchpriority="high"', 'loading="eager"', 'decoding="async"'):
@@ -1521,7 +1524,7 @@ def test_hero_alt_text_includes_role() -> None:
     end = html.find("</aside>", start)
     hero = html[start:end]
     alt_match = re.search(
-        r'<img\s+src="static/originals/headshot-avatar\.jpg"[^>]*alt="([^"]+)"',
+        r'<img\s+src="static/originals/headshot-hero-800\.jpg"[^>]*alt="([^"]+)"',
         hero,
         flags=re.S,
     )
@@ -1569,17 +1572,17 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
     index_html = contents[INDEX_HTML]
     for required in (
         '<meta property="og:title" content="Narendranath Edara | '
-        'AI Agents &amp; Data Platforms">',
-        "<title>Narendranath Edara | AI Agents &amp; Data Platforms</title>",
+        'Data Engineer in Plano, TX">',
+        "<title>Narendranath Edara | Data Engineer in Plano, TX</title>",
         '<span class="logo-role">Data Engineer &middot; Plano, TX</span>',
     ):
         assert required in index_html, f"index.html missing identity anchor: {required!r}"
 
     readme = contents[REPO_ROOT / "README.md"]
-    assert "AI agents and data platforms" in readme
+    assert "## Run locally" in readme and "## Find the code" in readme
 
     manifest = contents[REPO_ROOT / "static" / "site.webmanifest"]
-    assert "AI agents and data platforms" in manifest
+    assert "Narendranath Edara, data engineer" in manifest
 
     post = contents[REPO_ROOT / "content" / "posts" / "repo-context-hooks-supply-chain.html"]
     assert '"jobTitle": "Data Engineer"' in post, (

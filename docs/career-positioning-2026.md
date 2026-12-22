@@ -4,9 +4,11 @@ December 22, 2026
 
 ## What the first screen must answer
 
-What did Naren build for an agent? What could go wrong? Can someone reproduce the decision? Lead with one real run, its measured cost or failure, an editable test and the source. Preserve the distinction between recorded model inference, live browser logic and production experience. Give a direct path to operating responsibility. Keep employer history chronological within the experience section.
+Who is Naren? What do his colleagues bring him into the room to help decide? Can a visitor see his part from architecture discussions and prioritization through release planning, scheduling and follow-up? Use his actual responsibilities and explain a consequence for a colleague or customer. Make his interests and the path from Hyderabad to Texas visible.
 
-When changing the site, inspect the role first. Prefer a working artifact that closes a gap over a list of technologies. For agent applications, prioritize bounded tools, traceable observations, evaluation, recovery and measurable inference overhead. Link to the [settlement system](../trace/) and its [regression cases](../trace/EVAL.md). For production scope, show the MCP integration, ongoing Genie semantic modeling, cross-team release ownership and incident response. Keep payroll details in case studies. Keep the writing in Naren’s voice.
+Keep production examples and independent software separate. AI work belongs alongside the people who use it. Show how the schema tool helps a developer check a join. Keep the detailed [settlement experiment](../trace/), its [tests](../trace/EVAL.md), the original prompts and token counts accessible from the project. Use the model name only where it explains an implementation choice.
+
+Before publishing, read just the introduction. Can someone introduce Naren accurately without describing a project? Then start from the GitHub profile. Can a developer find a named repository and its test file in one click? Automated checks can verify navigation and code, while the author decides whether the voice feels like him.
 
 ### Design references
 

@@ -14,8 +14,24 @@ async function main(){
   page.setDefaultTimeout(6500);
   await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
   await page.goto(origin, {waitUntil:'domcontentloaded'});
+  await page.locator('#work .choices button').first().waitFor();
+  await page.evaluate(()=>document.fonts.ready);
+  for (const width of [390,1280]) {
+    await page.setViewportSize({width,height:800});
+    assert(await page.locator('#hero h1').isVisible());
+    assert.equal(await page.locator('#agent-screen').isVisible(),false);
+    for (const id of ['priorities','rollout','design']) {
+      await page.locator('[aria-controls="'+id+'"]').click();
+      assert(await page.locator('#'+id).isVisible());
+      assert.equal(await page.locator('.decision:visible').count(),1);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+width+' '+id);
+    }
+  }
+  await page.locator('a[href="#agent-demo"]').click();
+  await page.waitForURL(origin+'/#agent-demo');
   await page.locator('#agent-screen svg').waitFor();
   await page.getByText('Saved Qwen2.5 7B run',{exact:true}).waitFor();
+  await page.locator('#agent-demo').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));
   await page.evaluate(async()=>{
     await document.fonts.ready;
     // Headless screen captures omit the cursor. Draw a ring at the real pointer.
@@ -48,7 +64,7 @@ async function main(){
     }
   })();
   try{
-    say('The $1,500 batch balances. One shop is still $140 short.');
+    say('$1,500 in. $1,500 out.');
     await pause(1100);await click('#replay-qwen');
     await expectWords('#mode','Starting');
     say('I replayed the four reads Qwen chose on my CPU.');
@@ -62,13 +78,13 @@ async function main(){
     say('The last read gives a reviewer both payout IDs.');
     await click('#flow button:nth-child(4)');await pause(2350);
     await expectWords('#observation','trace_payouts');
-    await page.keyboard.press('Home');await pause(1050);
-    say('Here I’m using the live decision tree. I’ll move the error to $275.');
+    await page.locator('#agent-demo').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));await pause(650);
+    say('I change the shortfall to $275. The browser runs a decision tree.');
     const amount=await point('#shift');await amount.fill('');await amount.pressSequentially('275',{delay:160});
     await pause(430);await click('#case-form button');await pause(3000);
     await expectWords('#agent-screen','Harbor is $275 short.');
     await expectWords('#mode','Browser run · 4 reads · 0 writes');
-    say('The same tools now find $275 on the other side.');
+    say('Birch got $275 extra.');
     await pause(2150);
     say('A stale export stops the investigation after one read.');
     await change('stale');await pause(2500);

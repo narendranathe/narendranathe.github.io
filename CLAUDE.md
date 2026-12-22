@@ -2,7 +2,9 @@
 
 ## What visitors should see
 
-Lead with applied AI engineering. Before changing the opening, compare the target roles with what a visitor can run and verify. Keep a real model trace, a runnable workflow, a captioned film, measured output and the source within one interaction. Preserve the distinction between an offline LLM replay, a live local policy and workplace experience. Record failed attempts and fixes. An employer name or a quiz must not displace the agent.
+Start the website with Naren. Give a visitor his role, the problems teammates trust him with and his part in architecture, prioritization, delivery and production support. Anchor this in his own words and examples. A model, industry or incident belongs on its project page. An existing personal interest can make the person easier to remember. Keep the résumé and contact links easy to reach.
+
+The profile README should help a developer navigate independent repositories. Identify the author, describe what each repository contains and point directly to source and tests. The website README is a setup and maintenance guide. The portfolio and these two READMEs have different readers. The profile must never imply Naren trained a model that he actually integrated.
 
 Use Narendranath Edara for the full name and Naren in conversation. Write as the engineer who made the decision. Give one concrete reason for the tradeoff. Show real work on semantic models, MCP, code review, reliability and ownership. Keep payroll examples in deeper case studies. Use job dates and titles as recorded. Keep the camera-shop exercises optional, keep personal job-search automation off the showcase and preserve [career guidance](docs/career-positioning-2026.md).
 
@@ -12,7 +14,7 @@ Keep workplace results, independent experiments and ongoing work distinct. For a
 
 ## Architecture
 
-The main agent lives in trace/ with trace/ui.mjs and trace/site.css loaded by index.html. Keep the saved model runs, the browser entry point and the recorded-screen component in sync. The gallery uses portfolio.css and portfolio.mjs. The interactive payment comparison lives in the Settlement Control project. Five experiments run in the browser. The two financial tools share a public read-only API. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
+The home page uses personal.css and lifecycle.mjs. The settlement experiment lives in trace/ with trace/ui.mjs and trace/site.css loaded by index.html. Keep the saved model runs, the browser entry point and the recorded-screen component in sync. The gallery uses portfolio.css and portfolio.mjs. The interactive payment comparison lives in the Settlement Control project. Five experiments run in the browser. The two financial tools share a public read-only API. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
 
 ## Checks and deployment
 

@@ -47,6 +47,7 @@ REGISTER_CSV = REPO_ROOT / "static" / "claims-register.csv"
 # artifact that settles each one. AutoApply is STATED precisely because
 # it is private: no amount of confidence makes a closed repo checkable.
 EVIDENCE: dict[str, tuple[str, str, str]] = {
+    "E-PLAN": ("Teammates consult Naren about architecture, priorities, the product lifecycle, deployment planning and scheduling.", "STATED", "Owner account, December 22, 2026"),
     "P-TRACE": ("Read-only settlement workflow, 4 tools, 15 synthetic regression cases. Six false clears with totals only and zero with the browser policy on seven unsafe cases.", "DOC", "trace/engine.mjs, trace/eval.mjs, trace/EVAL.md and trace/engine.test.mjs"),
     "P-QWEN": ("Local Qwen2.5 7B constrained action selection on B-071. First prompt stopped early. Revised replay used 595 or 456 input tokens with identical payout finding.", "DOC", "trace/benchmark.mjs, trace/score_cpu.py, trace/first.json, trace/qwen.json and trace/reverse.json"),
     "E-REFRESH": ("Switched from full loads to replay-safe incremental merges. Refresh runtime fell from 30 minutes to under eight.", "STATED", "Owner-supplied résumé, December 22, 2026 and docs/exponenthr-work-item-stories.md, story 3"),
@@ -122,6 +123,10 @@ WITHHELD: dict[str, tuple[str, str]] = {
 
 SECTION_LABELS = {
     "hero": "Introduction",
+    "work": "Design and delivery",
+    "trace": "Settlement experiment",
+    "videos": "Video gallery",
+    "agent-demo": "Settlement demo",
     "try": "Interactive challenges",
     "about": "Career history",
     "skills": "Technical skills and score coverage",

@@ -4,13 +4,14 @@
 
 I keep the code for each project with its data and tests. Pick a question below to read the implementation, inspect a change or check the output on GitHub.
 
-## AI agents and developer tools
+## Repositories
 
-[Settlement agent](https://narendranathe.github.io/#trace) · [Watch a test](static/demos/trace.mp4) · [Watch Qwen](static/demos/planner.mp4) · [Code](trace/) · [Evaluation](trace/EVAL.md)
-
-I built four read-only tools for a payout investigation. The browser uses a small decision tree. The recorded Qwen runs use the same tools, with the language model choosing the next read. I kept the [failed attempts](trace/first.json) and the [order sensitivity check](trace/reverse.json) alongside the [successful runs](trace/qwen.json).
-
-[Five coding agents reviewed my Python package](https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html) · [Source](https://github.com/narendranathe/repo-context-hooks)
+| Repository | Implementation | Run or inspect |
+| --- | --- | --- |
+| [repo-context-hooks](https://github.com/narendranathe/repo-context-hooks) | Session handoff tools for coding assistants | [Python tests](https://github.com/narendranathe/repo-context-hooks/tree/main/tests) |
+| [portfolio-risk-analytics](https://github.com/narendranathe/portfolio-risk-analytics) | Streaming market data and SEC filing retrieval | [MCP tools](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/projects/filing-lens/ops/tools_server.py) |
+| [fraud-detection-ml-platform](https://github.com/narendranathe/fraud-detection-ml-platform) | Coverage checks for scored transactions and simulated payments | [SQL and integration tests](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage) |
+| [This site](README.md) | Runnable demonstrations with synthetic input | [Tool selection and verification](trace/) · [Agent tests](trace/EVAL.md) · [Browser test](scripts/record-settlement.cjs) |
 
 ## Three small experiments at the same shop
 
