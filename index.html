@@ -77,7 +77,7 @@
 }
   </script>
 <link rel="stylesheet" href="case-studies/routes.css">
-  <link rel="stylesheet" href="workshop.css?v=1222">
+  <link rel="stylesheet" href="workshop.css?v=1222b">
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
@@ -98,9 +98,9 @@
 <span class="logo-role">Data Engineer &middot; Plano, TX</span>
 <h1>Hi, I’m <em>Naren.<svg viewBox="0 0 282 21" aria-hidden="true"><path d="M4 14Q100 -3 271 9Q220 7 133 17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
 <p class="lede" data-gt-id="E2-CICD">I build data pipelines at ExponentHR and <a href="#releases">own releases</a> for a reporting warehouse that serves hundreds of companies.</p>
-<p data-gt-id="E-REFRESH, E1-CDC">I cut a 30-minute refresh to <strong>under eight minutes</strong>. My favorite part? If the job stops halfway, we can run it again without duplicating a single row.</p>
-<p data-gt-id="P-AGENT, E-MCP, E-GENIE">I’m also building a <a href="#skills">semantic layer for Databricks Genie</a> so AI assistants know which records count toward a business metric.</p>
-<div class="actions"><a class="solid" href="#try">Try a challenge</a><a class="watch" href="/static/demos/agent.mp4" data-watch="agent"><i aria-hidden="true"></i>Watch the sales check · 23s</a></div>
+<p data-gt-id="E-REFRESH, E1-CDC">I cut a 30-minute refresh to <strong>under eight minutes</strong>. What I like most is that we can rerun it after a failure without duplicating a row.</p>
+<p data-gt-id="P-AGENT, E-MCP, E-GENIE">I’m building a <a href="#skills">semantic layer for Databricks Genie</a> so AI assistants know which rows count toward each metric.</p>
+<div class="actions"><a class="solid" href="#try">Try a challenge</a><a class="watch" href="/static/demos/agent.mp4" data-watch="agent"><i aria-hidden="true"></i><span class="long-play">Watch the sales check · 23s</span><span class="short-play">Watch · 23s</span></a></div>
 <div class="profiles"><a href="mailto:edara.narendranath@gmail.com">Email</a><a href="/static/resume.pdf?v=5890f3f0" class="text-pdf" data-hover-preview="/static/resume-page1-preview.png?v=4b6ddd4a" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
 <a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
 <a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
@@ -140,7 +140,7 @@
     <div class="brief">
       <p class="eyeline">Reporting assistant · Sample orders</p>
       <h3>Would you publish $1,280 in sales?</h3>
-      <p>A shop sold five items across four orders. The dashboard added the order total on every row. You get the final say before the assistant shares the number.</p>
+      <p>Four orders, five items. The dashboard added the order total on every row. Should the assistant share that number?</p>
     <figure class="receipt">
       <figcaption>Sales report <span>USD</span></figcaption>
       <table aria-label="Sample sales after joining orders to items">
@@ -203,7 +203,7 @@
       <p>BM25 ranks 12 passages locally. This measures source coverage. No model call or charge.</p>
     </figure>
   </div>
-  <div class="labfoot"><span>Independent demo · Runs in your browser</span><button type="button" id="reset-demo">Start over</button></div>
+  <div class="labfoot"><span>Independent demo · Runs in your browser</span><button type="button" id="next-demo" hidden>Next challenge</button><a id="finish-demo" href="#projects" hidden>Explore the projects</a><button type="button" id="reset-demo">Start over</button></div>
 </div>
 </section>
 <section id="projects" class="panel"><div class="wrap">
@@ -323,7 +323,7 @@
 <p>I tested how SQL Server change data capture (CDC) handles schema changes before replacing full reloads. Now SSIS picks up changed rows and a <strong>T-SQL</strong> merge makes retries idempotent. I manage CI/CD across four environments in Azure DevOps. I’ve also added primary keys to reporting tables to prepare them for mirroring into <strong>Microsoft Fabric</strong>.</p>
 <a href="/case-studies/postmortems/failed-reload/">Read the recovery timeline</a></article>
 <article data-gt-id="P-FILINGS, P-CONTEXT, P-AGENT"><p class="label">Independent projects</p><h3>A filing date is part of the answer</h3>
-<p>In Filing Lens I exposed evidence through the <strong>Model Context Protocol (MCP)</strong>. I used <strong>Python</strong> and <strong>scikit-learn</strong> to map questions to an ontology of six financial metrics. The retrieval step checks what was public on the date you choose. A number published later can change a backtest.</p>
+<p>In Filing Lens, AI agents can request a metric and its filing citation through the <strong>Model Context Protocol (MCP)</strong>. I used <strong>Python</strong> and <strong>scikit-learn</strong> to map questions to an ontology of six financial metrics. The retrieval step checks what was public on the date you choose. A number published later can change a backtest.</p>
 <div class="skill-links"><a href="#filings">Explore Filing Lens</a><a href="/lab/#context">Test retrieval</a><a href="/lab/#kv">Explore KV caching</a></div></article>
 <article data-gt-id="P-RISK"><p class="label">Independent project</p><h3>Three clocks for one trade</h3>
 <p>A trade happens at 10:00:04. The pipeline sees it at 10:00:07. My <strong>PySpark</strong> job reads Kafka ticks in five-second windows with <strong>Apache Spark Structured Streaming</strong>. A second job preserves event, broker and ingestion times in <strong>Delta Lake</strong>. Those timestamps let me trace the delay in the Delta tables.</p>
@@ -469,7 +469,7 @@
 <dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
-<script type="module" src="/workshop.mjs?v=1222"></script>
+<script type="module" src="/workshop.mjs?v=1222b"></script>
 <script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=1222kv"></script>
   <!-- Telemetry: privacy-respecting, no cookies, your view only -->
   <script async fetchpriority="low" data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script>

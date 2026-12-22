@@ -5,7 +5,18 @@ const byId = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const tasks = all('[data-task]');
 const done = new Set();
+function guide(name) {
+  const next=tasks.find(tab=>!done.has(tab.dataset.task));
+  const button=byId('next-demo');
+  button.hidden=!done.has(name) || !next;
+  byId('finish-demo').hidden=!!next;
+  if(next) {
+    button.textContent='Next · '+next.textContent;
+    button.onclick=()=>{next.focus({preventScroll:true});next.click()};
+  }
+}
 function select(name) {
+  guide(name);
   for(const tab of tasks) {
     const active=tab.dataset.task===name;
     tab.setAttribute('aria-pressed',String(active));
@@ -15,6 +26,7 @@ function select(name) {
 function complete(name) {
   if(done.has(name)) return;
   done.add(name);
+  guide(name);
   tasks.find(el=>el.dataset.task===name).classList.add('solved');
   byId('progress').textContent=done.size===3?'3 of 3 solved ✓':done.size+' of 3 solved';
   if(typeof window.plausible==='function') window.plausible('Challenge solved',{props:{project:name}});
@@ -29,6 +41,7 @@ function follow() {
 for(const el of tasks) el.onclick=()=>{
   select(el.dataset.task);
   history.replaceState(null,'','#'+el.dataset.task);
+  byId('try').scrollIntoView({block:'start'});
 };
 window.addEventListener('hashchange',follow);
 follow();
@@ -118,6 +131,7 @@ byId('minus').onclick=()=>{limit.stepDown();score()};
 byId('plus').onclick=()=>{limit.stepUp();score()};
 function reset(){
   done.clear();
+  guide('audit');
   for(const t of tasks) t.classList.remove('solved');
   byId('progress').textContent='0 of 3 solved';
   for(const b of all('[data-answer]')) b.removeAttribute('aria-pressed');

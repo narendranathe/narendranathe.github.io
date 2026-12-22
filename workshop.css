@@ -10,11 +10,11 @@ body{overflow-wrap:break-word}
 .hero .bio{max-width:645px}
 .hero .logo-role{letter-spacing:.1em;font-size:.89rem}
 .hero h1{font-size:clamp(4rem,7.8vw,7.2rem);margin:12px 0 30px;letter-spacing:-.075em}
-.hero em{font-weight:400;font-family:Georgia,'Times New Roman',serif;font-style:italic;letter-spacing:-.075em;position:relative;display:inline-block}
+.hero em{margin-left:.055em;font-weight:400;font-family:Georgia,'Times New Roman',serif;font-style:italic;letter-spacing:-.075em;position:relative;display:inline-block}
 .hero em svg{position:absolute;inset:91% 0 auto -2%;width:103%;color:#7db64a;transform:rotate(-2deg)}
 .hero .bio>.lede{font-size:clamp(1.32rem,1.68vw,1.52rem);letter-spacing:-.025em;line-height:1.36;margin-bottom:14px;max-width:44ch}
 .hero .bio>p:not(.lede){font-size:clamp(1.06rem,1.33vw,1.18rem);line-height:1.52;max-width:56ch}
-.hero .bio>p+p:not(.lede){margin-top:10px}
+.hero .bio>p+p:not(.lede){margin-top:10px}.hero .bio>.lede+p{margin-top:0}
 .hero strong{color:var(--ink)}
 .hero-visual{width:90%;max-width:355px;transform:rotate(2.5deg);background:white;padding:12px;box-shadow:0 15px 34px #0d2c2421,0 2px 5px #0d2c2421;border:1px solid #e1e4da}
 .hero-visual:before{content:"";position:absolute;inset:-11px 32% auto 32%;height:32px;transform:rotate(-6deg);background:#d6e7bdde;clip-path:polygon(0 0,100% 0,98% 15%,100% 30%,98% 60%,100% 83%,98% 100%,0 100%,2% 70%,0 50%,2% 14%)}
@@ -28,7 +28,7 @@ body{overflow-wrap:break-word}
 .hero .profiles{margin-top:17px;gap:4px 22px;font-size:.95rem}
 .hero .bio>p a{color:inherit;text-decoration-color:#79a797;font-weight:inherit;text-underline-offset:3px}.hero .bio>p a:hover{color:var(--green)}
 .profiles a:after,.stops [aria-current]:after,.study-routes a:after{content:none}
-.hero .profiles a{line-height:2.2}.hero .profiles svg{display:none}
+.hero .profiles a{line-height:2.2}.hero .profiles svg{display:none}.short-play{display:none}
 .workshop{background:var(--deep);color:#fcfdf7;padding:32px 0 23px}
 .workshop a{color:var(--lime);font-size:.99rem}
 .workshop :focus-visible,.dark :focus-visible{outline-color:#ffda9a}
@@ -43,7 +43,7 @@ body{overflow-wrap:break-word}
 .workshop button:hover{border-color:var(--lime);text-decoration:underline;text-underline-offset:4px}
 #progress,.eyeline,.labfoot{font:.875rem/1.5 var(--mono);color:#c7ddd2}
 #progress,.receipt,.adjust,.brief label{font-variant-numeric:tabular-nums}
-.mission{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.91fr);align-items:center;gap:10%;padding:44px 0 42px;min-height:465px}
+.mission{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.91fr);align-items:center;gap:0 10%;padding:44px 0 42px;min-height:465px}
 .brief h3{font-size:clamp(2.25rem,3.65vw,3.2rem);max-width:19ch;line-height:1.08;margin:12px 0 18px;letter-spacing:-.05em}
 .eyeline{color:var(--lime);letter-spacing:.055em;text-transform:uppercase}
 .brief>p:not(.eyeline){max-width:49ch;color:#e3eee9}
@@ -52,6 +52,9 @@ body{overflow-wrap:break-word}
 .brief p.result{font-size:1rem;color:#c7ddd2;margin-top:16px}
 .deep{gap:10px 22px;margin-top:18px}
 .labfoot{border-top:1px solid #476759;padding-top:16px;gap:18px}
+.labfoot>span{margin-right:auto}
+.labfoot{flex-wrap:wrap}
+.labfoot #next-demo{color:var(--lime);font-family:DM,Arial,sans-serif;font-size:1rem;font-weight:700}
 .labfoot button{color:white;white-space:nowrap;text-decoration:underline;text-underline-offset:5px;min-height:40px}
 .receipt{justify-self:center;position:relative;background:#fcfbf1;color:#142e29;box-shadow:0 12px 32px #001c1a40;width:100%;max-width:454px;font:1rem/1.45 var(--mono);padding:26px clamp(22px,2.6vw,38px) 28px;transform:rotate(1deg);border-radius:3px}
 .receipt:after{content:"";display:block;position:absolute;top:calc(100% - 1px);height:10px;left:0;right:0;background:linear-gradient(135deg,#fcfbf1 50%,transparent 51%) 0 0/16px 12px,linear-gradient(225deg,#fcfbf1 50%,transparent 51%) 0 0/16px 12px}
@@ -110,7 +113,7 @@ body{overflow-wrap:break-word}
 }
 @media(max-width:1070px){
  .labbar,.tasks{gap:3px}.tasks button{font-size:.93rem;padding:9px 12px}
- .mission{gap:6%}.receipt{transform:none}
+ .mission{gap:0 6%}.receipt{transform:none}
  #evidence-list{gap:4px 12px;font-size:.8rem}
  #evidence-list>div{flex-direction:column;align-items:flex-start}
  .hero .intro{gap:5%}.hero .bio>.lede{font-size:1.28rem}
@@ -121,7 +124,7 @@ body{overflow-wrap:break-word}
  .hero .byline{display:block;margin:5px 0 2px;font:italic .83rem/1.12 var(--serif);text-align:center}
  .byline span:first-of-type,.byline svg{display:none}.byline .compact-note{display:block}
  .hero h1{font-size:clamp(2.65rem,9.7vw,5.1rem);margin:10px 0}
- .hero .bio>.lede{margin:22px 0 14px;max-width:49ch}.hero .bio>p:not(.lede){max-width:62ch}
+ .hero .bio>.lede{margin:20px 0 6px;max-width:49ch}.hero .bio>p:not(.lede){max-width:62ch}
  .hero .actions{margin-top:21px}
  .labbar{flex-wrap:wrap;gap:14px}.tasks{order:3;width:100%;justify-content:flex-start;gap:5px}
  .mission{grid-template-columns:1fr;gap:24px;padding:28px 0;align-items:start}
@@ -132,6 +135,9 @@ body{overflow-wrap:break-word}
  .receipt{padding:22px 23px}
  #evidence-list>div{flex-direction:row;align-items:center}
  .gallery,.gallery .project.wide-feature{grid-template-columns:1fr}
+ .gallery .story .actions a{min-height:42px}
+ .mission .brief label{margin-top:8px}
+ .workshop .receipt{scroll-margin-top:12px}
  .gallery .project.wide-feature{display:flex;gap:22px}
  .gallery{gap:28px}.offclock{max-width:60ch}
 }
@@ -143,12 +149,13 @@ body{overflow-wrap:break-word}
  .hero .intro{grid-template-columns:minmax(0,1fr) 22vw;padding-block:30px}
  .hero-visual{width:100%}.hero .logo-role{font-size:.8rem;letter-spacing:.02em}
  .hero .bio>.lede{font-size:1.25rem}.hero .bio>p:not(.lede){font-size:1.04rem}
+ .short-play{display:inline}.long-play{display:none}
  .hero .actions{gap:6px 15px}.hero .actions .watch{min-height:44px}.hero .solid{padding:12px 16px}
  .hero .watch{gap:6px;font-size:.92rem}.hero .profiles{gap:1px 15px;font-size:.9rem}
  .labbar{padding-bottom:18px}.tasks{align-items:stretch}.tasks button{flex:1;padding:5px 6px;font-size:.9rem;line-height:1.25;border-color:#517268;border-radius:9px}
  .labbar h2{font-size:1.62rem}#progress{font-size:.82rem}
  .workshop{padding:22px 0 12px}.eyeline{font-size:.8rem}
- .mission{gap:18px;padding-top:22px}.mission h3{font-size:2rem;margin-top:-6px}
+ .mission{gap:16px;padding-top:19px}.mission h3{font-size:2rem;margin-top:-6px}
  .mission .receipt{padding:16px 18px}
  .receipt figcaption{font-size:1.3rem;padding-bottom:11px}
  .receipt figcaption span{font-size:.8rem}
@@ -156,16 +163,21 @@ body{overflow-wrap:break-word}
  .receipt thead th{font-size:.81rem}.receipt tfoot th{font-size:1.05rem}.receipt tfoot td{font-size:1.38rem}
  .picks{gap:7px;padding-top:6px}.picks button{flex:auto;font-size:.94rem;padding:9px 10px}
  .brief .deep{gap:8px 16px}
- .labfoot{font-size:.81rem}
+ .labfoot{font-size:.81rem;gap:5px 12px}
+ .labfoot:has(#next-demo:not([hidden]), #finish-demo:not([hidden]))>span{width:100%;order:3}
+ .labfoot button{min-height:44px}
  .gallery .story .actions{gap:4px 14px}
  #projects{padding-top:46px}
 }
 @media(max-width:390px){
- .hero h1{font-size:10vw}
+ .hero h1{font-size:10.5vw}
  .hero .logo-role{font-size:.77rem;letter-spacing:0}
  .hero .profiles{gap:1px 13px}
  #evidence-list>div{display:block}#evidence-list>div span{display:block}
  .labbar h2{font-size:1.41rem}
+ .hero .actions{gap:5px 12px}
+ .hero .solid{padding:12px 13px}
+ .hero .watch{font-size:.92rem}
 }
 @media print{
  .workshop,.hero-visual:before{display:none}
