@@ -1,0 +1,53 @@
+# Project directory · Narendranath Edara
+
+[Portfolio](https://narendranathe.github.io/#projects) · [Financial Data Lab](https://financial-data-lab.narendranath9.chatgpt.site/) · [Interactive experiments](https://narendranathe.github.io/lab/#agent)
+
+I keep the code for each project with its data and tests. Pick a question below to read the implementation, inspect a change or check the output on GitHub.
+
+## Financial research and market data
+
+In [portfolio-risk-analytics](https://github.com/narendranathe/portfolio-risk-analytics), two clocks matter. When did a company make a number public? When did a price update reach a consumer?
+
+| Project | Implementation | Verify the result | Code change |
+| --- | --- | --- | --- |
+| [Filing Lens](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens) | [Filter SEC facts by date](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/projects/filing-lens/engine.mjs) · [MCP tools](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/projects/filing-lens/ops/tools_server.py) | [Retrieval tests](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/projects/filing-lens/tests.mjs) · [Run](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/51125649071) | [Retrieval and tools](https://github.com/narendranathe/portfolio-risk-analytics/commit/61b505caee1477c28db2898ac3753c030705ba3f) |
+| [Portfolio Risk Analytics](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/src/streaming) | [PySpark window](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py) · [Delta writer](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py) | [Five simulated ticks](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/tests/test_market_windows.py) · [Run](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/51130200939) | [Window replay](https://github.com/narendranathe/portfolio-risk-analytics/commit/7ca6b219c4a52c86a95a6cdf0c079f1d97059d81) |
+| [Feed Watch](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch) | [Forecast late prices and detect a silent feed](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/projects/feed-watch/feed_watch.py) | [Backtest](https://github.com/narendranathe/portfolio-risk-analytics/blob/main/projects/feed-watch/test_feed_watch.py) · [Run](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50922301008) | [Forecasts and alerts](https://github.com/narendranathe/portfolio-risk-analytics/commit/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd) |
+
+Filing Lens uses public SEC data. The market examples use simulated ticks. The Spark replay exercises the consumer’s window function with a temporary file stream. It runs without Kafka or Delta Lake.
+
+## Payments and fraud scoring
+
+A payment processor might send out exactly the right total and still underpay a shop. The projects in [fraud-detection-ml-platform](https://github.com/narendranathe/fraud-detection-ml-platform) use simulated records to check who got paid and which transactions were scored.
+
+| Project | Implementation | Verify the result | Code change |
+| --- | --- | --- | --- |
+| [Fraud Score Coverage](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage) | [Match IDs and model versions](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-coverage/coverage.sql) · [Redis lookup](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-coverage/coverage_store.py) | [PostgreSQL and Redis test](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-coverage/integration.py) · [Run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247) | [Versioned summaries](https://github.com/narendranathe/fraud-detection-ml-platform/commit/8e0964843fb57228931d8b28558f49095e9f86f0) |
+| [Settlement Control](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control) | [Reconcile payments by merchant and currency](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/settlement-control/audit.sql) | [Five replays](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/settlement-control/parity.mjs) · [Run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50922297304) | [Merchant audit](https://github.com/narendranathe/fraud-detection-ml-platform/commit/99d15b9f03a9912d763d4fd855710e0e0e4ea1f3) |
+| [Fraud Score Reconciliation](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation) | [Python reconciliation](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-reconciliation/reconcile.py) · [Rust policy](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-reconciliation/policy.rs) | [Replay decisions](https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-reconciliation/test_reconcile.py) · [Run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50922297187) | [Python and Rust checks](https://github.com/narendranathe/fraud-detection-ml-platform/commit/f341d432c25c6a279594342d34903e7c4ccd6e6f) |
+
+## How the demos work
+
+The [portfolio repository](https://github.com/narendranathe/narendranathe.github.io) contains the code that runs in the browser, [recordings](static/demos/) and [automated checks](https://github.com/narendranathe/narendranathe.github.io/actions/workflows/project-examples.yml). The work examples are independent reproductions with fictional records. Employer code and client records stay private.
+
+| Try it | Read the code | Check the result |
+| --- | --- | --- |
+| [Why does $300 become $600?](https://narendranathe.github.io/impact/#rename) | [SQL](impact/history.sql) · [Browser logic](impact/history.mjs) | [Match each payment against SQLite](scripts/test_history_sql.py) · [Demo commit](https://github.com/narendranathe/narendranathe.github.io/commit/f3cac4579844d96a5bfeec36970d85c5370ef78e) |
+| [Which number can the agent trust?](https://narendranathe.github.io/lab/#agent) | [Route a question and select a tool](lab/agent.mjs) | [Routing and tool tests](lab/checks.mjs) · [Commit](https://github.com/narendranathe/narendranathe.github.io/commit/cdee5a9ec036ca205014ff29d6016a5f16b44447) |
+| [Which source gets dropped?](https://narendranathe.github.io/lab/#context) | [Context budget](lab/engine.mjs) · [Token counts](lab/tokenize.mjs) | [Test three budgets](lab/checks.mjs) |
+| [How much of a prompt can be reused?](https://narendranathe.github.io/lab/#kv) | [KV cache](lab/inference.mjs) | [Compare cached and full results](lab/inference.test.mjs) · [Commit](https://github.com/narendranathe/narendranathe.github.io/commit/d11aee2f962b8ec95d6c38406bb792a694d776c7) |
+| [Does the trend change the forecast?](https://narendranathe.github.io/lab/#lstm) | [Train a small LSTM](lab/train_lstm.py) | [Compare Python and JavaScript](lab/inference.test.mjs) |
+| [Would the Rust port make the same decision?](https://narendranathe.github.io/lab/#rust) | [Python reference](lab/replay.py) · [Rust](lab/policy.rs) | [Compare 372 inputs per policy](lab/inference.test.mjs) |
+| [What if a reload stops halfway?](https://narendranathe.github.io/case-studies/postmortems/failed-reload/) | [Stage and retry a batch](proof/failed-reload/demo.py) | [Recovery cases](proof/failed-reload/) · [Commit](https://github.com/narendranathe/narendranathe.github.io/commit/d2f4f2d83757afc59381f127b466c78ec6d88626) |
+
+## Run the examples locally
+
+From the root of this repository, use Python 3.11+ and Node.js 22+. These commands need no account or API key.
+
+```sh
+python3 -B scripts/test_history_sql.py -v
+node lab/checks.mjs
+python3 -B examples/evaluate.py
+```
+
+The first command compares both joins with the exact JavaScript used on the website. A second test adds a payment for a year with no matching label. The amount is zero, so the total still balances. The check has to identify the missing payment by ID.

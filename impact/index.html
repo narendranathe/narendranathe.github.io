@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://narendranathe.github.io/static/share-history.jpg?v=fa7a7a4e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A <link rel="canonical" href="https://narendranathe.github.io/impact/">20 payment and a <link rel="canonical" href="https://narendranathe.github.io/impact/">80 payment total $600 if each is counted twice. Including the year in the join restores the correct $300 total.">
+<meta property="og:image:alt" content="A $120 payment and a $180 payment total $600 if each is counted twice. Including the year in the join restores the correct $300 total.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
 <script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script><style>
 #history-lab{margin:1.3rem auto 2rem;padding:clamp(14px,3.1vw,26px);background:#10332e;border-radius:18px;color:#f6faf7}
@@ -47,6 +47,7 @@
 <div aria-live="polite" aria-atomic="true"><output></output><p class="finding"></p></div>
 </section>
 <noscript><p>Joining on code alone gives four rows and $600. Adding the year returns two rows and $300.</p></noscript>
+<p><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/impact/history.sql">Run both joins in SQLite</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/scripts/test_history_sql.py">See how the tests check each payment</a></p>
 <h2>How I checked the real change</h2>
 <p>I mapped 29 places in existing reports that would be affected. The business chose to keep the name that applied in each year. I moved the year to the table that stores descriptions, updated the full and incremental loads and built a repair for older records.</p>
 <p>My first correct query took <strong>66 seconds</strong> on a test server with about 280,000 rows. I kept that version as a reference and rewrote it with set-based joins. It ran in <strong>1.4 seconds</strong>. I compared every row and got the same result. We released the change in November 2026.</p>

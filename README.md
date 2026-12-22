@@ -1,5 +1,7 @@
 # Narendranath Edara
 
+**[Find a project on GitHub](PROJECTS.md)** · Open the implementation, test suite, GitHub Actions run and original commits for each project.
+
 [About me](https://narendranathe.github.io/) · [Résumé (PDF)](https://narendranathe.github.io/static/resume.pdf) · [Four case studies (PDF)](https://narendranathe.github.io/static/cases.pdf) · [Email](mailto:edara.narendranath@gmail.com) · [LinkedIn](https://www.linkedin.com/in/narendranathe/) · [GitHub](https://github.com/narendranathe) · [Substack](https://narendranathe.substack.com/)
 
 I’m Naren, a data engineer at ExponentHR in Texas. This repository holds my website, including the code behind the interactive examples, their test cases and the short recordings you can watch on the site.
@@ -10,7 +12,7 @@ I’m Naren, a data engineer at ExponentHR in Texas. This repository holds my we
 
 I’m a Data Engineer I and the reporting release owner at ExponentHR. A tester once found a client that had missed a fix. I checked the maintenance batches and found 15 affected databases. IT and I brought them back on schedule in a day. [Read the recovery timeline](https://narendranathe.github.io/case-studies/postmortems/failed-reload/).
 
-[Try the reporting example](https://narendranathe.github.io/impact/#rename). Two payments add up to $300. A join that ignores the year doubles the total. The example uses fictional records. I explain how I checked the real model on a test server and brought query time from 66 seconds to 1.4 seconds without changing any result. [View the teaching code](impact/history.mjs) or run `node scripts/check-history.mjs`.
+[Try the reporting example](https://narendranathe.github.io/impact/#rename). Two payments add up to $300. A join that ignores the year doubles the total. The example uses fictional records. I explain how I checked the real model on a test server and brought query time from 66 seconds to 1.4 seconds without changing any result. [Read the SQL](impact/history.sql), [see the browser code](impact/history.mjs) or compare their results with `python3 scripts/test_history_sql.py -v`.
 
 My work with AI assistants covers an MCP integration for onboarding, schema context for Claude Code and ongoing semantic modeling in Databricks AI/BI Genie. [Try the independent agent demo](https://narendranathe.github.io/lab/#agent) to see how counting rows at the wrong level changes a sales figure.
 
@@ -22,7 +24,7 @@ The examples below use public filings and simulated events. I’ve included the 
 
 | GitHub project | What the run showed | Evidence |
 | --- | --- | --- |
-| [Filing Lens](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens) | A stock split explains why two filings give different earnings for the same year. | [Live](https://financial-data-lab.narendranath9.chatgpt.site/) · [CI](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50835258877) |
+| [Filing Lens](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens) | A stock split explains why two filings give different earnings for the same year. | [Live](https://financial-data-lab.narendranath9.chatgpt.site/) · [CI](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/51125649071) |
 | [Settlement Control](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control) | Detected a simulated $140 shortfall in a batch that balances. | [Live](https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement) · [CI](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50834905598) |
 | [Market feed monitor](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch) | All four forecasts missed the six late updates in the test set. A separate watchdog flags delays and silence. | [Results](https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json) · [Test run](https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50662172384) · [Case study](https://narendranathe.github.io/case-studies/#lstm) |
 | [Fraud score reconciliation](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation) | The Rust release rule agreed with Python on 90 synthetic batches. Four were held, including a missing score masked by a duplicate. | [Results](https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json) · [Test run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50662178086) · [Case study](https://narendranathe.github.io/case-studies/#rust) |
