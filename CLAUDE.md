@@ -2,11 +2,11 @@
 
 ## What visitors should see
 
-Start the website with Naren. Give a visitor his role, the problems teammates trust him with and his part in architecture, prioritization, delivery and production support. Anchor this in his own words and examples. A model, industry or incident belongs on its project page. An existing personal interest can make the person easier to remember. Keep the résumé and contact links easy to reach.
+Use Narendranath Edara in the homepage heading, web app label and social preview. Give a visitor his role, the problems teammates trust him with and his part in architecture, prioritization, delivery and production support. Anchor this in his own words and examples. A model, industry or incident belongs on its project page. An existing personal interest can make the person easier to remember. Keep the résumé and contact links easy to reach.
 
 The profile README should help a developer navigate independent repositories. Identify the author, describe what each repository contains and point directly to source and tests. The website README is a setup and maintenance guide. The portfolio and these two READMEs have different readers. The profile must never imply Naren trained a model that he actually integrated.
 
-Use Narendranath Edara for the full name and Naren in conversation. Write as the engineer who made the decision. Give one concrete reason for the tradeoff. Show real work on semantic models, MCP, code review, reliability and ownership. Keep payroll examples in deeper case studies. Use Data Engineer for ExponentHR, starting August 2024, in the timeline, structured data, résumé and PDF preview. Show the scope of release ownership through concrete decisions. Keep the camera-shop exercises optional, keep personal job-search automation off the showcase and preserve [career guidance](docs/career-positioning-2026.md).
+Write as the engineer who made the decision. Give one concrete reason for the tradeoff. Show real work on semantic models, MCP, code review, reliability and ownership. Keep payroll examples in deeper case studies. Use Data Engineer for ExponentHR, starting August 2024, in the timeline, structured data, résumé and PDF preview. Show the scope of release ownership through concrete decisions. Keep the camera-shop exercises optional, keep personal job-search automation off the showcase and preserve [career guidance](docs/career-positioning-2026.md).
 
 For applied projects, provide a live action and the runnable GitHub directory. Link to a pinned output, a passing workflow and a short lab example. Show which measurements come from a larger replay and which come from the teaching example. Link back from each project README.
 

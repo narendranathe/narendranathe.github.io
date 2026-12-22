@@ -536,7 +536,7 @@ def test_reader_navigation() -> None:
 def test_personal_intro_and_project_navigation(html: str) -> None:
     """Keep the personal introduction separate from the opt-in lab and project gallery."""
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
-    assert all(token in hero for token in ("Naren", "Data Engineer", "E-PLAN", "ExponentHR", "releases"))
+    assert all(token in hero for token in ("<h1>Narendranath Edara</h1>", "Data Engineer", "E-PLAN", "ExponentHR", "releases"))
     assert not any(token in hero for token in ("Qwen", "agent-screen", "data-payout", "payroll", "data-watch"))
     positions = [html.index(f'id="{key}"') for key in ("hero", "work", "projects", "contact", "decisions", "systems", "skills", "agent-lab", "videos", "try", "about", "research")]
     assert positions == sorted(positions)
@@ -567,7 +567,9 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     links = [career.index(f'href="#role-{key}"') for key in roles]
     assert links == sorted(links)
     assert 'class="brand"' in html and 'Narendranath Edara</span>' in html
-    assert '"alternateName": "Naren"' in html
+    assert '"name": "Narendranath Edara"' in html
+    assert '"short_name": "Narendranath Edara"' in (REPO_ROOT/'static/site.webmanifest').read_text()
+    assert "Narendranath Edara</text>" in (REPO_ROOT/'scripts/social-card.svg').read_text()
     skills = html[positions[6]:positions[7]]
     for token in ("PostgreSQL", "Redis", "NoSQL", "Snowflake SQL", "DuckDB", "PySpark", "Apache Spark",
                   "Delta tables", "Microsoft Fabric", "T-SQL", "SSIS", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",

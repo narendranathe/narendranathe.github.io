@@ -60,7 +60,7 @@ body{background:var(--paper)}
 #overview .cover{display:grid;grid-template-columns:minmax(0,1fr) 24%;align-items:center;gap:0 10%;padding-block:clamp(32px,3vw,43px)}
 .identity{align-self:end}.identity p{display:flex;align-items:center;gap:15px;font:700 1.16rem/1.35 DM,sans-serif;color:#165f49}
 .identity p span{border-left:1px solid #9baaa4;padding-left:15px;color:var(--muted);font-weight:400;font-size:1rem}
-.cover h1{margin:10px 0 16px;font-size:clamp(3.55rem,6.1vw,5.35rem);letter-spacing:-.052em;line-height:1.03}
+.cover h1{margin:10px 0 16px;font-size:clamp(2.7rem,5.45vw,4.625rem);letter-spacing:-.052em;line-height:1.03}
 .summary-copy{align-self:start}.summary-copy p{max-width:59ch;text-wrap:pretty}
 .summary-copy p:first-child{font-size:clamp(1.16rem,1.67vw,1.4rem);line-height:1.4;letter-spacing:-.022em}
 .summary-copy p+p{font-size:1.065rem;line-height:1.55;margin-top:13px;max-width:65ch;color:var(--muted)}
@@ -120,7 +120,7 @@ footer.wrap{border-top:1px solid var(--line);font-size:.88rem}
   .bar{height:62px}.bar .brand span{font-size:1rem}
   #overview .cover{grid-template-columns:1fr 24%;padding:26px 0;gap:16px 12px}
   .identity{align-self:center}.identity p{font-size:1rem;gap:10px}.identity p span{font-size:.92rem;padding-left:10px}
-  .cover h1{font-size:clamp(2.2rem,10vw,4.3rem);margin:7px 0 0;letter-spacing:-.05em}
+  .cover h1{font-size:clamp(1.75rem,8.5vw,3.8rem);margin:7px 0 0;letter-spacing:-.05em}
   .cover .hero-visual{grid-row:1;max-width:130px}
   .cover .hero-visual picture img{aspect-ratio:1;object-position:50% 8%;border-radius:7px}
   .summary-copy{grid-column:1/-1}.summary-copy p+p{font-size:1rem;line-height:1.5}
@@ -148,7 +148,7 @@ footer.wrap{border-top:1px solid var(--line);font-size:.88rem}
 }
 @media(max-width:360px){
   .identity p{font-size:.85rem}.identity p span{font-size:.77rem}
-  .cover h1{font-size:9.7vw}.reading>div{gap:6px}.tools{gap:10px;font-size:.87rem}
+  .cover h1{font-size:8.5vw}.reading>div{gap:6px}.tools{gap:10px;font-size:.87rem}
 }
 @media print{
   #projects{background:white;color:var(--ink)}.studies p,#projects a{color:var(--ink)}.reading{display:none}
