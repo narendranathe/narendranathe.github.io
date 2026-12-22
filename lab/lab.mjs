@@ -1,4 +1,4 @@
-import {kv,lstm,rust} from './deep.mjs?v=12952b377';
+import {kv,lstm,rust} from './deep.mjs?v=a5d923bec';
 const additional={kv,lstm,rust};
 import {evaluate} from './engine.mjs';
 import {investigate, classify} from './agent.mjs';
@@ -33,7 +33,7 @@ const pages={
 };
 function shell(key,settings){
   const p=pages[key];
-  document.title=p.title+' | Naren Edara';
+  document.title=p.title+' | Narendranath Edara';
   $('view').innerHTML=`<div class="flex"><h1>${p.title}</h1><span class="flag">${p.tag}</span></div>
   <p class="lead">${p.lead}</p>
   <div class="grid"><div class="settings">${settings}</div><div id="display" class="display" aria-live="polite" aria-atomic="true"></div></div>

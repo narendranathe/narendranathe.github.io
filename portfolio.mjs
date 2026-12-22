@@ -80,3 +80,59 @@ function payout(caseName){
   $('allocation-decision').textContent=wrong?'Review Harbor’s payout. Birch received the difference.':'Both merchants match. The allocation check passes.';
 }
 for(const button of scenarioButtons)button.onclick=()=>payout(button.dataset.payout);
+// The links also work with scripts disabled. Scrolling never moves keyboard focus.
+const roleLinks=[...document.querySelectorAll('.stops a')];
+const careers=roleLinks.map(a=>$(a.hash.slice(1)));
+let activeRole,framePending=false;
+function followRole(){
+  framePending=false;
+  const threshold=Math.max(116,innerHeight*.35);
+  let next=0;
+  for(let i=1;i<careers.length;i++)if(careers[i].getBoundingClientRect().top<=threshold)next=i;
+  if(next===activeRole)return;
+  activeRole=next;
+  roleLinks.forEach((a,i)=>{
+    if(i===next)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+    careers[i].classList.toggle('in-view',i===next);
+  });
+}
+function requestRole(){
+  if(!framePending){framePending=true;requestAnimationFrame(followRole)}
+}
+if(careers.length && careers.every(Boolean)){
+  addEventListener('scroll',requestRole,{passive:true});
+  addEventListener('resize',requestRole);
+  addEventListener('pageshow',requestRole);
+  requestRole();
+}
+
+// Local replay of projects/score-coverage/integration.py. No financial data or service calls.
+const choices=document.querySelector('.coverage-choices');
+if(choices){
+  const buttons=[...choices.querySelectorAll('button')];
+  const expected=Array.from({length:50},(_,i)=>i+1);
+  const attempts=[...expected.slice(0,-1),1];
+  const cases={
+    duplicate:['Transaction 1 appears twice. Transaction 50 has no score. Counting receipts hides the gap.','Revision 1 · Redis cache hit'],
+    late:['Score 50 arrives. The new revision gets a different cache key, so the old count can’t hide the update.','Revision 2 · PostgreSQL read'],
+    outage:['Redis is unavailable. The reviewer still sees the last completed check directly from PostgreSQL.','Revision 2 · PostgreSQL fallback']
+  };
+  function showCase(key){
+    const scored=new Set(key==='duplicate'?attempts:[...attempts,50]);
+    const covered=expected.filter(x=>scored.has(x));
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===key)));
+    $('score-grid').replaceChildren(...expected.map(id=>{
+      const cell=document.createElement('span');
+      cell.textContent=String(id).padStart(2,'0');
+      cell.classList.toggle('missing',!scored.has(id));
+      return cell;
+    }));
+    $('score-count').textContent=covered.length+' of '+expected.length+' scored';
+    $('score-note').textContent=cases[key][0];
+    $('score-source').textContent=cases[key][1];
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>showCase(b.dataset.case)));
+  showCase('duplicate');
+  choices.hidden=false;
+}

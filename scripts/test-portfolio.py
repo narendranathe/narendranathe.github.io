@@ -532,10 +532,20 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     hero = html.split('<section class="hero"',1)[1].split("</section>",1)[0]
     assert all(token in hero for token in ("Naren", "Data Engineer", "ExponentHR", "E1-CDC", "E2-CICD", "E-MCP"))
     assert "payroll" not in hero.lower() and "data-payout" not in hero
-    positions = [html.index(f'id="{key}"') for key in ("hero", "about", "systems", "projects", "research", "contact")]
+    positions = [html.index(f'id="{key}"') for key in ("hero", "about", "systems", "skills", "projects", "research", "contact")]
     assert positions == sorted(positions)
     career = html[positions[1]:positions[2]]
-    periods = [career.index(f"<h3>{name}") for name in ("Zomato","Udaan","C2FO","Missouri","ExponentHR")]
+    roles = ("exponent", "missouri", "c2fo", "udaan", "zomato")
+    periods = [career.index(f'id="role-{key}"') for key in roles]
+    links = [career.index(f'href="#role-{key}"') for key in roles]
+    assert links == sorted(links)
+    assert 'class="brand"' in html and 'Narendranath Edara</span>' in html
+    assert '"alternateName": "Naren"' in html
+    skills = html[positions[3]:positions[4]]
+    for token in ("PostgreSQL", "Redis", "NoSQL", "Snowflake SQL", "DuckDB", "PySpark", "Apache Spark",
+                  "Delta tables", "Microsoft Fabric", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",
+                  'id="data-platforms"', "score-coverage", "data-case=\"outage\""):
+        assert token in skills, token
     assert periods == sorted(periods)
     for section in (hero, html[positions[-1]:].split("</section>")[0]):
         for destination in ("mailto:", "linkedin.com/in/narendranathe", "github.com/narendranathe", "narendranathe.substack.com", 'download="Naren.pdf"'):
@@ -1613,7 +1623,7 @@ def test_hero_alt_text_includes_role() -> None:
     )
     assert alt_match, "hero <img> missing alt attribute"
     alt = alt_match.group(1)
-    assert "Naren" in alt, f"hero alt must include the name: {alt!r}"
+    assert "Narendranath Edara" in alt, f"hero alt must include the name: {alt!r}"
     assert "Engineer" in alt or "Engineering" in alt, (
         f"hero alt must include the role keyword (e.g. 'AI Platform "
         f"Engineer'); got {alt!r}"

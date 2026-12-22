@@ -94,6 +94,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-MCP": ("Integrated MCP with semantic definitions for employee self-service and onboarding.", "STATED", "Owner work record, December 2026"),
     "E-AICTX": ("Built an internal Claude Code context tool for table relationships, grain and SQL joins.", "STATED", "Owner work record, September 2026"),
     # --- Projects ---
+    "P-COVERAGE": ("50 synthetic receipt attempts covered 49 expected IDs. The missing score arrived in revision 2. Tested PostgreSQL 16, Redis 7, cache outage and four concurrent writers. Snowflake query checked in DuckDB.", "DOC", "https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247"),
     "P-FILINGS": ("117 SEC facts for three companies. NVIDIA FY2024 diluted EPS was $11.93 in the original filing and $1.19 in a later comparative.", "DOC", "https://github.com/narendranathe/portfolio-risk-analytics/blob/61b505caee1477c28db2898ac3753c030705ba3f/projects/filing-lens/facts.json"),
     "P-SETTLEMENT": ("Simulated batch B-071 balances at $1,500 with $140 allocated to the wrong merchant. Five web replays agree with SQLite.", "DOC", "https://github.com/narendranathe/fraud-detection-ml-platform/blob/99d15b9f03a9912d763d4fd855710e0e0e4ea1f3/projects/settlement-control/cases.json"),
     "P-LSTM": ("Four models missed six late records in a 411-target Kinesis holdout. A separate watchdog flags delays and silence.", "DOC", "https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json"),
@@ -123,6 +124,7 @@ WITHHELD: dict[str, tuple[str, str]] = {
 SECTION_LABELS = {
     "hero": "Introduction",
     "about": "Career history",
+    "skills": "Technical skills and score coverage",
     "proof": "Measured outcomes",
     "experience": "Experience",
     "systems": "Production systems",

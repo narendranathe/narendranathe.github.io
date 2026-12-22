@@ -26,4 +26,12 @@ body .naren-bar {display:block;position:sticky;top:0;z-index:30;width:100%;max-w
  .naren-bar .naren-links .naren-name{font-size:1rem}
 }
 @media print{body .naren-bar{display:none}}
-
+@media(max-width:500px){
+ .naren-bar .naren-links{padding-inline:14px;gap:12px}
+ .naren-bar .naren-links .naren-name{white-space:normal;line-height:1.02;font-size:1.04rem;min-width:0}
+ .naren-bar .naren-links .download-file,.naren-bar .naren-links summary{font-size:.88rem}
+}
+@media(max-width:365px){
+ .naren-bar .naren-links{padding-inline:10px;gap:10px}
+ .naren-bar .naren-links .naren-name{max-width:125px}
+}

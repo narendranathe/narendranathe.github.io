@@ -14,12 +14,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="recruiter.css?v=20261213">
-<link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=3ea153a66"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script></head>
 <body>
 <header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
-<a href="/" class="naren-name">Naren Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#systems" class="desktop-portfolio">Current work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
-<a class="download-file" href="/static/resume.pdf?v=39e4b530" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#systems" class="mobile-portfolio">Current work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a class="download-file" href="/static/resume.pdf?v=393abe14" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
   <div class="note">
     <main>
@@ -44,6 +44,9 @@
         <p>The data is synthetic. This exercise tests how the pipeline behaves, and a separate evaluation on representative data would be necessary to assess fraud detection quality.</p>
       </section>
       <section>
+        <h2>Did the missing score arrive?</h2>
+        <p>I checked 50 expected IDs against predictions in PostgreSQL. The first 50 attempts covered only 49 transactions. I stored a new revision when the last score arrived, so a reader could see the update even while Redis held an earlier result.</p>
+        <p><a href="/#data-platforms">Replay the late score and cache outage</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">SQL and tests</a></p>
         <h2>Explore the code</h2>
         <p class="code-links">
           <a href="https://github.com/narendranathe/fraud-detection-ml-platform">Repository</a>

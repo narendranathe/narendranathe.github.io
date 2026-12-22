@@ -2,7 +2,7 @@
 
 December 21, 2026
 
-Introduce Naren in the first person. Say where he works, what he looks after and how he got here. Follow his early work in operations through product, university engineering and today’s production responsibilities. Then show independent experiments and the published research. Keep the owner’s job search separate.
+Use Narendranath Edara in full and Naren alone in conversation. Introduce his current work in the first person. Begin with his data engineering roles at ExponentHR and Missouri S&T, then C2FO, Udaan and Zomato. Keep the employer index and the job dates in the same order. Link each skill to a production account or an independent implementation. Describe the Snowflake SQL query as tested in DuckDB. Keep the owner’s job search separate.
 
 Start each article with the issue a reader would have faced. Describe how it showed up, what Naren checked, what he changed with others and what he still doesn’t know. Use plain language before a technical term. Keep the source of each result clear, especially where the data is simulated. Never turn a test result into a customer story. Keep the résumé download, contact details and profiles available on a phone as well as a desktop.
 

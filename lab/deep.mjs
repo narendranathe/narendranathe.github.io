@@ -21,7 +21,7 @@ const projects={
   "rust": "https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation"
 };
 function scaffold(key,title,tag,intro,left,story,links) {
-  document.title=title+' | Naren Edara';
+  document.title=title+' | Narendranath Edara';
   $('view').innerHTML=`<section class="deep ${key}"><div class="flex"><h1>${title}</h1><span class="flag">${tag}</span></div>
   <p class="lead">${intro}</p>
   <div class="grid"><div class="settings">${left}</div><div class="display" id="display" aria-live="polite" aria-atomic="true"></div></div>

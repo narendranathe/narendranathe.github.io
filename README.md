@@ -4,7 +4,7 @@
 
 I’m Naren, a data engineer at ExponentHR in Texas. This repository holds my website, including the code behind the interactive examples, their test cases and the short recordings you can watch on the site.
 
-I started out working with restaurants at Zomato and planning inventory at Udaan. [My work history](https://narendranathe.github.io/#about) follows that path through a fintech internship, graduate school and my first engineering work at Missouri S&T.
+[My timeline](https://narendranathe.github.io/#about) starts at ExponentHR and goes back through Missouri S&T, C2FO and Udaan to Zomato, where a weekly pricing report first got me interested in whether numbers reached people in time to act.
 
 ## Data platforms and applied AI
 
@@ -14,7 +14,11 @@ One weekend, a transaction log filled up while we were rebuilding 15 reporting d
 
 These days I’m working on how AI assistants interpret the tables behind a report. You can [try a small example with orders and line items](https://narendranathe.github.io/lab/#agent) or read [my research with David Bojanic and Jane Zhang](https://doi.org/10.1080/10495142.2025.2525123) on how language models interpret visitor reviews.
 
+[My skills section](https://narendranathe.github.io/#skills) connects Microsoft Fabric, Power BI, MCP and Databricks AI/BI Genie with the problems I work on. In my own [PySpark projects](https://github.com/narendranathe/portfolio-risk-analytics/tree/main/src/streaming) I track when a Kafka message was created and when it reached a Delta table.
+
 ## Independent finance projects
+
+[Fraud Score Coverage](https://narendranathe.github.io/#data-platforms) catches a missing score in 50 simulated receipts. Try the late score and Redis outage, then inspect the [PostgreSQL schema and Snowflake SQL view](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage). [The integration run](https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247) used PostgreSQL 16 and Redis 7 and checked the view in DuckDB.
 
 The examples below use public filings and simulated events. I’ve included the original inputs and checks so you can follow each result back to the code.
 

@@ -1,8 +1,8 @@
-# Maintaining Naren Edara’s portfolio
+# Maintaining Narendranath Edara’s portfolio
 
 ## What visitors should see
 
-Introduce Naren, his current role and the work that brought him here. Follow the career timeline with production responsibilities, independent projects, research and writing. Make contact details, social profiles and a résumé download easy to reach throughout. Keep personal job-search automation out of featured work. Offer a working example, a short captioned MP4 and a source link for each featured project. Start a project with the problem the reader can recognize. Explain how Naren investigated it and what changed. See [positioning](docs/career-positioning-2026.md) and [lab methods](lab/README.md).
+Use Narendranath Edara for the full name and Naren alone for the greeting. Open with his current data engineering work. Keep the timeline in reverse chronological order from ExponentHR through Missouri S&T, C2FO and Udaan to Zomato. Follow with production responsibilities, technical skills linked to implementations, independent projects, research and writing. Make contact details, social profiles and a résumé download easy to reach throughout. Keep personal job-search automation out of featured work. Offer a working example, a short captioned MP4 and a source link for each featured project. Start a project with the problem the reader can recognize. Explain how Naren investigated it and what changed. See [positioning](docs/career-positioning-2026.md) and [lab methods](lab/README.md).
 
 For applied projects, provide a live action and the runnable GitHub directory. Link to a pinned output, a passing workflow and a short lab example. Show which measurements come from a larger replay and which come from the teaching example. Link back from each project README.
 
