@@ -36,6 +36,7 @@ dialog.addEventListener('close',()=>{
   lastFocus?.focus({preventScroll:true});
 });
 $('close-video').onclick=()=>dialog.close();
+$('open-lab').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 for(const a of document.querySelectorAll('a[href^="/lab/"],a[href^="/static/resume.pdf"],a[href^="mailto:"]')) {
   a.addEventListener('click',()=>track(a.href.includes('resume.pdf')?'Resume Download':a.protocol==='mailto:'?'Email':'Open demo',a.hash.slice(1)||'portfolio'));

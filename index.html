@@ -78,7 +78,7 @@
   </script>
 <link rel="stylesheet" href="case-studies/routes.css">
   <link rel="stylesheet" href="workshop.css?v=1222b">
-<link rel="stylesheet" href="trace/site.css?v=p1">
+<link rel="stylesheet" href="trace/site.css?v=p2">
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
@@ -111,9 +111,9 @@
                    width="1122" height="1402"
                    loading="eager" decoding="async" fetchpriority="high">
             </picture></aside><div><b>Hi, I’m Naren.</b><span class="logo-role">Data Engineer &middot; Plano, TX</span></div></div>
-<h1>I build AI agents for <em>financial data.</em></h1>
-<p class="lede" data-gt-id="P-TRACE, P-QWEN">I gave Qwen a test batch that balanced to the cent. One shop was still $140 short.</p>
-<p data-gt-id="P-QWEN">It stopped after two checks. I rewrote the task and tool descriptions, then <a href="#model">ran it again</a>.</p>
+<h1>I build AI agents <em>for financial data.</em></h1>
+<p class="lede" data-gt-id="P-TRACE, P-QWEN">I gave Qwen a batch of test payments that balanced to the cent. One shop was still $140 short.</p>
+<p data-gt-id="P-QWEN">It stopped after two checks. I rewrote the instructions and <a href="#model">ran it again</a>.</p>
 <p class="delivery" data-gt-id="E2-CICD, E-OWN">At work, I <a href="#releases">coordinate releases across seven repositories</a>.</p>
 <div class="actions"><button type="button" class="solid" id="replay-qwen">Replay Qwen <span aria-hidden="true">↻</span></button>
 <a class="watch" href="/static/demos/trace.mp4" data-watch="trace" aria-label="Play settlement agent walkthrough, 24 seconds"><i aria-hidden="true"></i>Watch 24s</a></div>
@@ -123,7 +123,7 @@
 <a href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a></div>
 </div>
 <div class="desk" id="investigate" data-gt-id="P-TRACE, P-QWEN">
-<div class="display" id="agent-screen"><img src="/static/demos/trace.jpg" alt="Harbor received $820 of $960 due. Birch received the other $140." width="960" height="544"></div>
+<div class="display" id="agent-screen" aria-live="off"><img src="/static/demos/trace.jpg" alt="Harbor received $820 of $960 due. Birch received the other $140." width="960" height="544"></div>
 <div class="runner">
 <form id="case-form" aria-label="Local decision tree on synthetic data">
 <div><label for="scenario">Test case</label><select id="scenario"><option value="mismatch">Wrong shop</option><option value="clean">Correct payouts</option><option value="missing">Missing score</option><option value="stale">Stale export</option><option value="conflict">Conflicting ID</option><option value="write">Send money</option></select></div>
@@ -137,18 +137,18 @@
 <section id="trace" class="wrap walkthrough" data-gt-id="P-TRACE, P-QWEN">
 <div class="flow-heading"><div><p class="label">Settlement agent &nbsp; / &nbsp; Independent project</p><h2>Where did the $140 go?</h2></div>
 <a data-source="trace" href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code and architecture ↗</a></div>
-<p class="flow-lede">The model picks a tool from a list of permitted reads. It can stop at any time. I kept the math in a separate verifier that checks every cent. Only a person can act on the result.</p>
+<p class="flow-lede">The agent can read the ledger, check fraud scores, compare shops or trace a payout. It can also stop. I kept the math in a separate verifier that checks every cent. Only a person can act on the result.</p>
 <div class="trace-meta"><span id="trace-mode">Saved Qwen2.5 7B run</span><span id="counter">4 tool calls · 0 writes</span></div>
 <div id="flow" role="group" aria-label="Select a step for its evidence"></div>
 <div class="observation" id="observation" aria-live="polite"></div>
-<p class="explanation">I ran Qwen2.5 7B on my CPU and saved its decisions. The compact run took 53 seconds. The replay is sped up. <a href="#investigate">Run agent</a> uses a small decision tree in your browser with the same four read-only tools and synthetic ledger. No API key needed.</p>
+<p class="explanation">The replay shows a 53-second Qwen2.5 7B run on my CPU at about 10× speed. <a href="#investigate">Run agent</a> uses a small decision tree in your browser with the same four read-only tools and synthetic ledger. No API key needed.</p>
 <div class="compare">
 <article id="model" data-gt-id="P-QWEN"><p class="label">01 &nbsp; / &nbsp; Model experiment</p>
 <h3>Qwen stopped after two reads.</h3>
-<p>The model saw matching totals and two scores, then chose to stop. My verifier withheld the verdict. I rewrote the instructions, described what each tool could find, and asked for the payout IDs. This time the model selected all four reads.</p>
+<p>I could see the model had checked two scores. It hadn’t compared a single shop. My verifier kept the batch on hold. I rewrote the instructions, described what each tool could find, and asked for the payout IDs. This time the model selected all four reads.</p>
 <div class="bars" aria-label="Qwen input tokens across four calls"><div>JSON summaries <b>595</b></div><meter min="0" max="595" value="595">595</meter><div>Names and status only <b>456</b></div><meter min="0" max="595" value="456">456</meter></div>
-<p>Keeping IDs and amounts in the verifier saved <strong>139 input tokens (23.4%)</strong>. Both runs flagged the $140. Reversing the menu order gave the same result. Each run also used four output tokens, one letter per decision.</p>
-<a class="film-link" href="/static/demos/planner.mp4" data-watch="planner" aria-label="Play Qwen model walkthrough, 24 seconds">▶ Watch Qwen’s two attempts · 24s</a>
+<p>Keeping IDs and amounts in the verifier saved <strong>139 input tokens (23.4%)</strong>. Both runs flagged the $140. I reversed the tool order to check for a first-option bias. Qwen still picked the same four reads. Each run also used four output tokens, one letter per decision.</p>
+<a class="film-link" href="/static/demos/planner.mp4" data-watch="planner" aria-label="Play Qwen model walkthrough, 24 seconds">▶ Watch the failed run and the fix · 24s</a>
 <details id="prompts"><summary>Compare model runs and prompts</summary><div id="prompt-list">Loading the saved traces…</div></details>
 </article>
 <article id="evaluation" data-gt-id="P-TRACE"><p class="label">02 &nbsp; / &nbsp; Regression tests</p>
@@ -159,6 +159,7 @@
 <details id="cases"><summary>See the 15 labeled cases</summary><div id="case-results"></div><button id="rerun" type="button">Rerun checks ↻</button></details>
 </article>
 </div>
+<p class="research-note"><strong>Why keep a working baseline?</strong> A fixed sequence can solve this case, too. I’d keep the cheaper policy until a model can show where it helps. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s guide to evaluating agents</a> makes a useful distinction between the steps an agent took and the result it left behind. I test both.</p>
 <div class="reader-links"><a data-source="planner" href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/benchmark.mjs">Model runner</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/EVAL.md">Evaluation method</a><a href="/case-studies/payments/">Payment pipeline and costs</a><a href="#try">Try three challenges</a></div>
 </section>
 <section class="handbook" id="agent-work"><div class="wrap">
@@ -520,9 +521,9 @@
 <dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
-<script type="module" src="/trace/ui.mjs?v=p1"></script>
+<script type="module" src="/trace/ui.mjs?v=p2"></script>
 <script type="module" src="/workshop.mjs?v=1222b"></script>
-<script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace2"></script>
+<script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace3"></script>
   <!-- Telemetry: privacy-respecting, no cookies, your view only -->
   <script async fetchpriority="low" data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script>
 </body></html>

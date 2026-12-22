@@ -4,7 +4,7 @@
 .hero .intro .bio{display:block;min-width:0}.person{display:flex;align-items:center;gap:15px}.person .hero-visual{display:block;width:60px;background:transparent;transform:none;box-shadow:none;flex:none;border:none;padding:0}
 .person .hero-visual:before{display:none}.person .hero-visual picture,.person .hero-visual img{width:100%}.person .hero-visual img{border-radius:50%;aspect-ratio:1;object-position:50% 20%;background:#cdd4d9}
 .person b{font-size:1.24rem;letter-spacing:-.035em}.person .logo-role{font:normal .84rem/1.5 var(--mono);letter-spacing:0}
-.hero .intro h1{font-size:clamp(3rem,4.9vw,4.85rem);line-height:1.01;letter-spacing:-.075em;margin:23px 0 21px;text-wrap:initial}.hero .intro h1 em{color:#195a92;margin:0;display:inline-block;font-size:1.07em}
+.hero .intro h1{font-size:clamp(3rem,4.72vw,4.26rem);line-height:1.01;letter-spacing:-.075em;margin:23px 0 21px;text-wrap:initial}.hero .intro h1 em{color:#195a92;margin:0;display:block;font-size:.99em}
 .hero .intro .bio>.lede{font-size:clamp(1.2rem,1.48vw,1.37rem);line-height:1.4;margin:0 0 13px;max-width:38ch}
 .hero .intro .bio>p:not(.lede){font-size:1.065rem;line-height:1.5;max-width:43ch}.hero .bio>p a{font-weight:700;color:var(--green);text-decoration-color:#96b7d2}
 .hero .intro .actions{margin-top:22px;gap:12px 23px}.hero .intro .profiles{gap:1px 18px;font-size:.92rem;margin-top:14px}.hero .solid span{font:1.46rem/1 DM}
@@ -42,7 +42,7 @@
 .reader-links{justify-content:flex-start;gap:12px 28px;flex-wrap:wrap;font-size:.97rem}.handbook{background:#eaf0f6;padding:56px 0}.field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin-top:32px}.field-grid article{border-top:1px solid #9eafbe;padding-top:18px}.field-grid h3{margin-top:14px}.field-grid a{font-size:1rem}
 .gallery .project[hidden]{display:none}#projects .heading>p{max-width:48ch}
 @media(min-width:861px) and (max-width:1090px){.hero .intro{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4%}.runner button{padding:0 10px}.runner form{gap:8px}.runfoot{font-size:.82rem}.bar nav{gap:15px}.bar{gap:20px}.bar nav a{font-size:.9rem}.brand{font-size:1.2rem}#flow button{padding:13px}.field-grid{gap:3%}}
-@media(max-width:860px){.hero .intro{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:32px}.hero .intro .bio,.hero .desk{width:100%;max-width:670px;margin:auto}.hero .intro h1{font-size:clamp(2.85rem,8.4vw,4.1rem);max-width:16ch;margin:18px 0 14px}
+@media(max-width:860px){.hero .intro{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:32px}.hero .intro .bio,.hero .desk{width:100%;max-width:670px;margin:auto}.hero .intro h1{font-size:clamp(2.85rem,8.4vw,4.1rem);max-width:100%;margin:18px 0 14px}
 .hero .intro .bio>.lede,.hero .intro .bio>p:not(.lede){max-width:56ch}.hero .intro .actions{margin-top:16px}.hero .intro .profiles{margin-top:8px}
 .person .hero-visual{width:49px}.person b{font-size:1.12rem}.walkthrough{padding-block:40px}.observation,.compare,.field-grid{grid-template-columns:minmax(0,1fr);gap:25px}.observation{gap:10px}#flow{grid-template-columns:1fr 1fr;gap:9px}#flow button{padding:14px;gap:8px}#flow button+button:before{display:none}.handbook{padding:40px 0}.compare{margin-top:30px}.field-grid{margin-top:24px}}
 @media(max-width:540px){.hero .intro{gap:17px;padding-block:23px 30px}.hero .intro h1{font-size:clamp(2.4rem,10.65vw,3.25rem);margin:15px 0}.hero .intro .bio>.lede{font-size:1.13rem;margin-bottom:8px}
@@ -50,3 +50,11 @@
 .flow-heading{gap:18px}.flow-lede{font-size:1.08rem;margin-bottom:24px}.observation{padding:16px;font-size:1rem}#flow small{font-size:.82rem}#flow button{padding:12px}.walkthrough .label{font-size:.77rem}.reader-links{font-size:.9rem}.hero .person .logo-role{font-size:.8rem}}
 @media(max-width:369px){.runner form button{width:100%}.runner #amount-field{flex-basis:29%}.hero .intro .profiles{gap:0 8px}.hero .intro .actions{gap:12px}.hero .intro .watch{font-size:.87rem}}
 @media print{.runner form,.hero .actions{display:none}.desk{box-shadow:none}.hero .intro{display:block}}
+
+.hero .intro h1{container-type:normal}.hero .intro .bio{container-type:inline-size}
+@supports(font-size:1cqi){.hero .intro h1{font-size:min(13.75cqi,4.3rem)}}
+.runner .local-note{line-height:1.32}.display svg{overflow:visible}
+@media(max-width:540px){.hero .intro h1{font-size:clamp(2.1rem,11vw,3.25rem)}.hero .intro .bio>p.delivery{font-size:.94rem}.hero .intro .profiles{flex-wrap:wrap}}
+@media(max-width:380px){.runner #amount-field{flex-basis:26%}.runner select{font-size:.84rem}}
+
+.research-note{border-left:3px solid #7b9bbd;padding:0 0 0 18px;margin:15px 0 25px;max-width:88ch;font-size:1.01rem;color:var(--muted)}
