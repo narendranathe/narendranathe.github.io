@@ -1,0 +1,57 @@
+name: Record the settlement demo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/record-settlement.cjs'
+      - '.github/workflows/record-settlement.yml'
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record the real browser and verify each outcome
+        run: |
+          python3 -B scripts/stage-site.py
+          python3 -m http.server 8765 -b 127.0.0.1 --directory dist > /dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          cp scripts/record-settlement.cjs "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          npm install --no-audit --no-fund --ignore-scripts --no-save playwright-core@1.56.1 @ffmpeg-installer/linux-x64@4.1.0
+          export FFMPEG="$RUNNER_TEMP/node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
+          chmod u+x "$FFMPEG"
+          node record-settlement.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-capture
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+  prepare:
+    needs: record
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-capture
+          path: media
+      - name: Stage unreferenced media blobs for review without changing any branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for asset in browser.mp4 browser.jpg browser.vtt contact.jpg; do
+            expected=$(git hash-object "media/$asset")
+            actual=$(base64 -w0 "media/$asset" | jq -Rsc '{content: .,encoding:"base64"}' | gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha)
+            test "$actual" = "$expected"
+            echo "Media $asset $actual"
+          done
