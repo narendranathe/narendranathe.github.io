@@ -364,8 +364,8 @@ def test_homepage_has_working_project_assets(html: str) -> None:
     if shutil.which("node"):
         result = subprocess.run(["node", "lab/checks.mjs"], cwd=REPO_ROOT, capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
-    for name in ("agent", "filings", "context", "settlement", "lstm", "rust", "kv", "trace", "planner"):
-        if name not in ("filings","settlement","trace","planner"):
+    for name in ("agent", "filings", "context", "settlement", "lstm", "rust", "kv", "trace", "planner", "browser"):
+        if name not in ("filings","settlement","trace","planner","browser"):
             assert f'href="/lab/#{name}"' in html
         assert f'data-watch="{name}"' in html
         assert f'href="/static/demos/{name}.mp4"' in html
@@ -373,7 +373,7 @@ def test_homepage_has_working_project_assets(html: str) -> None:
         video = root.with_suffix(".mp4").read_bytes()
         assert b"ftyp" in video[:32] and b"avc1" in video
         assert video.index(b"moov") < video.index(b"mdat")
-        if name in ("trace","planner"):
+        if name in ("trace","planner","browser"):
             assert root.with_suffix(".jpg").read_bytes().startswith(b"\xff\xd8")
         else:
             assert root.with_suffix(".webp").read_bytes()[8:12] == b"WEBP"

@@ -55,6 +55,12 @@ Each forward pass scores just the permitted one-token letters. The model has the
 
 On this one batch the change saved 139 of 595 input tokens (23.4%). Compact planner time was 53.2 seconds on the CPU. The unoptimized reference implementation dequantizes weights on every call. These measurements do not establish production latency, accuracy on new batches or a reduction in an API bill. A fixed sequence can solve this particular case too. I would keep the simpler policy unless a broader evaluation shows that changing the order helps.
 
+## Watch the browser test
+
+In this [continuous 37-second screen recording](https://narendranathe.github.io/static/demos/browser.mp4), I replay the saved model run and inspect the numbers behind a tool call. Then I change the error to $275, switch to a stale export and try to send money. The browser policy gets one read for the stale export and none for the payment request.
+
+The [test script](../scripts/record-settlement.cjs) captures the real page in Chrome on a GitHub-hosted runner. It adds a cursor ring and writes [timed captions](https://narendranathe.github.io/static/demos/browser.vtt). The [workflow](../.github/workflows/record-settlement.yml) serves the staged build on loopback and blocks external requests from the page. It checks the decisions before encoding the recording. The video needs review before publishing.
+
 ## Run the checks
 
 From the repository root with Node 22 or newer, run the following commands. No keys, model download or network are required for the checks.
