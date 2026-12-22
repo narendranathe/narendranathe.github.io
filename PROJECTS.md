@@ -40,6 +40,8 @@ The [portfolio repository](https://github.com/narendranathe/narendranathe.github
 | [Would the Rust port make the same decision?](https://narendranathe.github.io/lab/#rust) | [Python reference](lab/replay.py) · [Rust](lab/policy.rs) | [Compare 372 inputs per policy](lab/inference.test.mjs) |
 | [What if a reload stops halfway?](https://narendranathe.github.io/case-studies/postmortems/failed-reload/) | [Stage and retry a batch](proof/failed-reload/demo.py) | [Recovery cases](proof/failed-reload/) · [Commit](https://github.com/narendranathe/narendranathe.github.io/commit/d2f4f2d83757afc59381f127b466c78ec6d88626) |
 
+[Open the test run](https://github.com/narendranathe/narendranathe.github.io/actions/runs/51130625067) · [See the SQL and regression tests added together](https://github.com/narendranathe/narendranathe.github.io/commit/6e42a8a0810cad6ef1eb356a674bbc08b14fee35)
+
 ## Run the examples locally
 
 From the root of this repository, use Python 3.11+ and Node.js 22+. These commands need no account or API key.
