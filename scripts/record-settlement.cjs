@@ -23,7 +23,7 @@ async function main(){
     const metrics=await page.evaluate(()=>({
       screens: document.documentElement.scrollHeight / innerHeight,
       words: document.body.innerText.trim().split(/\s+/).length,
-      refresh: document.querySelector('#work strong').getBoundingClientRect().bottom,
+      refresh: document.querySelector('#work strong').getBoundingClientRect().bottom + scrollY,
       overflow: document.documentElement.scrollWidth - innerWidth
     }));
     console.log(width, metrics);
@@ -41,6 +41,12 @@ async function main(){
     await page.locator('#overview').waitFor();
     await page.locator('#work a[href="#refresh"]').click();
     await page.locator('#refresh').waitFor();
+    await page.locator('#deliver').click();
+    assert.match(await page.locator('#batch-result').innerText(),/3 items · 22 units · 2 changes/);
+    await page.locator('#deliver').click();
+    assert.match(await page.locator('#batch-result').innerText(),/3 items · 22 units · 0 changes/);
+    await page.locator('#restore').click();
+    assert.match(await page.locator('#batch-result').innerText(),/2 items · 16 units/);
     await page.goBack();
     await page.locator('#overview').waitFor();
   }

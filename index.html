@@ -75,7 +75,7 @@
 <link rel="stylesheet" href="case-studies/routes.css">
   <link rel="stylesheet" href="workshop.css?v=1222b">
 <link rel="stylesheet" fetchpriority="high" href="trace/site.css?v=p3">
-<link rel="stylesheet" href="personal.css?v=3">
+<link rel="stylesheet" href="personal.css?v=4">
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
@@ -102,8 +102,8 @@
 <img src="static/originals/headshot-hero-800.jpg" alt="Narendranath Edara, Data Engineer" class="profile-photo" width="800" height="1000" loading="eager" decoding="async" fetchpriority="high">
 </picture></aside>
 <div class="summary-copy">
-<p data-gt-id="E-OWN, E2-CICD, E-PLAN">At <strong>ExponentHR</strong>, I design reporting pipelines and own releases for a SQL Server warehouse that serves hundreds of companies.</p>
-<p data-gt-id="E-AICTX, E-GENIE">I built a Claude Code tool to help our developers check SQL joins. Now I’m <a href="#definitions">defining metrics for Databricks Genie</a> across nine business areas.</p>
+<p data-gt-id="E-OWN, E2-CICD, E-PLAN">At <strong>ExponentHR</strong>, I design reporting pipelines and own releases for a SQL Server warehouse serving hundreds of companies.</p>
+<p data-gt-id="E-AICTX, E-GENIE">I built a SQL join checker for Claude Code. I’m now defining <a href="#definitions">Databricks Genie metrics</a> across nine business areas.</p>
 <div class="profiles"><a href="mailto:edara.narendranath@gmail.com">Email</a>
 <a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
 <a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
@@ -114,54 +114,80 @@
 <div class="ledger">
 <a href="#refresh" data-gt-id="E-REFRESH, E1-CDC"><span>ExponentHR · Refresh time</span>
 <strong>30 min <i aria-hidden="true">→</i> &lt;8 min</strong>
-<p>I switched from full reloads to change data capture. We can rerun a batch without duplicating rows.</p>
+<p>I switched to change data capture. We can rerun a batch without duplicating rows.</p>
 <b>Pipeline design <i aria-hidden="true">↗</i></b></a>
 <a href="#rollout" data-gt-id="E2-CICD, E-OWN, E-PLAN"><span>ExponentHR · 2026 incl. hotfixes</span>
 <strong>15 releases</strong>
-<p>I worked with QA and IT to set priorities, schedule deployments and sign off on changes across seven repositories.</p>
+<p>I started our weekly planning meeting, wrote IT’s deployment runbook and coordinated sign-off across seven repositories.</p>
 <b>Rollout plan <i aria-hidden="true">↗</i></b></a>
 <a href="#role-missouri" data-gt-id="M-COST, M2"><span>Missouri S&amp;T · Cloud savings</span>
 <strong>$3,200<span> / month</span></strong>
-<p>I moved workloads off 20 fixed nodes. With autoscaling on Azure Kubernetes Service, we ran on four to eight.</p>
-<b>Infrastructure changes <i aria-hidden="true">↗</i></b></a>
+<p>I replaced 20 fixed nodes with an Azure Kubernetes cluster that scaled from four to eight.</p>
+<b>Cloud costs <i aria-hidden="true">↗</i></b></a>
 </div>
 <aside class="incident" data-gt-id="E-SCOPE"><span class="dotline" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
-<p>Three clients reported stale data. My SQL check found five more.</p><a href="#priorities">How we caught up <i aria-hidden="true">↗</i></a></aside>
+<p>Three clients reported stale data. My SQL check found five more.</p><a href="#priorities">Investigation <i aria-hidden="true">↗</i></a></aside>
 </section>
 <section id="projects" aria-labelledby="projects-title"><div class="wrap" id="agent-work">
 <div class="section-line"><h2 id="projects-title">Independent AI projects</h2><a href="#videos">All demos <span aria-hidden="true">↗</span></a></div>
 <div class="studies">
 <article data-gt-id="P-TRACE, P-QWEN">
-<h3>When the totals match and the payouts don’t</h3>
-<p>I built a read-only agent that checks each merchant’s share. I tested the guardrails on seven simulated batches that should have been blocked.</p>
+<h3>The payout agent</h3>
+<p>Two shops got the wrong amounts, yet the total matched. In nine simulated batches, my read-only agent’s rules flagged all seven problems and cleared both valid batches.</p>
 <div class="reading"><div>Unsafe batches cleared</div>
 <div>Totals alone<span class="ticks" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>6 of 7</b></div>
-<div>With checks<span class="ticks safe" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>0 of 7</b></div></div>
+<div>Agent rules<span class="ticks safe" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>0 of 7</b></div></div>
 <div class="tools"><a href="#agent-demo">Try the agent <i aria-hidden="true">↗</i></a><a href="/static/demos/browser.mp4" data-watch="browser" aria-label="Play the agent walkthrough, 37 seconds"><i aria-hidden="true">▶</i> 37s</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code</a></div>
 </article>
 <article data-gt-id="P-CONTEXT">
-<h3>How much context does an answer need?</h3>
-<p>I used BM25 to select passages for eight test questions. At a budget of 90 tokens per question, the retriever kept every required source.</p>
-<div class="reading"><div>Document tokens across all eight questions</div>
+<h3>The cost of context</h3>
+<p>I tested BM25 retrieval on eight questions. At 90 tokens per question, it kept every required source. At 60, five questions lost a source.</p>
+<div class="reading"><div>Document tokens across eight questions</div>
 <div>All documents<span class="meter" aria-hidden="true"></span><b>3,856</b></div>
 <div>Selected text<span class="meter slim" aria-hidden="true"></span><b>601</b></div></div>
 <div class="tools"><a href="/lab/#context">Change the budget <i aria-hidden="true">↗</i></a><a href="/static/demos/context.mp4" data-watch="context" aria-label="Play the retrieval walkthrough, 20 seconds"><i aria-hidden="true">▶</i> 20s</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">Code</a></div>
 </article>
 </div>
-<div class="further"><a href="#filings">Filing Lens · MCP</a><a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks · Python</a><a href="#try">Try three engineering challenges <i aria-hidden="true">↗</i></a></div>
+<div class="further"><a href="#filings">Filing Lens · MCP</a><a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks · Python</a><a href="#try">Three challenges <i aria-hidden="true">↗</i></a></div>
 </div></section>
 <section class="wrap closing" id="contact">
-<div><h2>How I got into data</h2>
-<p data-gt-id="Z-COMP">At Zomato in Hyderabad, I worked with 300 restaurant accounts. A competitor could change prices before my weekly report reached the owner. I replaced it with a live feed.</p>
-<p>These days I’m in Plano. Outside work I paint, play pickleball and take street photos.</p></div>
+<div><h2>Where I started</h2>
+<p data-gt-id="Z-COMP">At Zomato in Hyderabad, prices changed faster than my weekly report could reach restaurant owners. I replaced it with a live feed.</p>
+<p>Outside work, I paint and take street photos.</p></div>
 <div><h2>Get in touch</h2>
-<p>I’m looking for senior data engineering roles where I can help design the product and stay responsible for how it runs.</p>
+<p>I’m looking for a senior data engineering role where I can help design a system and stay responsible for running it.</p>
 <a class="mail-link" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com <i aria-hidden="true">↗</i></a>
 <div class="contact-links"><a href="/static/resume.pdf?v=7961707a" class="text-pdf" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Download résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a><a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
 <a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
 <a href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a></div></div>
 </section>
 </div>
+<div class="detail-view">
+<a class="wrap return" href="#work">← Production work</a>
+<section class="wrap replay-case" id="refresh" aria-labelledby="refresh-title">
+<div data-gt-id="E-REFRESH, E2-CICD">
+<p class="label">ExponentHR · SQL Server and SSIS</p>
+<h2 id="refresh-title">What happens if the same batch runs twice?</h2>
+<p>A full reload took 30 minutes. Even on a quiet day, we read the whole table. I wanted the work to scale with the number of changes.</p>
+<p>First I tested how changes to the source schema affected SQL Server change data capture. I documented the deployment steps before switching the pipeline over.</p>
+<p>Now SSIS reads the changes. A T-SQL merge updates existing rows and inserts new ones. The refresh takes under eight minutes, and replaying the same batch leaves the same data. That property is called idempotency.</p>
+<a href="#systems">How a shared timestamp caused missed updates ↗</a>
+</div>
+<aside class="retry-sample">
+<p>Interactive example · Sample inventory</p>
+<h3>Replay a delivery</h3>
+<p>The batch sets A to 12 units and adds C with 4. B stays at 6. Try sending the batch twice.</p>
+<table><thead><tr><th scope="col">Item</th><th scope="col">Before</th><th scope="col">Now</th><th scope="col">Last run</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>10</td><td>10</td><td>-</td></tr>
+<tr><th scope="row">B</th><td>6</td><td>6</td><td>-</td></tr>
+<tr><th scope="row">C</th><td>-</td><td>-</td><td>-</td></tr>
+</tbody></table>
+<div hidden id="retry-actions"><button type="button" id="deliver">Apply batch</button><button type="button" id="restore">Reset</button></div>
+<p role="status" id="batch-result">2 items · 16 units before delivery</p>
+<noscript>After either run there are three items and 22 units. A second delivery leaves all three counts unchanged.</noscript>
+</aside>
+</section></div>
 <div class="detail-view">
 <a class="wrap return" href="#work">← Production work</a>
 <section class="decisions" id="decisions" aria-labelledby="work-title"><div class="wrap">
@@ -189,9 +215,9 @@
 <div class="dot-key"><span>3 reported</span><span>5 found in SQL</span></div><p><strong>8 clients</strong> back up to date</p></figure>
 </article>
 <article class="decision" id="rollout" data-gt-id="E-PLAN, E2-CICD, E-OWN">
-<div><h3>How we decide what ships first</h3>
-<p>Teammates come to me to compare designs and decide what we should tackle first. I started our weekly planning meeting and wrote the runbook IT uses for deployments. I work with QA, IT and business owners to prioritize changes, set a release date and agree on what to check.</p>
-<p>For one rollout we started with a small client. That gave us a chance to see the change in production before we moved on to the others.</p>
+<div><h3>How I plan a release</h3>
+<p>Teammates come to me to talk through architecture and decide what to build first. At our weekly planning meeting, I work with QA, IT and business owners to set a date and agree on what to check. I wrote the runbook IT uses for the deployment.</p>
+<p>For one rollout, we chose a small client first. We could see how the change behaved in production while limiting how many people a bad release would affect.</p>
 <a href="/case-studies/postmortems/failed-reload/">How we recovered a rollout that missed 15 databases ↗</a></div>
 <figure class="illustration"><figcaption>Warehouse releases · 2026</figcaption>
 <div class="release-fig"><strong>15</strong><span>releases and hotfixes<br>I ran or coordinated</span></div><p>7 repositories &nbsp;·&nbsp; 4 environments</p></figure>
@@ -245,9 +271,9 @@
 <article id="definitions" data-gt-id="E-MCP, E-AICTX, E-GENIE"><p class="label">At ExponentHR</p><h3>A shared definition for each metric</h3>
 <p>I’m building a semantic layer in <strong>Databricks AI/BI Genie</strong> across nine business areas. I specify how tables join and which rows count toward each metric. I also connected an onboarding assistant to definitions through the <strong>Model Context Protocol (MCP)</strong> and built a Claude Code tool for checking joins.</p>
 <a href="/lab/#agent">Try a demo with sample orders</a></article>
-<article id="refresh" data-gt-id="E1-CDC, E3-FABRIC, E2-CICD, E-MAINT, E-REFRESH"><p class="label">At ExponentHR</p><h3>A refresh we can rerun</h3>
+<article id="incremental" data-gt-id="E1-CDC, E3-FABRIC, E2-CICD, E-MAINT, E-REFRESH"><p class="label">At ExponentHR</p><h3>A refresh we can rerun</h3>
 <p>I cut a 30-minute refresh to <strong>under eight minutes</strong>. Before switching to SQL Server change data capture (CDC), I checked what would happen if the source schema changed. Now SSIS picks up changed rows and a <strong>T-SQL</strong> merge makes retries idempotent. I manage CI/CD across four environments in Azure DevOps. I’ve also added primary keys to reporting tables to prepare them for mirroring into <strong>Microsoft Fabric</strong>.</p>
-<a href="/case-studies/postmortems/failed-reload/">Read about a separate recovery</a></article>
+<a href="#refresh">Try a batch replay</a></article>
 <article data-gt-id="P-FILINGS, P-CONTEXT, P-AGENT"><p class="label">Independent projects</p><h3>A filing date is part of the answer</h3>
 <p>In Filing Lens, AI agents can request a metric and its filing citation through the <strong>Model Context Protocol (MCP)</strong>. I used <strong>Python</strong> and <strong>scikit-learn</strong> to map questions to an ontology of six financial metrics. The retrieval step checks what was public on the date you choose. A number published later can change a backtest.</p>
 <div class="skill-links"><a href="#filings">Explore Filing Lens</a><a href="/lab/#context">Test retrieval</a><a href="/lab/#kv">Explore KV caching</a></div></article>
@@ -614,7 +640,7 @@
 <dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
-<script type="module" src="/lifecycle.mjs?v=3"></script>
+<script type="module" src="/lifecycle.mjs?v=4"></script>
 <script type="module" src="/trace/ui.mjs?v=p2"></script>
 <script type="module" src="/workshop.mjs?v=1222b"></script>
 <script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace5"></script>

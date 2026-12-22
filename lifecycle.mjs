@@ -19,7 +19,7 @@ function expandLink(id){
   }
   const page=dest.closest('.detail-view');
   if(page && (opened || related || dest.matches('.chapter, .chapter>section, #about, #research, #decisions, #definitions, #refresh'))) {
-    const top=opened || (dest.matches('#definitions,#refresh') && innerWidth<760) ? dest : page;
+    const top=opened || (dest.matches('#definitions') && innerWidth<760) ? dest : page;
     requestAnimationFrame(()=>top.scrollIntoView({block:'start',behavior:'instant'}));
   }
 }
@@ -36,3 +36,29 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(a&&a.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)reveal();
 });
+
+// Illustrate an idempotent upsert with absolute inventory counts, never customer data.
+const initial = [['A',10],['B',6]];
+const delivery = new Map([['A',12],['C',4]]);
+let stock = new Map(initial);
+const applyButton = document.getElementById('deliver');
+function renderBatch(reset = false) {
+  let changes = 0;
+  if (reset) stock = new Map(initial);
+  for (const row of document.querySelectorAll('.retry-sample tbody tr')) {
+    const key = row.cells[0].textContent;
+    const before = stock.get(key);
+    if (!reset && delivery.has(key)) stock.set(key,delivery.get(key));
+    const current = stock.get(key);
+    if (before !== current) changes++;
+    row.cells[2].textContent = current ?? '-';
+    row.cells[3].textContent = reset ? '-' : before === current ? 'Unchanged' : before === undefined ? 'Inserted' : 'Updated';
+  }
+  const total = [...stock.values()].reduce((a,b)=>a+b,0);
+  const result = reset ? ' before delivery' : ' · '+changes+' changes';
+  document.getElementById('batch-result').textContent = stock.size+' items · '+total+' units'+result;
+  applyButton.textContent = reset ? 'Apply batch' : 'Replay same batch';
+}
+applyButton.addEventListener('click',()=>renderBatch());
+document.getElementById('restore').addEventListener('click',()=>renderBatch(true));
+document.getElementById('retry-actions').hidden = false;
