@@ -1,0 +1,8 @@
+/* Short paths into the design discussions from the portfolio and study index. */
+.study-routes{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;border-top:1px solid #bdcbc1;margin:0 0 2.2rem}
+.study-routes a{display:flex;gap:1.2rem;align-items:center;justify-content:space-between;padding:1rem 0;min-height:92px;text-decoration:none;border-bottom:1px solid #bdcbc1;color:#13382e;line-height:1.34;font:700 1.12rem/1.32 DM,system-ui,sans-serif;letter-spacing:-.015em}
+.study-routes small{display:block;margin-bottom:.34rem;color:#146046;text-transform:uppercase;letter-spacing:.065em;font:.78rem/1.4 Mono,monospace}
+.study-routes a::after{content:'↗';font-size:1.18rem;color:#176450}
+.study-routes a:hover span,.study-routes a:focus-visible span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.study-routes a:hover small{text-decoration:none}
+@media(max-width:680px){.study-routes{grid-template-columns:1fr}.study-routes a{min-height:74px;font-size:1.04rem;padding:.85rem 0}}

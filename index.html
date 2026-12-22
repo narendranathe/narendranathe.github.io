@@ -76,6 +76,7 @@
   ]
 }
   </script>
+<link rel="stylesheet" href="case-studies/routes.css">
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
@@ -214,7 +215,13 @@
 <div role="status" aria-live="polite" aria-atomic="true"><strong id="score-count">49 of 50 scored</strong><p id="score-note">Transaction 1 appears twice. Transaction 50 has no score. Counting receipts hides the gap.</p><p id="score-source">Revision 1 · Redis cache hit</p></div></div>
 </article></div></section>
 <section id="projects" class="panel"><div class="wrap">
-<div class="heading"><div><p class="label">Independent projects</p><h2>Experiments in finance and AI</h2></div><p>Try the <a href="#data-platforms">PostgreSQL replay</a> to find a missing score, or <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/PROJECTS.md">browse the code and tests on GitHub</a>.</p></div>
+<div class="heading"><div><p class="label">Independent projects</p><h2>Decisions behind the demos</h2></div><p>Pick a question to see my design, the tests and what it might cost to run. Try the <a href="#data-platforms">PostgreSQL replay</a> or <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/PROJECTS.md">browse the code and tests on GitHub</a>.</p></div>
+<nav class="study-routes" aria-label="Explore a design decision">
+<a href="/case-studies/payments/" data-gt-id="P-BATCH-REVIEW"><span><small>Payment review</small>Why is a shop still short $140?</span></a>
+<a href="/case-studies/filing-lens/" data-gt-id="P-FILINGS"><span><small>Filing Lens</small>Which earnings figure belongs in the model?</span></a>
+<a href="/case-studies/market-data/" data-gt-id="P-LSTM"><span><small>Market data</small>Can a forecast warn a trader in time?</span></a>
+<a href="/case-studies/agent/" data-gt-id="P-AGENT, P-CONTEXT"><span><small>Reporting assistant</small>Can I trim the prompt and keep the evidence?</span></a>
+</nav>
 <div class="project-tabs" role="group" aria-label="Choose a set of demos" hidden>
 <button type="button" data-show="all" aria-pressed="true">All six</button>
 <button type="button" data-show="models" aria-pressed="false">Finance &amp; trading</button>
@@ -222,12 +229,12 @@
 </div>
 <article class="project" id="filings" data-gt-id="P-FILINGS" data-group="models">
 <div class="story"><p class="micro">Filing Lens · Equity research</p><h3>One year, two earnings figures</h3><p>NVIDIA reported $11.93 in diluted earnings per share for fiscal 2024. A later filing shows $1.19 for the very same year. A stock split explains the difference. If you were researching the company before the split, which figure could you have seen? Move the date to find out.</p><p class="stack">SEC XBRL · Semantic modeling · scikit-learn · MCP</p>
-<div class="actions"><a class="solid" href="https://financial-data-lab.narendranath9.chatgpt.site/">Compare filings ↗</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens" data-source="filings">GitHub</a><a href="/case-studies/#filings">Case study</a></div></div>
+<div class="actions"><a class="solid" href="https://financial-data-lab.narendranath9.chatgpt.site/">Compare filings ↗</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens" data-source="filings">GitHub</a><a href="/case-studies/filing-lens/">Design and cost</a><a href="/case-studies/#filings">Test notes</a></div></div>
 <div class="movie"><a href="/static/demos/filings.mp4" class="still" data-watch="filings" aria-label="Play filings walkthrough, 22 seconds"><img src="/static/demos/filings.webp" loading="lazy" width="1280" height="900" alt="NVIDIA 2024 diluted EPS and the SEC accession behind it"><span><i aria-hidden="true"></i> Play demo · 0:22</span></a></div>
 </article>
 <article class="project" id="settlement" data-gt-id="P-SETTLEMENT" data-group="models">
 <div class="story"><p class="micro">Settlement Control · Payments</p><h3>Harbor is still owed $140</h3><p>Imagine you run a shop called Harbor. You expected $960 and got $820. The payment processor says the books balance, and across both shops they do. I wrote a check that follows each dollar to the merchant who earned it. Open the comparison below to see who got the difference.</p><p class="stack">Python · SQLite · Idempotency · Audit trail</p>
-<div class="actions"><a class="solid" href="https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement">Audit a batch ↗</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control" data-source="settlement">GitHub</a><a href="/case-studies/#settlement">Case study</a></div></div>
+<div class="actions"><a class="solid" href="https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement">Audit a batch ↗</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control" data-source="settlement">GitHub</a><a href="/case-studies/payments/">Design and cost</a><a href="/case-studies/#settlement">Test notes</a></div></div>
 <div class="movie"><a href="/static/demos/settlement.mp4" class="still" data-watch="settlement" aria-label="Play settlement walkthrough, 22 seconds"><img src="/static/demos/settlement.webp" loading="lazy" width="1280" height="900" alt="Merchant ledger showing offsetting $140 differences"><span><i aria-hidden="true"></i> Play demo · 0:22</span></a></div>
 <details class="try-batch" id="payouts"><summary>See where the $140 went</summary><div class="bench" data-gt-id="P-SETTLEMENT">
 <div class="bench-head"><span class="micro">Settlement Control</span><span class="tag">Try it here</span></div>
@@ -246,22 +253,22 @@
 </article>
 <article class="project" id="lstm" data-gt-id="P-LSTM" data-group="models">
 <div class="story"><p class="micro">Feed Watch · Market data</p><h3>Six late updates slipped through</h3><p>I wanted to know if a forecasting model could warn a trading desk about a delayed price feed. I tried four approaches, including an LSTM neural network, on 2,063 simulated updates. Every model missed all six delays in the test. I added a simpler check for how long it’s been since a price arrived.</p><p class="stack">Kinesis · NumPy · Time series</p>
-<div class="actions"><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch" class="solid" data-source="lstm" aria-label="Market feed monitor on GitHub">GitHub</a><a href="/case-studies/#lstm">Case study</a><a href="/lab/#lstm">Try the forecast</a></div></div>
+<div class="actions"><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch" class="solid" data-source="lstm" aria-label="Market feed monitor on GitHub">GitHub</a><a href="/case-studies/market-data/">Design and cost</a><a href="/case-studies/#lstm">Test notes</a><a href="/lab/#lstm">Try the forecast</a></div></div>
 <div class="movie"><a href="/static/demos/lstm.mp4" class="still" data-watch="lstm" aria-label="Play LSTM forecasting walkthrough, 33 seconds"><img src="/static/demos/lstm.webp" loading="lazy" width="1280" height="800" alt="A rising lag curve with a forecast just over the 15-minute threshold"><span><i aria-hidden="true"></i> Play demo · 0:33</span></a></div>
 </article>
 <article class="project" id="rust" data-gt-id="P-RUST" data-group="models">
 <div class="story"><p class="micro">Score reconciliation · Fraud screening</p><h3>The missing fraud score</h3><p>The system sent back 50 receipts for 50 payments. One payment got two receipts and another got none. I wrote a Python check that matches each receipt by ID, then tested a Rust version against it. Both stopped the same four batches out of 90 in the simulation. <a href="#data-platforms">See what happens when the last score arrives.</a></p><p class="stack">Python · SQLite · Rust · Differential testing</p>
-<div class="actions"><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation" class="solid" data-source="rust" aria-label="Fraud score reconciliation on GitHub">GitHub</a><a href="/case-studies/#rust">Case study</a><a href="/lab/#rust">Compare the checks</a></div></div>
+<div class="actions"><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation" class="solid" data-source="rust" aria-label="Fraud score reconciliation on GitHub">GitHub</a><a href="/case-studies/payments/">Design and cost</a><a href="/case-studies/#rust">Test notes</a><a href="/lab/#rust">Compare the checks</a></div></div>
 <div class="movie"><a href="/static/demos/rust.mp4" class="still" data-watch="rust" aria-label="Play Python to Rust walkthrough, 30 seconds"><img src="/static/demos/rust.webp" loading="lazy" width="1280" height="800" alt="An orange column flags twelve mismatches at the 15-minute boundary"><span><i aria-hidden="true"></i> Play demo · 0:30</span></a></div>
 </article>
 <article class="project" data-group="workflows" id="agent" data-gt-id="P-AGENT">
 <div class="story"><p class="micro">Data quality agent · SQL</p><h3>How $960 in sales became $1,280</h3><p>An order with two items appears twice when you join the orders and items tables. Counting each dollar amount once sounds like an easy fix, until two customers spend the same amount. Try asking the agent to find the extra sale. It checks the order IDs and shows its work.</p><p class="stack">Intent classification · Tool routing · JavaScript</p>
-<div class="actions"><a href="/lab/#agent" class="solid">Run the checks</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/agent.mjs">View code</a></div></div>
+<div class="actions"><a href="/lab/#agent" class="solid">Run the checks</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/agent.mjs">View code</a><a href="/case-studies/agent/">Design and cost</a></div></div>
 <div class="movie"><a href="/static/demos/agent.mp4" class="still" data-watch="agent" aria-label="Play Data quality agent walkthrough, 23 seconds"><img src="/static/demos/agent.webp" loading="lazy" width="1280" height="800" alt="Data quality agent running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:23</span></a></div>
 </article>
 <article class="project" data-group="workflows" id="context" data-gt-id="P-CONTEXT">
 <div class="story"><p class="micro">Retrieval · Token budgets</p><h3>What did the shorter prompt leave out?</h3><p>I wrote eight questions and marked the sources needed to answer each one. Ranking the passages cut the total from 3,856 tokens to 601 and kept all the evidence. When I set a limit of 60 tokens per question, five answers lost a source. Try it and see which sources disappear.</p><p class="stack">BM25 · o200k_base · Retrieval evaluation</p>
-<div class="actions"><a href="/lab/#context" class="solid">Change the budget</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">View code</a></div></div>
+<div class="actions"><a href="/lab/#context" class="solid">Change the budget</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">View code</a><a href="/case-studies/agent/">Design and cost</a></div></div>
 <div class="movie"><a href="/static/demos/context.mp4" class="still" data-watch="context" aria-label="Play Context engineering walkthrough, 20 seconds"><img src="/static/demos/context.webp" loading="lazy" width="1280" height="800" alt="Context engineering running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:20</span></a></div>
 </article>
 <p class="study-link"><a href="/case-studies/">Read the case studies</a></p>

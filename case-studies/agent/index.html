@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What should an assistant check before quoting revenue? · Narendranath Edara</title>
+<meta name="description" content="I built a read-only tool router and a separate test for how much documentation a model would need. Try the source budgets here, then run the order check in the lab.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/agent/">
+<meta property="og:title" content="What should an assistant check before quoting revenue?"><meta property="og:url" content="https://narendranathe.github.io/case-studies/agent/">
+<meta property="og:description" content="I built a read-only tool router and a separate test for how much documentation a model would need. Try the source budgets here, then run the order check in the lab."><meta property="og:image" content="https://narendranathe.github.io/static/demos/context.webp">
+<link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/case-studies/guide.css">
+<link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script>
+<script type="module" src="/case-studies/guide.mjs"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a class="download-file" href="/static/resume.pdf?v=5890f3f0" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+</div></header>
+<main data-case="agent" id="main">
+<nav class="trail" aria-label="Case studies"><a href="/case-studies/">All studies</a><a href="/case-studies/payments/">Payment review</a><a href="/case-studies/filing-lens/">Filing Lens</a><a href="/case-studies/market-data/">Market data</a><a href="/case-studies/agent/" aria-current="page">Reporting assistant</a></nav>
+<section class="opening">
+<div class="intro"><p class="eyebrow">AI engineering · Independent study</p>
+<h1>What should an assistant check before quoting revenue?</h1><p class="lead">The dashboard says $1,280. The order ledger says $960. I’d want the assistant to find the repeated order before it wrote a convincing explanation for the wrong number.</p><p>I built a read-only tool router and a separate test for how much documentation a model would need. Try the source budgets here, then run the order check in the lab.</p>
+<div class="buttons"><a class="go" href="/lab/#agent">Run the order check</a><a class="go light" href="https://github.com/narendranathe/narendranathe.github.io/tree/main/lab">Source on GitHub</a></div></div>
+<div class="replay"><p class="eyebrow">Retrieval test · Eight questions</p><h2>How much evidence survives?</h2>
+<div class="choices" role="group" aria-label="Choose a saved result" hidden><button type="button" data-select="0" aria-controls="view0" aria-pressed="false">All sources</button><button type="button" data-select="1" aria-controls="view1" aria-pressed="true">90 tokens</button><button type="button" data-select="2" aria-controls="view2" aria-pressed="false">60 tokens</button></div>
+<div aria-live="polite" aria-atomic="true"><div data-view id="view0"><span class="snapshot">All sources</span>
+<div class="reading"><strong>3,856</strong><span>document tokens across eight questions</span></div>
+<dl><div><dt>Entries available</dt><dd>12</dd></div><div><dt>Complete source sets</dt><dd>8 of 8</dd></div><div><dt>Missing evidence</dt><dd>0 questions</dd></div></dl><p class="verdict"><b>Baseline</b> Sending every entry includes every required source. That makes a useful baseline for this small collection.</p></div>
+<div data-view id="view1"><span class="snapshot">90 tokens</span>
+<div class="reading"><strong>601</strong><span>document tokens across eight questions</span></div>
+<dl><div><dt>Limit per question</dt><dd>90 tokens</dd></div><div><dt>Complete source sets</dt><dd>8 of 8</dd></div><div><dt>Fewer input tokens</dt><dd>84.4%</dd></div></dl><p class="verdict"><b>Keep this setting for the test</b> The ranker kept the required documents for all eight questions. I would try unseen questions before using this limit elsewhere.</p></div>
+<div data-view id="view2"><span class="snapshot">60 tokens</span>
+<div class="reading"><strong>315</strong><span>document tokens across eight questions</span></div>
+<dl><div><dt>Limit per question</dt><dd>60 tokens</dd></div><div><dt>Complete source sets</dt><dd>3 of 8</dd></div><div><dt>Missing evidence</dt><dd>5 questions</dd></div></dl><p class="verdict"><b>Too little evidence</b> Five questions lost a required source. I’d ask for more context or send them for review before answering.</p></div>
+</div></div></section>
+<nav class="contents" aria-label="In this study"><a href="#architecture">Pipeline</a><a href="#choices">Design decisions</a><a href="#results">Results</a><a href="#estimate">Cost model</a><a href="#repeat">Run it yourself</a></nav>
+<section class="section split origin"><div><p class="eyebrow">Where I started</p><h2>Why I picked this problem</h2><p>At ExponentHR I built a Claude Code tool to help check table joins. I recreated a common trap with fictional orders. Both 81 and 82 are worth $320. Only 81 appears twice after the join. Which field should an assistant trust?</p><div class="sources"><a href="/#skills">How I work with data and AI tools</a></div></div>
+<div><p class="eyebrow">A public example</p><p>Anthropic describes a tradeoff in tool design. A short response can omit the identifier needed for the next call. I tested a related question here. When I trim the documents, do the sources needed to check an answer still make it through?</p><div class="sources"><a href="https://www.anthropic.com/research/writing-tools-for-agents">Anthropic on writing tools for agents</a></div></div></section>
+<section class="section" id="architecture"><p class="eyebrow">Architecture</p>
+<h2>Give each tool one job</h2><p class="width">I split the experiment into two tests so I can tell a calculation error from a retrieval error. One returns a checked decision. The other checks which reference documents a model would see.</p>
+<div class="paths"><ol><li><h3>User question</h3><p>Rank examples for revenue, freshness or missing scores.</p></li><li><h3>Read-only tool</h3><p>A close tie asks for clarification. A clear match runs a fixed check.</p></li><li><h3>Decision trace</h3><p>Compare four order IDs with five joined rows. Hold the $1,280 report.</p></li></ol>
+<ol><li><h3>Runbook question</h3><p>Rank 12 entries with BM25 using words from the question.</p></li><li><h3>Document budget</h3><p>Pack complete entries that fit. Count tokens with o200k_base.</p></li><li><h3>Evidence check</h3><p>Compare selected source IDs with labels the ranker never saw.</p></li></ol>
+</div><p class="finish">The lab exposes each trace separately. In a deployed assistant I’d require a checked result and its source IDs before a model could write a summary.</p></section>
+<section class="section split" id="choices"><div><p class="eyebrow">Design decisions</p><h2>Why I built it this way</h2>
+<figure><video controls playsinline preload="none" poster="/static/demos/context.webp" width="1280" height="800" aria-label="Changing the budget · 20 s">
+<source src="/static/demos/context.mp4" type="video/mp4"><track kind="captions" src="/static/demos/context.vtt" srclang="en" label="English" default></video>
+<figcaption>Changing the budget · 20 s · <a href="/static/demos/context.mp4">Open MP4</a></figcaption></figure></div>
+<div class="decisions"><details open><summary>Reconcile by order ID</summary><p>Counting each amount once would drop a real $320 order. The check groups by identity and compares the result with the ledger. When the values differ, the trace shows which calculation to inspect.</p></details>
+<details><summary>Limit what a question can trigger</summary><p>JavaScript scores the words against labeled examples. Weak matches and close ties ask for clarification. Three fixed read-only checks are easy to inspect in the browser. The user’s question never becomes executable SQL.</p></details>
+<details><summary>Test coverage before paying for generation</summary><p>I started with BM25 because the runbooks are short and share vocabulary with the questions. Node.js runs the same ranking code in regression tests. If paraphrases cause misses, I’d compare hybrid retrieval on held-out questions and include its serving cost.</p></details>
+<details><summary>Measure cache reuse separately</summary><p>Retrieval changes which text enters the prompt. A key-value cache reuses attention calculations for an unchanged prefix. In a separate two-layer attention demo I compare cached results with a fresh calculation. I haven’t included any cache discount in the estimate.</p></details>
+</div></section>
+<section class="section split" id="results"><div><p class="eyebrow">Results</p><h2>What I could verify</h2><p class="lead">The order check flags $320 of repeated revenue in a synthetic report. The separate retrieval test kept every required source across eight questions at 90 tokens per question. At 60 tokens, five questions lost evidence.</p><p>The tests count 3,856 document tokens with the entire corpus and 601 after ranking. Each formatted document is encoded separately. No model is called. The test checks source coverage and makes no claim about generated answer quality.</p></div>
+<div class="uses"><h3>Where I’d use it</h3><p>An analytics team could use this as a release check when it changes runbooks, routing examples or the token budget for a support assistant.</p><h3>Before going live</h3><p>Eight hand-labeled questions can catch regressions but say little about other teams. I’d add unseen paraphrases, missing permissions, conflicting policies and an explicit abstention test before connecting real data.</p></div></section>
+<section class="section split" id="estimate"><div><p class="eyebrow">Cost model · Illustrative USD</p><h2>What would the shorter input be worth?</h2>
+<p>The difference is 3,255 document tokens across eight questions. I scaled that average by question volume and a hypothetical input price. The estimate excludes questions, instructions, output, cache reuse and retrieval infrastructure. It assumes the same mix of questions.</p><p>At the default volume and price, a paid retrieval service costing more than $40.69 a month would erase the input cost advantage. I’d keep the local ranker unless a more expensive one recovered evidence that mattered.</p></div>
+<div class="calculator"><div class="controls" hidden><label for="f0">Questions per month <b id="value-f0">100000</b></label>
+<input id="f0" type="range" min="1000" max="500000" step="1000" value="100000" data-unit="count"><label for="f1">Assumed USD per million input tokens <b id="value-f1">1</b></label>
+<input id="f1" type="range" min="0.1" max="10" step="0.1" value="1" data-unit="rate">
+<div class="total" role="status" aria-atomic="true"><strong id="cost"></strong> <span id="caption"></span><small id="units"></small></div></div>
+<noscript>Enable JavaScript to change the estimates. The calculation is described here and in the linked design notes.</noscript>
+<p class="disclaimer">Scenario estimate. No billing or realized savings data.</p></div></section>
+<section class="section" id="repeat"><p class="eyebrow">Reproduction</p><h2>Run the checks yourself</h2>
+<p class="width">Use Node.js 22 and Python 3.11. The retrieval, routing and attention tests need no keys. The optional SQL check illustrates how to keep historical names intact.</p><pre tabindex="0" aria-label="Terminal commands"><code>git clone https://github.com/narendranathe/narendranathe.github.io.git
+cd narendranathe.github.io
+node lab/checks.mjs
+# Optional reporting example
+python3 -B scripts/test_history_sql.py -v</code></pre>
+<p class="width">Look for 15 routing examples, 14 tool cases, three context budgets and 12 cache comparisons. In the browser, try two line items on the first order.</p><div class="buttons"><a class="go" href="https://github.com/narendranathe/narendranathe.github.io/tree/main/lab">Open the project</a><a class="go light" href="https://github.com/narendranathe/narendranathe.github.io/actions/runs/51130625067">View test run</a></div>
+<h3 class="further">Evidence and related code</h3><div class="sources"><a href="https://narendranathe.github.io/lab/#context">Change the budget</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/agent.mjs">Tool code</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">Ranking code</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/questions.json">Required sources</a><a href="https://narendranathe.github.io/lab/#kv">KV cache demo</a><a href="https://narendranathe.github.io/impact/#rename">Historical names</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/PROJECTS.md#check-the-published-numbers">Verify the displayed results</a></div></section>
+<aside class="next"><p class="eyebrow">Next · Filing Lens</p><p>A verified number can still belong to the wrong date. Try a company filing with two defensible answers.</p>
+<a href="/case-studies/filing-lens/">Which earnings figure was available that day?</a></aside>
+<footer><a href="/#projects">Back to portfolio</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="#main">Back to top</a></footer>
+</main></body></html>

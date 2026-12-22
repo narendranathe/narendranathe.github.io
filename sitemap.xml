@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://narendranathe.github.io/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -30,7 +30,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url><loc>https://narendranathe.github.io/case-studies/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://narendranathe.github.io/case-studies/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://narendranathe.github.io/case-studies/payments/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://narendranathe.github.io/case-studies/filing-lens/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://narendranathe.github.io/case-studies/market-data/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://narendranathe.github.io/case-studies/agent/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://narendranathe.github.io/impact/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://narendranathe.github.io/principles/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://narendranathe.github.io/now/</loc><lastmod>2026-12-21</lastmod></url>

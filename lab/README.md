@@ -1,5 +1,7 @@
 # Agent engineering lab
 
+[Why I chose this design](design.md) · [Step through the example](https://narendranathe.github.io/case-studies/agent/) · [Estimate the cost](https://narendranathe.github.io/case-studies/agent/#estimate)
+
 [Open the lab](https://narendranathe.github.io/lab/#agent) or serve the repository root with `python3 -m http.server 8080` and open [localhost](http://localhost:8080/lab/#agent). The browser reads static files from the same origin. Questions stay in the browser. The recordings in [static/demos](../static/demos) are captioned walkthroughs of these interfaces.
 
 ## Projects with reproducible results

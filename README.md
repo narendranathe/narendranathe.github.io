@@ -2,6 +2,8 @@
 
 **[Find a project on GitHub](PROJECTS.md)** · Open the implementation, test suite, GitHub Actions run and original commits for each project.
 
+[Four design walkthroughs](https://narendranathe.github.io/case-studies/) · [How the assistant checks its sources](lab/design.md) · [Cost calculations](case-studies/guide.mjs) · [Regression tests](scripts/check-guides.mjs)
+
 [About me](https://narendranathe.github.io/) · [Résumé (PDF)](https://narendranathe.github.io/static/resume.pdf) · [Four case studies (PDF)](https://narendranathe.github.io/static/cases.pdf) · [Email](mailto:edara.narendranath@gmail.com) · [LinkedIn](https://www.linkedin.com/in/narendranathe/) · [GitHub](https://github.com/narendranathe) · [Substack](https://narendranathe.substack.com/)
 
 I’m Naren, a data engineer at ExponentHR in Texas. This repository holds my website, including the code behind the interactive examples, their test cases and the short recordings you can watch on the site.

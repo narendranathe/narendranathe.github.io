@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - 'impact/**'
+      - 'case-studies/**'
+      - 'scripts/check-guides.mjs'
+      - 'scripts/verify-evidence.mjs'
+      - 'PROJECTS.md'
+      - 'index.html'
       - 'examples/**'
       - 'lab/**'
       - 'proof/**'
@@ -24,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify the four case studies and cost models
+        run: node --test scripts/check-guides.mjs
       - name: Compare SQL rows with the browser and check missing labels
         run: |
           python3 -B scripts/test_history_sql.py -v
@@ -36,3 +43,24 @@ jobs:
           python3 -B proof/paycheck-grain/demo.py
           python3 -B proof/which-reviews-count/demo.py
           python3 -B proof/failed-reload/demo.py
+      - name: Get saved payment results at the cited revision
+        uses: actions/checkout@v4
+        with:
+          repository: narendranathe/fraud-detection-ml-platform
+          ref: 07090ef3ea52d1ca1f4f8ec2da576efd0ed02d5b
+          persist-credentials: false
+          path: evidence/payments
+          sparse-checkout: projects/batch-review
+      - name: Get the market data and filing snapshot at the cited revision
+        uses: actions/checkout@v4
+        with:
+          repository: narendranathe/portfolio-risk-analytics
+          ref: 7ca6b219c4a52c86a95a6cdf0c079f1d97059d81
+          persist-credentials: false
+          path: evidence/markets
+          sparse-checkout: |
+            projects/filing-lens
+            projects/feed-watch
+            data/processed
+      - name: Compare the portfolio with the saved results and fresh retrieval output
+        run: node scripts/verify-evidence.mjs evidence/payments evidence/markets
