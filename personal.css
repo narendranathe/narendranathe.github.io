@@ -8,9 +8,9 @@
 .hero .profiles{gap:8px 21px;font-size:.95rem}
 .hero .actions{margin-top:25px}.hero .second{color:var(--ink);text-underline-offset:6px}
 .hero .solid span,.hero .second span{font-size:1.18rem}
-.hero-visual picture{position:relative;transform:rotate(1.8deg);background:white;padding:10px;box-shadow:0 2px 4px #101f3212,0 16px 40px #263e5b1c;border:1px solid #19294121}
+.hero-visual picture{position:relative}
 .hero-visual picture img{border-radius:0;aspect-ratio:4 / 4.55;object-position:center 25%}
-.aside-note{display:flex;align-items:center;justify-content:center;gap:12px;font:italic 1.12rem/1.35 Georgia,serif;color:var(--green);max-width:310px;margin:26px auto 0}
+.aside-note{display:flex;align-items:center;justify-content:center;gap:12px;font:italic 1.12rem/1.35 Georgia,serif;color:var(--green);max-width:284px;margin:18px auto 5px}
 .aside-note svg{flex:none;transform:rotate(-10deg)}
 #work,.selected{padding:clamp(40px,4.6vw,67px) 0 26px;border-top:1px solid var(--line);background:white}
 .section-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:32px}
@@ -22,7 +22,7 @@
 .choices button:hover{color:var(--green)}.choices button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green);font-weight:700}
 .decision:not([hidden]){display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;margin:34px 0 22px}
 .decision h3{font-size:clamp(1.6rem,2.35vw,2.03rem);line-height:1.15;letter-spacing:-.037em;text-wrap:pretty}
-.decision p,.lab-layout p:not(.label){margin:14px 0 17px;color:var(--muted);font-size:1.08rem;line-height:1.56}
+.decision p,.lab-layout>div:first-child>p:not(.label){margin:14px 0 17px;color:var(--muted);font-size:1.08rem;line-height:1.56}
 .illustration{background:#14273c;color:white;padding:32px 30px;border-radius:14px}
 .illustration figcaption{font:normal .95rem/1.3 var(--mono);color:#bccee1}
 .illustration p{font-size:1.07rem;margin:23px 0 0;border-top:1px solid #50657d;color:white;padding-top:15px}
@@ -52,7 +52,7 @@
 @media(max-width:860px){
  .hero .intro{grid-template-columns:minmax(0,1fr) min(24vw,160px);gap:0 15px;padding-block:35px}
  .hero .bio{display:contents}.hero-visual{grid-column:2;grid-row:1/3;width:100%}
- .hero-visual picture{padding:5px}.hero-visual picture img{aspect-ratio:1;object-position:50% 10%}
+ .hero-visual picture{padding:0}.hero-visual picture img{aspect-ratio:1;object-position:50% 10%}
  .aside-note{display:none}.hero .logo-role{align-self:end;letter-spacing:.015em;font-size:.86rem}.hero h1{margin:8px 0 0;font-size:clamp(2.1rem,8.25vw,4.5rem)}
  .hero .bio .lede{margin:24px 0 12px}.hero .actions{gap:14px 22px}.hero .profiles{gap:9px 18px;margin-top:19px}
  .lab-layout,.decision:not([hidden]){grid-template-columns:minmax(0,1fr);gap:24px}
@@ -63,7 +63,7 @@
 @media(max-width:540px){
  .hero .intro{padding-block:29px 32px;gap:0 10px}.hero .logo-role{font-size:clamp(.66rem,2.95vw,.83rem);letter-spacing:0}
  .hero h1{font-size:9.55vw;letter-spacing:-.06em}.hero .bio .lede{font-size:1.24rem;line-height:1.4;margin:22px 0 13px}
- .hero .bio>p,.decision p,.lab-layout p:not(.label){font-size:1.02rem}.hero .actions{gap:10px 18px;margin-top:20px;font-size:.96rem}
+ .hero .bio>p,.decision p,.lab-layout>div:first-child>p:not(.label){font-size:1.02rem}.hero .actions{gap:10px 18px;margin-top:20px;font-size:.96rem}
  .hero .actions .solid{padding:11px 14px}.hero .profiles{gap:8px 15px;font-size:.9rem}.hero .profiles a:after{display:none}
  .choices:not([hidden]){justify-content:space-between;gap:8px}.choices button{font-size:clamp(.87rem,4.1vw,1rem)}
  .section-top{gap:10px}.illustration{padding:22px 17px}.process{gap:16px;margin-top:18px}.process li{padding:13px 3px;font-size:clamp(.7rem,3.24vw,.94rem)}.process li+li:before{left:-16px}.chapter>summary span{font-size:1rem}

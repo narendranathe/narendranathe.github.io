@@ -1,28 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:01.815
+00:00:00.000 --> 00:00:01.810
 $1,500 in. $1,500 out.
 
-00:00:01.820 --> 00:00:07.531
-Here’s the replay of the four tools Qwen chose.
+00:00:01.815 --> 00:00:07.528
+I replayed the four reads Qwen chose on my CPU.
 
-00:00:07.536 --> 00:00:11.572
+00:00:07.533 --> 00:00:11.563
 Harbor got $820 of $960. Birch got the difference.
 
-00:00:11.577 --> 00:00:15.566
+00:00:11.568 --> 00:00:15.550
 Select the shop comparison to check the math and token count.
 
-00:00:15.571 --> 00:00:19.643
+00:00:15.555 --> 00:00:19.235
 The last read gives a reviewer both payout IDs.
 
-00:00:19.648 --> 00:00:24.879
+00:00:19.240 --> 00:00:24.464
 I change the shortfall to $275. The browser runs a decision tree.
 
-00:00:24.884 --> 00:00:27.030
+00:00:24.469 --> 00:00:26.614
 Birch got $275 extra.
 
-00:00:27.035 --> 00:00:31.523
+00:00:26.619 --> 00:00:31.148
 A stale export stops the investigation after one read.
 
-00:00:31.528 --> 00:00:36.687
-The agent can’t send money. It stops before reading the ledger.
+00:00:31.153 --> 00:00:36.460
+A request to send money stops before the first read.

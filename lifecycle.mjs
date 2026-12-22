@@ -17,7 +17,7 @@ function expandLink(id){
   for(let p=dest;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open){
     p.open=true;opened=true;
   }
-  if(opened||related)requestAnimationFrame(()=>dest.scrollIntoView({block:'start',behavior:'instant'}));
+  if(opened||related)requestAnimationFrame(()=>(related?controls:dest).scrollIntoView({block:'start',behavior:'instant'}));
 }
 for(const b of switches)b.addEventListener('click',()=>choose(b));
 controls.hidden=false;
