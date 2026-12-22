@@ -740,8 +740,8 @@ def test_hero_uses_local_photo_not_external_cdn(html: str) -> None:
     end = html.find("</aside>", start)
     assert end != -1, "hero-visual <aside> block not closed"
     hero_block = html[start:end]
-    assert "static/originals/headshot-hero.jpg" in hero_block, (
-        "hero <img> must reference static/originals/headshot-hero.jpg"
+    assert "static/originals/headshot-avatar.jpg" in hero_block, (
+        "hero <img> must reference static/originals/headshot-avatar.jpg"
     )
     forbidden = (
         "raw.githubusercontent.com",
@@ -776,138 +776,35 @@ def test_hero_aside_no_data_reveal(html: str) -> None:
     )
 
 
-def test_hero_picture_has_mobile_variant(html: str) -> None:
-    """Hero photo (issue #79): the hero <img> must be wrapped in a
-    <picture> with a mobile <source> pointing at the 800px variant.
-    The 800px file must exist on disk and be smaller than the 1200px
-    source — otherwise the variant is pointless."""
-    start = html.find('<aside class="hero-visual"')
-    assert start != -1, "hero-visual <aside> block not found"
-    end = html.find("</aside>", start)
-    hero_block = html[start:end]
-
-    assert "<picture>" in hero_block, (
-        "hero <img> must be wrapped in <picture> for the mobile variant (#79)"
-    )
-    assert 'media="(max-width: 860px)"' in hero_block, (
-        "hero <picture> must include <source media=\"(max-width: 860px)\"> "
-        "to match the actual hero stacking breakpoint at styles.css:307. "
-        "(Earlier 780px was a mismatch — see test_hero_picture_breakpoint_matches_layout)"
-    )
-    assert "headshot-hero-800.jpg" in hero_block, (
-        "hero <picture> must reference the 800px mobile variant"
-    )
-
-    src_path = REPO_ROOT / "static" / "originals" / "headshot-hero.jpg"
-    mobile_path = REPO_ROOT / "static" / "originals" / "headshot-hero-800.jpg"
-    assert mobile_path.exists(), (
-        f"mobile hero variant missing on disk: {mobile_path}. "
-        "Run: python scripts/snap-hero-variants.py"
-    )
-    src_bytes = src_path.stat().st_size
-    mobile_bytes = mobile_path.stat().st_size
-    assert mobile_bytes < src_bytes, (
-        f"mobile variant ({mobile_bytes}B) must be smaller than source ({src_bytes}B); "
-        "regenerate via snap-hero-variants.py with lower JPEG quality"
-    )
-    # The budget is on what a phone actually downloads, which is the AVIF
-    # (or the WebP), not the JPEG. <picture> offers AVIF first and WebP
-    # second, so the JPEG only reaches a browser that supports neither.
-    # This used to cap the JPEG at 50 KB, which was the same thing back
-    # when the hero was a photo that compressed easily; on a grainier one
-    # it fails while the bytes that ship are comfortably inside budget.
-    served = [
-        (ext, (REPO_ROOT / "static" / "originals" / f"headshot-hero-800.{ext}").stat().st_size)
-        for ext in ("avif", "webp")
-        if (REPO_ROOT / "static" / "originals" / f"headshot-hero-800.{ext}").exists()
-    ]
-    assert served, "no AVIF or WebP mobile variant on disk; run snap-hero-variants.py"
-    best_ext, best_bytes = min(served, key=lambda t: t[1])
-    assert best_bytes <= 50 * 1024, (
-        f"mobile hero payload {best_bytes}B ({best_ext}) exceeds the 50 KB cap; "
-        "regenerate via snap-hero-variants.py at lower quality"
-    )
-    # The JPEG fallback still needs a ceiling so a quality-95 regeneration
-    # cannot balloon it unnoticed, just not the same tight one.
-    assert mobile_bytes <= 80 * 1024, (
-        f"mobile JPEG fallback {mobile_bytes}B exceeds its 80 KB ceiling; "
-        "lower MOBILE_JPEG_QUALITY in snap-hero-variants.py"
-    )
+def test_avatar_transfer_budget(html: str) -> None:
+    """The portrait now occupies 49–60 CSS pixels. Both encodings must stay small."""
+    pic = html.split('<aside class="hero-visual">',1)[1].split('</picture>',1)[0]
+    assert 'headshot-hero' not in pic
+    for ext, limit in [('webp', 20), ('jpg', 36)]:
+        path = 'static/originals/headshot-avatar.' + ext
+        assert path in pic
+        assert 0 < (REPO_ROOT / path).stat().st_size <= limit * 1024
 
 
 def test_one_matching_portrait_preload(html: str) -> None:
-    """A browser that supports several formats would preload every one.
-
-    Only preload the first picture choice. The media queries partition desktop
-    and phone widths with no overlap, including fractional CSS pixel widths.
-    """
-    head, body = html.split('</head>', 1)
-    picture = body.split('<aside class="hero-visual">', 1)[1].split("</picture>", 1)[0]
-    tags = [tag for tag in re.findall(r"<link\b[^>]*>", head)
-            if 'rel="preload"' in tag and 'as="image"' in tag and 'headshot-hero' in tag]
-    assert len(tags) == 2, "Only the two mutually exclusive AVIF hints belong in the head"
-    hints = [dict(re.findall(r'([a-z]+)="([^"]+)"', tag)) for tag in tags]
-    for hint in hints:
-        assert hint["type"] == "image/avif" and hint["fetchpriority"] == "high"
-        assert 'srcset="' + hint["href"] + '"' in picture
-        assert (REPO_ROOT / hint["href"]).is_file()
-    assert {hint["media"]: hint["href"] for hint in hints} == {
-        "(max-width: 860px)": "static/originals/headshot-hero-800.avif",
-        "not all and (max-width: 860px)": "static/originals/headshot-hero.avif",
-    }
+    before, after = html.split('</head>', 1)
+    hints = [s for s in re.findall(r'<link[^>]+>', before)
+             if 'rel="preload"' in s and 'as="image"' in s]
+    assert len(hints) == 1
+    hint = dict(re.findall(r'([a-z]+)="([^"]+)"', hints[0]))
+    assert hint['type'] == 'image/webp' and hint['fetchpriority'] == 'high'
+    pic = after.split('<aside class="hero-visual">',1)[1].split('</picture>',1)[0]
+    assert 'srcset="' + hint['href'] + '"' in pic
 
 
-def test_hero_picture_has_avif_and_webp_variants(html: str) -> None:
-    """Hero photo (issue #83): the <picture> must include AVIF and WebP
-    <source> rows BEFORE the JPEG fallback, with a mobile + desktop
-    pair for each. AVIF lands first because it has the smallest bytes;
-    WebP second; JPEG last as the universal fallback.
-
-    All 4 new variant files (avif/webp x desktop/mobile) must exist on
-    disk and be smaller than the source JPEG."""
-    start = html.find('<aside class="hero-visual"')
-    assert start != -1, "hero-visual <aside> not found"
-    end = html.find("</aside>", start)
-    hero = html[start:end]
-
-    # Source order matters: AVIF before WebP before JPEG.
-    avif_idx = hero.find('type="image/avif"')
-    webp_idx = hero.find('type="image/webp"')
-    assert avif_idx != -1, "<picture> missing AVIF <source> (issue #83)"
-    assert webp_idx != -1, "<picture> missing WebP <source> (issue #83)"
-    assert avif_idx < webp_idx, (
-        "AVIF <source> must come BEFORE WebP <source> in the <picture>; "
-        "browsers pick the first format they support"
-    )
-
-    # Both formats need a mobile pair (max-width: 860px) + desktop pair.
-    for fmt, sigil in (("AVIF", "avif"), ("WebP", "webp")):
-        mobile = re.search(
-            rf'<source\s+type="image/{sigil}"\s+media="\(max-width:\s*860px\)"\s+srcset="[^"]*-800\.{sigil}"',
-            hero,
-        )
-        desktop = re.search(
-            rf'<source\s+type="image/{sigil}"\s+srcset="[^"]*headshot-hero\.{sigil}"',
-            hero,
-        )
-        assert mobile, f"<picture> missing {fmt} mobile <source> with media=(max-width: 860px)"
-        assert desktop, f"<picture> missing {fmt} desktop <source>"
-
-    # Files exist + smaller than source JPEG.
-    src = REPO_ROOT / "static" / "originals" / "headshot-hero.jpg"
-    src_bytes = src.stat().st_size
-    for stem in ("headshot-hero", "headshot-hero-800"):
-        for ext in ("avif", "webp"):
-            p = REPO_ROOT / "static" / "originals" / f"{stem}.{ext}"
-            assert p.exists(), (
-                f"missing variant on disk: {p}. "
-                "Run: pip install pillow-avif-plugin && python scripts/snap-hero-variants.py"
-            )
-            assert p.stat().st_size < src_bytes, (
-                f"{p.name} ({p.stat().st_size}B) should be smaller than source "
-                f"JPEG ({src_bytes}B); regenerate via snap-hero-variants.py at "
-                f"the documented quality settings"
-            )
+def test_avatar_has_webp_and_jpeg(html: str) -> None:
+    pic = html.split('<aside class="hero-visual">',1)[1].split('</picture>',1)[0]
+    assert pic.count('<source ') == 1
+    assert pic.index('type="image/webp"') < pic.index('headshot-avatar.jpg')
+    webp = (REPO_ROOT / 'static/originals/headshot-avatar.webp').read_bytes()
+    jpeg = (REPO_ROOT / 'static/originals/headshot-avatar.jpg').read_bytes()
+    assert webp[8:12] == b'WEBP' and jpeg.startswith(bytes([255, 216]))
+    assert len(webp) < len(jpeg)
 
 
 def test_no_inline_style_attribute_on_strips(inline_styles: list) -> None:
@@ -1567,25 +1464,12 @@ def test_skills_tooltip_suppression_css_rule_present() -> None:
     )
 
 
-def test_hero_picture_breakpoint_matches_layout() -> None:
-    """Keep the compact layout and both stages of image selection in sync."""
-    html = INDEX_HTML.read_text(encoding="utf-8")
-    css = read_page_css()
-    assert re.search(r'@media\s*\(\s*max-width:\s*860px\s*\)\s*\{[^@]*?\.hero \.intro\s*\{grid-template-columns:1fr 112px', css), (
-        "Check the portrait breakpoint in portfolio.css, the preload and the picture."
-    )
-    source_match = re.search(
-        r'<source\s+media="\(max-width:\s*860px\)"\s+srcset="static/originals/headshot-hero-800',
-        html,
-    )
-    assert source_match, (
-        "<picture> <source media> must be (max-width: 860px) to match the "
-        "hero layout breakpoint. Found different value — re-check index.html "
-        "+ styles.css alignment."
-    )
-    # Check the phone preload against the media condition of the first source.
-    head = html.split("</head>", 1)[0]
-    assert 'type="image/avif" media="(max-width: 860px)"' in head
+def test_avatar_matches_layout() -> None:
+    css = (REPO_ROOT / 'trace/site.css').read_text()
+    assert re.search(r'\.person \.hero-visual\{[^}]*width:60px;', css)
+    mobile = css.split('@media(max-width:860px)',1)[1]
+    assert '.person .hero-visual{width:49px}' in mobile
+    assert re.search(r'\.person \.hero-visual img\{[^}]*aspect-ratio:1;', css)
 
 
 def test_hero_img_has_width_and_height() -> None:
@@ -1597,14 +1481,14 @@ def test_hero_img_has_width_and_height() -> None:
     assert start != -1, "hero-visual <aside> not found"
     end = html.find("</aside>", start)
     hero = html[start:end]
-    img_match = re.search(r'<img\s+src="static/originals/headshot-hero\.jpg"[^>]*>', hero, flags=re.S)
+    img_match = re.search(r'<img\s+src="static/originals/headshot-avatar\.jpg"[^>]*>', hero, flags=re.S)
     assert img_match, "hero <img> not found"
     img_tag = img_match.group(0)
-    assert 'width="1122"' in img_tag, (
-        "hero <img> must declare width=\"1122\" (CLS=0 guard)"
+    assert 'width="512"' in img_tag, (
+        "hero <img> must declare width=\"512\" (CLS=0 guard)"
     )
-    assert 'height="1402"' in img_tag, (
-        "hero <img> must declare height=\"1402\" (CLS=0 guard)"
+    assert 'height="512"' in img_tag, (
+        "hero <img> must declare height=\"512\" (CLS=0 guard)"
     )
 
 
@@ -1618,7 +1502,7 @@ def test_hero_img_has_lcp_attributes() -> None:
     assert start != -1, "hero-visual <aside> not found"
     end = html.find("</aside>", start)
     hero = html[start:end]
-    img_match = re.search(r'<img\s+src="static/originals/headshot-hero\.jpg"[^>]*>', hero, flags=re.S)
+    img_match = re.search(r'<img\s+src="static/originals/headshot-avatar\.jpg"[^>]*>', hero, flags=re.S)
     assert img_match, "hero <img> not found"
     img_tag = img_match.group(0)
     for attr in ('fetchpriority="high"', 'loading="eager"', 'decoding="async"'):
@@ -1637,7 +1521,7 @@ def test_hero_alt_text_includes_role() -> None:
     end = html.find("</aside>", start)
     hero = html[start:end]
     alt_match = re.search(
-        r'<img\s+src="static/originals/headshot-hero\.jpg"[^>]*alt="([^"]+)"',
+        r'<img\s+src="static/originals/headshot-avatar\.jpg"[^>]*alt="([^"]+)"',
         hero,
         flags=re.S,
     )
@@ -1764,9 +1648,9 @@ TESTS = [
     test_sitemap_covers_every_public_page,
     test_hero_uses_local_photo_not_external_cdn,
     test_hero_aside_no_data_reveal,
-    test_hero_picture_has_mobile_variant,
+    test_avatar_transfer_budget,
     test_one_matching_portrait_preload,
-    test_hero_picture_has_avif_and_webp_variants,
+    test_avatar_has_webp_and_jpeg,
     test_no_inline_style_attribute_on_strips,
     test_local_typography,
     test_css_uses_tabular_nums,
@@ -1818,7 +1702,7 @@ TESTS = [
     test_skills_pattern_doc_present,
     test_skills_tooltip_esc_and_overflow_polish_in_app_js,
     test_skills_tooltip_suppression_css_rule_present,
-    test_hero_picture_breakpoint_matches_layout,
+    test_avatar_matches_layout,
     test_hero_img_has_width_and_height,
     test_hero_img_has_lcp_attributes,
     test_hero_alt_text_includes_role,

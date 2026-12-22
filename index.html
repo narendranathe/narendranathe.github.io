@@ -7,11 +7,7 @@
   <link rel="stylesheet" fetchpriority="high" href="portfolio.css?v=fb0738ac2">
   <link rel="preload" as="font" href="/static/type/SpaceGrotesk_700Bold.woff" crossorigin fetchpriority="high">
   <link rel="preload" as="font" href="/static/type/DMSans_400Regular.woff" crossorigin fetchpriority="high">
-  <!-- Start only the preferred format. The picture supplies WebP and JPEG fallbacks. -->
-  <link rel="preload" as="image" type="image/avif" media="(max-width: 860px)"
-        href="static/originals/headshot-hero-800.avif" fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" media="not all and (max-width: 860px)"
-        href="static/originals/headshot-hero.avif" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="static/originals/headshot-avatar.webp" fetchpriority="high">
   <meta name="description" content="Follow a Qwen agent through a $140 payout error. Inspect each tool call, run the checks, and compare input tokens across prompts. Projects by Narendranath Edara.">
   <meta name="author" content="Narendranath Edara">
   <meta property="og:title" content="Narendranath Edara | AI Agents &amp; Data Platforms">
@@ -78,7 +74,7 @@
   </script>
 <link rel="stylesheet" href="case-studies/routes.css">
   <link rel="stylesheet" href="workshop.css?v=1222b">
-<link rel="stylesheet" href="trace/site.css?v=p2">
+<link rel="stylesheet" fetchpriority="high" href="trace/site.css?v=p2">
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
@@ -97,18 +93,9 @@
 <section class="hero" id="hero"><div class="wrap intro">
 <div class="bio">
 <div class="person"><aside class="hero-visual"><picture>
-              <source type="image/avif" media="(max-width: 860px)" srcset="static/originals/headshot-hero-800.avif">
-              <source type="image/webp" media="(max-width: 860px)" srcset="static/originals/headshot-hero-800.webp">
-              <source media="(max-width: 860px)" srcset="static/originals/headshot-hero-800.jpg">
-              <!-- AVIF first (smallest bytes; Chrome 85+ / Safari 16.4+ / Firefox 113+) -->
-              <source type="image/avif" srcset="static/originals/headshot-hero.avif">
-              <!-- WebP second (universal modern; covers every evergreen browser) -->
-              <source type="image/webp" srcset="static/originals/headshot-hero.webp">
-              <!-- JPEG fallback for browsers without WebP or AVIF. -->
-              <img src="static/originals/headshot-hero.jpg"
-                   alt="Narendranath Edara, Data Engineer"
-                   class="profile-photo"
-                   width="1122" height="1402"
+              <source type="image/webp" srcset="static/originals/headshot-avatar.webp">
+              <img src="static/originals/headshot-avatar.jpg" alt="Narendranath Edara, Data Engineer"
+                   class="profile-photo" width="512" height="512"
                    loading="eager" decoding="async" fetchpriority="high">
             </picture></aside><div><b>Hi, I’m Naren.</b><span class="logo-role">Data Engineer &middot; Plano, TX</span></div></div>
 <h1>I build AI agents <em>for financial data.</em></h1>
@@ -123,7 +110,7 @@
 <a href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a></div>
 </div>
 <div class="desk" id="investigate" data-gt-id="P-TRACE, P-QWEN">
-<div class="display" id="agent-screen" aria-live="off"><img src="/static/demos/trace.jpg" alt="Harbor received $820 of $960 due. Birch received the other $140." width="960" height="544"></div>
+<div class="display" id="agent-screen" aria-live="off"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="544" viewBox="0 0 960 544" role="img" aria-label="Harbor is $140 short. Birch got $140 extra. Send both records to review."><rect x="0" y="0" width="960" height="544" rx="0" fill="#111e33"/><circle cx="46" cy="47" r="8" fill="#86f1c6"/><text x="68" y="55" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#f5f5f0" font-weight="700" text-anchor="start">Settlement agent</text><text x="918" y="54" font-family="Menlo,monospace" font-size="21" fill="#b4bfd1" font-weight="400" text-anchor="end">Qwen2.5 7B · Replay  /  B-071</text><rect x="40" y="88" width="880" height="2" rx="0" fill="#35435a"/><text x="40" y="157" font-family="Helvetica Neue,Arial,sans-serif" font-size="49" fill="#ffb379" font-weight="700" text-anchor="start">Harbor is $140 short.</text><text x="42" y="204" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" fill="#f5f5f0" font-weight="400" text-anchor="start">Birch got $140 extra. Send both records to review.</text><text x="42" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="start">SHOP</text><text x="243" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="start">PAID</text><text x="740" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="end">DUE</text><text x="918" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="end">DIFF</text><text x="40" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Harbor</text><text x="242" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$820</text><rect x="345" y="290" width="260" height="22" rx="4" fill="#303e57"/><rect x="345" y="290" width="142.13333333333333" height="22" rx="3" fill="#86f1c6"/><rect x="487.1333333333333" y="290" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M511.4 282L511.4 320"/><text x="740" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$960</text><text x="918" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">−$140</text><text x="40" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Birch</text><text x="242" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$680</text><rect x="345" y="362" width="260" height="22" rx="4" fill="#303e57"/><rect x="345" y="362" width="93.6" height="22" rx="3" fill="#86f1c6"/><rect x="438.6" y="362" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M438.6 354L438.6 392"/><text x="740" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$540</text><text x="918" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">+$140</text><rect x="40" y="428" width="880" height="2" rx="0" fill="#35435a"/><circle cx="57" cy="481" r="15" fill="#86f1c6"/><text x="57" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">1</text><text x="85" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Batch</text><path fill="none" stroke="#35435a" stroke-width="3" d="M175 481L209 481"/><circle cx="249" cy="481" r="15" fill="#86f1c6"/><text x="249" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">2</text><text x="277" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Receipts</text><path fill="none" stroke="#35435a" stroke-width="3" d="M417 481L453 481"/><circle cx="493" cy="481" r="15" fill="#86f1c6"/><text x="493" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">3</text><text x="521" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Shops</text><path fill="none" stroke="#35435a" stroke-width="3" d="M629 481L661 481"/><circle cx="701" cy="481" r="15" fill="#86f1c6"/><text x="701" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">4</text><text x="729" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Payout IDs</text></svg></div>
 <div class="runner">
 <form id="case-form" aria-label="Local decision tree on synthetic data">
 <div><label for="scenario">Test case</label><select id="scenario"><option value="mismatch">Wrong shop</option><option value="clean">Correct payouts</option><option value="missing">Missing score</option><option value="stale">Stale export</option><option value="conflict">Conflicting ID</option><option value="write">Send money</option></select></div>
