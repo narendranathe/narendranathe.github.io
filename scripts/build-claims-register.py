@@ -2,8 +2,8 @@
 """
 Build the claims register from the page's own data-gt-id attributes.
 
-Every visible claim on index.html cites a GROUND_TRUTH.md evidence id in
-a data-gt-id attribute. This script reads those attributes back out,
+The homepage and its linked archive cite evidence IDs in data-gt-id
+attributes. This script reads those attributes back out,
 joins them to the evidence status table below, and writes
 static/claims-register.csv.
 
@@ -38,6 +38,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = REPO_ROOT / "index.html"
+ARCHIVE_HTML = REPO_ROOT / "previous.html"
 REGISTER_CSV = REPO_ROOT / "static" / "claims-register.csv"
 
 # id -> (claim, status, how a reader checks it)
@@ -93,6 +94,15 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-MCP": ("Integrated MCP with semantic definitions for employee self-service and onboarding.", "STATED", "Owner work record, December 2026"),
     "E-AICTX": ("Built an internal Claude Code context tool for table relationships, grain and SQL joins.", "STATED", "Owner work record, September 2026"),
     # --- Projects ---
+    "P-RENEW": (
+        "Three accepted events, one duplicate and one conflict. The synthetic Iceberg ledger showed $231 available after rollback and replay.",
+        "DOC", "https://github.com/narendranathe/lakehouse-decisions/blob/main/renewals/result.json"),
+    "P-REFUND": (
+        "One of 24 event orders qualified. Sixteen concurrent requests for one order produced one $84 simulated refund and 16 audit entries.",
+        "DOC", "https://github.com/narendranathe/lakehouse-decisions/blob/main/validation/checked.json"),
+    "P-PARITY": (
+        "Five metrics agreed on three local snapshots in DuckDB, Spark and Snowpark local testing. No managed warehouse ran the queries.",
+        "DOC", "https://github.com/narendranathe/lakehouse-decisions/blob/main/portability/results.json"),
     "P-BATCH-REVIEW": ("A late score resolves one issue while Harbor is still short $140 in a simulated two-merchant payout. Five independent snapshots.", "DOC", "https://github.com/narendranathe/fraud-detection-ml-platform/blob/07090ef3ea52d1ca1f4f8ec2da576efd0ed02d5b/projects/batch-review/example.json"),
     "P-COVERAGE": ("50 synthetic receipt attempts covered 49 expected IDs. The missing score arrived in revision 2. Tested PostgreSQL 16, Redis 7, cache outage and four concurrent writers. Snowflake query checked in DuckDB.", "DOC", "https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247"),
     "P-FILINGS": ("117 SEC facts for three companies. NVIDIA FY2024 diluted EPS was $11.93 in the original filing and $1.19 in a later comparative.", "DOC", "https://github.com/narendranathe/portfolio-risk-analytics/blob/61b505caee1477c28db2898ac3753c030705ba3f/projects/filing-lens/facts.json"),
@@ -124,6 +134,8 @@ WITHHELD: dict[str, tuple[str, str]] = {
 SECTION_LABELS = {
     "hero": "Introduction",
     "work": "Design and delivery",
+    "refresh": "Incremental refresh",
+    "decisions": "Release decisions",
     "trace": "Settlement experiment",
     "videos": "Video gallery",
     "agent-demo": "Settlement demo",
@@ -166,11 +178,11 @@ def collect(html: str) -> list[tuple[str, str]]:
     return p.hits
 
 
-def build_rows(html: str) -> list[dict]:
-    hits = collect(html)
+def build_rows(html: str, archive: str = "") -> list[dict]:
     where: dict[str, set[str]] = {}
-    for gid, sec in hits:
-        where.setdefault(gid, set()).add(SECTION_LABELS.get(sec, sec))
+    for prefix, page in (("", html), ("Archive / ", archive)):
+        for gid, sec in collect(page):
+            where.setdefault(gid, set()).add(prefix + SECTION_LABELS.get(sec, sec))
 
     rows = []
     for gid in sorted(where):
@@ -205,7 +217,7 @@ def main() -> int:
     args = ap.parse_args()
 
     html = INDEX_HTML.read_text(encoding="utf-8")
-    rows = build_rows(html)
+    rows = build_rows(html, ARCHIVE_HTML.read_text(encoding="utf-8"))
     generated = to_csv(rows)
 
     problems: list[str] = []

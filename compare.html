@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio comparison | Narendranath Edara</title>
+<link href="static/type/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{font:1rem/1.45 DM,Arial,sans-serif;margin:0;background:#edf2f5;color:#101d31}
+header,main{width:min(97%,2000px);margin:auto}
+header,.buttons,.bar,.tools{display:flex;gap:12px;align-items:center;justify-content:space-between}
+h1{font:700 clamp(1.5rem,2.4vw,2.15rem)/1.25 Space,Arial,sans-serif;letter-spacing:-.04em;margin:0}
+header{padding-block:19px;flex-wrap:wrap}button,a{color:#075843;font:700 .95rem DM,Arial,sans-serif;cursor:pointer;text-underline-offset:3px}
+button{padding:10px 16px;border:1px solid #c6d4dc;border-radius:8px;background:white;color:#263951}
+button[aria-pressed=true]{background:#13293e;color:white;border-color:#13293e}
+.buttons{gap:5px}.tools{flex-wrap:wrap}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{border:1px solid #cdd7df;border-radius:11px;background:white;overflow:hidden;min-width:0}
+.bar{padding:12px 18px;display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #dbe5e8}
+.bar strong{font-size:1rem}.bar small{font:400 .8rem Mono,monospace;color:#4d6172;margin-left:8px}
+.frame{position:relative;height:calc(100dvh - 188px);min-height:450px;overflow:hidden;background:#dfe7ef}
+iframe{position:absolute;border:0;top:0;left:50%;transform-origin:top left;background:white}
+footer{width:97%;margin:11px auto 18px;color:#405369;text-align:center;font-size:.94rem}
+@media(max-width:740px){header,main{width:95%}header{padding:12px 0;gap:9px}.bar{padding:10px}.bar small{display:none}
+.tools,.buttons{gap:5px}button{font-size:.88rem;padding:8px 10px}main{gap:6px}.bar strong,.bar a{font-size:.88rem}.frame{height:calc(100dvh - 248px);min-height:352px}footer{font-size:.88rem}header h1{font-size:1.42rem}}
+@media(max-width:420px){.tools>button{padding:8px 7px}}
+</style>
+</head>
+<body>
+<header><h1>Portfolio comparison</h1><div class="tools">
+<div class="buttons" role="group" aria-label="Viewport"><button data-width="1200">Desktop</button><button data-width="390">Phone</button><button data-width="0">Fit</button></div><button id="reset">Start over</button></div></header>
+<main>
+<article><div class="bar"><strong>Previous <small>Dec 22</small></strong><a href="previous.html" target="_blank" rel="noopener" aria-label="Open previous portfolio in a new tab">Open</a></div><div class="frame"><iframe title="December 22 portfolio" src="previous.html"></iframe></div></article>
+<article><div class="bar"><strong>New <small>Dec 25</small></strong><a href="index.html" target="_blank" rel="noopener" aria-label="Open new portfolio in a new tab">Open</a></div><div class="frame"><iframe title="Redesigned portfolio" src="index.html"></iframe></div></article>
+</main>
+<footer>Scroll each side independently. Choose Fit for a larger view, or open either portfolio in its own tab.</footer>
+<script>
+const frames=[...document.querySelectorAll('iframe')],modes=[...document.querySelectorAll('[data-width]')];
+let width=innerWidth<820?390:1200;
+function resize(){
+  for(const el of modes)el.setAttribute('aria-pressed',Number(el.dataset.width)===width);
+  for(const frame of frames){
+    const box=frame.parentNode,w=width||Math.max(320,box.clientWidth),scale=Math.min(box.clientWidth/w,1);
+    frame.style.width=w+'px';
+    frame.style.height=Math.ceil(box.clientHeight/scale)+'px';
+    frame.style.transform='scale('+scale+') translateX(-50%)';
+  }
+}
+for(const el of modes)el.onclick=()=>{width=Number(el.dataset.width);resize()};
+new ResizeObserver(resize).observe(frames[0].parentNode);
+document.getElementById('reset').onclick=()=>{for(const frame of frames)frame.src=frame.getAttribute('src')};
+resize();
+</script>
+</body>
+</html>

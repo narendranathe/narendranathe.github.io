@@ -4,6 +4,14 @@
 
 I keep the code for each project with its data and tests. Pick a question below to read the implementation, inspect a change or check the output on GitHub.
 
+## Lakehouse decisions
+
+[Try both replays](https://narendranathe.github.io/#projects) or [run the Python projects locally](https://github.com/narendranathe/lakehouse-decisions). The examples involve simulated orders and subscription charges.
+
+- [Return eligibility](https://github.com/narendranathe/lakehouse-decisions/tree/main/refunds) checks events in order and tests concurrent refund attempts. It uses SQLite, Delta Lake and DuckDB.
+- [Renewal budget](https://github.com/narendranathe/lakehouse-decisions/tree/main/renewals) reconciles a renewal notice and duplicate bank events, then rolls back an Apache Iceberg snapshot and replays the debit.
+- [Independent tests](https://github.com/narendranathe/lakehouse-decisions/tree/main/validation) cover 24 event orders, 16 simultaneous connections and a 25-bill restart. [Local parity tests](https://github.com/narendranathe/lakehouse-decisions/tree/main/portability) compare five metrics across three snapshots.
+
 ## Repositories
 
 | Repository | Implementation | Run or inspect |

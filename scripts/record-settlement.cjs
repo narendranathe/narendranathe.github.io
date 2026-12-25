@@ -13,7 +13,7 @@ async function main(){
   const page = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});
   page.setDefaultTimeout(6500);
   await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
-  await page.goto(origin, {waitUntil:'domcontentloaded'});
+  await page.goto(origin+'/previous.html', {waitUntil:'domcontentloaded'});
   await page.locator('#overview').waitFor();
   await page.evaluate(()=>document.fonts.ready);
   for (const width of [390,1280]) {
@@ -56,7 +56,7 @@ async function main(){
     await page.locator('#overview').waitFor();
   }
   await page.locator('a[href="#agent-demo"]').click();
-  await page.waitForURL(origin+'/#agent-demo');
+  await page.waitForURL(origin+'/previous.html#agent-demo');
   await page.locator('#agent-screen svg').waitFor();
   await page.getByText('Saved Qwen2.5 7B run',{exact:true}).waitFor();
   await page.locator('#agent-demo').evaluate(e=>e.scrollIntoView({behavior:'instant',block:'start'}));

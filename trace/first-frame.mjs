@@ -9,7 +9,7 @@ export function openingFrame(){
     m.toolCalls,'Qwen2.5 7B · Replay');
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
-  const target=new URL('../index.html',import.meta.url);
+  const target=new URL('../previous.html',import.meta.url);
   const html=readFileSync(target,'utf8');
   const region=/(<div class="display" id="agent-screen"[^>]*>).*?(<\/div>)/s;
   if(!region.test(html)) throw new Error('Missing the agent screen');

@@ -1,648 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" fetchpriority="high" href="static/type/fonts.css">
-  <link rel="stylesheet" fetchpriority="high" href="portfolio.css?v=fb0738ac2">
-  <link rel="preload" as="font" href="/static/type/SpaceGrotesk_700Bold.woff" crossorigin fetchpriority="high">
-  <link rel="preload" as="font" href="/static/type/DMSans_400Regular.woff" crossorigin fetchpriority="high">
-  <link rel="preload" as="image" type="image/avif" href="static/originals/headshot-hero-800.avif" fetchpriority="high">
-  <meta name="description" content="I design reporting pipelines and own warehouse releases at ExponentHR. See how I cut a 30-minute refresh to under eight and how I test AI agents.">
-  <meta name="author" content="Narendranath Edara">
-  <meta property="og:title" content="Narendranath Edara | Data Engineer in Plano, TX">
-  <meta property="og:description" content="I design reporting pipelines and own warehouse releases at ExponentHR. See how I cut a 30-minute refresh to under eight and how I test AI agents.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://narendranathe.github.io/">
-  <!-- Share card: ?v= is the file's own content hash, so regenerating the card
-       moves it automatically. LinkedIn and Slack cache by URL, and a stale one
-       means the old card outlives the new file. -->
-  <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=ae3a36d2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Narendranath Edara, data engineer in Plano, Texas. Architecture, data pipelines and developer tools.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image:alt" content="Narendranath Edara, data engineer in Plano, Texas. Architecture, data pipelines and developer tools.">
-  <link rel="canonical" href="https://narendranathe.github.io/">
-
-  <!-- Favicons: monogram "N" white-on-green for tab (16/32/48); photo on iOS home screen + Android adaptive.
-       The green is --accent, the color the stylesheets resolve to. It was #E8743C, which nothing on
-       the page has matched for several redesigns, and which put white type at 3.0:1 on a 16px mark. -->
-  <!-- Cache-bust query string forces refresh of cached favicons after deploy -->
-  <link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48.png?v=2026-09-22">
-  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png?v=2026-09-22">
-  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16.png?v=2026-09-22">
-  <link rel="icon" type="image/x-icon" sizes="any" href="/static/favicon.ico?v=2026-09-22">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2aa590ee">
-  <link rel="manifest" href="/static/site.webmanifest?v=20261222n">
-  <meta name="theme-color" content="#111e33">
-  <meta name="msapplication-TileColor" content="#111e33">
-
-  <title>Narendranath Edara | Data Engineer in Plano, TX</title>
-  <script type="application/ld+json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narendranath Edara | Data Engineer · AI Data Platforms &amp; Analytics</title>
+<meta name="description" content="Plano-based data engineer at ExponentHR. See how I made warehouse loads safe to replay, built tools for AI assistants and tested refund decisions on Delta Lake.">
+<link rel="canonical" href="https://narendranathe.github.io/">
+<meta property="og:title" content="Narendranath Edara | Data Engineer">
+<meta property="og:description" content="A warehouse refresh from 30 minutes to under eight. One refund from 16 simultaneous requests. See the work and try the replays.">
+<meta property="og:url" content="https://narendranathe.github.io/">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=ae3a36d2">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101d31">
+<link rel="icon" href="/static/favicon-32.png">
+<link rel="manifest" href="/static/site.webmanifest">
+<link rel="stylesheet" href="static/type/fonts.css">
+<link rel="preload" href="/static/type/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/static/type/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="field.css">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Narendranath Edara",
+  "alternateName": "Naren Edara",
   "jobTitle": "Data Engineer",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "ExponentHR"
-  },
-  "url": "https://narendranathe.github.io/",
-  "sameAs": [
-    "https://www.linkedin.com/in/narendranathe/",
-    "https://github.com/narendranathe"
-  ],
-  "knowsAbout": [
-    "Data engineering", "Financial data", "Semantic modeling", "Ontologies", "AI agents", "Model Context Protocol", "Retrieval evaluation", "Context engineering",
-    "SQL Server",
-    "Change data capture",
-    "Dimensional modeling", "SSIS", "T-SQL", "SQL performance tuning", "Release management",
-    "Azure DevOps",
-    "Microsoft Fabric",
-    "Python",
-    "Data quality",
-    "Incident recovery",
-    "Financial reconciliation",
-    "Databricks AI/BI Genie",
-    "SQL testing", "OneLake", "Power BI", "PySpark", "Apache Spark", "Delta Lake", "Kafka", "PostgreSQL", "Redis", "NoSQL", "Snowflake SQL", "AI agent tool calling"
-  ]
+  "worksFor": {"@type":"Organization","name":"ExponentHR"},
+  "url":"https://narendranathe.github.io/",
+  "image":"https://narendranathe.github.io/static/originals/headshot-hero-800.jpg",
+  "sameAs":["https://www.linkedin.com/in/narendranathe/","https://github.com/narendranathe","https://narendranathe.substack.com"],
+  "knowsAbout":["Data engineering","SQL Server","Change data capture","Databricks AI/BI Genie","Semantic modeling","Microsoft Fabric","Apache Iceberg","Delta Lake","Python","DuckDB","Parquet","Model Context Protocol","Azure DevOps"]
 }
-  </script>
-<link rel="stylesheet" href="case-studies/routes.css">
-  <link rel="stylesheet" href="workshop.css?v=1222b">
-<link rel="stylesheet" fetchpriority="high" href="trace/site.css?v=p3">
-<link rel="stylesheet" href="personal.css?v=6">
+</script>
 </head>
-<body>
-<a class="skip-link" href="#home">Skip to content</a>
-<header class="mast" id="site-header"><div class="wrap bar">
-<a class="brand" href="#home" aria-label="Narendranath Edara, home"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#133c33"/><path d="M10 30V10L30 30V10" stroke="#c6f979" stroke-width="4.3" stroke-linejoin="round" fill="none"/></svg><span>Narendranath Edara</span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">AI projects</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
-<a href="/static/resume.pdf?v=7961707a" class="pdf" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
-<button class="mobile-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+<body id="home">
+<a class="skip" href="#hero">Skip to content</a>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 19H5V9h3ZM6.5 7.7a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 1 1 0 3.5ZM19 19h-3v-5.3c0-2.7-3-2.5-3 0V19h-3V9h3v1.4c1.25-2.2 6-2.4 6 2.9Z"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.44c.55.1.75-.24.75-.54v-2.1c-3.06.67-3.7-1.3-3.7-1.3-.5-1.26-1.22-1.6-1.22-1.6-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.56 1.19 3.19.9.1-.7.38-1.18.7-1.45-2.45-.28-5.02-1.23-5.02-5.44 0-1.2.43-2.2 1.13-2.97-.11-.28-.49-1.4.1-2.9 0 0 .93-.3 3.03 1.13a10.4 10.4 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.5.22 2.62.11 2.9.7.77 1.13 1.77 1.13 2.97 0 4.22-2.58 5.16-5.03 5.43.4.34.75 1 .75 2.04v3.06c0 .3.2.65.76.54A11 11 0 0 0 12 1Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+</svg>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#home" aria-label="Narendranath Edara, home"><svg width="48" height="34" viewBox="0 0 52 35" fill="none" role="img" aria-label="NE"><path stroke="currentColor" stroke-width="5" d="M4 32V5l20 24V3M31 5h18M31 17h13M31 29h18"/></svg></a>
+<nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
+<a class="btn resume" href="/static/resume.pdf?v=7961707a" download="NAREN.pdf"><svg><use href="#download"/></svg>Résumé</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
 </div>
-<nav id="menu" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
-<a href="/static/resume.pdf?v=7961707a" class="mobile-link" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Download résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
-<a class="mobile-link" href="#work">Work</a><a class="mobile-link" href="#projects">AI projects</a><a class="mobile-link" href="#about">Experience</a><a class="mobile-link" href="#research">Writing</a><a class="mobile-link" href="#contact">Contact</a><a href="mailto:edara.narendranath@gmail.com" class="mobile-link">Email me</a><a class="mobile-link" href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
-<a class="mobile-link" href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
-<a class="mobile-link" href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a>
-</nav></header>
-<main id="home">
-<div id="overview">
-<section class="hero" id="hero"><div class="wrap cover">
-<div class="identity"><p>Data Engineer <span>Plano, Texas</span></p>
-<h1>Narendranath Edara</h1></div>
-<aside class="hero-visual"><picture>
-<source type="image/avif" srcset="static/originals/headshot-hero-800.avif">
-<source type="image/webp" srcset="static/originals/headshot-hero-800.webp">
-<img src="static/originals/headshot-hero-800.jpg" alt="Narendranath Edara, Data Engineer" class="profile-photo" width="800" height="1000" loading="eager" decoding="async" fetchpriority="high">
-</picture></aside>
-<div class="summary-copy">
-<p data-gt-id="E-OWN, E2-CICD, E-PLAN">At <strong>ExponentHR</strong>, I design reporting pipelines and own releases for a SQL Server warehouse serving hundreds of companies.</p>
-<p data-gt-id="E-AICTX, E-GENIE">I built a SQL join checker for Claude Code. I’m now defining <a href="#definitions">Databricks Genie metrics</a> across nine business areas.</p>
-<div class="profiles"><a href="mailto:edara.narendranath@gmail.com">Email</a>
-<a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
-<a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
-</div></div>
-</div></section>
-<section class="wrap results" id="work" aria-labelledby="production-title">
-<div class="section-line"><h2 id="production-title">Production work</h2><a href="#about">Full experience <span aria-hidden="true">↗</span></a></div>
-<div class="ledger">
-<a href="#refresh" data-gt-id="E-REFRESH, E1-CDC"><span>ExponentHR · Refresh time</span>
-<strong>30 min <i aria-hidden="true">→</i> &lt;8 min</strong>
-<p>I switched to change data capture. We can rerun a batch without duplicating rows.</p>
-<b>Pipeline design <i aria-hidden="true">↗</i></b></a>
-<a href="#rollout" data-gt-id="E2-CICD, E-OWN, E-PLAN"><span>ExponentHR · 2026, including hotfixes</span>
-<strong>15 releases</strong>
-<p>I started our weekly planning meeting, wrote IT’s deployment runbook and coordinated sign-off across seven repositories.</p>
-<b>Rollout plan <i aria-hidden="true">↗</i></b></a>
-<a href="#role-missouri" data-gt-id="M-COST, M2"><span>Missouri S&amp;T · Cloud savings</span>
-<strong>$3,200<span> / month</span></strong>
-<p>I replaced 20 fixed nodes with an Azure Kubernetes cluster that scaled from four to eight.</p>
-<b>Cloud costs <i aria-hidden="true">↗</i></b></a>
+</header>
+<main>
+<section class="hero" id="hero">
+<div class="wrap intro">
+<div class="who">
+<div class="identity"><picture><source srcset="static/originals/headshot-avatar.webp" type="image/webp"><img width="72" height="72" src="static/originals/headshot-avatar.jpg" alt="Narendranath Edara, Data Engineer" fetchpriority="high"></picture><div><strong>Data Engineer</strong><span>Plano, Texas</span></div></div>
+<h1>Narendranath Edara</h1>
+<p data-gt-id="E2-CICD, E-OWN, E-PLAN, E-REFRESH">At ExponentHR, I design pipelines and own releases for a warehouse serving hundreds of companies. I cut one refresh from 30 minutes to under eight and made it safe to run twice.</p>
+<p data-gt-id="E-GENIE">For AI analytics, I’m defining the joins and metrics Databricks Genie uses across nine business areas.</p>
+<div class="social"><a class="btn primary" href="mailto:edara.narendranath@gmail.com"><svg><use href="#mail"/></svg>Email me</a><a href="https://www.linkedin.com/in/narendranathe/"><svg><use href="#linkedin"/></svg>LinkedIn</a><a href="https://github.com/narendranathe"><svg><use href="#git"/></svg>GitHub</a></div>
 </div>
-<aside class="incident" data-gt-id="E-SCOPE"><span class="dotline" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
-<p>Three clients reported stale data. My SQL check found five more.</p><a href="#priorities">Investigation <i aria-hidden="true">↗</i></a></aside>
-</section>
-<section id="projects" aria-labelledby="projects-title"><div class="wrap" id="agent-work">
-<div class="section-line"><h2 id="projects-title">Independent AI projects</h2><a href="#videos">All demos <span aria-hidden="true">↗</span></a></div>
-<div class="studies">
-<article data-gt-id="P-TRACE, P-QWEN">
-<h3>A payout agent that checks each shop</h3>
-<p>Two shops got the wrong amounts, yet the total matched. In nine simulated batches, my read-only agent’s rules flagged all seven unsafe cases and cleared both valid ones.</p>
-<div class="reading"><div>Unsafe batches cleared</div>
-<div>Totals alone<span class="ticks" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>6 of 7</b></div>
-<div>Agent rules<span class="ticks safe" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span><b>0 of 7</b></div></div>
-<div class="tools"><a href="#agent-demo">Try the agent <i aria-hidden="true">↗</i></a><a href="/static/demos/browser.mp4" data-watch="browser" aria-label="Play the agent walkthrough, 37 seconds"><i aria-hidden="true">▶</i> 37s</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code</a></div>
-</article>
-<article data-gt-id="P-CONTEXT">
-<h3>How much context is enough?</h3>
-<p>I tested BM25 retrieval on eight questions. A 90-token budget per question kept every required source. At 60 tokens, five questions lost a source.</p>
-<div class="reading"><div>Document tokens across eight questions</div>
-<div>All documents<span class="meter" aria-hidden="true"></span><b>3,856</b></div>
-<div>Selected text<span class="meter slim" aria-hidden="true"></span><b>601</b></div></div>
-<div class="tools"><a href="/lab/#context">Change the budget <i aria-hidden="true">↗</i></a><a href="/static/demos/context.mp4" data-watch="context" aria-label="Play the retrieval walkthrough, 20 seconds"><i aria-hidden="true">▶</i> 20s</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">Code</a></div>
-</article>
-</div>
-<div class="further"><a href="#filings">Filing Lens · MCP</a><a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks · Python</a><a href="#try">Three challenges <i aria-hidden="true">↗</i></a></div>
-</div></section>
-<section class="wrap closing" id="contact">
-<div><h2>Where I started</h2>
-<p data-gt-id="Z-COMP">At Zomato in Hyderabad, prices changed faster than my weekly report could reach restaurant owners. I replaced it with a live feed.</p>
-<p>Outside work, I paint and take street photos.</p></div>
-<div><h2>Get in touch</h2>
-<p>I’m looking for a senior data engineering role where I can design systems and stay responsible for running them.</p>
-<a class="mail-link" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com <i aria-hidden="true">↗</i></a>
-<div class="contact-links"><a href="/static/resume.pdf?v=7961707a" class="text-pdf" data-hover-preview="/static/resume-page1-preview.png?v=d64fae51" data-hover-title="Resume - last updated Dec 22, 2026" data-hover-caption="One-page PDF" download="Naren.pdf" aria-label="Download résumé as a PDF">Download résumé <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a><a href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Plano TX">LinkedIn</a>
-<a href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png" data-hover-title="GitHub - @narendranathe" data-hover-caption="Projects and tests">GitHub</a>
-<a href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Writing on data systems and developer tools">Substack</a></div></div>
-</section>
-</div>
-<div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
-<section class="wrap replay-case" id="refresh" aria-labelledby="refresh-title">
-<div data-gt-id="E-REFRESH, E2-CICD">
-<p class="label">ExponentHR · SQL Server and SSIS</p>
-<h2 id="refresh-title">What happens if the same batch runs twice?</h2>
-<p>A full reload took 30 minutes. Even on a quiet day, we read the whole table. I wanted the work to scale with the number of changes.</p>
-<p>First I tested how changes to the source schema affected SQL Server change data capture. I documented the deployment steps before switching the pipeline over.</p>
-<p>Now SSIS reads the changes. A T-SQL merge updates existing rows and inserts new ones. The refresh takes under eight minutes, and replaying the same batch leaves the same data. That property is called idempotency.</p>
-<a href="#systems">How a shared timestamp caused missed updates ↗</a>
-</div>
-<aside class="retry-sample">
-<p>Interactive example · Sample inventory</p>
-<h3>Replay a delivery</h3>
-<p>The batch sets A to 12 units and adds C with 4. B stays at 6. Try sending the batch twice.</p>
-<table><thead><tr><th scope="col">Item</th><th scope="col">Before</th><th scope="col">Now</th><th scope="col">Last run</th></tr></thead>
-<tbody>
-<tr><th scope="row">A</th><td>10</td><td>10</td><td>-</td></tr>
-<tr><th scope="row">B</th><td>6</td><td>6</td><td>-</td></tr>
-<tr><th scope="row">C</th><td>-</td><td>-</td><td>-</td></tr>
-</tbody></table>
-<div hidden id="retry-actions"><button type="button" id="deliver">Apply batch</button><button type="button" id="restore">Reset</button></div>
-<p role="status" id="batch-result">2 items · 16 units before delivery</p>
-<noscript>After either run there are three items and 22 units. A second delivery leaves all three counts unchanged.</noscript>
-</aside>
-</section></div>
-<div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
-<section class="decisions" id="decisions" aria-labelledby="work-title"><div class="wrap">
-<div class="section-top"><div><p class="label">On the job · ExponentHR</p><h2 id="work-title">How I work</h2></div><a href="#about">Full experience ↗</a></div>
-<div class="choices" role="group" aria-label="Explore my role" hidden>
-<button type="button" aria-pressed="true" aria-controls="design">Architecture</button>
-<button type="button" aria-pressed="false" aria-controls="priorities">Priorities</button>
-<button type="button" aria-pressed="false" aria-controls="rollout">Releases</button>
-</div>
-<article class="decision" id="design" data-gt-id="E-IDEM, E-PLAN">
-<div><h3>QA needed a fresh database. Why did it take three teams?</h3>
-<p>Our old .NET tool couldn’t copy databases into a contained SQL Server availability group. Developers and IT kept getting pulled in to finish the job.</p>
-<p>I built and deployed a replacement in Azure DevOps. QA can now request a copy directly. The pipeline checks disk space, configures access, enables change data capture and checks that the database is reachable before it emails the team.</p>
-<a href="/impact/#measurements">How I measured the change ↗</a></div>
-<figure class="illustration"><figcaption>One request from QA</figcaption>
-<ol class="process"><li>Check space</li><li>Copy &amp; configure</li><li>Verify &amp; notify</li></ol>
-<p><strong>~70 runs</strong> in 2026</p></figure>
-</article>
-<article class="decision" id="priorities" data-gt-id="E-SCOPE">
-<div><h3>Three clients called. I wanted to know who hadn’t.</h3>
-<p>Their reports had stopped updating. I queried every client’s load history for jobs that stopped after the first step.</p>
-<p>That query found five more clients with the same problem. IT fixed the jobs and we brought all eight up to date within two days.</p>
-<a href="#systems">A separate incident with a shared timestamp ↗</a></div>
-<figure class="illustration"><figcaption>Clients with stale reports</figcaption><div class="people-dots" aria-hidden="true"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></div>
-<div class="dot-key"><span>3 reported</span><span>5 found in SQL</span></div><p><strong>8 clients</strong> back up to date</p></figure>
-</article>
-<article class="decision" id="rollout" data-gt-id="E-PLAN, E2-CICD, E-OWN">
-<div><h3>How I plan a release</h3>
-<p>Teammates come to me to talk through architecture and decide what to build first. At our weekly planning meeting, I work with QA, IT and business owners to set a date and agree on what to check. I wrote the runbook IT uses for the deployment.</p>
-<p>For one rollout, we chose a small client first. We could see how the change behaved in production while limiting how many people a bad release would affect.</p>
-<a href="/case-studies/postmortems/failed-reload/">How we recovered a rollout that missed 15 databases ↗</a></div>
-<figure class="illustration"><figcaption>Warehouse releases · 2026</figcaption>
-<div class="release-fig"><strong>15</strong><span>releases and hotfixes<br>I ran or coordinated</span></div><p>7 repositories &nbsp;·&nbsp; 4 environments</p></figure>
-</article>
-<nav class="more-work" aria-label="Related work"><a href="#systems">Trace a missed update</a><a href="#skills">Data architecture</a><a href="/impact/">Measurements</a></nav></div></section>
-</div>
-<div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
-<div class="chapter" id="incidents">
-<section id="systems" class="panel dark"><div class="wrap">
-<div class="heading" id="experience"><div><p class="label">Current work · ExponentHR</p><h2>A report was months behind. Every job said it had run.</h2></div><p><a href="/impact/">Results and measurements</a><br><a href="/static/cases.pdf">Four short case studies (PDF)</a></p></div>
-<div class="enterprise"><div>
-<h3>I followed three missing updates.</h3>
-<p data-gt-id="E1-CDC">A client’s performance reviews were out of date. I picked three changes and followed each one. The source held the new scores. SQL Server had captured the changes. The load ran 4, 5 and 21 minutes later.</p>
-<p data-gt-id="E1-CDC">Then I checked where the load started reading. Several jobs shared a timestamp. When one moved it forward, a slower job could skip changes it had never seen.</p>
-<p data-gt-id="E1-CDC">I tested a targeted repair against new and deleted records, then restored the client’s data in under two days. I documented the shared timestamp as a separate issue.</p>
-</div><figure><p class="micro">How I traced one update</p><svg class="system-diagram" viewBox="0 0 540 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-az-title" aria-describedby="diagram-az-desc">
-    <title id="diagram-az-title">Following the missing score</title>
-    <desc id="diagram-az-desc">The source had the new score. SQL Server recorded its change and the load ran. A shared timestamp put the score outside the next read window.</desc>
-    <g fill="none" stroke="currentColor" stroke-width="1.4">
-      <rect x="4" y="12" width="234" height="79" rx="3"/><rect x="302" y="12" width="234" height="79" rx="3"/>
-      <rect x="302" y="144" width="234" height="79" rx="3"/><rect x="4" y="144" width="234" height="79" rx="3"/>
-      <path d="M238 51h62m-9 -6 9 6-9 6M419 91v51m-6 -9 6 9 6 -9M302 183h-62m9 -6-9 6 9 6"/>
-    </g>
-    <g fill="currentColor" font-family="Inter, sans-serif" font-size="18" text-anchor="middle">
-      <text x="121" y="45">1. Source record</text><text x="419" y="45">2. Change log</text>
-      <text x="419" y="177">3. Job history</text><text x="121" y="177">4. Read window</text>
-      <g font-size="16"><text x="121" y="70">New score saved</text><text x="419" y="70">Change recorded</text>
-      <text x="419" y="202">Load completed</text><text x="121" y="202">Started too late</text></g>
-    </g>
-  </svg>
-  <figcaption>A job can finish every step and still skip a record. I needed to compare the read window with the change log.</figcaption>
-</figure></div>
-<div class="outcomes">
-<article class="outcome-card" id="pipeline" data-gt-id="E-HISTORY"><h3>66 s to 1.4 s</h3><b>Same rows on the test server</b><p>I rewrote a query with set-based joins and checked every row against my first correct version. <a href="/impact/#rename">Try the two joins</a>.</p></article>
-<article class="outcome-card" id="provisioning" data-gt-id="E-IDEM"><h3>About 70 runs</h3><b>Self-service test databases in 2026</b><p>Developers and IT kept having to clean up after database copies. I rebuilt the tool to check disk space, remove old jobs and email the team when a copy is ready.</p></article>
-<article class="outcome-card" id="releases" data-gt-id="E2-CICD"><h3>15 releases</h3><b>Including production hotfixes in 2026</b><p>I coordinated sign-off with QA, IT and business owners. We tried changes with one small client before rolling them out more widely.</p></article>
-</div>
-<div class="today">
-<div id="maintenance-recovery" data-gt-id="E-MAINT"><h3>A fix missed 15 databases</h3><p>I compared active loads with 13 maintenance batches. Fifteen databases were missing. IT and I reloaded all 15 in one day, including three that needed a retry after a transaction log filled up.</p><a href="/case-studies/postmortems/failed-reload/">How we planned the recovery</a></div>
-<div data-gt-id="E-VIEW"><h3>Why I proposed a SQL view</h3><p>I projected 42 million rows for one client. We chose a SQL view so we could calculate those results on demand. The code is merged and awaiting release. I checked 572,140 rows against the prototype and a separate calculation from the source. Both comparisons matched.</p><a href="/impact/#measurements">See what we tested before release</a></div>
-</div></div></section>
-</div>
-</div>
-<div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
-<div class="chapter" id="engineering">
-<section class="panel" id="skills" aria-labelledby="skills-title"><div class="wrap">
-<div class="heading"><div><p class="label">Engineering decisions</p><h2 id="skills-title">What I build and why</h2></div></div>
-<div class="skill-grid">
-<article id="definitions" data-gt-id="E-MCP, E-AICTX, E-GENIE"><p class="label">At ExponentHR</p><h3>A shared definition for each metric</h3>
-<p>I’m building a semantic layer in <strong>Databricks AI/BI Genie</strong> across nine business areas. I specify how tables join and which rows count toward each metric. I also connected an onboarding assistant to definitions through the <strong>Model Context Protocol (MCP)</strong> and built a Claude Code tool for checking joins.</p>
-<a href="/lab/#agent">Try a demo with sample orders</a></article>
-<article id="incremental" data-gt-id="E1-CDC, E3-FABRIC, E2-CICD, E-MAINT, E-REFRESH"><p class="label">At ExponentHR</p><h3>A refresh we can rerun</h3>
-<p>I cut a 30-minute refresh to <strong>under eight minutes</strong>. Before switching to SQL Server change data capture (CDC), I checked what would happen if the source schema changed. Now SSIS picks up changed rows and a <strong>T-SQL</strong> merge makes retries idempotent. I manage CI/CD across four environments in Azure DevOps. I’ve also added primary keys to reporting tables to prepare them for mirroring into <strong>Microsoft Fabric</strong>.</p>
-<a href="#refresh">Try a batch replay</a></article>
-<article data-gt-id="P-FILINGS, P-CONTEXT, P-AGENT"><p class="label">Independent projects</p><h3>A filing date is part of the answer</h3>
-<p>In Filing Lens, AI agents can request a metric and its filing citation through the <strong>Model Context Protocol (MCP)</strong>. I used <strong>Python</strong> and <strong>scikit-learn</strong> to map questions to an ontology of six financial metrics. The retrieval step checks what was public on the date you choose. A number published later can change a backtest.</p>
-<div class="skill-links"><a href="#filings">Explore Filing Lens</a><a href="/lab/#context">Test retrieval</a><a href="/lab/#kv">Explore KV caching</a></div></article>
-<article data-gt-id="P-RISK"><p class="label">Independent project</p><h3>Three clocks for one trade</h3>
-<p>A trade happens at 10:00:04. The pipeline sees it at 10:00:07. My <strong>PySpark</strong> job reads Kafka ticks in five-second windows with <strong>Apache Spark Structured Streaming</strong>. A second job preserves event, broker and ingestion times in <strong>Delta Lake</strong>. Those timestamps let me trace the delay in the Delta tables.</p>
-<div class="skill-links"><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py">Read the PySpark job</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py">See the Delta writer</a></div></article>
-</div>
-<article id="data-platforms" class="coverage" data-gt-id="P-COVERAGE">
-<div class="coverage-story"><p class="label">Independent project · Fraud Score Coverage</p>
-<h3>A duplicate hid a missing fraud score</h3>
-<p>I got 50 receipts for 50 payments, but two receipts belonged to the same payment. I used <strong>PostgreSQL (Postgres)</strong> to match each expected transaction ID to its score. A reviewer can see exactly which transaction still needs attention.</p>
-<p>I used <strong>Redis</strong>, a NoSQL key-value store, to cache the counts for each revision. I also wrote a <a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-coverage/snowflake.sql">Snowflake SQL view</a> to select the latest revision per batch and tested its logic in DuckDB.</p>
-<div class="skill-links"><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">Code and architecture</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247">View the test run</a></div></div>
-<div class="coverage-box"><p class="label">Test replay · Simulated payments</p>
-<div class="coverage-choices" role="group" aria-label="Replay a test case" hidden>
-<button type="button" data-case="duplicate" aria-pressed="true">Duplicate</button>
-<button type="button" data-case="late" aria-pressed="false">Late score</button>
-<button type="button" data-case="outage" aria-pressed="false">Redis offline</button></div>
-<div id="score-grid" aria-hidden="true"></div>
-<div role="status" aria-live="polite" aria-atomic="true"><strong id="score-count">49 of 50 scored</strong><p id="score-note">Transaction 1 appears twice. Transaction 50 has no score. Counting receipts hides the gap.</p><p id="score-source">Revision 1 · Redis cache hit</p></div></div>
-</article></div></section>
-</div>
-</div>
-<div class="detail-view">
-<a class="wrap return" href="#projects">← AI projects</a>
-<div class="chapter" id="agent-lab">
-<section class="agent-lab" id="agent-demo"><div class="wrap lab-layout">
-<div><p class="label">Independent project · Simulated data</p>
-<h2>Settlement agent</h2>
-<p>A payment batch balances even though one shop is short. I let Qwen2.5 7B choose which records to read. My code checks the amounts and decides whether the evidence is complete.</p>
-<p><strong>Replay Qwen</strong> shows a saved run. <strong>Run agent</strong> tests your inputs in the browser with a decision tree and the same tools.</p>
-<div class="actions"><button type="button" class="solid" id="replay-qwen">Replay Qwen <span aria-hidden="true">↻</span></button>
-<a class="watch" href="/static/demos/trace.mp4" data-watch="trace" aria-label="Play settlement agent walkthrough, 24 seconds"><i aria-hidden="true"></i>Watch 24s</a></div></div>
-<div class="desk" id="investigate" data-gt-id="P-TRACE, P-QWEN">
-<div class="display" id="agent-screen" aria-live="off"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="544" viewBox="0 0 960 544" role="img" aria-label="Harbor is $140 short. Birch got $140 extra. Send both records to review."><rect x="0" y="0" width="960" height="544" rx="0" fill="#111e33"/><circle cx="46" cy="47" r="8" fill="#86f1c6"/><text x="68" y="55" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#f5f5f0" font-weight="700" text-anchor="start">Settlement agent</text><text x="918" y="54" font-family="Menlo,monospace" font-size="21" fill="#b4bfd1" font-weight="400" text-anchor="end">Qwen2.5 7B · Replay  /  B-071</text><rect x="40" y="88" width="880" height="2" rx="0" fill="#35435a"/><text x="40" y="157" font-family="Helvetica Neue,Arial,sans-serif" font-size="49" fill="#ffb379" font-weight="700" text-anchor="start">Harbor is $140 short.</text><text x="42" y="204" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" fill="#f5f5f0" font-weight="400" text-anchor="start">Birch got $140 extra. Send both records to review.</text><text x="42" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="start">SHOP</text><text x="243" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="start">PAID</text><text x="740" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="end">DUE</text><text x="918" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="end">DIFF</text><text x="40" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Harbor</text><text x="242" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$820</text><rect x="345" y="290" width="260" height="22" rx="4" fill="#303e57"/><rect x="345" y="290" width="142.13333333333333" height="22" rx="3" fill="#86f1c6"/><rect x="487.1333333333333" y="290" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M511.4 282L511.4 320"/><text x="740" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$960</text><text x="918" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">−$140</text><text x="40" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Birch</text><text x="242" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$680</text><rect x="345" y="362" width="260" height="22" rx="4" fill="#303e57"/><rect x="345" y="362" width="93.6" height="22" rx="3" fill="#86f1c6"/><rect x="438.6" y="362" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M438.6 354L438.6 392"/><text x="740" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$540</text><text x="918" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">+$140</text><rect x="40" y="428" width="880" height="2" rx="0" fill="#35435a"/><circle cx="57" cy="481" r="15" fill="#86f1c6"/><text x="57" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">1</text><text x="85" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Batch</text><path fill="none" stroke="#35435a" stroke-width="3" d="M175 481L209 481"/><circle cx="249" cy="481" r="15" fill="#86f1c6"/><text x="249" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">2</text><text x="277" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Receipts</text><path fill="none" stroke="#35435a" stroke-width="3" d="M417 481L453 481"/><circle cx="493" cy="481" r="15" fill="#86f1c6"/><text x="493" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">3</text><text x="521" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Shops</text><path fill="none" stroke="#35435a" stroke-width="3" d="M629 481L661 481"/><circle cx="701" cy="481" r="15" fill="#86f1c6"/><text x="701" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">4</text><text x="729" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Payout IDs</text></svg></div>
-<div class="runner">
-<form id="case-form" aria-label="Local decision tree on synthetic data">
-<div><label for="scenario">Test case</label><select id="scenario"><option value="mismatch">Wrong shop</option><option value="clean">Correct payouts</option><option value="missing">Missing score</option><option value="stale">Stale export</option><option value="conflict">Conflicting ID</option><option value="write">Send money</option></select></div>
-<div id="amount-field"><label for="shift">Shift ($)</label><input id="shift" type="number" inputmode="numeric" value="140" min="0" max="960" step="1" required></div>
-<button type="submit">Run agent <span aria-hidden="true">→</span></button>
-</form>
-<p class="local-note">Live tests use a decision tree and synthetic data.</p><div class="runfoot"><span id="mode" role="status">Saved Qwen run · 4 reads · 0 writes</span><a href="#trace">Inspect trace ↓</a></div>
-</div>
-</div>
-</div></section>
-<section id="trace" class="wrap walkthrough" data-gt-id="P-TRACE, P-QWEN">
-<div class="flow-heading"><div><p class="label">Settlement agent &nbsp; / &nbsp; Independent project</p><h2>Where did the $140 go?</h2></div>
-<a data-source="trace" href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code and architecture ↗</a></div>
-<p class="flow-lede">The agent can read the ledger, check fraud scores, compare shops or trace a payout. It can also stop. I kept the math in a separate verifier that checks every cent. Only a person can act on the result.</p>
-<div class="trace-meta"><span id="trace-mode">Saved Qwen2.5 7B run</span><span id="counter">4 tool calls · 0 writes</span></div>
-<div id="flow" role="group" aria-label="Select a step for its evidence"></div>
-<div class="observation" id="observation" aria-live="polite"></div>
-<p class="explanation">The replay shows a 53-second Qwen2.5 7B run on my CPU at about 10× speed. <a href="#investigate">Run agent</a> uses a small decision tree in your browser with the same four read-only tools and synthetic ledger. No API key needed.</p>
-<div class="compare">
-<article id="model" data-gt-id="P-QWEN"><p class="label">01 &nbsp; / &nbsp; Model experiment</p>
-<h3>Qwen stopped after two reads.</h3>
-<p>I could see the model had checked two scores. It hadn’t compared a single shop. My verifier kept the batch on hold. I rewrote the instructions, described what each tool could find, and asked for the payout IDs. This time the model selected all four reads.</p>
-<div class="bars" aria-label="Qwen input tokens across four calls"><div>JSON summaries <b>595</b></div><meter min="0" max="595" value="595">595</meter><div>Names and status only <b>456</b></div><meter min="0" max="595" value="456">456</meter></div>
-<p>Keeping IDs and amounts in the verifier saved <strong>139 input tokens (23.4%)</strong>. Both runs flagged the $140. I reversed the tool order to check for a first-option bias. Qwen still picked the same four reads. Each run also used four output tokens, one letter per decision.</p>
-<a class="film-link" href="/static/demos/planner.mp4" data-watch="planner" aria-label="Play Qwen model walkthrough, 24 seconds">▶ Watch the failed run and the fix · 24s</a>
-<details id="prompts"><summary>Compare model runs and prompts</summary><div id="prompt-list">Loading the saved traces…</div></details>
-</article>
-<article id="evaluation" data-gt-id="P-TRACE"><p class="label">02 &nbsp; / &nbsp; Regression tests</p>
-<h3>Which mistakes slip through?</h3>
-<p>I wrote seven test cases that should stop or go to review. A totals check missed six, including a duplicated score hiding a missing one. The browser agent caught all seven.</p>
-<div id="eval-chart"></div>
-<p id="eval-status">The full suite also checks clean payouts, corrupt records and requests the agent must refuse.</p>
-<details id="cases"><summary>See the 15 labeled cases</summary><div id="case-results"></div><button id="rerun" type="button">Rerun checks ↻</button></details>
-</article>
-</div>
-<p class="research-note"><strong>Why keep a working baseline?</strong> A fixed sequence can solve this case, too. I’d keep the cheaper policy until a model can show where it helps. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s guide to evaluating agents</a> makes a useful distinction between the steps an agent took and the result it left behind. I test both.</p>
-<div class="reader-links"><a data-source="planner" href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/benchmark.mjs">Model runner</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/EVAL.md">Evaluation method</a><a href="/case-studies/payments/">Payment pipeline and costs</a><a href="#try">Try three challenges</a></div>
-</section>
-</div>
-</div>
-<div class="detail-view">
-<a class="wrap return" href="#projects">← AI projects</a>
-<div class="chapter" id="gallery">
-<section id="videos" class="panel"><div class="wrap">
-<div class="heading"><div><p class="label">Independent projects</p><h2>Seven short demos</h2></div><p>Watch a walkthrough, change the inputs or <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/PROJECTS.md">check the code and tests</a>.</p></div>
-<div class="project-tabs" role="group" aria-label="Choose a set of demos" hidden>
-<button type="button" data-show="all" aria-pressed="true">All videos</button>
-<button type="button" data-show="models" aria-pressed="false">Finance &amp; trading</button>
-<button type="button" data-show="workflows" aria-pressed="false">AI &amp; inference</button>
-</div>
-<div class="gallery">
-<article class="project" id="filings" data-gt-id="P-FILINGS" data-group="models">
-<div class="story"><p class="micro">Filing Lens · Equity research</p><h3>Which earnings figure was public?</h3><p>NVIDIA reported $11.93 per diluted share for fiscal 2024. After a split, a later filing showed $1.19 for that year. I made the research date part of the lookup so tomorrow’s filing can’t change yesterday’s answer.</p><p class="stack">SEC XBRL · Semantic modeling · scikit-learn · MCP</p>
-<div class="actions"><a class="solid" href="https://financial-data-lab.narendranath9.chatgpt.site/">Compare filings</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens" data-source="filings">GitHub</a><a href="/case-studies/filing-lens/">Design and cost</a><a href="/case-studies/#filings">Test notes</a></div></div>
-<div class="movie"><a href="/static/demos/filings.mp4" class="still" data-watch="filings" aria-label="Play filings walkthrough, 22 seconds"><img src="/static/demos/filings.webp" loading="lazy" width="1280" height="900" alt="NVIDIA 2024 diluted EPS and the SEC accession behind it"><span><i aria-hidden="true"></i> Play demo · 0:22</span></a></div>
-</article>
-<article class="project" data-group="workflows" id="context" data-gt-id="P-CONTEXT">
-<div class="story"><p class="micro">Retrieval · Token budgets</p><h3>The cost of a shorter prompt</h3><p>I ranked 12 passages with BM25. At 90 tokens per question, all eight test questions kept their sources with 601 document tokens instead of 3,856. At 60, five lost a source. This test measures which sources survive the cut.</p><p class="stack">BM25 · o200k_base · Retrieval evaluation</p>
-<div class="actions"><a href="/lab/#context" class="solid">Change the budget</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs">View code</a><a href="/case-studies/agent/">Design and cost</a></div></div>
-<div class="movie"><a href="/static/demos/context.mp4" class="still" data-watch="context" aria-label="Play Context engineering walkthrough, 20 seconds"><img src="/static/demos/context.webp" loading="lazy" width="1280" height="800" alt="Context engineering running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:20</span></a></div>
-</article>
-<article class="project" id="kv" data-group="workflows" data-gt-id="P-KV">
-<div class="story"><p class="micro">KV caching · Inference</p><h3>What can the next request reuse?</h3>
-<p>I built a two-layer attention model with fixed weights. Appending two tokens took 8 new key and value projections instead of 40. Edit the first word and all 40 run again. My tests compare the outputs from both paths.</p>
-<p class="stack">Causal attention · Prefix reuse · Memory</p>
-<div class="actions"><a href="/lab/#kv" class="solid">Change the prefix</a><a data-source="kv" href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.mjs">View code</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.test.mjs">Tests</a></div></div>
-<div class="movie"><a href="/static/demos/kv.mp4" class="still" data-watch="kv" aria-label="Play KV cache walkthrough, 33 seconds"><img src="/static/demos/kv.webp" loading="lazy" width="1280" height="800" alt="Which positions the second attention run can reuse"><span><i aria-hidden="true"></i> Play demo · 0:33</span></a></div>
-</article>
-<article class="project" id="lstm" data-gt-id="P-LSTM" data-group="models">
-<div class="story"><p class="micro">Feed Watch · Market data</p><h3>Six late updates slipped through</h3><p>I compared four forecasts, including an LSTM, on simulated market data. All four missed every late event in 411 test cases. I added a timer that flags stale prices. The video walks through a separate forecasting exercise.</p><p class="stack">Kinesis · NumPy · Time series</p>
-<div class="actions"><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch" class="solid" data-source="lstm" aria-label="Market feed monitor on GitHub">GitHub</a><a href="/case-studies/market-data/">Design and cost</a><a href="/case-studies/#lstm">Test notes</a><a href="/lab/#lstm">Try the forecast</a></div></div>
-<div class="movie"><a href="/static/demos/lstm.mp4" class="still" data-watch="lstm" aria-label="Play the separate forecasting exercise walkthrough, 33 seconds"><img src="/static/demos/lstm.webp" loading="lazy" width="1280" height="800" alt="A rising lag curve with a forecast just over the 15-minute threshold"><span><i aria-hidden="true"></i> Forecast exercise · 0:33</span></a></div>
-</article>
-<article class="project" id="settlement" data-gt-id="P-SETTLEMENT" data-group="models">
-<div class="story"><p class="micro">Settlement Control · Payments</p><h3>Harbor is still owed $140</h3><p>The batch balances at $1,500. Harbor expected $960 and got $820. I matched each simulated payout to its merchant to find the shop that got the difference.</p><p class="stack">Python · SQLite · Idempotency · Audit trail</p>
-<div class="actions"><a class="solid" href="https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement">Audit a batch</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control" data-source="settlement">GitHub</a><a href="/case-studies/payments/">Design and cost</a><a href="/case-studies/#settlement">Test notes</a></div></div>
-<div class="movie"><a href="/static/demos/settlement.mp4" class="still" data-watch="settlement" aria-label="Play settlement walkthrough, 22 seconds"><img src="/static/demos/settlement.webp" loading="lazy" width="1280" height="900" alt="Merchant ledger showing offsetting $140 differences"><span><i aria-hidden="true"></i> Play demo · 0:22</span></a></div>
-<details class="try-batch" id="payouts"><summary>See where the $140 went</summary><div class="bench" data-gt-id="P-SETTLEMENT">
-<div class="bench-head"><span class="micro">Settlement Control</span><span class="tag">Try it here</span></div>
-<h4>Compare the two payments</h4>
-<div class="options" role="group" aria-label="Payout allocation"><button data-payout="offset" aria-pressed="true">Wrong merchant</button><button data-payout="clear" aria-pressed="false">Corrected</button></div>
-<div id="allocation" aria-live="polite">
-<div class="line"><span>Harbor $960</span><small>Due</small><span>Birch $540</span></div>
-<div class="band" aria-hidden="true"><i aria-hidden="true"></i><b></b></div>
-<div class="line"><span>Harbor <strong id="harbor">$820</strong></span><small>Paid</small><span>Birch <strong id="birch">$680</strong></span></div>
-<div class="band paid" aria-hidden="true"><i aria-hidden="true"></i><b></b></div>
-<div class="stats"><div><b>$1,500</b><span>Total paid</span></div><div><b id="delta">$140 short</b><span>Harbor</span></div></div>
-<p id="allocation-decision">Review Harbor’s payout. Birch received the difference.</p>
-<p class="scope">Simulated ledger · <a href="https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement" style="color:#c6fa71">Audit the events</a></p>
-</div>
-</div></details>
-</article>
-<article class="project" id="rust" data-gt-id="P-RUST" data-group="models">
-<div class="story"><p class="micro">Score reconciliation · Fraud screening</p><h3>The missing fraud score</h3><p>I ported a Python check to Rust and compared decisions across 90 simulated batches. Both held the same four. The video shows how I test a different release rule at its exact cutoff. <a href="#data-platforms">See what happens when the last score arrives.</a></p><p class="stack">Python · SQLite · Rust · Differential testing</p>
-<div class="actions"><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation" class="solid" data-source="rust" aria-label="Fraud score reconciliation on GitHub">GitHub</a><a href="/case-studies/payments/">Design and cost</a><a href="/case-studies/#rust">Test notes</a><a href="/lab/#rust">Compare the checks</a></div></div>
-<div class="movie"><a href="/static/demos/rust.mp4" class="still" data-watch="rust" aria-label="Play the separate release-rule comparison walkthrough, 30 seconds"><img src="/static/demos/rust.webp" loading="lazy" width="1280" height="800" alt="An orange column flags twelve mismatches at the 15-minute boundary"><span><i aria-hidden="true"></i> Release rule · 0:30</span></a></div>
-</article>
-<article class="project" data-group="workflows" id="agent" data-gt-id="P-AGENT">
-<div class="story"><p class="micro">Reporting assistant · Read-only checks</p><h3>How $960 in sales became $1,280</h3><p>I built a read-only prototype that routes questions to three checks by matching words. Ask about sales and it traces the extra $320 to one order. Weak or tied matches lead to a request for clarification. The guardrails run locally without a language model.</p><p class="stack">Intent classification · Tool routing · JavaScript</p>
-<div class="actions"><a href="/lab/#agent" class="solid">Run the checks</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/agent.mjs">View code</a><a href="/case-studies/agent/">Design and cost</a></div></div>
-<div class="movie"><a href="/static/demos/agent.mp4" class="still" data-watch="agent" aria-label="Play Data quality agent walkthrough, 23 seconds"><img src="/static/demos/agent.webp" loading="lazy" width="1280" height="800" alt="Data quality agent running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:23</span></a></div>
-</article>
-</div>
-<h3 class="guide-title">Architecture, tests and cost estimates</h3>
-<nav class="study-routes" aria-label="Explore a design decision">
-<a href="/case-studies/payments/" data-gt-id="P-BATCH-REVIEW"><span><small>Payment review</small>Why is a shop still short $140?</span></a>
-<a href="/case-studies/filing-lens/" data-gt-id="P-FILINGS"><span><small>Filing Lens</small>Which earnings figure belongs in the model?</span></a>
-<a href="/case-studies/market-data/" data-gt-id="P-LSTM"><span><small>Market data</small>Can a forecast warn a trader in time?</span></a>
-<a href="/case-studies/agent/" data-gt-id="P-AGENT, P-CONTEXT"><span><small>Reporting assistant</small>What does each answer cost?</span></a>
-</nav>
-<p class="study-link"><a href="/case-studies/">Read the case studies</a></p>
-<div class="archive"><h3>More from the projects</h3>
-<a href="portfolio-risk.html" id="streaming" data-gt-id="P-RISK"><b>Market data</b><span>Kafka, PySpark and Delta Lake</span></a>
-<a href="fraud-detection.html" id="fraud" data-gt-id="P-FRAUD"><b>Fraud scoring</b><span>Kafka, PostgreSQL and Redis</span></a>
-<a href="content/posts/repo-context-hooks-supply-chain.html" id="hooks" data-gt-id="P-HOOKS"><b>repo-context-hooks</b><span>Python tools for coding agents</span></a>
-<a href="/case-studies/postmortems/failed-reload/"><b>Incident review</b><span>Recovery and release controls</span></a>
-</div></div></section>
-</div>
-</div>
-<div class="detail-view">
-<a class="wrap return" href="#projects">← AI projects</a>
-<div class="chapter" id="challenges">
-<section class="workshop" id="try" aria-labelledby="try-title" data-gt-id="P-RELEASE, P-AGENT, P-CONTEXT">
-<div class="wrap">
-  <div class="labbar">
-    <h2 id="try-title">Your turn</h2>
-    <div class="tasks" role="group" aria-label="Choose a challenge">
-      <button type="button" data-task="audit" aria-pressed="true" aria-controls="audit">Check sales</button>
-      <button type="button" data-task="retry" aria-pressed="false" aria-controls="retry">Replay a batch</button>
-      <button type="button" data-task="budget" aria-pressed="false" aria-controls="budget">Trim the prompt</button>
-    </div>
-    <span id="progress" role="status">0 of 3 solved</span>
-  </div>
-  <noscript><p>The examples use JavaScript. <a href="/static/demos/agent.mp4">Watch the order check</a> or <a href="/case-studies/agent/">read the design</a>.</p></noscript>
-  <div id="audit" class="mission">
-    <div class="brief">
-      <p class="eyeline">Reporting assistant · Sample orders</p>
-      <h3>Would you publish $1,280 in sales?</h3>
-      <p>Four orders, five items. The dashboard added the order total on every row. Should the assistant share that number?</p>
-    <figure class="receipt">
-      <figcaption>Sales report <span>USD</span></figcaption>
-      <table aria-label="Sample sales after joining orders to items">
-        <thead><tr><th scope="col">Order ID</th><th scope="col">Item</th><th scope="col">Order total</th></tr></thead>
-        <tbody id="order-lines">
-          <tr><td>81</td><td>Camera</td><td>$320</td></tr>
-          <tr><td>81</td><td>Strap</td><td>$320</td></tr>
-          <tr><td>82</td><td>Lens</td><td>$320</td></tr>
-          <tr><td>83</td><td>Tripod</td><td>$240</td></tr>
-          <tr><td>84</td><td>Film</td><td>$80</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="row" colspan="2" id="total-label">Dashboard</th><td id="order-sum">$1,280</td></tr></tfoot>
-      </table>
-    </figure>
-      <div class="picks" role="group" aria-label="Sales report decision">
-        <button type="button" data-answer="publish">Publish $1,280</button>
-        <button type="button" data-answer="hold">Hold for review</button>
-      </div>
-      <p class="result" id="audit-answer" role="status">The shop charges once per order.</p>
-      <div class="deep"><a href="/lab/#agent">Inspect the read-only tools</a><a data-watch="agent" href="/static/demos/agent.mp4">Watch 23s</a></div>
-    </div>
+<figure class="demo" id="stock">
+<div class="labtitle">What if the same batch runs twice?</div>
+<svg class="pipe" viewBox="0 0 520 258" role="img" aria-labelledby="pt pd">
+<title id="pt">Inventory replay with sample data</title>
+<desc id="pd">Start with 10 units of A and 6 of B. Set A to 12 and add C with 4 units. Matching the key on each delivery leaves 22 units after every replay.</desc>
+<defs>
+  <linearGradient id="side"><stop stop-color="#236476"/><stop offset=".55" stop-color="#185462"/><stop offset="1" stop-color="#102f48"/></linearGradient>
+  <linearGradient id="top" x2="1" y2="1"><stop stop-color="#298c86"/><stop offset="1" stop-color="#16485e"/></linearGradient>
+  <linearGradient id="green" x2="1" y2="1"><stop stop-color="#acffde"/><stop offset="1" stop-color="#45c6b0"/></linearGradient>
+  <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse"><path d="m0 0 60 30m0-30L0 30" stroke="#82aaca" opacity=".22" stroke-width=".65"/></pattern>
+  <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="mask"><rect width="520" height="258" fill="url(#fade)"/></mask>
+  <g id="tile" stroke="#6fe4cc" stroke-width="1.25" stroke-linejoin="round">
+    <path d="m-68 0 68-34 68 34v12L0 46l-68-34Z" fill="#174858"/>
+    <path d="M0 34 68 0v12L0 46Z" fill="#112f44"/><path d="M-68 0 0-34 68 0 0 34Z" fill="url(#top)"/>
+  </g>
+  <g id="bar" stroke="#a9ffe0" stroke-linejoin="round"><path d="M0 0l10-5 10 5v30l-10 5-10-5z" fill="#2b9b8e"/><path d="M0 0l10 5v30L0 30z" fill="#70dec0"/><path d="M0 0l10-5 10 5-10 5Z" fill="#ceffea"/></g>
+  <path id="trail" d="m90 147 51 25 119-60 118 60 56-28"/>
+</defs>
+<rect width="520" height="258" fill="url(#grid)" mask="url(#mask)"/>
+<g fill="none" stroke-linejoin="round">
+<use href="#trail" stroke="#5ee0b8" stroke-opacity=".1" stroke-width="11"/>
+<use href="#trail" stroke="#87fbd4" stroke-width="2"/>
+<use href="#trail" class="pulse" stroke="#fff" stroke-width="4" stroke-dasharray="16 500" stroke-linecap="round"/>
+<path d="m92 138 51 25 117-58 117 58 57-28M90 157l51 25 119-60 118 60 56-28" stroke="#6ee4c0" stroke-opacity=".5" stroke-dasharray="4 4"/>
+<g stroke="#8cf0d2" fill="#10263a"><circle cx="141" cy="172" r="4"/><circle cx="378" cy="172" r="4"/></g>
+</g>
+<g transform="translate(84 120)" stroke="#80ebd2" stroke-width="1.35">
+  <path d="M-41-22v49a41 16 0 0 0 82 0v-49" fill="url(#side)"/>
+  <path d="M-41-6a41 16 0 0 0 82 0m-82 17a41 16 0 0 0 82 0" fill="none"/>
+  <ellipse cy="-22" rx="41" ry="16" fill="url(#top)"/><ellipse cy="-22" rx="31" ry="11" fill="none" opacity=".42"/>
+  <path d="M-24 1v4m0 13v4m0 13v4" stroke-width="5" stroke-dasharray="1 16" stroke-linecap="round"/>
+</g>
+<g transform="translate(260 61)">
+  <use href="#tile" y="52"/><use href="#tile" y="26"/><use href="#tile"/>
+  <path d="M-68 0 0-34 68 0 0 34Z" fill="url(#green)"/>
+  <g transform="matrix(1 .5 -1 .5 0 0)" fill="none" stroke="#123e4d" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 18V-14M-15-7Q-15 3 -2 3H9Q17 3 17-8V-14M-22-7l7-8 7 8M10-7l7-8 7 8"/></g>
+</g>
+<g transform="translate(435 131) scale(.85)"><use href="#tile" y="9"/>
+<use href="#bar" x="-34" y="-27"/><use href="#bar" transform="translate(-10 -60) scale(1 2.3)"/><use href="#bar" transform="translate(14 -34) scale(1 1.8)"/>
+</g>
+<g text-anchor="middle" fill="#f6fafb" font-family="DM,sans-serif" font-weight="700" font-size="17">
+<text x="84" y="198">Delivery</text><text x="260" y="198">Merge by ID</text><text x="435" y="198">Inventory</text>
+</g>
+<g fill="#9df4d4" font-size="15" font-family="Mono,monospace" text-anchor="middle">
+<text x="84" y="221">A=12 · C=4</text><text x="260" y="221" id="changed">2 changes</text><text x="435" y="221" id="units">22 units</text></g>
+</svg>
 
-  </div>
-  <div id="retry" class="mission" hidden>
-    <div class="brief">
-      <p class="eyeline">Idempotent merge · Sample orders</p>
-      <h3>What if the same batch arrives twice?</h3>
-      <p>Order 84 changed from $80 to $110. Apply the correction, then send the batch again. Can you keep the new total without writing any order twice?</p>
-      <div class="picks">
-        <button type="button" id="send">Apply correction</button>
-        <button type="button" id="clash">Send a conflict</button>
-      </div>
-      <p class="result" id="replay-answer" role="status">I compare the order ID, version and amount before changing the ledger.</p>
-      <div class="deep"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/release.mjs">Inspect the merge</a><a href="/case-studies/payments/">Scale and cost</a></div>
-    </div>
-    <figure class="receipt" id="ledger">
-      <figcaption>Order ledger <span id="commit-state">Original</span></figcaption>
-      <div id="balances"></div>
-      <div class="summary"><div><span>Order writes</span><b id="writes">4</b></div><div><span>Duplicates</span><b id="duplicates">0</b></div><div><span>Sales</span><b id="balance">$960</b></div></div>
-    </figure>
-  </div>
-  <div id="budget" class="mission" hidden>
-    <div class="brief">
-      <p class="eyeline">AI retrieval · Eight test questions</p>
-      <h3>How short can the prompt go?</h3>
-      <p>I marked which sources each answer needs. Find the smallest budget that keeps them all. Each question gets its own limit.</p>
-      <label for="limit">Document tokens per question <output id="cap" for="limit">88</output></label>
-      <div class="adjust">
-        <button type="button" aria-label="One fewer token" id="minus">−</button>
-        <input type="range" id="limit" min="60" max="110" step="1" value="88">
-        <button type="button" aria-label="One more token" id="plus">+</button>
-      </div>
-      <p class="result" id="budget-answer" role="status"></p>
-      <div class="deep"><a href="/lab/#context">See the passages</a><a href="/case-studies/agent/#estimate">Estimate cost</a><a data-watch="context" href="/static/demos/context.mp4">Watch 20s</a></div>
-    </div>
-    <figure class="receipt" id="evidence">
-      <figcaption>Source coverage <span id="coverage-count"></span></figcaption>
-      <div id="evidence-list"></div>
-      <div class="token-total"><strong id="token-use"></strong> <span>of 3,856 tokens</span></div>
-      <p>BM25 ranks 12 passages locally. This measures source coverage. No model call or charge.</p>
-    </figure>
-  </div>
-  <div class="labfoot"><span>Independent demo · Runs in your browser</span><button type="button" id="next-demo" hidden>Next challenge</button><a id="finish-demo" href="#projects" hidden>Explore the projects</a><button type="button" id="reset-demo">Start over</button></div>
+<figcaption>
+<button id="deliver" class="btn"><svg><use href="#repeat"/></svg><span>Replay batch</span></button>
+<div class="feedback" role="status" id="flowstatus">First run · 22 units in stock</div>
+<button class="reset" id="restore" hidden>Reset</button>
+</figcaption><div class="sample">Sample inventory · Started with A=10 and B=6</div>
+</figure>
 </div>
 </section>
+<section class="wrap work" id="work">
+<div class="section-head"><h2>Production work</h2><a href="/impact/">How I measured it</a></div>
+<div class="metrics">
+<details id="refresh" data-gt-id="E-REFRESH,E1-CDC"><summary><span class="kicker">ExponentHR · SQL Server</span><strong>30 min <em>to</em> &lt;8 min</strong><span>Warehouse refresh time</span><b>How I changed the load</b></summary>
+<p>We used to read every row even on quiet days. I tested schema changes against SQL Server change data capture (CDC), then switched SSIS to read just the changes. A T-SQL merge updates a matching key or inserts a new one. That makes the load idempotent.</p><a href="previous.html#refresh">Inspect the merge example</a></details>
+<details id="rollout" data-gt-id="E2-CICD,E-OWN,E-MAINT,E-PLAN"><summary><span class="kicker">ExponentHR · Azure DevOps</span><strong>15 releases</strong><span>Across seven repositories in 2026, including hotfixes</span><b>How I plan a rollout</b></summary>
+<p><span id="releases">I run weekly planning,</span> agree on release checks with QA and business owners, and wrote IT’s runbook. We test changes across four environments and can start with one small client to limit the impact of a mistake.</p><a id="maintenance-recovery" href="/case-studies/postmortems/failed-reload/">How we recovered 15 databases</a></details>
+<details id="savings" data-gt-id="M-COST,M3"><summary><span class="kicker">Missouri S&amp;T · Azure</span><strong>$3,200<em> / month</em></strong><span>Cloud savings after switching to autoscaling</span><b>What changed on the cluster</b></summary>
+<p>I moved workloads off 20 fixed nodes to an Azure Kubernetes Service cluster that scaled from four to eight nodes. The savings came from reducing idle capacity.</p><a href="#role-missouri">My work at Missouri S&amp;T</a></details>
 </div>
+<div class="incident" id="priorities" data-gt-id="E-SCOPE">
+<div><span class="kicker">Incident review · ExponentHR</span><h3>Three clients called. Who else was missing data?</h3><p>I checked every client’s load history for jobs that stopped after step one. Five more had the same problem. IT fixed the jobs, and we brought all eight up to date within two days.</p></div>
+<div class="count" role="img" aria-label="Three clients reported the problem. SQL found five more. Eight were back up to date within two days."><div><span><i></i><i></i><i></i></span>3 reported</div><div><span><i></i><i></i><i></i><i></i><i></i></span>5 found in SQL</div></div>
 </div>
-<div class="detail-view">
-<a class="wrap return" href="#hero">← Overview</a>
-<section class="panel career" id="about" aria-labelledby="career-title"><div class="wrap chapters">
-<div class="chapter-title"><p class="label">Experience</p><h2 id="career-title">How I got here</h2>
-<p class="offclock">I got into data engineering in Hyderabad, working with restaurant owners. A competitor could change prices before my weekly report reached them. I wanted to get them the numbers while they could still do something about it.</p>
-<nav class="stops" aria-label="Jump to an employer">
-<a href="#role-exponent"><span>Now</span>ExponentHR</a>
-<a href="#role-missouri"><span>2023</span>Missouri S&amp;T</a>
-<a href="#role-c2fo"><span>2023</span>C2FO</a>
-<a href="#role-udaan"><span>2020</span>Udaan</a>
-<a href="#role-zomato"><span>2018</span>Zomato</a>
-</nav>
-<a href="/resume/">View my full résumé</a></div>
-<ol class="timeline" role="list">
-<li id="role-exponent" data-gt-id="E2-CICD, E-OWN, E-REFRESH, E1-CDC, E-GENIE"><span>August 2024 to present</span>
-<h3>Data Engineer</h3><strong>ExponentHR · Dallas, TX</strong>
-<p>I replaced full reloads with change data capture and made it safe to rerun the same changes. A refresh that used to take 30 minutes now finishes in under eight.</p>
-<p>I’m now defining metrics and joins across nine business areas for Databricks AI/BI Genie.</p>
-<a href="#systems">How I traced a missed update</a></li>
-<li id="role-missouri" data-gt-id="M2, M3, M4, M-COST"><span>August 2023 to July 2024</span>
-<h3>Data Engineer</h3><strong>Missouri S&amp;T · Rolla, MO</strong>
-<p>Our team was spending time on alerts that rarely needed a response. I tuned the thresholds for each university service, which gave us about 250 fewer false alarms a week. I also moved workloads from 20 fixed nodes to an Azure Kubernetes Service cluster that scaled between four and eight. That cut our monthly cost by $3,200.</p>
-<p>While earning my master’s in Information Science and Technology, I studied how well language models could pick up what <a href="#research">museum visitors meant in their reviews</a>.</p></li>
-<li id="role-c2fo" data-gt-id="C-SQL, C-PRD"><span>June to August 2023</span>
-<h3>Product Intern</h3><strong>C2FO · Kansas City, KS</strong>
-<p>A supplier could offer a discount to get an invoice paid early. I wanted to understand why some suppliers then withdrew the offer. I interviewed suppliers, checked their offer history in SQL and wrote the product requirements for the preferred offers tool.</p></li>
-<li id="role-udaan" data-gt-id="U-FORECAST, U-FULFILL"><span>September 2020 to March 2021</span>
-<h3>Business Intelligence Analyst</h3><strong>Udaan · Nashik, India</strong>
-<p>Opening a wholesale market in a new city meant deciding what to buy before we knew how much would sell. I led the sourcing team and used demand forecasts to plan purchases and warehouse space. We filled 99.3% of orders during the launch.</p></li>
-<li id="role-zomato" data-gt-id="Z-COMP"><span>March 2018 to September 2020</span>
-<h3>Business Analyst</h3><strong>Zomato · Hyderabad, India</strong>
-<p>I worked with 300 restaurant accounts. I replaced a weekly pricing report with a live feed of prices and delivery times.</p>
-
-<a href="#role-exponent">Back to my current role</a></li>
-</ol></div></section>
+</section>
+<section class="projects" id="projects"><div class="wrap">
+<div class="section-head"><h2>Two decisions you can test</h2><a href="https://github.com/narendranathe/lakehouse-decisions">Project repository</a></div>
+<p class="hint">These independent projects replay synthetic data from local Python runs. <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">See all 26 passing tests</a></p>
+<article class="pair" id="refunds" data-gt-id="P-REFUND">
+<div class="story"><div class="kicker">Returns · Event sequencing</div>
+<h3>Would you refund both orders?</h3>
+<p>Two customers paid $84 each. Both orders have a receipt and a passing inspection. I wanted to know if a support assistant could spot the one that needs a second look.</p>
+<div class="stack">Python · SQLite · Delta Lake · DuckDB</div>
+<div class="actions"><a class="btn film" data-video="refunds" href="static/demos/refunds.mp4"><svg><use href="#play"/></svg>Watch 21s</a><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/refunds">Code &amp; tests</a></div>
+<details><summary>Architecture and tradeoffs</summary>
+<ol class="stages" aria-label="Refund data flow">
+<li><b>SQLite</b>Recheck the order and log the decision in one transaction.</li>
+<li><b>Delta Lake</b>Append new events and save the last event ID with the batch.</li>
+<li><b>DuckDB</b>Read the latest snapshot for the support queue.</li>
+</ol>
+<p>The policy requires inspection after receipt. A unique index blocks a second payout. Sixteen concurrent requests produced one simulated refund and 15 no-ops.</p>
+<p>Single-order lookups go straight to SQLite. I cache group queries by agent and Delta version. Twenty identical requests against one version took one scan and 19 cache hits. A third uncached query in the session hit the agent’s limit.</p>
+<p>The caller is scripted. A real payment service would also need an idempotency key and a way to reconcile timeouts.</p>
+<a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">Reproduce the concurrency test</a></details>
 </div>
-<div class="detail-view">
-<a class="wrap return" href="#hero">← Overview</a>
-<section class="panel" id="research"><div class="wrap">
-<div class="heading"><div><p class="label">Research and writing</p><h2>What a star rating leaves out</h2></div></div>
-<div class="paper" data-gt-id="M4"><div><p>A visitor loved the exhibition and spent half an hour looking for parking. How many stars did they give the museum?</p>
-<p>My coauthors and I compared what visitors wrote about a presidential library and museum on Yelp and Tripadvisor. We used two methods, VADER and RoBERTa, to estimate sentiment and looked at how well the words in a review predicted the rating.</p>
-<p>The vocabulary looked similar across sites, but the connection between sentiment and ratings changed with both the platform and the model. I’d want to see both before advising a museum on what to improve.</p></div>
-<aside><p class="micro">Peer-reviewed article</p><h3>An Examination of Sentiment Analysis as a Tool for Gathering Visitor Insights from Online Review Sites for a Museum</h3>
-<p>David Bojanic, Narendranath Edara and Jane Zhang</p><p><cite>Journal of Nonprofit &amp; Public Sector Marketing</cite> · Published online in 2025</p>
-<a href="https://doi.org/10.1080/10495142.2025.2525123">Read the paper</a></aside></div>
-<div class="notes"><h3>Engineering notes</h3>
-<a href="/writing/why-distinct-loses-paychecks/">When two people earn the same amount, DISTINCT can erase a paycheck</a>
-<a href="/writing/when-to-retry-a-reload/">When to retry a failed load and when to stop</a>
-<a href="/writing/">All my writing</a></div>
-<div class="extras"><details id="reconciliation"><summary>SQL lab · Two $1,000 totals hide a missing credit</summary><div class="container example-layout">
-        <div>
-          <p class="section-index">Financial data &middot; Independent project</p>
-          <h3>The total was right. One account was short $400.</h3>
-          <p>In this example, account A should receive $600 and account B should receive $400. Both payments went to A. A check on the total would still show the expected $1,000.</p>
-          <p>I wrote a SQL check that matches each payment to an independent statement. It counts identical retries once and flags conflicting amounts for review.</p>
-          <p>Select “Late reversal” to see why the report has to wait until both sources agree.</p>
-          <p class="code-links"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/settlement.sql">Reconciliation SQL</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/examples">Run nine test cases</a></p>
-        </div>
-        <div class="grain-demo" id="settlement-demo">
-          <p class="mini-label">Settlement report &middot; Synthetic payments</p>
-          <label id="scenario-label" hidden>Change the incoming feed
-            <select id="feed-case">
-              <option value="wrong">Wrong account</option>
-              <option value="replay">Repeated payment</option>
-              <option value="late">Late reversal</option>
-              <option value="caught">Reversal received</option>
-              <option value="conflict">Conflicting amounts</option>
-            </select>
-          </label>
-          <div aria-live="polite" aria-atomic="true" class="settlement-output">
-            <table>
-              <caption>Amounts by account in USD</caption>
-              <thead><tr><th scope="col">Account</th><th scope="col">Statement</th><th scope="col">Raw feed</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">A</th><td id="ref-a">$600</td><td id="raw-a">$1,000</td></tr>
-                <tr><th scope="row">B</th><td id="ref-b">$400</td><td id="raw-b">$0</td></tr>
-              </tbody>
-              <tfoot><tr><th scope="row">Total</th><td id="ref-sum">$1,000</td><td id="raw-sum">$1,000</td></tr></tfoot>
-            </table>
-            <p><strong id="decision">Hold the report</strong><span id="why">Payment p2 credits A instead of B. Checking only the row count and total would miss the error.</span></p>
-          </div>
-        </div>
-      </div>
-</details>
-<details id="modeling"><summary>SQL lab · How a join counts a payment twice</summary>
-      <div class="container example-layout">
-        <div>
-          <p class="section-index">Synthetic SQL &middot; Payroll reporting</p>
-          <h3>When two paychecks look like three</h3>
-          <p data-gt-id="P-PAYCHECK">I wrote a small example to see which SQL joins preserve gross pay and which can put a deduction on the wrong check. <a href="/case-studies/paycheck-grain/#results">Inspect the test results</a>.</p>
-          <p>Take two paychecks for $2,400 each. The first has two deductions and the second has none. If I use a left join to bring in each deduction, the first paycheck shows up twice. Suddenly the report says we paid $7,200 instead of $4,800.</p>
-          <p>For gross pay alone, I’d sum the checks directly. If the report also needs deductions, I group them by paycheck before joining. That keeps one row per check.</p>
-          <details class="evaluation-details" open>
-            <summary>Comparing three SQL queries</summary>
-            <p>I wrote three queries and tried each on six examples using invented data. Two queries got the gross pay right in four cases. Grouping deductions by paycheck worked in all six. I also check each paycheck separately because a deduction can land on the wrong check without changing either total. The tests run locally with handwritten SQL.</p>
-          </details>
-          <p class="code-links"><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/payroll-grain.sql">Read the SQL</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/examples/evaluate.py">Compare all six cases</a></p>
-        </div>
-        <div class="grain-demo">
-          <p class="mini-label">SQL example &middot; Invented data</p>
-          <fieldset class="grain-choice" hidden>
-            <legend>Deductions on the first check</legend>
-            <div>
-              <label><input type="radio" name="deductions" value="1"><span>1</span></label>
-              <label><input type="radio" name="deductions" value="2" checked><span>2</span></label>
-              <label><input type="radio" name="deductions" value="3"><span>3</span></label>
-            </div>
-          </fieldset>
-          <div class="grain-results" aria-live="polite" aria-atomic="true">
-            <div><span>Join first, then sum</span><strong id="inflated">$7,200</strong></div>
-            <div><span>Sum distinct pay amounts</span><strong>$2,400</strong></div>
-            <div><span>Group by paycheck first</span><strong>$4,800</strong></div>
-            <p id="explain">The first check appears twice. The second appears once. A direct join overstates gross pay by $2,400.</p>
-          </div>
-          <p>Using <code>SUM(DISTINCT gross_pay)</code> goes too far the other way. It counts the two $2,400 checks as one.</p>
-        </div>
-      </div>
-</details></div></div></section>
+<div class="experiment refund">
+<div class="cap"><span>Return history</span><span>$84 each</span></div>
+<div id="events"></div><p id="fresh" hidden>B42 · New inspection passed after receipt</p>
+<div id="question">Which order can you refund now?</div>
+<div id="choices" class="options"><button data-pick="A17">A17 only</button><button data-pick="B42">B42 only</button><button data-pick="both">Both</button></div>
+<div role="status" id="decision"></div>
+<div class="options" id="next" hidden><button id="retry">Retry A17</button><button id="inspect">Reinspect B42</button><button id="again">Reset</button></div>
+<noscript>Order A17 arrived before inspection. B42 needs a new inspection. The code link includes both event histories.</noscript>
 </div>
+</article>
+<article class="pair" id="renewals" data-gt-id="P-RENEW">
+<div class="story"><div class="kicker">Budgeting · Apache Iceberg</div>
+<h3>Did I just pay for this twice?</h3>
+<p>My budget says $12. The renewal email says $19. Then the same bank charge shows up twice. I built a ledger that can explain exactly how much is left.</p>
+<div class="stack">PyIceberg · Parquet · DuckDB · SQL</div>
+<div class="actions"><a class="btn film" data-video="renewals" href="static/demos/renewals.mp4"><svg><use href="#play"/></svg>Watch 21s</a><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/renewals">Code &amp; tests</a></div>
+<details><summary>Architecture and tradeoffs</summary>
+<ol class="stages" aria-label="Budget data flow">
+<li><b>Notice parser</b>Extract the price, merchant and date from the email.</li>
+<li><b>DuckDB</b>Calculate the new reserve and check it against a Python calculation.</li>
+<li><b>Apache Iceberg</b>Commit the accepted event to Parquet and keep the previous snapshot.</li>
+</ol>
+<p>I match a notice to a bill by merchant and renewal date, keep the exact text span and parser version, then recalculate only that bill. The debit releases the reserve.</p>
+<p>Three accepted events produced three snapshots. I rolled back to the notice, replayed the debit and compared the result with a full rebuild. Both showed $231 available. The parser handles one notice format, and I’d batch the small files before scaling this up.</p>
+<a href="https://github.com/narendranathe/lakehouse-decisions/blob/main/renewals/metric.sql">Read the metric in SQL</a></details>
+</div>
+<div class="experiment budget">
+<div class="cap"><span>Available to spend</span><span id="step">1 of 5</span></div>
+<div class="cash"><strong id="available">$238</strong><div><span id="balance">$250 balance</span><span id="reserved">$12 set aside</span></div></div>
+<div class="tape" aria-hidden="true"><i id="held"></i><i id="paid"></i></div>
+<div id="ledger" role="status"></div>
+<div class="options"><button id="advance">Read renewal email</button><button id="back" disabled>Back</button><button id="restart">Reset</button></div>
+</div>
+</article>
+<div class="footnote" id="portability" data-gt-id="P-PARITY"><h3>Would two warehouses agree?</h3><p id="portable">I checked five refund metrics across three snapshots. DuckDB, local Spark and Snowpark’s local test mode agreed on all 15 values. Spark ran my Databricks SQL unchanged and a translation of my Snowflake SQL. I haven’t run these queries on either managed service.</p><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/portability">Compare the queries</a></div>
+</div></section>
+<section id="skills" class="wrap depth">
+<div class="section-head"><h2>How I work with AI</h2><a href="previous.html#videos">More project videos</a></div>
+<div class="columns">
+<div id="definitions" data-gt-id="E-GENIE,E-AICTX,E-MCP"><div class="kicker">At ExponentHR</div><h3>Which rows should count?</h3><p>I’m building a semantic layer for Databricks AI/BI Genie. I define which tables join, what a row represents and how to aggregate each metric. I also connected an onboarding assistant to business definitions through the Model Context Protocol (MCP) and built a separate Claude Code tool to check SQL joins.</p><a href="/lab/">Try a join with sample orders</a></div>
+<div data-gt-id="P-CONTEXT,P-TRACE,P-QWEN"><div class="kicker">Independent experiments</div><h3>How much evidence is enough?</h3><p>For eight sample questions, I cut the text sent to a model from 3,856 to 601 tokens using BM25 retrieval. All the required sources survived. When I tried 60 tokens per question, five answers lost a source.</p>
+<div class="inline"><a href="/lab/#context">Change the token budget</a><a href="previous.html#agent-demo">Try the payout agent</a><a href="https://financial-data-lab.narendranath9.chatgpt.site/">Explore Filing Lens</a><a id="data-platforms" href="previous.html#data-platforms">Trace a missing fraud score</a><a id="reconciliation" href="previous.html#reconciliation">Reconcile two totals</a></div></div>
+</div>
+<details class="other"><summary>More case studies and cost estimates</summary>
+<div class="inline"><a href="/case-studies/payments/">Merchant payments</a><a href="/case-studies/market-data/">Market data delays</a><a href="/case-studies/filing-lens/">Financial filings</a><a href="/case-studies/agent/">Retrieval costs</a></div>
+</details></section>
+<section id="about" class="wrap career">
+<div class="bio">
+<div class="kicker">Experience</div><h2>From Hyderabad<br>to Plano</h2>
+<p>I started out working with restaurant owners. A weekly report was too late to help them respond to a price change. I’ve cared about getting useful numbers to people in time ever since.</p>
+<p>Outside work, I paint and take street photos.</p>
+<a href="resume/">Read my résumé</a>
+</div>
+<div class="timeline">
+<details id="role-exponent" open data-gt-id="E-OWN,E-PLAN,E3-FABRIC,E-VIEW"><summary><span>Aug 2024 to present</span><b>ExponentHR</b>Data Engineer</summary><p>I work with QA, IT and business owners from the first design discussion through release and production support. I added primary keys to prepare reporting tables for Microsoft Fabric mirroring. For a proposed SQL view, I compared 572,140 rows against both a prototype and a separate source calculation. Both matched.</p><a id="systems" href="previous.html#systems">Trace a missed update</a></details>
+<details id="role-missouri" data-gt-id="M2,M3"><summary><span>Aug 2023 to Jul 2024</span><b>Missouri S&amp;T</b>Data Engineer</summary><p>I tuned alerts for each university service, cutting about 250 false alarms a week. I also earned my master’s in Information Science and Technology here.</p></details>
+<details id="role-c2fo" data-gt-id="C-PRD,C-SQL"><summary><span>Jun to Aug 2023</span><b>C2FO</b>Product Intern</summary><p>I interviewed suppliers, checked their offer history in SQL and wrote the product requirements for a tool that helps suppliers manage early payment offers.</p></details>
+<details id="role-udaan" data-gt-id="U-FORECAST,U-FULFILL"><summary><span>Sep 2020 to Mar 2021</span><b>Udaan</b>Business Intelligence Analyst</summary><p>I led sourcing and forecast demand for a new wholesale market in Nashik. We filled 99.3% of orders during launch.</p></details>
+<details id="role-zomato" data-gt-id="Z-COMP"><summary><span>Mar 2018 to Sep 2020</span><b>Zomato</b>Business Analyst</summary><p>I managed 300 restaurant accounts in Hyderabad and replaced a weekly pricing report with a live feed of prices and delivery times.</p></details>
+</div>
+</section>
+<section id="research" class="wrap research" data-gt-id="M4">
+<h2>Writing &amp; research</h2>
+<div class="reading"><a href="/writing/when-to-retry-a-reload/">When to retry a failed load and when to stop<span>Incident response</span></a><a href="/writing/why-distinct-loses-paychecks/">When DISTINCT erases a paycheck<span>SQL</span></a><a href="https://doi.org/10.1080/10495142.2025.2525123">What museum reviews tell us about visitor ratings<span>Peer-reviewed paper · 2025</span></a></div>
+<a href="https://narendranathe.substack.com">More on Substack</a>
+</section>
 </main>
-<footer class="wrap"><span>© <span id="footer-year">2026</span> Narendranath Edara</span><a href="/case-studies/">Case studies</a><a href="/now/">What I’m working on</a><a href="#home">Back to top</a></footer>
-<dialog id="player" aria-labelledby="movie-title"><div class="playerbar"><b id="movie-title">Demo</b><button type="button" id="close-video" aria-label="Close video">Close</button></div>
-<video id="movie" controls playsinline preload="none"></video>
-<div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
-<script type="module" src="/lifecycle.mjs?v=5"></script>
-<script type="module" src="/trace/ui.mjs?v=p2"></script>
-<script type="module" src="/workshop.mjs?v=1222b"></script>
-<script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace5"></script>
-  <!-- Telemetry: privacy-respecting, no cookies, your view only -->
-  <script async fetchpriority="low" data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script>
-</body></html>
+<footer id="contact"><div class="wrap">
+<h2>Get in touch</h2><p>I’m looking for a senior data engineering role where I can design a system and stay responsible for running it.</p>
+<a class="email" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a>
+<div class="social"><a class="btn primary" href="/static/resume.pdf?v=7961707a" download="NAREN.pdf"><svg><use href="#download"/></svg>Download résumé</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="#home">Back to top</a></div>
+</div></footer>
+<dialog id="player" aria-labelledby="movie-title"><div class="cap"><strong id="movie-title">Replay</strong><button id="close">Close</button></div><video id="movie" controls playsinline preload="none"></video><a download id="savefilm">Download MP4</a></dialog>
+<script src="run-data.js"></script>
+<script src="field.js"></script>
+</body>
+</html>

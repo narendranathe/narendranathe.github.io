@@ -45,7 +45,7 @@ test('the visual output changes with the ledger and withholds invalid amounts',(
 });
 test('the no-script opening frame matches the saved Qwen evidence',async()=>{
   const {openingFrame}=await import('./first-frame.mjs');
-  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const html=readFileSync(new URL('../previous.html',import.meta.url),'utf8');
   const frame=html.match(/<div class="display" id="agent-screen"[^>]*>(.*?)<\/div>/s)?.[1];
   assert.equal(frame,openingFrame(),'Run node trace/first-frame.mjs to refresh the embedded result');
   assert.ok(Buffer.byteLength(frame)<6000);

@@ -16,6 +16,7 @@ Usage
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import re
@@ -26,6 +27,7 @@ from urllib.parse import urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = REPO_ROOT / "index.html"
+ARCHIVE_HTML = REPO_ROOT / "previous.html"
 STYLES_CSS = REPO_ROOT / "styles.css"
 APP_JS = REPO_ROOT / "app.js"
 SUPPLY_CHAIN_POST = REPO_ROOT / "content" / "posts" / "repo-context-hooks-supply-chain.html"
@@ -88,8 +90,8 @@ EXPECTED_STRIP_COUNT = 0
 
 
 def read_page_css() -> str:
-    """Read local linked styles in browser source order, including split modules."""
-    html = INDEX_HTML.read_text(encoding="utf-8")
+    """Read local styles for the preserved portfolio and its detailed case studies."""
+    html = ARCHIVE_HTML.read_text(encoding="utf-8")
     hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', html)
     return "\n".join((REPO_ROOT / urlsplit(href).path).read_text(encoding="utf-8")
                      for href in hrefs if not href.startswith(("https:", "http:")))
@@ -299,6 +301,9 @@ NEVER_PUBLISH: tuple[str, ...] = (
 # can reach without asking for anything.
 PUBLIC_SURFACES: tuple[str, ...] = (
     "index.html",
+    "previous.html",
+    "field.js",
+    "run-data.js",
     "README.md",
     "config.js",
     "config.template.js",
@@ -348,7 +353,8 @@ def test_runnable_project_links(html: str) -> None:
         assert url in section
         if key == 'rust':
             assert 'href="#data-platforms"' in card
-            assert 'href="/#data-platforms"' in section and 'projects/score-coverage' in section
+            assert re.search(r'href="/(?:previous[.]html)?#data-platforms"', section)
+            assert 'projects/score-coverage' in section
         if key in ('filings','settlement'):
             endpoint = 'https://financial-data-lab.narendranath9.chatgpt.site/' + ('?view=settlement' if key == 'settlement' else '')
             assert f'href="{endpoint}"' in card and f'href="{endpoint}"' in section
@@ -528,7 +534,8 @@ def test_reader_navigation() -> None:
         contents = page.read_text(encoding="utf-8")
         assert contents.count('<header class="naren-bar"') == 1, page
         nav = contents.split('<header class="naren-bar"', 1)[1].split("</header>", 1)[0]
-        for token in (pdf, 'download="Naren.pdf"', "mailto:", "linkedin.com/in/narendranathe",
+        assert re.search(r'download="(?:Naren|NAREN)[.]pdf"', nav), page
+        for token in (pdf, "mailto:", "linkedin.com/in/narendranathe",
                       "github.com/narendranathe", "narendranathe.substack.com", '/#about', '/#projects'):
             assert token in nav, f"{page.name} missing {token}"
 
@@ -684,7 +691,15 @@ def test_sitemap_covers_every_public_page() -> None:
         assert '<meta name="robots" content="noindex,follow">' in (REPO_ROOT/page).read_text()
         assert page not in listed
         assert page not in INDEX_HTML.read_text()
-    missing = shipped - archived - listed
+    # The original portfolio is still linked for the longer case studies.
+    assert '<meta name="robots" content="noindex,follow">' in ARCHIVE_HTML.read_text()
+    assert ARCHIVE_HTML.name not in listed and 'index.html' in listed
+    for review in ("compare.html", "earlier-review.html", "previous-sites.html"):
+        if review in shipped:
+            assert '<meta name="robots" content="noindex,nofollow">' in (REPO_ROOT / review).read_text(), review
+            assert review not in listed, review
+            archived.add(review)
+    missing = shipped - archived - listed - {ARCHIVE_HTML.name}
     assert not missing, f"public pages absent from sitemap.xml: {sorted(missing)}"
 
     robots = REPO_ROOT / "robots.txt"
@@ -1492,7 +1507,7 @@ def test_hero_img_has_width_and_height() -> None:
     """CLS=0 guard: the inner <img> in the hero <picture> must declare
     width + height attributes so the browser reserves space before the
     image loads. Removing these attributes silently regresses CLS."""
-    html = INDEX_HTML.read_text(encoding="utf-8")
+    html = ARCHIVE_HTML.read_text(encoding="utf-8")
     start = html.find('<aside class="hero-visual"')
     assert start != -1, "hero-visual <aside> not found"
     end = html.find("</aside>", start)
@@ -1513,7 +1528,7 @@ def test_hero_img_has_lcp_attributes() -> None:
     fetchpriority=\"high\" + loading=\"eager\" + decoding=\"async\" so
     Chrome prioritizes the fetch and doesn't defer to layout. Each
     attribute is independently load-bearing for the LCP target."""
-    html = INDEX_HTML.read_text(encoding="utf-8")
+    html = ARCHIVE_HTML.read_text(encoding="utf-8")
     start = html.find('<aside class="hero-visual"')
     assert start != -1, "hero-visual <aside> not found"
     end = html.find("</aside>", start)
@@ -1532,7 +1547,7 @@ def test_hero_alt_text_includes_role() -> None:
     (Data Engineer), so screen-reader users get the
     same role-context that sighted users see in the adjacent <h1>
     + tagline. Per #69 spec + critique-agent B review."""
-    html = INDEX_HTML.read_text(encoding="utf-8")
+    html = ARCHIVE_HTML.read_text(encoding="utf-8")
     start = html.find('<aside class="hero-visual"')
     end = html.find("</aside>", start)
     hero = html[start:end]
@@ -1563,6 +1578,7 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
 
     public_paths = (
         INDEX_HTML,
+        ARCHIVE_HTML,
         REPO_ROOT / "README.md",
         REPO_ROOT / "static" / "site.webmanifest",
         REPO_ROOT / "content" / "posts" / "repo-context-hooks-supply-chain.html",
@@ -1582,14 +1598,14 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
                 f"'{stale}' identity claim"
             )
 
-    index_html = contents[INDEX_HTML]
+    archive_html = contents[ARCHIVE_HTML]
     for required in (
         '<meta property="og:title" content="Narendranath Edara | '
         'Data Engineer in Plano, TX">',
         "<title>Narendranath Edara | Data Engineer in Plano, TX</title>",
         '<p>Data Engineer <span>Plano, Texas</span></p>',
     ):
-        assert required in index_html, f"index.html missing identity anchor: {required!r}"
+        assert required in archive_html, f"previous.html missing identity anchor: {required!r}"
 
     readme = contents[REPO_ROOT / "README.md"]
     assert "## Run locally" in readme and "## Find the code" in readme
@@ -1642,9 +1658,125 @@ def test_case_study_demos() -> None:
             assert marker in result.stdout, f"{case}: expected {marker!r} in {result.stdout}"
 
 
+# ------- Current homepage and local project replays -------
+def test_current_homepage_identity(homepage: str) -> None:
+    name = "Narendranath Edara"
+    assert re.findall(r"<h1[^>]*>(.*?)</h1>", homepage) == [name]
+    assert f"<title>{name} | Data Engineer" in homepage
+    assert f'property="og:title" content="{name} | Data Engineer' in homepage
+    assert '<link rel="canonical" href="https://narendranathe.github.io/">' in homepage
+    assert "noindex" not in homepage.lower()
+    assert not re.search(r"\bData Engineer (?:1|I)\b|\b(?:Idara|Idra)\b", homepage)
+    person = json.loads(homepage.split('type="application/ld+json">')[1].split("</script>")[0])
+    assert (person["@type"], person["name"], person["jobTitle"]) == ("Person", name, "Data Engineer")
+    assert person["worksFor"]["name"] == "ExponentHR"
+    assert {"Apache Iceberg", "Delta Lake", "Databricks AI/BI Genie"} <= set(person["knowsAbout"])
+    hero = homepage.split('id="hero"')[1].split("</section>")[0]
+    for required in ("Plano, Texas", "ExponentHR", "E-REFRESH", "E-GENIE", "E2-CICD",
+                     'alt="Narendranath Edara, Data Engineer"', 'fetchpriority="high"'):
+        assert required in hero, required
+    assert re.search(r'<img\b(?=[^>]*width="\d+")(?=[^>]*height="\d+")[^>]*>', hero)
+    for image in re.findall(r'src(?:set)?="([^"]+)"', hero):
+        assert image.startswith("static/originals/") and (REPO_ROOT / image).is_file(), image
+
+
+def test_current_homepage_navigation(homepage: str) -> None:
+    nav = homepage.split("<nav ")[1].split("</nav>")[0]
+    for anchor in ("work", "projects", "about", "research", "contact"):
+        assert f'href="#{anchor}"' in nav and f'id="{anchor}"' in homepage, anchor
+    assert 'aria-controls="links"' in homepage and 'aria-expanded="false"' in homepage
+    for section in ("hero", "contact"):
+        part = homepage.split(f'id="{section}"')[1].split("</section>")[0].split("</footer>")[0]
+        for destination in ("mailto:edara.narendranath@gmail.com", "linkedin.com/in/narendranathe/",
+                            "github.com/narendranathe"):
+            assert destination in part, destination
+    pdfs = re.findall(r'href="(/static/resume[.]pdf[?]v=[0-9a-f]{8})"[^>]*download="NAREN.pdf"', homepage)
+    assert len(pdfs) >= 2 and len(set(pdfs)) == 1 and pdfs[0] in ARCHIVE_HTML.read_text()
+    roles = ("exponent", "missouri", "c2fo", "udaan", "zomato")
+    positions = [homepage.index(f'id="role-{role}"') for role in roles]
+    assert positions == sorted(positions)
+    assert "Aug 2023 to Jul 2024" in homepage
+    for fragment in ("refresh", "videos", "agent-demo", "systems"):
+        assert f'previous.html#{fragment}' in homepage, fragment
+
+
+def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
+    tree = collect(homepage)
+    test_all_ids_unique(tree.all_ids)
+    test_strip_count_matches_expected(tree.strips)
+    test_no_scrapped_exponenthr_outcomes(homepage)
+    test_no_scrapped_exponenthr_outcomes_in_rendered_text(homepage)
+    assert not re.search(r'job-?scout|role radar|/lab/#claims|67%|90 minutes early', homepage, re.I)
+    ids = {name for _, name in tree.all_ids}
+    for refs in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"]+)"', homepage):
+        assert set(refs.split()) <= ids, refs
+    for required in ("30 min", "&lt;8 min", "15 releases", "$3,200", "572,140",
+                     "Databricks AI/BI Genie", "Claude Code", "Model Context Protocol",
+                     "E-SCOPE", "M-COST", "E-MCP", "E-AICTX", "P-CONTEXT", "P-PARITY"):
+        assert required in homepage, required
+    assert 'id="stock"' in homepage and 'role="status" id="flowstatus"' in homepage
+    assert "22 units" in homepage and "prefers-reduced-motion" in (REPO_ROOT / "field.css").read_text()
+    assert homepage.index('src="run-data.js') < homepage.index('src="field.js')
+    code = (REPO_ROOT / "field.js").read_text()
+    assert set(re.findall(r"""byId\(['"]([^'"]+)['"]\)""", code)) <= ids
+    for button in ("deliver", "restore", "choices", "retry", "inspect", "again",
+                   "advance", "back", "restart", "close"):
+        assert f"byId('{button}').onclick" in code, button
+
+
+def test_current_project_replays(homepage: str) -> None:
+    assert "synthetic data" in homepage.lower()
+    root = "https://github.com/narendranathe/lakehouse-decisions"
+    for key, claim in (("refunds", "P-REFUND"), ("renewals", "P-RENEW")):
+        card = homepage.split(f'id="{key}"')[1].split("</article>")[0]
+        assert f'data-gt-id="{claim}"' in card and f'{root}/tree/main/{key}' in card
+        assert f'data-video="{key}"' in card and f'static/demos/{key}.mp4' in card
+        video = (REPO_ROOT / "static/demos" / f"{key}.mp4").read_bytes()
+        assert b"ftyp" in video[:32] and b"avc1" in video
+        assert video.index(b"moov") < video.index(b"mdat")
+        assert 'role="status"' in card and "<details" in card
+    assert '<video id="movie" controls playsinline' in homepage
+    assert set(re.findall(r'data-pick="([^"]+)"', homepage)) == {"A17", "B42", "both"}
+    assert f'{root}/tree/main/validation' in homepage
+    assert f'{root}/tree/main/portability' in homepage
+    parity = homepage.split('id="portability"')[1].split("</div>")[0]
+    for token in ("P-PARITY", "local Spark", "Snowpark", "Snowflake SQL", "Databricks SQL",
+                  "managed service"):
+        assert token in parity, token
+
+
+def test_replay_fixtures() -> None:
+    source = (REPO_ROOT / "run-data.js").read_text()
+    data = json.loads(source.split("const runs =", 1)[1].strip().removesuffix(";"))
+    refund, budget = data["returns"], data["budget"]
+    assert refund["synthetic"] is True
+    assert refund["initial_state"] == {"A17": "ready", "B42": "hold"}
+    assert [row["issued_cents"] for row in refund["first_attempts"]] == [8400, 0]
+    assert refund["A17_retry_cents"] == 0 and refund["reviewer_cohort"]["refunded_cents"] == 16800
+    assert refund["assistant"]["cache_hits"] == 19
+    tests = data["validation"]["scenarios"]
+    assert tests["ordering"]["outcomes"] == {"hold": 23, "refund_issued": 1}
+    race = tests["concurrent_retries"]
+    assert (race["connections"], race["audit_rows"], race["issued_cents"]) == (16, 16, 8400)
+    history = budget["history"]
+    assert [r["status"] for r in history] == ["accepted"] * 3 + ["duplicate", "rejected"]
+    assert [r["available_cents"] for r in history] == [23800] + [23100] * 4
+    start, end = history[1]["evidence"]["span"]
+    assert data["notice"]["events"][1]["body"][start:end] == "$19.00"
+    assert budget["snapshots"] == 3 and budget["full_rebuild_matches"] is True
+    assert budget["drill"]["rolled_back"]["reserved_cents"] == 1900
+    assert budget["drill"]["replayed"] == {k: history[2][k] for k in
+                                          ("balance_cents", "reserved_cents", "available_cents")}
+
+
 # ------- Test runner -------
 TESTS = [
     test_index_html_exists,
+    test_current_homepage_identity,
+    test_current_homepage_navigation,
+    test_current_homepage_claims_and_accessibility,
+    test_current_project_replays,
+    test_replay_fixtures,
     test_homepage_has_working_project_assets,
     test_runnable_project_links,
     test_strip_count_matches_expected,
@@ -1732,10 +1864,14 @@ TESTS = [
 
 
 def run_self_test() -> int:
-    if not INDEX_HTML.exists():
-        print(f"missing {INDEX_HTML}", file=sys.stderr)
-        return 1
-    html = INDEX_HTML.read_text(encoding="utf-8")
+    for path in (ARCHIVE_HTML, INDEX_HTML):
+        if not path.exists():
+            print(f"missing {path}", file=sys.stderr)
+            return 1
+    # The original regression suite protects the working archive. New tests
+    # take a separate homepage parameter to avoid conflating the two layouts.
+    homepage = INDEX_HTML.read_text(encoding="utf-8")
+    html = ARCHIVE_HTML.read_text(encoding="utf-8")
     p = collect(html)
 
     failed: list[tuple[str, str]] = []
@@ -1746,6 +1882,8 @@ def run_self_test() -> int:
             kwargs = {}
             if "strips" in sig:
                 kwargs["strips"] = p.strips
+            if "homepage" in sig:
+                kwargs["homepage"] = homepage
             if "html" in sig:
                 kwargs["html"] = html
             if "inline_styles" in sig:
@@ -1754,7 +1892,7 @@ def run_self_test() -> int:
                 kwargs["all_ids"] = p.all_ids
             fn(**kwargs)
             print(f"  ok    {fn.__name__}")
-        except AssertionError as e:
+        except (AssertionError, OSError, ValueError, KeyError, IndexError) as e:
             failed.append((fn.__name__, str(e)))
             print(f"  FAIL  {fn.__name__}")
             print(f"        {e}")
