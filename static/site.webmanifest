@@ -1,7 +1,7 @@
 {
   "name": "Narendranath Edara",
   "short_name": "Narendranath Edara",
-  "description": "Narendranath Edara, data engineer in Plano, Texas. My work on data platforms, developer tools and applied AI.",
+  "description": "Narendranath Edara, data engineer in Dallas, Texas. My work on data platforms, developer tools and applied AI.",
   "icons": [
     {
       "src": "/static/favicon-32.png",
@@ -25,8 +25,8 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#102c2d",
-  "background_color": "#f8faf5",
+  "theme_color": "#101d31",
+  "background_color": "#ffffff",
   "display": "minimal-ui",
   "start_url": "/",
   "scope": "/"

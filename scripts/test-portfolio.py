@@ -522,7 +522,7 @@ def test_hero_claims_carry_ground_truth_ids(html: str) -> None:
 
 
 def test_reader_navigation() -> None:
-    """Keep contact details and résumé access on deep links, including the demos."""
+    """Keep contact details and resume access on deep links, including the demos."""
     pages = [REPO_ROOT / name for name in (
         "portfolio-risk.html", "fraud-detection.html", "fintune.html", "lab/index.html",
         "content/posts/repo-context-hooks-supply-chain.html",
@@ -590,12 +590,12 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     assert "67%" not in html and "90 minutes early" not in html
     assert periods == sorted(periods)
     contact = html[positions[3]:positions[4]]
-    assert "narendranathe.substack.com" in contact and 'download="Naren.pdf"' in contact
+    assert "narendranathe.substack.com" in contact and 'download="NAREN.pdf"' in contact
     for section in (hero, contact):
         for destination in ("mailto:", "linkedin.com/in/narendranathe", "github.com/narendranathe"):
             assert destination in section, destination
     masthead = html.split('<header class="mast"',1)[1].split('</header>',1)[0]
-    assert 'download="Naren.pdf"' in masthead
+    assert 'download="NAREN.pdf"' in masthead
     assert masthead.count('href="#contact"') == 2
     project = html.split('<article class="project" id="settlement"',1)[1].split("</article>",1)[0]
     assert all(f'data-payout="{n}"' in project for n in ("offset","clear"))
@@ -1601,9 +1601,9 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
     archive_html = contents[ARCHIVE_HTML]
     for required in (
         '<meta property="og:title" content="Narendranath Edara | '
-        'Data Engineer in Plano, TX">',
-        "<title>Narendranath Edara | Data Engineer in Plano, TX</title>",
-        '<p>Data Engineer <span>Plano, Texas</span></p>',
+        'Data Engineer in Dallas, TX">',
+        "<title>Narendranath Edara | Data Engineer in Dallas, TX</title>",
+        '<p>Data Engineer <span>Dallas, Texas</span></p>',
     ):
         assert required in archive_html, f"previous.html missing identity anchor: {required!r}"
 
@@ -1672,7 +1672,7 @@ def test_current_homepage_identity(homepage: str) -> None:
     assert person["worksFor"]["name"] == "ExponentHR"
     assert {"Apache Iceberg", "Delta Lake", "Databricks AI/BI Genie"} <= set(person["knowsAbout"])
     hero = homepage.split('id="hero"')[1].split("</section>")[0]
-    for required in ("Plano, Texas", "ExponentHR", "E-REFRESH", "E-GENIE", "E2-CICD",
+    for required in ("Dallas, Texas", "ExponentHR", "E-REFRESH", "E-GENIE", "E2-CICD",
                      'alt="Narendranath Edara, Data Engineer"', 'fetchpriority="high"'):
         assert required in hero, required
     assert re.search(r'<img\b(?=[^>]*width="\d+")(?=[^>]*height="\d+")[^>]*>', hero)
@@ -1682,7 +1682,7 @@ def test_current_homepage_identity(homepage: str) -> None:
 
 def test_current_homepage_navigation(homepage: str) -> None:
     nav = homepage.split("<nav ")[1].split("</nav>")[0]
-    for anchor in ("work", "projects", "about", "research", "contact"):
+    for anchor in ("work", "projects", "skills", "about", "research", "contact"):
         assert f'href="#{anchor}"' in nav and f'id="{anchor}"' in homepage, anchor
     assert 'aria-controls="links"' in homepage and 'aria-expanded="false"' in homepage
     for section in ("hero", "contact"):
@@ -1725,6 +1725,14 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
 
 
 def test_current_project_replays(homepage: str) -> None:
+    hero = homepage.split('id="hero"')[1].split("</section>")[0]
+    assert 'id="anim-refunds"' in hero and 'id="anim-renewals"' in hero
+    assert set(re.findall(r'data-scene="([^"]+)"', hero)) == {"refunds", "renewals", "stock"}
+    for key in ("refunds", "renewals"):
+        assert f'data-replay-case="{key}"' in hero and f'href="#{key}"' in hero
+    assert "prefers-reduced-motion" in (REPO_ROOT / "motion.js").read_text()
+    assert 'aria-label="Pause animations"' in hero
+    assert set(re.findall(r'data-total="([^"]+)"', homepage)) == {"rows", "distinct", "orders"}
     assert "synthetic data" in homepage.lower()
     root = "https://github.com/narendranathe/lakehouse-decisions"
     for key, claim in (("refunds", "P-REFUND"), ("renewals", "P-RENEW")):

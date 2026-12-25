@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narendranath Edara | Data Engineer · AI Data Platforms &amp; Analytics</title>
-<meta name="description" content="Plano-based data engineer at ExponentHR. See how I made warehouse loads safe to replay, built tools for AI assistants and tested refund decisions on Delta Lake.">
+<meta name="description" content="Dallas-based data engineer at ExponentHR. See how I made warehouse loads safe to replay, built tools for AI assistants and tested refund decisions on Delta Lake.">
 <link rel="canonical" href="https://narendranathe.github.io/">
 <meta property="og:title" content="Narendranath Edara | Data Engineer">
 <meta property="og:description" content="A warehouse refresh from 30 minutes to under eight. One refund from 16 simultaneous requests. See the work and try the replays.">
 <meta property="og:url" content="https://narendranathe.github.io/">
-<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=ae3a36d2">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=85e1ce9f">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101d31">
@@ -19,6 +19,7 @@
 <link rel="preload" href="/static/type/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/static/type/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="motion.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,6 +27,7 @@
   "name": "Narendranath Edara",
   "alternateName": "Naren Edara",
   "jobTitle": "Data Engineer",
+  "homeLocation":{"@type":"Place","name":"Dallas, Texas"},
   "worksFor": {"@type":"Organization","name":"ExponentHR"},
   "url":"https://narendranathe.github.io/",
   "image":"https://narendranathe.github.io/static/originals/headshot-hero-800.jpg",
@@ -47,8 +49,8 @@
 <header>
 <div class="wrap nav">
 <a class="brand" href="#home" aria-label="Narendranath Edara, home"><svg width="48" height="34" viewBox="0 0 52 35" fill="none" role="img" aria-label="NE"><path stroke="currentColor" stroke-width="5" d="M4 32V5l20 24V3M31 5h18M31 17h13M31 29h18"/></svg></a>
-<nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
-<a class="btn resume" href="/static/resume.pdf?v=7961707a" download="NAREN.pdf"><svg><use href="#download"/></svg>Résumé</a>
+<nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">AI work</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
+<a class="btn resume" href="/static/resume.pdf?v=6432480b" download="NAREN.pdf"><svg><use href="#download"/></svg>Resume</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
 </div>
 </header>
@@ -56,13 +58,164 @@
 <section class="hero" id="hero">
 <div class="wrap intro">
 <div class="who">
-<div class="identity"><picture><source srcset="static/originals/headshot-avatar.webp" type="image/webp"><img width="72" height="72" src="static/originals/headshot-avatar.jpg" alt="Narendranath Edara, Data Engineer" fetchpriority="high"></picture><div><strong>Data Engineer</strong><span>Plano, Texas</span></div></div>
+<div class="identity"><picture><source srcset="static/originals/headshot-avatar.webp" type="image/webp"><img width="72" height="72" src="static/originals/headshot-avatar.jpg" alt="Narendranath Edara, Data Engineer" fetchpriority="high"></picture><div><strong>Data Engineer</strong><span>Dallas, Texas</span></div></div>
 <h1>Narendranath Edara</h1>
-<p data-gt-id="E2-CICD, E-OWN, E-PLAN, E-REFRESH">At ExponentHR, I design pipelines and own releases for a warehouse serving hundreds of companies. I cut one refresh from 30 minutes to under eight and made it safe to run twice.</p>
-<p data-gt-id="E-GENIE">For AI analytics, I’m defining the joins and metrics Databricks Genie uses across nine business areas.</p>
+<p data-gt-id="E2-CICD, E-OWN, E-PLAN, E-REFRESH">At ExponentHR, I own releases for a SQL Server warehouse serving hundreds of companies. I cut a 30-minute refresh to under eight minutes and made it safe to replay.</p>
+<p data-gt-id="E-GENIE">Now I’m defining how Databricks Genie joins tables and calculates metrics across nine business areas.</p>
 <div class="social"><a class="btn primary" href="mailto:edara.narendranath@gmail.com"><svg><use href="#mail"/></svg>Email me</a><a href="https://www.linkedin.com/in/narendranathe/"><svg><use href="#linkedin"/></svg>LinkedIn</a><a href="https://github.com/narendranathe"><svg><use href="#git"/></svg>GitHub</a></div>
 </div>
-<figure class="demo" id="stock">
+<div class="showcase" role="region" aria-label="Animated project examples with sample data">
+<div class="scenes" role="group" aria-label="Select an animation" hidden>
+<button type="button" aria-pressed="true" data-scene="refunds" aria-controls="anim-refunds">Refunds</button>
+<button type="button" aria-pressed="false" data-scene="renewals" aria-controls="anim-renewals">Renewals</button>
+<button type="button" aria-pressed="false" data-scene="stock" aria-controls="stock">Inventory</button>
+<button type="button" class="cycle" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg></button>
+</div>
+<div class="frames">
+<figure class="demo" id="anim-refunds">
+<div class="labtitle">Which $84 refund should wait?</div>
+<svg viewBox="0 0 500 248" class="case-art" role="img" aria-labelledby="rt-title rt-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="rt-title">Two simulated returns, one inspection rule</title>
+  <desc id="rt-desc">A17 arrived before its inspection and qualifies for an $84 refund. B42 was inspected before arrival. A new passing inspection after receipt releases the second $84.</desc>
+  <defs>
+    <linearGradient id="rt-side" x2="1" y2="1"><stop stop-color="#2f978b"/><stop offset="1" stop-color="#154a5d"/></linearGradient>
+    <linearGradient id="rt-lid" x2="1" y2="1"><stop stop-color="#c1ffdf"/><stop offset="1" stop-color="#52ccae"/></linearGradient>
+    <pattern id="rt-lattice" width="50" height="25" patternUnits="userSpaceOnUse"><path d="M0 0 50 25M0 25 50 0" stroke="#8fc3d9" opacity=".14" stroke-width=".8"/></pattern>
+    <g id="rt-package" stroke-linejoin="round">
+      <path d="M-26 16 0 3l34 16-26 14Z" fill="#081929" opacity=".55"/>
+      <path d="M0-29 28-15V15L0 29-28 15V-15Z" fill="url(#rt-side)" stroke="#89edd2" stroke-width="1.4"/>
+      <path d="M0-1 28-15V15L0 29Z" fill="#143a50" stroke="#89edd2" stroke-width="1.4"/>
+      <path d="M0-29 28-15 0-1-28-15Z" fill="url(#rt-lid)" stroke="#adffe3" stroke-width="1.4"/>
+      <path d="M-18-20 10-6v11l8-4V-10L-10-24Z" fill="#20796d" stroke="#a2ffdf" stroke-width=".9"/>
+      <path d="M-21-3-9 3v9l-12-6Z" fill="#adebdc"/>
+    </g>
+    <g id="rt-scan" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m10 10 15 15" stroke-width="9"/>
+      <path d="m10 10 15 15" stroke="#22495c" stroke-width="5"/>
+      <circle cx="-5" cy="-5" r="22" stroke-width="2" fill="#132d40"/>
+      <circle cx="-5" cy="-5" r="17" fill="currentColor" fill-opacity=".14" stroke-opacity=".45"/>
+      <path d="m-15-5 7 7 13-14" stroke-width="3.5"/>
+      <path d="M-25-23v-5h6m32 0h6v5M-25 13v5h6" stroke-width="1.5" opacity=".65"/>
+    </g>
+    <g id="rt-money" stroke="#94f0cd" stroke-width="1.5">
+      <path d="M-25-10V12a25 11 0 0 0 50 0V-10Z" fill="url(#rt-side)"/>
+      <path d="M-25-3a25 11 0 0 0 50 0M-25 4a25 11 0 0 0 50 0" fill="none"/>
+      <ellipse cy="-10" rx="25" ry="11" fill="url(#rt-lid)"/>
+      <path d="m-10-10 8 4 13-8" fill="none" stroke="#0a594e" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect x="62" y="8" width="431" height="229" fill="url(#rt-lattice)"/>
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <path d="M59 59H452M59 170H452" stroke="#426379" stroke-dasharray="3 6"/>
+    <path class="case-wire" data-step="1" d="M59 59h60M59 170h60" stroke="#86edd2"/>
+    <path class="case-wire" data-step="2" d="M119 59h114" stroke="#86edd2"/>
+    <path class="case-wire" data-step="2" d="M119 170h114" stroke="#ffac7b"/>
+    <path class="case-wire" data-step="3" d="M233 59h219" stroke="#86edd2"/>
+    <path class="case-wire" data-step="3" d="M233 170h115" stroke="#ffac7b"/>
+    <path class="case-wire" data-step="5" d="M348 170h104" stroke="#86edd2"/>
+  </g>
+  <g font-family="Mono, monospace" font-size="21" text-anchor="middle" fill="#f5fbff">
+    <text x="28" y="66">A17</text><text x="28" y="177">B42</text>
+  </g>
+  <g text-anchor="middle" font-size="19" font-weight="700" font-family="DM, sans-serif" fill="#f4faff" color="#91f0c4">
+    <g data-step="1" class="case-node">
+      <use href="#rt-package" x="119" y="59"/><text x="119" y="114">Received</text>
+      <use href="#rt-scan" x="119" y="170" color="#ffac7b"/><text x="119" y="225" fill="#ffbc96">Checked</text>
+    </g>
+    <g data-step="2" class="case-node">
+      <use href="#rt-scan" x="233" y="59"/><text x="233" y="114">Checked</text>
+      <use href="#rt-package" x="233" y="170"/><text x="233" y="225">Received</text>
+    </g>
+    <g data-step="3" class="case-node">
+      <use href="#rt-money" x="452" y="59"/><text x="452" y="114" fill="#91f0c4" font-size="23">$84</text>
+    </g>
+    <g data-step="3" data-until="4" opacity="0" class="case-node">
+      <circle cx="348" cy="170" r="22" fill="#472e2d" stroke="#ffac7b" stroke-width="2"/>
+      <path d="M342 162v16m12-16v16" stroke="#ffbc96" stroke-width="5" stroke-linecap="round"/>
+      <text x="348" y="225" fill="#ffbc96">On hold</text>
+    </g>
+    <g data-step="4" class="case-node">
+      <use href="#rt-scan" x="348" y="170"/><text x="348" y="225" fill="#91f0c4">Rechecked</text>
+    </g>
+    <g data-step="5" class="case-node">
+      <use href="#rt-money" x="452" y="170"/><text x="452" y="225" fill="#91f0c4" font-size="23">$84</text>
+    </g>
+  </g>
+</svg>
+<figcaption>
+  <button type="button" class="btn" data-replay-case="refunds"><svg aria-hidden="true"><use href="#repeat"/></svg>Replay</button>
+  <a class="case-link" href="#refunds">Try the refund test</a>
+</figcaption>
+<div class="sample case-note">B42 needs a fresh check after arrival.</div>
+</figure>
+<figure class="demo" id="anim-renewals" hidden>
+<div class="labtitle">Did the bank charge me twice?</div>
+<svg viewBox="0 0 500 248" class="case-art" role="img" aria-labelledby="bl-title bl-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="bl-title">One simulated $19 bill, two copies of a debit</title>
+  <desc id="bl-desc">From a $250 balance, a renewal email increases the reserve from $12 to $19. The posted debit reduces the bank balance to $231 and releases the reserve. A repeated transaction ID leaves $231 available.</desc>
+  <defs>
+    <linearGradient id="bl-face" x2="1" y2="1"><stop stop-color="#2b918b"/><stop offset="1" stop-color="#12384d"/></linearGradient>
+    <linearGradient id="bl-paper" x2=".4" y2="1"><stop stop-color="#caffea"/><stop offset="1" stop-color="#87e9c7"/></linearGradient>
+    <pattern id="bl-lattice" width="50" height="25" patternUnits="userSpaceOnUse"><path d="M0 0 50 25M0 25 50 0" stroke="#8fc3d9" opacity=".14" stroke-width=".8"/></pattern>
+    <g id="bl-card" stroke="currentColor" stroke-width="1.5">
+      <g transform="matrix(1 -.24 0 1 0 0)">
+        <rect x="-29" y="-17" rx="5" width="58" height="36" fill="#0b2136"/>
+        <rect x="-29" y="-21" rx="5" width="58" height="36" fill="url(#bl-face)"/>
+        <path d="M-29-12h58v6h-58Z" fill="currentColor" stroke="none"/>
+        <rect x="-21" y="1" rx="1" width="11" height="7" fill="currentColor" stroke="none"/>
+        <path d="M0 5h5m3 0h5m3 0h5"/>
+      </g>
+    </g>
+  </defs>
+  <rect x="4" y="8" width="288" height="229" fill="url(#bl-lattice)"/>
+  <g fill="none" stroke="#426379" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M168 45h40l28 30h36M168 124h104M168 204h40l28-30h36" stroke-dasharray="3 6"/>
+    <path data-step="1" class="case-wire" d="M168 45h40l28 30h36" stroke="#91f0c4"/>
+    <path data-step="2" class="case-wire" d="M168 124h104" stroke="#91f0c4"/>
+    <path data-step="3" class="case-wire" d="M168 204h40l12-13" stroke="#ffac7b"/>
+  </g>
+  <g font-family="DM, sans-serif" font-size="19" fill="#edf5fc" font-weight="700">
+    <g data-step="1" class="case-node">
+      <g transform="translate(42 49) skewY(-12)" stroke="#9cfad8" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M-29-11 0-29 29-11V21H-29Z" fill="#164653"/>
+        <rect x="-20" y="-22" width="40" height="30" rx="2" fill="url(#bl-paper)"/>
+        <path d="M-13-15h26m-26 6H7" stroke="#1b645f" stroke-width="2"/>
+        <path d="M-29-11 0 6 29-11V21H-29Z" fill="url(#bl-face)"/>
+        <path d="M-29 21-6 3M29 21 6 3" fill="none"/>
+      </g>
+      <text x="86" y="41">Email</text><text x="86" y="63" fill="#91f0c4">$19</text>
+    </g>
+    <g data-step="2" class="case-node">
+      <use href="#bl-card" x="42" y="126" color="#91f0c4"/>
+      <text x="86" y="120">Debit</text><text x="86" y="142" fill="#91f0c4">$19</text>
+    </g>
+    <g data-step="3" class="case-node">
+      <use href="#bl-card" x="42" y="205" color="#ffac7b"/>
+      <text x="86" y="199">Same ID</text><text x="86" y="221" fill="#ffbc96">$19</text>
+      <circle cx="224" cy="187" r="14" stroke="#ffac7b" stroke-width="1.8" fill="#4d3332"/>
+      <path d="m219 182 10 10m-10 0 10-10" stroke="#ffbc96" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g stroke-linejoin="round">
+    <rect x="281" y="24" width="203" height="205" rx="7" fill="#071a2c" transform="rotate(3 380 126)"/>
+    <rect x="273" y="20" width="205" height="205" rx="7" fill="#195467" stroke="#50aa9e" transform="rotate(1.7 380 126)"/>
+    <path d="M265 17H475V229l-15-8-15 8-15-8-15 8-15-8-15 8-15-8-15 8-15-8-15 8-15-8-15 8-15-8-15 8Z" fill="url(#bl-paper)" stroke="#c0ffe3"/>
+    <path d="M280 113h180" stroke="#438d80" stroke-width="1.5" stroke-dasharray="5 5"/>
+  </g>
+  <g fill="#102e3b" font-family="DM, sans-serif" font-size="20">
+    <text x="284" y="57">Balance</text><text x="455" y="57" text-anchor="end" font-weight="700" data-value="balance">$231</text>
+    <text x="284" y="91">Set aside</text><text x="455" y="91" text-anchor="end" font-weight="700" data-value="reserved">$0</text>
+    <g text-anchor="middle"><text x="370" y="147" font-size="20">Available</text>
+    <text x="370" y="197" font-size="48" font-family="Space,DM,sans-serif" font-weight="700" data-value="available">$231</text></g>
+  </g>
+</svg>
+<figcaption>
+  <button type="button" class="btn" data-replay-case="renewals"><svg aria-hidden="true"><use href="#repeat"/></svg>Replay</button>
+  <a class="case-link" href="#renewals">Follow the money</a>
+</figcaption>
+<div class="sample case-note">Same bank ID. One $19 debit. $231 left.</div>
+</figure>
+<figure class="demo" id="stock" hidden>
 <div class="labtitle">What if the same batch runs twice?</div>
 <svg class="pipe" viewBox="0 0 520 258" role="img" aria-labelledby="pt pd">
 <title id="pt">Inventory replay with sample data</title>
@@ -116,6 +269,7 @@
 <button class="reset" id="restore" hidden>Reset</button>
 </figcaption><div class="sample">Sample inventory · Started with A=10 and B=6</div>
 </figure>
+</div></div>
 </div>
 </section>
 <section class="wrap work" id="work">
@@ -138,8 +292,9 @@
 <p class="hint">These independent projects replay synthetic data from local Python runs. <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">See all 26 passing tests</a></p>
 <article class="pair" id="refunds" data-gt-id="P-REFUND">
 <div class="story"><div class="kicker">Returns · Event sequencing</div>
-<h3>Would you refund both orders?</h3>
-<p>Two customers paid $84 each. Both orders have a receipt and a passing inspection. I wanted to know if a support assistant could spot the one that needs a second look.</p>
+<h3>Two $84 returns. Which refund can go through?</h3>
+<p>Both items passed inspection. One record says the check happened before the warehouse even received the item. I built a check that holds the refund until it finds a passing inspection after arrival.</p>
+<p>Then I sent 16 requests for the same order at once. The system recorded one simulated $84 refund.</p>
 <div class="stack">Python · SQLite · Delta Lake · DuckDB</div>
 <div class="actions"><a class="btn film" data-video="refunds" href="static/demos/refunds.mp4"><svg><use href="#play"/></svg>Watch 21s</a><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/refunds">Code &amp; tests</a></div>
 <details><summary>Architecture and tradeoffs</summary>
@@ -191,27 +346,97 @@
 </div></section>
 <section id="skills" class="wrap depth">
 <div class="section-head"><h2>How I work with AI</h2><a href="previous.html#videos">More project videos</a></div>
-<div class="columns">
-<div id="definitions" data-gt-id="E-GENIE,E-AICTX,E-MCP"><div class="kicker">At ExponentHR</div><h3>Which rows should count?</h3><p>I’m building a semantic layer for Databricks AI/BI Genie. I define which tables join, what a row represents and how to aggregate each metric. I also connected an onboarding assistant to business definitions through the Model Context Protocol (MCP) and built a separate Claude Code tool to check SQL joins.</p><a href="/lab/">Try a join with sample orders</a></div>
-<div data-gt-id="P-CONTEXT,P-TRACE,P-QWEN"><div class="kicker">Independent experiments</div><h3>How much evidence is enough?</h3><p>For eight sample questions, I cut the text sent to a model from 3,856 to 601 tokens using BM25 retrieval. All the required sources survived. When I tried 60 tokens per question, five answers lost a source.</p>
-<div class="inline"><a href="/lab/#context">Change the token budget</a><a href="previous.html#agent-demo">Try the payout agent</a><a href="https://financial-data-lab.narendranath9.chatgpt.site/">Explore Filing Lens</a><a id="data-platforms" href="previous.html#data-platforms">Trace a missing fraud score</a><a id="reconciliation" href="previous.html#reconciliation">Reconcile two totals</a></div></div>
+<div class="ai-intro" id="definitions">
+<div class="ai-work">
+<div class="kicker">At ExponentHR</div>
+<h3>What does one row mean?</h3>
+<p>When an assistant writes SQL, I look at what happens to a single record. One extra match in a join can change the answer, even when the query runs perfectly.</p>
+<dl class="practice">
+<div data-gt-id="E-AICTX"><dt>Checking joins in Claude Code</dt><dd>I built a tool that gives developers the table relationships behind a query. Before adding up sales, I want to know whether a join can repeat an order.</dd></div>
+<div data-gt-id="E-MCP"><dt>Giving an onboarding assistant context</dt><dd>I connected a separate assistant to business definitions and table relationships through the Model Context Protocol (MCP). That gives it a way to look up what a field means and which records belong together.</dd></div>
+<div data-gt-id="E-GENIE"><dt>Defining metrics in Databricks Genie</dt><dd>I’m defining the semantic layer for Databricks AI/BI Genie across nine business areas. For each metric, I specify the source, the joins and which rows count. The example here shows how a seemingly reasonable join can change a sales total.</dd></div>
+</dl>
 </div>
-<details class="other"><summary>More case studies and cost estimates</summary>
-<div class="inline"><a href="/case-studies/payments/">Merchant payments</a><a href="/case-studies/market-data/">Market data delays</a><a href="/case-studies/filing-lens/">Financial filings</a><a href="/case-studies/agent/">Retrieval costs</a></div>
+<div class="joinlab" id="join-example">
+<div class="kicker">Interactive example · Sample orders</div>
+<h3>Two $120 orders. Why does the query say $360?</h3>
+<p>Order S17 has two items. Watch what happens to the order total when I join each order to its items.</p>
+<table><caption>Joined rows</caption><thead><tr><th scope="col">Order</th><th scope="col">Item</th><th scope="col">Order total</th></tr></thead>
+<tbody><tr><td>S17</td><td>Jacket</td><td>$120</td></tr><tr><td>S17</td><td>Cap</td><td>$120</td></tr><tr><td>S42</td><td>Boots</td><td>$120</td></tr></tbody></table>
+<div class="joinmodes" role="group" aria-label="Change the aggregation"><button type="button" data-total="rows" aria-pressed="true">Sum rows</button><button type="button" data-total="distinct" aria-pressed="false">Distinct amounts</button><button type="button" data-total="orders" aria-pressed="false">By order ID</button></div>
+<div id="math" role="status"><div><strong id="sum">$360</strong><span id="form">$120 + $120 + $120</span></div><p id="why">S17 appears twice. Counting both rows adds $120 to the actual sales total.</p></div>
+<a href="/lab/#agent">Try the data quality agent</a>
+</div>
+</div>
+<div class="case-label kicker">Independent AI experiments · What I measured</div>
+<div class="columns ai-cases">
+<article data-gt-id="P-TRACE,P-QWEN"><h3>The books balanced. One shop was $140 short.</h3>
+<p>Two shops were owed $1,500 in total. They got $1,500, but $140 went to the wrong shop. I tested a read-only agent on nine simulated batches. Matching totals alone would have cleared six of seven bad batches. The agent checked each shop, traced payout IDs and checked for stale or missing records. It flagged all seven and cleared both valid batches.</p>
+<p>In a separate test, I let Qwen choose which record to read next. The first prompt let it stop too early. I revised the instructions and kept the calculations in a separate verifier. The replay caught the $140 error.</p>
+<div class="inline"><a href="previous.html#agent-demo">Follow the agent</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/EVAL.md">Inspect the tests</a></div>
+</article>
+<article data-gt-id="P-CONTEXT"><h3>How short can a prompt get before it drops a source?</h3>
+<p>I wrote eight questions and listed the evidence each answer needed. Then I ranked the passages with BM25 and changed the token limit. At 90 tokens per question, all eight still had the right sources. At 60, five lost one.</p>
+<div class="tokens" aria-label="Across eight questions, document tokens fell from 3,856 to 601"><div><span>All passages</span><b>3,856 tokens</b></div><i></i><div><span>Selected passages</span><b>601 tokens</b></div><i></i></div>
+<a href="/lab/#context">Change the token budget</a>
+</article>
+</div>
+<details class="other"><summary>More projects and cost estimates</summary>
+<div class="inline"><a href="/case-studies/payments/">Merchant payments</a><a href="/case-studies/market-data/">Market data delays</a><a href="/case-studies/filing-lens/">Financial filings</a><a href="/case-studies/agent/">Retrieval costs</a><a id="data-platforms" href="previous.html#data-platforms">Trace a missing fraud score</a><a id="reconciliation" href="previous.html#reconciliation">Reconcile two totals</a><a href="https://financial-data-lab.narendranath9.chatgpt.site/">Explore Filing Lens</a></div>
 </details></section>
-<section id="about" class="wrap career">
-<div class="bio">
-<div class="kicker">Experience</div><h2>From Hyderabad<br>to Plano</h2>
-<p>I started out working with restaurant owners. A weekly report was too late to help them respond to a price change. I’ve cared about getting useful numbers to people in time ever since.</p>
-<p>Outside work, I paint and take street photos.</p>
-<a href="resume/">Read my résumé</a>
+<section id="about" class="wrap history">
+<div class="section-head"><h2>Experience</h2><a href="/resume/">Read my full resume</a></div>
+<div class="career-split">
+<div class="jobs" aria-label="Employers">
+<a href="#role-exponent"><b>ExponentHR</b><span>Data Engineer</span><small>Aug 2024 to present</small></a>
+<a href="#role-missouri"><b>Missouri S&amp;T</b><span>Data Engineer</span><small>Aug 2023 to Jul 2024</small></a>
+<a href="#role-c2fo"><b>C2FO</b><span>Product Intern</span><small>Jun to Aug 2023</small></a>
+<a href="#role-udaan"><b>Udaan</b><span>Business Intelligence Analyst</span><small>Sep 2020 to Mar 2021</small></a>
+<a href="#role-zomato"><b>Zomato</b><span>Business Analyst</span><small>Mar 2018 to Sep 2020</small></a>
 </div>
-<div class="timeline">
-<details id="role-exponent" open data-gt-id="E-OWN,E-PLAN,E3-FABRIC,E-VIEW"><summary><span>Aug 2024 to present</span><b>ExponentHR</b>Data Engineer</summary><p>I work with QA, IT and business owners from the first design discussion through release and production support. I added primary keys to prepare reporting tables for Microsoft Fabric mirroring. For a proposed SQL view, I compared 572,140 rows against both a prototype and a separate source calculation. Both matched.</p><a id="systems" href="previous.html#systems">Trace a missed update</a></details>
-<details id="role-missouri" data-gt-id="M2,M3"><summary><span>Aug 2023 to Jul 2024</span><b>Missouri S&amp;T</b>Data Engineer</summary><p>I tuned alerts for each university service, cutting about 250 false alarms a week. I also earned my master’s in Information Science and Technology here.</p></details>
-<details id="role-c2fo" data-gt-id="C-PRD,C-SQL"><summary><span>Jun to Aug 2023</span><b>C2FO</b>Product Intern</summary><p>I interviewed suppliers, checked their offer history in SQL and wrote the product requirements for a tool that helps suppliers manage early payment offers.</p></details>
-<details id="role-udaan" data-gt-id="U-FORECAST,U-FULFILL"><summary><span>Sep 2020 to Mar 2021</span><b>Udaan</b>Business Intelligence Analyst</summary><p>I led sourcing and forecast demand for a new wholesale market in Nashik. We filled 99.3% of orders during launch.</p></details>
-<details id="role-zomato" data-gt-id="Z-COMP"><summary><span>Mar 2018 to Sep 2020</span><b>Zomato</b>Business Analyst</summary><p>I managed 300 restaurant accounts in Hyderabad and replaced a weekly pricing report with a live feed of prices and delivery times.</p></details>
+<div class="panels">
+<article id="role-exponent" data-gt-id="E-OWN,E-PLAN,E3-FABRIC,E-VIEW,E-HISTORY,E-MAINT,E-IDEM,E2-CICD">
+<div class="kicker">ExponentHR · Dallas, Texas</div>
+<h3>When a pay code changes today, what should last year’s report say?</h3>
+<p>It should keep the name people saw last year. I redesigned the reporting tables to preserve descriptions by year and checked 29 report references. On a test server with about 280,000 rows, the first correct query took 66 seconds. I rewrote it with set-based joins and compared every row. Same results in 1.4 seconds. We shipped it in November 2026.</p>
+<a href="/impact/#rename">Compare the two queries</a>
+<h4>What I own between releases</h4>
+<p>I lead weekly planning, work through design decisions with the team and coordinate sign-off with QA, IT and business owners. In 2026 I authored 132 of 186 merged code pull requests across seven repositories and ran or coordinated 15 production releases, including hotfixes.</p>
+<details><summary>Why I proposed a view for 42 million projected rows</summary><p>That was the estimate for one client. I proposed calculating the result on demand and checked 572,140 rows against both the prototype and a separate source calculation. Both matched. The view is merged and awaiting release.</p><p>I also added primary keys to prepare reporting tables for Microsoft Fabric mirroring.</p><a href="/impact/#measurements">See the checks</a></details>
+<details><summary>How we recovered 15 databases in a day</summary><p>I compared the active loads with 13 maintenance batches and found 15 databases missing. I led a phased recovery with IT. A full transaction log forced us to retry three of them. All 15 resumed scheduled loads that day.</p><a href="/case-studies/postmortems/failed-reload/">Read the recovery timeline</a></details>
+<details><summary>How QA started making its own test copies</summary><p>Our old tool couldn’t copy a database into a contained SQL Server availability group. I rebuilt the workflow in Azure DevOps to check disk space, configure the copy and verify access before notifying QA. The pipeline ran about 70 times in 2026.</p><a id="systems" href="previous.html#systems">Trace another production issue</a></details>
+</article>
+<article id="role-missouri" data-gt-id="M-COST,M2,M3,M4">
+<div class="kicker">Missouri S&amp;T · Rolla, Missouri</div>
+<h3>Which alerts actually needed someone to respond?</h3>
+<p>A threshold that made sense for one university service created noise for another. I tuned the alerts by service and cut about 250 false alarms a week.</p>
+<h4>Matching capacity to demand</h4>
+<p>I moved workloads from 20 fixed nodes to an Azure Kubernetes Service cluster that scaled between four and eight. That saved $3,200 a month in cloud costs.</p>
+<h4>Another way to test a signal</h4>
+<p>While earning my master’s in Information Science and Technology, I studied how well sentiment in museum reviews predicted visitor ratings. My coauthors and I compared VADER and RoBERTa across Yelp and Tripadvisor.</p><a href="https://doi.org/10.1080/10495142.2025.2525123">Read our peer-reviewed study</a>
+</article>
+<article id="role-c2fo" data-gt-id="C-PRD,C-SQL">
+<div class="kicker">C2FO · Kansas City, Kansas</div>
+<h3>What happens when a supplier changes their mind?</h3>
+<p>Suppliers could offer a discount to get an invoice paid early. I wanted to understand why someone would make an offer and then withdraw it.</p>
+<h4>From interviews to product requirements</h4>
+<p>I talked with suppliers, then examined their offer histories in SQL. The records showed when an offer changed. The interviews helped me understand why. I wrote the product requirements for the preferred offers tool and reviewed the withdrawal workflow with operations.</p>
+</article>
+<article id="role-udaan" data-gt-id="U-FORECAST,U-FULFILL">
+<div class="kicker">Udaan · Nashik, India</div>
+<h3>How much stock do you buy before a market opens?</h3>
+<p>I led sourcing for the launch of a wholesale marketplace in Nashik. We had to commit to purchases and warehouse space before we knew how much customers would order.</p>
+<h4>Turning a forecast into a purchasing decision</h4>
+<p>I used demand forecasts and inventory reports to plan what to buy and how much room to reserve. Our team filled 99.3% of orders during the launch.</p>
+</article>
+<article id="role-zomato" data-gt-id="Z-COMP">
+<div class="kicker">Zomato · Hyderabad, India</div>
+<h3>A restaurant can change its prices before the weekly report arrives.</h3>
+<p>I worked with 300 restaurant accounts. By the time the weekly report reached an owner, a competitor might already have changed a price or a delivery estimate.</p>
+<h4>Getting the information there sooner</h4>
+<p>I replaced the weekly report with a live feed of competitor prices and delivery times. That let owners compare today’s offer with what customers could get nearby.</p>
+</article>
+</div>
 </div>
 </section>
 <section id="research" class="wrap research" data-gt-id="M4">
@@ -221,12 +446,13 @@
 </section>
 </main>
 <footer id="contact"><div class="wrap">
-<h2>Get in touch</h2><p>I’m looking for a senior data engineering role where I can design a system and stay responsible for running it.</p>
+<h2>Get in touch</h2><p>I’m looking for a senior data engineering role where I can design a platform, ship it and stay responsible for how it runs.</p>
 <a class="email" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a>
-<div class="social"><a class="btn primary" href="/static/resume.pdf?v=7961707a" download="NAREN.pdf"><svg><use href="#download"/></svg>Download résumé</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="#home">Back to top</a></div>
+<div class="social"><a class="btn primary" href="/static/resume.pdf?v=6432480b" download="NAREN.pdf"><svg><use href="#download"/></svg>Download resume</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="#home">Back to top</a></div>
 </div></footer>
 <dialog id="player" aria-labelledby="movie-title"><div class="cap"><strong id="movie-title">Replay</strong><button id="close">Close</button></div><video id="movie" controls playsinline preload="none"></video><a download id="savefilm">Download MP4</a></dialog>
 <script src="run-data.js"></script>
+<script src="motion.js"></script>
 <script src="field.js"></script>
 </body>
 </html>

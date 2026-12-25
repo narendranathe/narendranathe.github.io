@@ -124,3 +124,79 @@ player.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load()};
 player.onclick=e=>{if(e.target===player){
  const r=player.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)player.close();
 }};
+
+// The join lesson is independent of the internal tools described alongside it.
+const orderTable=byId('join-example').querySelector('tbody');
+const joined=[...orderTable.rows].map(row=>({
+  id:row.cells[0].textContent, cents:Number(row.cells[2].textContent.slice(1))*100
+}));
+const reasons={
+  rows:'S17 appears twice. Counting both rows adds $120 to the actual sales total.',
+  distinct:'Both orders cost $120. DISTINCT keeps one $120 value and loses a whole order.',
+  orders:'Group by order ID first. S17 and S42 each contribute $120, so sales total $240.'
+};
+function summarizeOrders(method, rows){
+  const counted=new Set();
+  return rows.map((row,i)=>{
+    const key=method==='rows'?i:method==='orders'?row.id:row.cents;
+    if(counted.has(key))return 0;
+    counted.add(key);
+    return row.cents;
+  });
+}
+function showTotal(method){
+  const amounts=summarizeOrders(method,joined);
+  document.querySelectorAll('[data-total]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.total===method)));
+  [...orderTable.rows].forEach((tr,i)=>{
+    tr.classList.toggle('ignore',!amounts[i]);
+    tr.classList.toggle('twice',method==='rows'&&i===1);
+  });
+  byId('sum').textContent=money(amounts.reduce((a,b)=>a+b,0));
+  byId('form').textContent=amounts.filter(n=>n).map(money).join(' + ');
+  byId('why').textContent=reasons[method];
+  byId('math').classList.toggle('resolved',method==='orders');
+}
+for(const b of document.querySelectorAll('[data-total]'))b.addEventListener('click',()=>showTotal(b.dataset.total));
+showTotal('rows');
+
+// Without JS every job remains a readable, linkable article.
+const jobs=[...document.querySelectorAll('.jobs>a')];
+const narrow=matchMedia('(max-width:740px)');
+function showJob(id){
+  if(!jobs.some(a=>a.hash==='#'+id))return;
+  for(const link of jobs){
+    const panel=byId(link.hash.slice(1)),selected=panel.id===id;
+    panel.hidden=!selected;
+    link.setAttribute('aria-expanded',String(selected));
+    link.classList.toggle('current',selected);
+  }
+}
+function placeJobs(){
+  const current=jobs.find(a=>a.classList.contains('current'))||jobs[0];
+  for(const link of jobs){
+    const id=link.hash.slice(1),panel=byId(id);
+    link.setAttribute('aria-controls',id);
+    if(narrow.matches)link.after(panel);
+    else document.querySelector('.panels').append(panel);
+  }
+  showJob(current.hash.slice(1));
+}
+function revealJob(){
+  const id=location.hash.slice(1);
+  if(!jobs.some(a=>a.hash===location.hash))return;
+  showJob(id);
+  const target=narrow.matches?jobs.find(a=>a.hash===location.hash):byId('about');
+  target.scrollIntoView({block:'start',behavior:'instant'});
+}
+placeJobs();
+revealJob();
+narrow.addEventListener('change',placeJobs);
+window.addEventListener('hashchange',revealJob);
+for(const job of jobs)job.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  const top=job.getBoundingClientRect().top;
+  history.replaceState(null,'',job.hash);
+  showJob(job.hash.slice(1));
+  if(narrow.matches||top<0||document.querySelector('.panels').getBoundingClientRect().top<0)revealJob();
+});

@@ -1,12 +1,12 @@
 {
   "$schema": "https://narendranathe.github.io/static/resume.schema.json",
-  "byte_size": 186143,
-  "last_updated": "2026-12-22",
-  "page_count": 1,
-  "preview_hash": "d64fae51",
+  "byte_size": 116027,
+  "last_updated": "2026-12-25",
+  "page_count": 2,
+  "preview_hash": "59862b40",
   "preview_path": "/static/resume-page1-preview.png",
-  "sha256": "7961707ad00724bd7c8f7c3f2e620318530d5bb637ef1f351950a799258ced56",
+  "sha256": "6432480bce723ced17fdd313c18c1538028fd4e7c2935108aa2c9371e3973681",
   "spec_version": "0.1.0-experimental",
   "url": "https://narendranathe.github.io/static/resume.pdf",
-  "version_hash": "7961707a"
+  "version_hash": "6432480b"
 }

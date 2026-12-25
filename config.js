@@ -9,11 +9,11 @@ const CONFIG = {
     // ── Availability Badge ─────────────────────────────────────────
     status: {
         available: true,
-        tagline: 'Data Engineer · Payroll-Critical Data Platforms · Plano TX',
+        tagline: 'Data Engineer · Payroll-Critical Data Platforms · Dallas TX',
         details: [
             { label: 'Work', value: 'Data platforms and reliability' },
             { label: 'Focus',    value: 'Data Engineer · Data Platform Engineer' },
-            { label: 'Location', value: 'Plano, Texas' }
+            { label: 'Location', value: 'Dallas, Texas' }
         ]
     },
 

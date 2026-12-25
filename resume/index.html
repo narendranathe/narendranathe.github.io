@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Narendranath Edara · Data engineer résumé</title><meta name="description" content="Data engineer responsible for production pipelines, semantic models, deployment and recovery. Explore financial data applications and AI tool evaluation.">
+<title>Narendranath Edara · Data engineer resume</title><meta name="description" content="Data engineer responsible for production pipelines, semantic models, deployment and recovery. Explore financial data applications and AI tool evaluation.">
 <link rel="canonical" href="https://narendranathe.github.io/resume/"><meta property="og:title" content="Narendranath Edara · Data Engineer">
 <meta property="og:url" content="https://narendranathe.github.io/resume/"><meta property="og:description" content="Data engineer responsible for production pipelines, semantic models, deployment and recovery. Explore financial data applications and AI tool evaluation.">
 <link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
@@ -23,13 +23,13 @@
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
-<a class="download-file" href="/static/resume.pdf?v=7961707a" download="Naren.pdf" aria-label="Download résumé as a PDF">Résumé ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read résumé online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+<a class="download-file" href="/static/resume.pdf?v=6432480b" download="NAREN.pdf" aria-label="Download resume as a PDF">Resume ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article class="cv"><p class="label">Data Engineer</p>
 <h1>Narendranath Edara</h1>
-<p>Plano, TX · Open to relocation across the US<br><a href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a> · <a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a> · <a href="https://github.com/narendranathe">GitHub</a></p>
-<p><a download="Naren.pdf" href="/static/resume.pdf?v=7961707a">Download résumé (PDF)</a></p>
+<p>Dallas, Texas<br><a href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a> · <a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a> · <a href="https://github.com/narendranathe">GitHub</a></p>
+<p><a download="NAREN.pdf" href="/static/resume.pdf?v=6432480b">Download resume (PDF)</a></p>
 <h2 id="summary">Summary</h2>
 <p><strong>Data Engineer</strong> and release owner for a SQL Server warehouse serving hundreds of companies. I investigate missing data, design reporting models and coordinate production releases. My independent AI projects test financial answers against public filings.</p>
 <h2 id="technical">Technical Skills</h2>
@@ -38,21 +38,23 @@
 <div class="cv-line"><strong>Delivery</strong><span>Azure DevOps, Azure Pipelines, YAML, Git, CI/CD, SSDT, DACPAC, SQL Server Agent, incident recovery</span></div>
 <div class="cv-line"><strong>Analytics</strong><span>Microsoft Fabric, OneLake, Power BI, Databricks AI/BI Genie, semantic modeling, data quality</span></div>
 <div class="cv-line"><strong>AI and retrieval</strong><span>Python, AI agents, Model Context Protocol (MCP), tool calling, retrieval evaluation, scikit-learn, Claude Code</span></div>
-<div class="cv-line"><strong>Project stack</strong><span>Apache Spark, PySpark, Kafka, Delta Lake, PostgreSQL, Redis (NoSQL), Snowflake SQL tested in DuckDB</span></div>
+<div class="cv-line"><strong>Project stack</strong><span>Apache Spark, PySpark, Kafka, Delta Lake, Apache Iceberg, Parquet, DuckDB, SQLite, PostgreSQL, Redis</span></div>
 </div>
 <h2 id="experience">Experience</h2>
 <div class="cv-role"><h3>Data Engineer · ExponentHR</h3><p class="cv-when">Aug 2024 - Present · Dallas, TX</p>
 <ul>
+<li>Cut warehouse refresh time from <strong>30 minutes to under 8 minutes</strong> with SQL Server change data capture. SSIS reads only changed records and a T-SQL merge prevents duplicates on retry.</li>
 <li>Redesigned reporting tables so renaming a pay code preserves each year's description. Rewrote the query with set-based joins, cutting runtime from <strong>66 seconds to 1.4 seconds</strong> on a test server with about 280,000 rows. Verified identical results.</li>
 <li>Traced three reports of stale data to nightly jobs that stopped after the first step. Checked every client in SQL and found five more. Worked with IT to restore all eight within two days, including follow-up fixes the next morning.</li>
 <li>Ran or coordinated <strong>15 production releases and hotfixes</strong> in 2026. Authored 132 of 186 merged code pull requests across seven warehouse and ETL repositories and coordinated sign-off with QA, IT and business owners.</li>
 <li>Found 15 databases missing from maintenance and led a phased recovery with IT. All 15 resumed scheduled loads that day.</li>
+<li>Proposed a SQL view to avoid storing a projected 42 million schedule rows for one client. All 572,140 rows matched two independent checks. The view is merged and awaiting release.</li>
 <li>Rebuilt a database copy tool for SQL Server availability groups. Automated disk checks, cleanup and email alerts in Azure Pipelines so QA could request its own test copies. The pipeline ran about 70 times in 2026.</li>
 <li>Connected an onboarding assistant to business definitions through MCP and built a Claude Code tool for checking joins. Currently defining relationships and metrics across nine business domains in Databricks AI/BI Genie.</li>
 </ul></div>
 <div class="cv-role"><h3>Data Engineer · Missouri S&amp;T</h3><p class="cv-when">Aug 2023 - Jul 2024 · Rolla, MO</p>
 <ul>
-<li>Tuned monitoring thresholds by service to eliminate about 250 false alarms a week. Moved workloads from 20 fixed nodes to a cluster that scaled between four and eight nodes on Azure Kubernetes Service.</li>
+<li>Tuned monitoring thresholds by service to eliminate about 250 false alarms a week. Saved <strong>$3,200 a month</strong> by moving workloads from 20 fixed nodes to a cluster that scaled between four and eight nodes on Azure Kubernetes Service.</li>
 <li>Coauthored a peer-reviewed study comparing VADER and RoBERTa sentiment scores with museum visitors' ratings.</li>
 </ul></div>
 <div class="cv-role"><h3>Product Intern · C2FO</h3><p class="cv-when">Jun 2023 - Aug 2023 · Kansas City, KS</p>
@@ -61,13 +63,19 @@
 </ul></div>
 <div class="cv-role"><h3>Business Intelligence Analyst · Udaan</h3><p class="cv-when">Sep 2020 - Mar 2021 · Nashik, India</p>
 <ul>
-<li>Hired and led a sourcing team of 10+ for the launch of a wholesale marketplace in Nashik. Used demand forecasts to plan purchases and warehouse capacity, helping the team fill 99.3% of orders during the launch.</li>
+<li>Led sourcing for the launch of a wholesale marketplace in Nashik. Used demand forecasts to plan purchases and warehouse capacity, helping the team fill 99.3% of orders during the launch.</li>
 </ul></div>
 <div class="cv-role"><h3>Business Analyst · Zomato</h3><p class="cv-when">Mar 2018 - Sep 2020 · Hyderabad, India</p>
 <ul>
 <li>Replaced weekly price reports with a live feed of competitor pricing and delivery times for 300 restaurant accounts.</li>
 </ul></div>
 <h2 id="projects">Independent Projects</h2>
+<div class="cv-role"><h3><a href="/#refunds">Refund eligibility and duplicate prevention</a></h3><p class="cv-when">Python, SQLite, Delta Lake, DuckDB</p>
+<ul><li>Checked all 24 event sequences. Only one qualified. Sent 16 simultaneous requests for one order and recorded 16 audit entries with one simulated $84 refund. <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/refunds">Source code</a></li>
+<li>Cached results by agent and table version. Twenty identical requests triggered one scan and 19 cache hits.</li></ul></div>
+<div class="cv-role"><h3><a href="/#renewals">Subscription renewal ledger</a></h3><p class="cv-when">PyIceberg, Parquet, DuckDB, SQL</p>
+<ul><li>Linked a price change in a renewal email to the bill. Rolled back an Apache Iceberg snapshot and replayed a simulated debit without double counting. Replaying 125 records skipped 100 duplicates and rejected 25 conflicts. <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/renewals">Source code</a></li></ul></div>
+<div class="cv-role"><h3><a href="/#portability">Reporting consistency across engines</a></h3><p>Matched five metrics across three snapshots in DuckDB, local Spark and Snowpark local testing. Spark ran the Databricks SQL directly and a translation of the Snowflake SQL.</p></div>
 <div class="cv-role"><h3><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens">Filing Lens</a></h3><p class="cv-when">Python, scikit-learn, SEC XBRL, MCP · 2026</p>
 <ul>
 <li>Mapped investor questions to six metrics and 117 public filing facts. Tested whether the agent cited the right SEC filing, excluded later disclosures and flagged missing evidence. Exposed the results through MCP.</li>
@@ -86,4 +94,4 @@
 <p><strong>Gayatri Vidya Parishad College of Engineering</strong> - B.Tech. in Mechanical Engineering <span class="cv-date">May 2017</span></p>
 <p>Microsoft Certified Fabric Data Engineer Associate (DP-700) · <a href="https://doi.org/10.1080/10495142.2025.2525123">Peer-reviewed NLP research, 2025</a></p>
 </article><nav class="next" aria-label="Related work"><a href="/lab/#agent">Try the data quality agent</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Narendranath Edara · Data Engineer · Plano, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Résumé</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>

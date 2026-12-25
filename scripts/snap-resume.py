@@ -147,11 +147,25 @@ JSON_SCHEMA = {
 # ------- Helpers -------
 def count_pdf_pages(pdf_bytes: bytes) -> int:
     """Count pages from the PDF catalog, with a stdlib fallback for smoke tests."""
+    # Page dictionaries can live in compressed object streams. Read the
+    # page tree with the same library used to render the preview.
+    try:
+        import pymupdf
+
+        with pymupdf.open(stream=pdf_bytes, filetype="pdf") as pdf:
+            count = pdf.page_count
+            if count > 0:
+                return count
+    except (ImportError, RuntimeError, ValueError):
+        # Keep supporting pikepdf-only installs and incomplete test fixtures.
+        pass
+
     try:
         import pikepdf
 
         with pikepdf.open(io.BytesIO(pdf_bytes)) as pdf:
-            return len(pdf.pages)
+            if len(pdf.pages) > 0:
+                return len(pdf.pages)
     except ImportError:
         pass
     except pikepdf.PdfError:
@@ -545,6 +559,19 @@ def _smoke_tests() -> None:
     else:
         print("  preview: not committed yet (skipping geometry/size assertions)")
         n_assertions = 12
+
+    # Page dictionaries inside object streams are invisible to a byte scan.
+    try:
+        import pymupdf
+    except ImportError:
+        pass
+    else:
+        with pymupdf.open() as doc:
+            doc.new_page()
+            doc.new_page()
+            compressed = doc.tobytes(use_objstms=1, deflate=True)
+        assert count_pdf_pages(compressed) == 2, "missed pages in object streams"
+        n_assertions += 1
 
     print(f"  all {n_assertions} assertions passed")
 
