@@ -1724,10 +1724,35 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
         assert f"byId('{button}').onclick" in code, button
 
 
+def test_experience_tool_labels(homepage: str) -> None:
+    """Keep the technical context visible before the story, even without images."""
+    from xml.etree import ElementTree
+    roles = {
+        "exponent": ["SQL Server", "SSIS", "Azure DevOps", "Microsoft Fabric", "Databricks Genie"],
+        "missouri": ["Microsoft Azure", "Kubernetes", "Service monitoring"],
+        "c2fo": ["SQL", "Supplier interviews", "Product requirements"],
+        "udaan": ["SQL", "Azure Synapse", "SSIS", "SSRS", "Excel"],
+        "zomato": ["Python", "SQL", "BigQuery", "Tableau", "Excel / VBA"],
+    }
+    for name, labels in roles.items():
+        role = homepage.split(f'<article id="role-{name}"')[1].split("</article>")[0]
+        assert role.index("<h3>") < role.index('class="role-tools') < role.index("<p>"), name
+        icons = re.findall(r'<li><img src="(static/tools/[^"]+[.]svg)" alt="" width="32" height="32"[^>]*>([^<]+)</li>', role)
+        assert [label for _, label in icons] == labels, name
+        for path, _ in icons:
+            root = ElementTree.parse(REPO_ROOT / path).getroot()
+            assert root.tag == "{http://www.w3.org/2000/svg}svg" and "viewBox" in root.attrib, path
+            assert not any(n.tag.endswith(("script", "foreignObject")) for n in root.iter()), path
+
+
 def test_current_project_replays(homepage: str) -> None:
     hero = homepage.split('id="hero"')[1].split("</section>")[0]
     assert 'id="anim-refunds"' in hero and 'id="anim-renewals"' in hero
-    assert set(re.findall(r'data-scene="([^"]+)"', hero)) == {"refunds", "renewals", "stock"}
+    assert re.findall(r'data-scene="([^"]+)"', hero) == ["stock", "refunds", "renewals"]
+    assert 'aria-pressed="true" data-scene="stock"' in hero
+    assert re.findall(r'<figure class="demo" id="([^"]+)"( hidden)?>', hero) == [
+        ("stock", ""), ("anim-refunds", " hidden"), ("anim-renewals", " hidden")
+    ]
     for key in ("refunds", "renewals"):
         assert f'data-replay-case="{key}"' in hero and f'href="#{key}"' in hero
     assert "prefers-reduced-motion" in (REPO_ROOT / "motion.js").read_text()
@@ -1784,6 +1809,7 @@ TESTS = [
     test_current_homepage_navigation,
     test_current_homepage_claims_and_accessibility,
     test_current_project_replays,
+    test_experience_tool_labels,
     test_replay_fixtures,
     test_homepage_has_working_project_assets,
     test_runnable_project_links,

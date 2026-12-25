@@ -35,6 +35,7 @@
   "knowsAbout":["Data engineering","SQL Server","Change data capture","Databricks AI/BI Genie","Semantic modeling","Microsoft Fabric","Apache Iceberg","Delta Lake","Python","DuckDB","Parquet","Model Context Protocol","Azure DevOps"]
 }
 </script>
+<noscript><style>#deliver,.experiment button,.joinmodes{display:none}</style></noscript>
 </head>
 <body id="home">
 <a class="skip" href="#hero">Skip to content</a>
@@ -66,13 +67,67 @@
 </div>
 <div class="showcase" role="region" aria-label="Animated project examples with sample data">
 <div class="scenes" role="group" aria-label="Select an animation" hidden>
-<button type="button" aria-pressed="true" data-scene="refunds" aria-controls="anim-refunds">Refunds</button>
+<button type="button" aria-pressed="true" data-scene="stock" aria-controls="stock">Inventory</button>
+<button type="button" aria-pressed="false" data-scene="refunds" aria-controls="anim-refunds">Refunds</button>
 <button type="button" aria-pressed="false" data-scene="renewals" aria-controls="anim-renewals">Renewals</button>
-<button type="button" aria-pressed="false" data-scene="stock" aria-controls="stock">Inventory</button>
 <button type="button" class="cycle" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg></button>
 </div>
 <div class="frames">
-<figure class="demo" id="anim-refunds">
+<figure class="demo" id="stock">
+<div class="labtitle">What if the same batch runs twice?</div>
+<svg class="pipe" viewBox="0 0 520 258" role="img" aria-labelledby="pt pd">
+<title id="pt">Inventory replay with sample data</title>
+<desc id="pd">Start with 10 units of A and 6 of B. Set A to 12 and add C with 4 units. Matching the key on each delivery leaves 22 units after every replay.</desc>
+<defs>
+  <linearGradient id="side"><stop stop-color="#236476"/><stop offset=".55" stop-color="#185462"/><stop offset="1" stop-color="#102f48"/></linearGradient>
+  <linearGradient id="top" x2="1" y2="1"><stop stop-color="#298c86"/><stop offset="1" stop-color="#16485e"/></linearGradient>
+  <linearGradient id="green" x2="1" y2="1"><stop stop-color="#acffde"/><stop offset="1" stop-color="#45c6b0"/></linearGradient>
+  <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse"><path d="m0 0 60 30m0-30L0 30" stroke="#82aaca" opacity=".22" stroke-width=".65"/></pattern>
+  <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="mask"><rect width="520" height="258" fill="url(#fade)"/></mask>
+  <g id="tile" stroke="#6fe4cc" stroke-width="1.25" stroke-linejoin="round">
+    <path d="m-68 0 68-34 68 34v12L0 46l-68-34Z" fill="#174858"/>
+    <path d="M0 34 68 0v12L0 46Z" fill="#112f44"/><path d="M-68 0 0-34 68 0 0 34Z" fill="url(#top)"/>
+  </g>
+  <g id="bar" stroke="#a9ffe0" stroke-linejoin="round"><path d="M0 0l10-5 10 5v30l-10 5-10-5z" fill="#2b9b8e"/><path d="M0 0l10 5v30L0 30z" fill="#70dec0"/><path d="M0 0l10-5 10 5-10 5Z" fill="#ceffea"/></g>
+  <path id="trail" d="m90 147 51 25 119-60 118 60 56-28"/>
+</defs>
+<rect width="520" height="258" fill="url(#grid)" mask="url(#mask)"/>
+<g fill="none" stroke-linejoin="round">
+<use href="#trail" stroke="#5ee0b8" stroke-opacity=".1" stroke-width="11"/>
+<use href="#trail" stroke="#87fbd4" stroke-width="2"/>
+<use href="#trail" class="pulse" stroke="#fff" stroke-width="4" stroke-dasharray="16 500" stroke-linecap="round"/>
+<path d="m92 138 51 25 117-58 117 58 57-28M90 157l51 25 119-60 118 60 56-28" stroke="#6ee4c0" stroke-opacity=".5" stroke-dasharray="4 4"/>
+<g stroke="#8cf0d2" fill="#10263a"><circle cx="141" cy="172" r="4"/><circle cx="378" cy="172" r="4"/></g>
+</g>
+<g transform="translate(84 120)" stroke="#80ebd2" stroke-width="1.35">
+  <path d="M-41-22v49a41 16 0 0 0 82 0v-49" fill="url(#side)"/>
+  <path d="M-41-6a41 16 0 0 0 82 0m-82 17a41 16 0 0 0 82 0" fill="none"/>
+  <ellipse cy="-22" rx="41" ry="16" fill="url(#top)"/><ellipse cy="-22" rx="31" ry="11" fill="none" opacity=".42"/>
+  <path d="M-24 1v4m0 13v4m0 13v4" stroke-width="5" stroke-dasharray="1 16" stroke-linecap="round"/>
+</g>
+<g transform="translate(260 61)">
+  <use href="#tile" y="52"/><use href="#tile" y="26"/><use href="#tile"/>
+  <path d="M-68 0 0-34 68 0 0 34Z" fill="url(#green)"/>
+  <g transform="matrix(1 .5 -1 .5 0 0)" fill="none" stroke="#123e4d" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 18V-14M-15-7Q-15 3 -2 3H9Q17 3 17-8V-14M-22-7l7-8 7 8M10-7l7-8 7 8"/></g>
+</g>
+<g transform="translate(435 131) scale(.85)"><use href="#tile" y="9"/>
+<use href="#bar" x="-34" y="-27"/><use href="#bar" transform="translate(-10 -60) scale(1 2.3)"/><use href="#bar" transform="translate(14 -34) scale(1 1.8)"/>
+</g>
+<g text-anchor="middle" fill="#f6fafb" font-family="DM,sans-serif" font-weight="700" font-size="17">
+<text x="84" y="198">Delivery</text><text x="260" y="198">Merge by ID</text><text x="435" y="198">Inventory</text>
+</g>
+<g fill="#9df4d4" font-size="15" font-family="Mono,monospace" text-anchor="middle">
+<text x="84" y="221">A=12 · C=4</text><text x="260" y="221" id="changed">2 changes</text><text x="435" y="221" id="units">22 units</text></g>
+</svg>
+
+<figcaption>
+<button id="deliver" class="btn"><svg><use href="#repeat"/></svg><span>Replay batch</span></button>
+<div class="feedback" role="status" id="flowstatus">First run · 22 units in stock</div>
+<button class="reset" id="restore" hidden>Reset</button>
+</figcaption><div class="sample">Sample inventory · Started with A=10 and B=6</div>
+</figure>
+<figure class="demo" id="anim-refunds" hidden>
 <div class="labtitle">Which $84 refund should wait?</div>
 <svg viewBox="0 0 500 248" class="case-art" role="img" aria-labelledby="rt-title rt-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="rt-title">Two simulated returns, one inspection rule</title>
@@ -215,60 +270,6 @@
 </figcaption>
 <div class="sample case-note">Same bank ID. One $19 debit. $231 left.</div>
 </figure>
-<figure class="demo" id="stock" hidden>
-<div class="labtitle">What if the same batch runs twice?</div>
-<svg class="pipe" viewBox="0 0 520 258" role="img" aria-labelledby="pt pd">
-<title id="pt">Inventory replay with sample data</title>
-<desc id="pd">Start with 10 units of A and 6 of B. Set A to 12 and add C with 4 units. Matching the key on each delivery leaves 22 units after every replay.</desc>
-<defs>
-  <linearGradient id="side"><stop stop-color="#236476"/><stop offset=".55" stop-color="#185462"/><stop offset="1" stop-color="#102f48"/></linearGradient>
-  <linearGradient id="top" x2="1" y2="1"><stop stop-color="#298c86"/><stop offset="1" stop-color="#16485e"/></linearGradient>
-  <linearGradient id="green" x2="1" y2="1"><stop stop-color="#acffde"/><stop offset="1" stop-color="#45c6b0"/></linearGradient>
-  <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse"><path d="m0 0 60 30m0-30L0 30" stroke="#82aaca" opacity=".22" stroke-width=".65"/></pattern>
-  <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-  <mask id="mask"><rect width="520" height="258" fill="url(#fade)"/></mask>
-  <g id="tile" stroke="#6fe4cc" stroke-width="1.25" stroke-linejoin="round">
-    <path d="m-68 0 68-34 68 34v12L0 46l-68-34Z" fill="#174858"/>
-    <path d="M0 34 68 0v12L0 46Z" fill="#112f44"/><path d="M-68 0 0-34 68 0 0 34Z" fill="url(#top)"/>
-  </g>
-  <g id="bar" stroke="#a9ffe0" stroke-linejoin="round"><path d="M0 0l10-5 10 5v30l-10 5-10-5z" fill="#2b9b8e"/><path d="M0 0l10 5v30L0 30z" fill="#70dec0"/><path d="M0 0l10-5 10 5-10 5Z" fill="#ceffea"/></g>
-  <path id="trail" d="m90 147 51 25 119-60 118 60 56-28"/>
-</defs>
-<rect width="520" height="258" fill="url(#grid)" mask="url(#mask)"/>
-<g fill="none" stroke-linejoin="round">
-<use href="#trail" stroke="#5ee0b8" stroke-opacity=".1" stroke-width="11"/>
-<use href="#trail" stroke="#87fbd4" stroke-width="2"/>
-<use href="#trail" class="pulse" stroke="#fff" stroke-width="4" stroke-dasharray="16 500" stroke-linecap="round"/>
-<path d="m92 138 51 25 117-58 117 58 57-28M90 157l51 25 119-60 118 60 56-28" stroke="#6ee4c0" stroke-opacity=".5" stroke-dasharray="4 4"/>
-<g stroke="#8cf0d2" fill="#10263a"><circle cx="141" cy="172" r="4"/><circle cx="378" cy="172" r="4"/></g>
-</g>
-<g transform="translate(84 120)" stroke="#80ebd2" stroke-width="1.35">
-  <path d="M-41-22v49a41 16 0 0 0 82 0v-49" fill="url(#side)"/>
-  <path d="M-41-6a41 16 0 0 0 82 0m-82 17a41 16 0 0 0 82 0" fill="none"/>
-  <ellipse cy="-22" rx="41" ry="16" fill="url(#top)"/><ellipse cy="-22" rx="31" ry="11" fill="none" opacity=".42"/>
-  <path d="M-24 1v4m0 13v4m0 13v4" stroke-width="5" stroke-dasharray="1 16" stroke-linecap="round"/>
-</g>
-<g transform="translate(260 61)">
-  <use href="#tile" y="52"/><use href="#tile" y="26"/><use href="#tile"/>
-  <path d="M-68 0 0-34 68 0 0 34Z" fill="url(#green)"/>
-  <g transform="matrix(1 .5 -1 .5 0 0)" fill="none" stroke="#123e4d" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 18V-14M-15-7Q-15 3 -2 3H9Q17 3 17-8V-14M-22-7l7-8 7 8M10-7l7-8 7 8"/></g>
-</g>
-<g transform="translate(435 131) scale(.85)"><use href="#tile" y="9"/>
-<use href="#bar" x="-34" y="-27"/><use href="#bar" transform="translate(-10 -60) scale(1 2.3)"/><use href="#bar" transform="translate(14 -34) scale(1 1.8)"/>
-</g>
-<g text-anchor="middle" fill="#f6fafb" font-family="DM,sans-serif" font-weight="700" font-size="17">
-<text x="84" y="198">Delivery</text><text x="260" y="198">Merge by ID</text><text x="435" y="198">Inventory</text>
-</g>
-<g fill="#9df4d4" font-size="15" font-family="Mono,monospace" text-anchor="middle">
-<text x="84" y="221">A=12 · C=4</text><text x="260" y="221" id="changed">2 changes</text><text x="435" y="221" id="units">22 units</text></g>
-</svg>
-
-<figcaption>
-<button id="deliver" class="btn"><svg><use href="#repeat"/></svg><span>Replay batch</span></button>
-<div class="feedback" role="status" id="flowstatus">First run · 22 units in stock</div>
-<button class="reset" id="restore" hidden>Reset</button>
-</figcaption><div class="sample">Sample inventory · Started with A=10 and B=6</div>
-</figure>
 </div></div>
 </div>
 </section>
@@ -395,46 +396,81 @@
 <a href="#role-zomato"><b>Zomato</b><span>Business Analyst</span><small>Mar 2018 to Sep 2020</small></a>
 </div>
 <div class="panels">
-<article id="role-exponent" data-gt-id="E-OWN,E-PLAN,E3-FABRIC,E-VIEW,E-HISTORY,E-MAINT,E-IDEM,E2-CICD">
+<article id="role-exponent" data-gt-id="E-OWN,E-PLAN,E-REFRESH,E1-CDC,E3-FABRIC,E-GENIE,E-VIEW,E-HISTORY,E-MAINT,E-IDEM,E2-CICD">
 <div class="kicker">ExponentHR · Dallas, Texas</div>
-<h3>When a pay code changes today, what should last year’s report say?</h3>
-<p>It should keep the name people saw last year. I redesigned the reporting tables to preserve descriptions by year and checked 29 report references. On a test server with about 280,000 rows, the first correct query took 66 seconds. I rewrote it with set-based joins and compared every row. Same results in 1.4 seconds. We shipped it in November 2026.</p>
+<h3>Making SQL Server loads safe to replay</h3>
+<ul class="role-tools tools-5" aria-label="Tools and methods">
+<li><img src="static/tools/sql-server.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SQL Server</li>
+<li><img src="static/tools/ssis.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SSIS</li>
+<li><img src="static/tools/azure-devops.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Azure DevOps</li>
+<li><img src="static/tools/fabric.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Microsoft Fabric</li>
+<li><img src="static/tools/databricks.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Databricks Genie</li>
+</ul>
+<p>I replaced full reloads with SQL Server change data capture (CDC). SSIS reads only the changes, and a T-SQL merge lets me rerun a batch without duplicating rows. Refresh time dropped from <strong>30 minutes to under eight</strong>.</p>
+<p>I also added primary keys to prepare tables for Microsoft Fabric mirroring. I’m now defining joins and metrics for Databricks Genie across nine business areas. <a href="#skills">See how I check a join</a></p>
+<h4>Should a new pay code name change last year’s report?</h4>
+<p>I joined each payment to the description for its year and checked 29 report references. On a test server with about 280,000 rows, switching to set-based joins cut query time from <strong>66 seconds to 1.4 seconds</strong>. I compared every row before we shipped the change in November 2026.</p>
 <a href="/impact/#rename">Compare the two queries</a>
-<h4>What I own between releases</h4>
-<p>I lead weekly planning, work through design decisions with the team and coordinate sign-off with QA, IT and business owners. In 2026 I authored 132 of 186 merged code pull requests across seven repositories and ran or coordinated 15 production releases, including hotfixes.</p>
-<details><summary>Why I proposed a view for 42 million projected rows</summary><p>That was the estimate for one client. I proposed calculating the result on demand and checked 572,140 rows against both the prototype and a separate source calculation. Both matched. The view is merged and awaiting release.</p><p>I also added primary keys to prepare reporting tables for Microsoft Fabric mirroring.</p><a href="/impact/#measurements">See the checks</a></details>
+<h4>Taking changes into production</h4>
+<p>I own CI/CD in Azure DevOps and coordinate sign-off with QA, IT and business owners. In 2026, I authored 132 of 186 merged code pull requests across seven repositories and ran or coordinated 15 production releases, including hotfixes.</p>
+<details><summary>Why I chose a view over storing 42 million projected rows</summary><p>A schedule table for one client could have grown to 42 million rows. I proposed calculating the result on demand and checked 572,140 rows against both the prototype and a separate source calculation. Both matched. The view is merged and awaiting release.</p><a href="/impact/#measurements">See the checks</a></details>
 <details><summary>How we recovered 15 databases in a day</summary><p>I compared the active loads with 13 maintenance batches and found 15 databases missing. I led a phased recovery with IT. A full transaction log forced us to retry three of them. All 15 resumed scheduled loads that day.</p><a href="/case-studies/postmortems/failed-reload/">Read the recovery timeline</a></details>
 <details><summary>How QA started making its own test copies</summary><p>Our old tool couldn’t copy a database into a contained SQL Server availability group. I rebuilt the workflow in Azure DevOps to check disk space, configure the copy and verify access before notifying QA. The pipeline ran about 70 times in 2026.</p><a id="systems" href="previous.html#systems">Trace another production issue</a></details>
 </article>
 <article id="role-missouri" data-gt-id="M-COST,M2,M3,M4">
 <div class="kicker">Missouri S&amp;T · Rolla, Missouri</div>
-<h3>Which alerts actually needed someone to respond?</h3>
-<p>A threshold that made sense for one university service created noise for another. I tuned the alerts by service and cut about 250 false alarms a week.</p>
-<h4>Matching capacity to demand</h4>
-<p>I moved workloads from 20 fixed nodes to an Azure Kubernetes Service cluster that scaled between four and eight. That saved $3,200 a month in cloud costs.</p>
-<h4>Another way to test a signal</h4>
-<p>While earning my master’s in Information Science and Technology, I studied how well sentiment in museum reviews predicted visitor ratings. My coauthors and I compared VADER and RoBERTa across Yelp and Tripadvisor.</p><a href="https://doi.org/10.1080/10495142.2025.2525123">Read our peer-reviewed study</a>
+<h3>Scaling campus services with Kubernetes</h3>
+<ul class="role-tools tools-3" aria-label="Tools and methods">
+<li><img src="static/tools/azure.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Microsoft Azure</li>
+<li><img src="static/tools/kubernetes.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Kubernetes</li>
+<li><img src="static/tools/monitoring.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Service monitoring</li>
+</ul>
+<p>I moved workloads from 20 fixed nodes to an Azure Kubernetes Service (AKS) cluster that scaled between four and eight nodes. Paying for less idle capacity saved <strong>$3,200 a month</strong>.</p>
+<h4>Which alerts actually needed a response?</h4>
+<p>A threshold that made sense for one university service created noise for another. I tuned the thresholds by service and cut about 250 false alarms a week.</p>
+<h4>Research during my master’s</h4>
+<p>My coauthors and I compared VADER and RoBERTa to see how well the language in museum reviews predicted visitors’ ratings on Yelp and Tripadvisor.</p>
+<a href="https://doi.org/10.1080/10495142.2025.2525123">Read our peer-reviewed study</a>
 </article>
 <article id="role-c2fo" data-gt-id="C-PRD,C-SQL">
 <div class="kicker">C2FO · Kansas City, Kansas</div>
-<h3>What happens when a supplier changes their mind?</h3>
-<p>Suppliers could offer a discount to get an invoice paid early. I wanted to understand why someone would make an offer and then withdraw it.</p>
-<h4>From interviews to product requirements</h4>
-<p>I talked with suppliers, then examined their offer histories in SQL. The records showed when an offer changed. The interviews helped me understand why. I wrote the product requirements for the preferred offers tool and reviewed the withdrawal workflow with operations.</p>
+<h3>Tracing supplier offers in SQL</h3>
+<ul class="role-tools tools-3" aria-label="Tools and methods">
+<li><img src="static/tools/sql.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SQL</li>
+<li><img src="static/tools/interviews.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Supplier interviews</li>
+<li><img src="static/tools/requirements.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Product requirements</li>
+</ul>
+<p>I queried offer histories to trace when suppliers offered a discount for early payment and when they withdrew it. The timestamps showed what changed. I interviewed suppliers to understand why.</p>
+<h4>What should happen when a supplier withdraws?</h4>
+<p>I reviewed the withdrawal workflow with operations and wrote the product requirements for the preferred offers tool. The SQL analysis and interviews gave us two ways to check the assumptions behind that workflow.</p>
 </article>
-<article id="role-udaan" data-gt-id="U-FORECAST,U-FULFILL">
+<article id="role-udaan" data-gt-id="U-DATA-TOOLS,U-FORECAST,U-FULFILL">
 <div class="kicker">Udaan · Nashik, India</div>
-<h3>How much stock do you buy before a market opens?</h3>
-<p>I led sourcing for the launch of a wholesale marketplace in Nashik. We had to commit to purchases and warehouse space before we knew how much customers would order.</p>
-<h4>Turning a forecast into a purchasing decision</h4>
-<p>I used demand forecasts and inventory reports to plan what to buy and how much room to reserve. Our team filled 99.3% of orders during the launch.</p>
+<h3>Building inventory reports for a market launch</h3>
+<ul class="role-tools tools-5" aria-label="Tools and methods">
+<li><img src="static/tools/sql.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SQL</li>
+<li><img src="static/tools/synapse.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Azure Synapse</li>
+<li><img src="static/tools/ssis.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SSIS</li>
+<li><img src="static/tools/ssrs.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SSRS</li>
+<li><img src="static/tools/excel.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Excel</li>
+</ul>
+<p>I worked with SQL, SSIS and Azure Synapse Analytics to integrate operational data. I built reports in SSRS and automated recurring work in Excel.</p>
+<h4>How much stock do you buy before a market opens?</h4>
+<p>I led sourcing for our wholesale marketplace launch in Nashik. I used inventory reports and demand forecasts to decide what to buy and how much warehouse space to reserve. Our team filled <strong>99.3% of orders</strong> during the launch.</p>
 </article>
-<article id="role-zomato" data-gt-id="Z-COMP">
+<article id="role-zomato" data-gt-id="Z-COMP,Z-DATA-TOOLS">
 <div class="kicker">Zomato · Hyderabad, India</div>
-<h3>A restaurant can change its prices before the weekly report arrives.</h3>
-<p>I worked with 300 restaurant accounts. By the time the weekly report reached an owner, a competitor might already have changed a price or a delivery estimate.</p>
-<h4>Getting the information there sooner</h4>
-<p>I replaced the weekly report with a live feed of competitor prices and delivery times. That let owners compare today’s offer with what customers could get nearby.</p>
+<h3>Reporting on restaurant prices and delivery times</h3>
+<ul class="role-tools tools-5" aria-label="Tools and methods">
+<li><img src="static/tools/python.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Python</li>
+<li><img src="static/tools/sql.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SQL</li>
+<li><img src="static/tools/bigquery.svg" alt="" width="32" height="32" loading="lazy" decoding="async">BigQuery</li>
+<li><img src="static/tools/tableau.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Tableau</li>
+<li><img src="static/tools/excel.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Excel / VBA</li>
+</ul>
+<p>I used Python and SQL to prepare data for analysis. I worked with Google BigQuery and Tableau for reporting and automated spreadsheet tasks with Excel and VBA.</p>
+<h4>What changed since the last price report?</h4>
+<p>I managed 300 restaurant accounts. A competitor could change a price or delivery estimate days before the next weekly report. I replaced that report with a live feed so owners could compare their offers with nearby restaurants while there was still time to adjust.</p>
 </article>
 </div>
 </div>

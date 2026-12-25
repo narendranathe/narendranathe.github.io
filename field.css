@@ -296,3 +296,22 @@ h1{font-size:9vw;margin-top:16px}.social{gap:14px;margin-top:23px}.social a{gap:
 @media(max-width:395px){.scenes button{padding-inline:9px;font-size:.83rem}.scenes .cycle{width:37px;min-height:37px;height:37px}.scenes{gap:4px}}
 @media(max-width:350px){.scenes button{padding-inline:6px;font-size:.78rem}.scenes{gap:3px}.demo .case-note{font-size:.83rem}.showcase .sample{min-height:3em}}
 @media(prefers-reduced-motion:reduce){.scenes .cycle{display:none}}
+
+/* Each role carries its own tools. The names remain readable without the logos. */
+.role-tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:22px 0 18px;padding:16px 0;border-block:1px solid var(--line)}
+.role-tools.tools-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.role-tools li{display:flex;flex-direction:column;align-items:center;justify-content:start;gap:7px;font:600 .92rem/1.25 DM,Arial,sans-serif;color:var(--body);text-align:center;letter-spacing:-.015em;text-wrap:balance;padding-inline:3px}
+.role-tools li+li{border-left:1px solid var(--line)}
+.role-tools img{display:block;object-fit:contain;width:31px;height:31px;flex-shrink:0}
+.history article strong{color:var(--ink);font-weight:700}
+.history h3{max-width:100%;text-wrap:balance}
+@media(min-width:741px) and (max-width:1040px){.role-tools li{font-size:.875rem;padding-inline:5px}.role-tools img{width:27px;height:27px}}
+@media(max-width:740px){
+  .jobs>article .kicker{font-size:.77rem;letter-spacing:.045em}
+  .role-tools,.role-tools.tools-3{display:flex;flex-wrap:wrap;gap:13px 21px;padding:15px 0;margin-block:18px}
+  .role-tools li{gap:7px;flex-direction:row;padding:0;font-size:.92rem}
+  .role-tools li+li{border:0}
+  .role-tools img{width:23px;height:23px}
+  .history h3{text-wrap:pretty}
+}
+@media(max-width:430px){.role-tools,.role-tools.tools-3{gap:12px 14px}.role-tools li{font-size:.88rem;gap:6px}}
