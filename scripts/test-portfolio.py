@@ -1717,6 +1717,12 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
     assert "30 min" not in homepage and "&lt;8 min" not in homepage
     assert "<strong>Data Engineer</strong>" not in homepage.split('id="hero"',1)[1].split("</section>",1)[0]
     cv = (REPO_ROOT / "resume/index.html").read_text().split('<article class="cv">')[1].split('</article>')[0]
+    links = re.findall(r'<a href="([^"]+)"', cv)
+    assert len(set(links)) == 8, links
+    assert all(url.startswith(("mailto:", "https://")) for url in links)
+    assert any("learn.microsoft.com/" in url and "/credentials/" in url for url in links)
+    assert any(url.startswith("https://doi.org/") for url in links)
+    assert any(url.startswith("mailto:") for url in links)
     assert cv.strip().startswith("<h1>Narendranath Edara</h1>")
     assert not re.search(r"\bData Engineer\b", cv.split('id="experience"')[0])
     assert "<strong>Data Engineer</strong> | <em>ExponentHR</em>" in cv

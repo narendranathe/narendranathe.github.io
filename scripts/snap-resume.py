@@ -337,14 +337,17 @@ def write_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def rewrite_index_html_cache_bust(index_path: Path, new_hash: str) -> int:
+def rewrite_index_html_cache_bust(index_path: Path, new_hash: str, preview_hash: str | None = None) -> int:
     """Replace every `/static/resume.pdf?v=<old>` occurrence in index.html
     with the new hash. Returns the number of replacements made.
     """
     text = index_path.read_text(encoding="utf-8")
     pattern = re.compile(r"(/static/resume\.pdf\?v=)[a-f0-9]{8}")
     new_text, n = pattern.subn(rf"\g<1>{new_hash}", text)
-    if n > 0 and new_text != text:
+    if preview_hash:
+        new_text = re.sub(r"(/static/resume-page1-preview\.png\?v=)[a-f0-9]{8}",
+                          rf"\g<1>{preview_hash}", new_text)
+    if new_text != text:
         index_path.write_text(new_text, encoding="utf-8")
     return n
 
@@ -427,14 +430,13 @@ def main(argv: list[str] | None = None) -> int:
         + ")"
     )
 
-    # 5. Update all reader pages (PDF only — preview markup
-    # is owned by issue #70's hover-preview UI, not this script).
+    # 5. Keep every PDF download and the previous edition’s hover preview in sync.
     if not args.no_rewrite_html and INDEX_HTML.exists():
         pages = list(REPO_ROOT.glob("*.html"))
         for directory in ("lab", "case-studies", "content", "principles", "resume", "impact", "now", "writing"):
             pages.extend((REPO_ROOT / directory).rglob("*.html"))
-        n = sum(rewrite_index_html_cache_bust(page, sidecar["version_hash"]) for page in pages
-                if page == INDEX_HTML or 'class="naren-bar"' in page.read_text(encoding="utf-8"))
+        n = sum(rewrite_index_html_cache_bust(page, sidecar["version_hash"], sidecar.get("preview_hash"))
+                for page in pages)
         print(f"  {n} PDF links checked across the portfolio")
 
     return 0
@@ -506,6 +508,13 @@ def _smoke_tests() -> None:
         new = with_html.read_text(encoding="utf-8")
         assert new.count("?v=deadbeef") == 2
         assert "?v=11111111" not in new and "?v=22222222" not in new
+
+        archive = Path(td) / "previous.html"
+        archive.write_text('<a href="/static/resume.pdf?v=11111111" '
+                           'data-hover-preview="/static/resume-page1-preview.png?v=22222222"></a>')
+        assert rewrite_index_html_cache_bust(archive, "abcdef12", "34567890") == 1
+        assert "resume.pdf?v=abcdef12" in archive.read_text()
+        assert "preview.png?v=34567890" in archive.read_text()
 
     # 12. read_png_dimensions parses IHDR correctly on a synthetic PNG.
     # Build a minimal 2x3 PNG entirely from stdlib (zlib + struct + crc).
