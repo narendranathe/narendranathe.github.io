@@ -170,3 +170,7 @@ footer.wrap{border-top:1px solid var(--line);font-size:.88rem}
 #batch-result{margin:16px 0 0;color:white}
 @media(max-width:860px){.replay-case{grid-template-columns:minmax(0,1fr);gap:28px;padding:22px 0 32px}}
 @media(max-width:480px){.retry-sample td,.retry-sample th{font-size:.87rem;padding:6px 3px}.retry-sample button{padding:10px}.retry-sample{padding:14px}}
+
+.identity p span:only-child{border:0;padding-left:0}
+.incident a{white-space:normal}
+.incident a:first-child{margin-left:0}

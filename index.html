@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Narendranath Edara | Data Engineer · AI Data Platforms &amp; Analytics</title>
-<meta name="description" content="Dallas-based data engineer at ExponentHR. See how I made warehouse loads safe to replay, built tools for AI assistants and tested refund decisions on Delta Lake.">
+<meta name="description" content="Narendranath Edara in Dallas, Texas. My work at ExponentHR includes 15 production releases in 2026, a recovery for eight clients and tools for AI-assisted reporting.">
 <link rel="canonical" href="https://narendranathe.github.io/">
 <meta property="og:title" content="Narendranath Edara | Data Engineer">
-<meta property="og:description" content="A warehouse refresh from 30 minutes to under eight. One refund from 16 simultaneous requests. See the work and try the replays.">
+<meta property="og:description" content="I own warehouse releases at ExponentHR. See how I helped restore reports for eight clients and built tools to check AI-generated SQL.">
 <meta property="og:url" content="https://narendranathe.github.io/">
-<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=85e1ce9f">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=d6ab307e">
+<meta property="og:image:alt" content="Narendranath Edara in Dallas, Texas. Warehouse releases, data recovery and AI tools at ExponentHR.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101d31">
@@ -51,7 +52,7 @@
 <div class="wrap nav">
 <a class="brand" href="#home" aria-label="Narendranath Edara, home"><svg width="48" height="34" viewBox="0 0 52 35" fill="none" role="img" aria-label="NE"><path stroke="currentColor" stroke-width="5" d="M4 32V5l20 24V3M31 5h18M31 17h13M31 29h18"/></svg></a>
 <nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">AI work</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
-<a class="btn resume" href="/static/resume.pdf?v=6432480b" download="NAREN.pdf"><svg><use href="#download"/></svg>Resume</a>
+<a class="btn resume" href="/static/resume.pdf?v=1421fccf" download="NAREN.pdf"><svg><use href="#download"/></svg>Resume</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
 </div>
 </header>
@@ -59,10 +60,11 @@
 <section class="hero" id="hero">
 <div class="wrap intro">
 <div class="who">
-<div class="identity"><picture><source srcset="static/originals/headshot-avatar.webp" type="image/webp"><img width="72" height="72" src="static/originals/headshot-avatar.jpg" alt="Narendranath Edara, Data Engineer" fetchpriority="high"></picture><div><strong>Data Engineer</strong><span>Dallas, Texas</span></div></div>
+<div class="identity"><picture><source srcset="static/originals/headshot-avatar.webp" type="image/webp"><img width="72" height="72" src="static/originals/headshot-avatar.jpg" alt="Narendranath Edara, Data Engineer" fetchpriority="high"></picture><div><span>Dallas, Texas</span></div></div>
 <h1>Narendranath Edara</h1>
-<p data-gt-id="E2-CICD, E-OWN, E-PLAN, E-REFRESH">At ExponentHR, I own releases for a SQL Server warehouse serving hundreds of companies. I cut a 30-minute refresh to under eight minutes and made it safe to replay.</p>
-<p data-gt-id="E-GENIE">Now I’m defining how Databricks Genie joins tables and calculates metrics across nine business areas.</p>
+<p data-gt-id="E2-CICD, E-OWN, E-PLAN">At ExponentHR, I own releases for a SQL Server warehouse serving hundreds of companies. In 2026, I ran or coordinated 15 production releases, including hotfixes.</p>
+<p data-gt-id="E-SCOPE">When three clients reported missing data, I found five more affected. IT and I brought all eight up to date within two days.</p>
+<p data-gt-id="E-AICTX, E-MCP">I built a Claude Code tool to catch joins that count a payment twice and connected an onboarding assistant to business definitions.</p>
 <div class="social"><a class="btn primary" href="mailto:edara.narendranath@gmail.com"><svg><use href="#mail"/></svg>Email me</a><a href="https://www.linkedin.com/in/narendranathe/"><svg><use href="#linkedin"/></svg>LinkedIn</a><a href="https://github.com/narendranathe"><svg><use href="#git"/></svg>GitHub</a></div>
 </div>
 <div class="showcase" role="region" aria-label="Animated project examples with sample data">
@@ -276,15 +278,15 @@
 <section class="wrap work" id="work">
 <div class="section-head"><h2>Production work</h2><a href="/impact/">How I measured it</a></div>
 <div class="metrics">
-<details id="refresh" data-gt-id="E-REFRESH,E1-CDC"><summary><span class="kicker">ExponentHR · SQL Server</span><strong>30 min <em>to</em> &lt;8 min</strong><span>Warehouse refresh time</span><b>How I changed the load</b></summary>
-<p>We used to read every row even on quiet days. I tested schema changes against SQL Server change data capture (CDC), then switched SSIS to read just the changes. A T-SQL merge updates a matching key or inserts a new one. That makes the load idempotent.</p><a href="previous.html#refresh">Inspect the merge example</a></details>
-<details id="rollout" data-gt-id="E2-CICD,E-OWN,E-MAINT,E-PLAN"><summary><span class="kicker">ExponentHR · Azure DevOps</span><strong>15 releases</strong><span>Across seven repositories in 2026, including hotfixes</span><b>How I plan a rollout</b></summary>
-<p><span id="releases">I run weekly planning,</span> agree on release checks with QA and business owners, and wrote IT’s runbook. We test changes across four environments and can start with one small client to limit the impact of a mistake.</p><a id="maintenance-recovery" href="/case-studies/postmortems/failed-reload/">How we recovered 15 databases</a></details>
-<details id="savings" data-gt-id="M-COST,M3"><summary><span class="kicker">Missouri S&amp;T · Azure</span><strong>$3,200<em> / month</em></strong><span>Cloud savings after switching to autoscaling</span><b>What changed on the cluster</b></summary>
-<p>I moved workloads off 20 fixed nodes to an Azure Kubernetes Service cluster that scaled from four to eight nodes. The savings came from reducing idle capacity.</p><a href="#role-missouri">My work at Missouri S&amp;T</a></details>
+<details id="rollout" data-gt-id="E2-CICD,E-OWN,E-MAINT,E-PLAN"><summary><span class="kicker">ExponentHR · Azure DevOps</span><strong>15 releases</strong><span>Production rollouts in 2026, including hotfixes</span><b>How I plan a release</b></summary>
+<p><span id="releases">I run weekly planning</span> and agree on release checks with QA and business owners. I wrote IT’s deployment runbook. We test changes across four environments and can start with one small client to limit the impact of a mistake.</p><a href="/case-studies/decisions/release-approval/">See the release checks</a></details>
+<details id="clients" data-gt-id="E-SCOPE"><summary><span class="kicker">ExponentHR · Data recovery</span><strong>8 clients</strong><span>Back up to date within two days</span><b>How I found the other five</b></summary>
+<p>I looked for a specific failure across every client. The nightly job started, but only its first step ran. That pattern connected three reports to five other clients who had yet to call.</p><a href="#priorities">See the investigation</a></details>
+<details id="assistant-tools" data-gt-id="E-AICTX,E-MCP,E-GENIE"><summary><span class="kicker">ExponentHR · Developer support</span><strong>AI tools</strong><span>Finding joins that count a payment twice</span><b>How the tools work</b></summary>
+<p>I built a Claude Code tool that shows developers how tables relate. In a separate onboarding assistant, I used the Model Context Protocol (MCP) to connect business definitions to those relationships.</p><a href="#definitions">Try a join with sample data</a></details>
 </div>
 <div class="incident" id="priorities" data-gt-id="E-SCOPE">
-<div><span class="kicker">Incident review · ExponentHR</span><h3>Three clients called. Who else was missing data?</h3><p>I checked every client’s load history for jobs that stopped after step one. Five more had the same problem. IT fixed the jobs, and we brought all eight up to date within two days.</p></div>
+<div><span class="kicker">Incident review · ExponentHR</span><h3>How three reports led me to five more clients</h3><p>I checked every client’s load history for jobs that stopped after step one. Five more had the same problem. IT fixed the jobs, and we brought all eight up to date within two days.</p></div>
 <div class="count" role="img" aria-label="Three clients reported the problem. SQL found five more. Eight were back up to date within two days."><div><span><i></i><i></i><i></i></span>3 reported</div><div><span><i></i><i></i><i></i><i></i><i></i></span>5 found in SQL</div></div>
 </div>
 </section>
@@ -396,9 +398,9 @@
 <a href="#role-zomato"><b>Zomato</b><span>Business Analyst</span><small>Mar 2018 to Sep 2020</small></a>
 </div>
 <div class="panels">
-<article id="role-exponent" data-gt-id="E-OWN,E-PLAN,E-REFRESH,E1-CDC,E3-FABRIC,E-GENIE,E-VIEW,E-HISTORY,E-MAINT,E-IDEM,E2-CICD">
+<article id="role-exponent" data-gt-id="E-SCOPE,E-AICTX,E-MCP,E-OWN,E-PLAN,E-REFRESH,E1-CDC,E3-FABRIC,E-GENIE,E-VIEW,E-HISTORY,E-MAINT,E-IDEM,E2-CICD">
 <div class="kicker">ExponentHR · Dallas, Texas</div>
-<h3>Making SQL Server loads safe to replay</h3>
+<h3>Owning warehouse releases and recovery</h3>
 <ul class="role-tools tools-5" aria-label="Tools and methods">
 <li><img src="static/tools/sql-server.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SQL Server</li>
 <li><img src="static/tools/ssis.svg" alt="" width="32" height="32" loading="lazy" decoding="async">SSIS</li>
@@ -406,15 +408,18 @@
 <li><img src="static/tools/fabric.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Microsoft Fabric</li>
 <li><img src="static/tools/databricks.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Databricks Genie</li>
 </ul>
-<p>I replaced full reloads with SQL Server change data capture (CDC). SSIS reads only the changes, and a T-SQL merge lets me rerun a batch without duplicating rows. Refresh time dropped from <strong>30 minutes to under eight</strong>.</p>
-<p>I also added primary keys to prepare tables for Microsoft Fabric mirroring. I’m now defining joins and metrics for Databricks Genie across nine business areas. <a href="#skills">See how I check a join</a></p>
+<p>I own database and ETL deployments across four environments in Azure DevOps. I ran or coordinated <strong>15 production releases</strong> in 2026, including hotfixes, with QA, IT and business owners. I authored 132 of 186 merged code pull requests across seven repositories.</p>
+<p>After three clients reported stale data, I searched the job history for the same failure across every client and found five more. IT fixed the jobs. We brought all eight up to date within two days.</p>
+<p>I built a Claude Code tool to help developers spot joins that double-count payments. I also connected an onboarding assistant to business definitions and table relationships through MCP.</p>
+<p>I’m defining joins and metrics for Databricks Genie across nine business areas. <a href="#skills">See how I check a join</a></p>
+<h4 id="refresh">What happens if a load runs twice?</h4>
+<p>I replaced full reloads with SQL Server change data capture (CDC). SSIS reads only the changes, and a T-SQL merge lets me rerun a batch without duplicating rows. I also added primary keys to prepare reporting tables for Microsoft Fabric mirroring. <a href="previous.html#refresh">Inspect the merge example</a></p>
 <h4>Should a new pay code name change last year’s report?</h4>
 <p>I joined each payment to the description for its year and checked 29 report references. On a test server with about 280,000 rows, switching to set-based joins cut query time from <strong>66 seconds to 1.4 seconds</strong>. I compared every row before we shipped the change in November 2026.</p>
 <a href="/impact/#rename">Compare the two queries</a>
-<h4>Taking changes into production</h4>
-<p>I own CI/CD in Azure DevOps and coordinate sign-off with QA, IT and business owners. In 2026, I authored 132 of 186 merged code pull requests across seven repositories and ran or coordinated 15 production releases, including hotfixes.</p>
+
 <details><summary>Why I chose a view over storing 42 million projected rows</summary><p>A schedule table for one client could have grown to 42 million rows. I proposed calculating the result on demand and checked 572,140 rows against both the prototype and a separate source calculation. Both matched. The view is merged and awaiting release.</p><a href="/impact/#measurements">See the checks</a></details>
-<details><summary>How we recovered 15 databases in a day</summary><p>I compared the active loads with 13 maintenance batches and found 15 databases missing. I led a phased recovery with IT. A full transaction log forced us to retry three of them. All 15 resumed scheduled loads that day.</p><a href="/case-studies/postmortems/failed-reload/">Read the recovery timeline</a></details>
+<details id="maintenance-recovery"><summary>How we recovered 15 databases in a day</summary><p>I compared the active loads with 13 maintenance batches and found 15 databases missing. I led a phased recovery with IT. A full transaction log forced us to retry three of them. All 15 resumed scheduled loads that day.</p><a href="/case-studies/postmortems/failed-reload/">Read the recovery timeline</a></details>
 <details><summary>How QA started making its own test copies</summary><p>Our old tool couldn’t copy a database into a contained SQL Server availability group. I rebuilt the workflow in Azure DevOps to check disk space, configure the copy and verify access before notifying QA. The pipeline ran about 70 times in 2026.</p><a id="systems" href="previous.html#systems">Trace another production issue</a></details>
 </article>
 <article id="role-missouri" data-gt-id="M-COST,M2,M3,M4">
@@ -425,7 +430,7 @@
 <li><img src="static/tools/kubernetes.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Kubernetes</li>
 <li><img src="static/tools/monitoring.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Service monitoring</li>
 </ul>
-<p>I moved workloads from 20 fixed nodes to an Azure Kubernetes Service (AKS) cluster that scaled between four and eight nodes. Paying for less idle capacity saved <strong>$3,200 a month</strong>.</p>
+<p id="savings">I moved workloads from 20 fixed nodes to an Azure Kubernetes Service (AKS) cluster that scaled between four and eight nodes. Paying for less idle capacity saved <strong>$3,200 a month</strong>.</p>
 <h4>Which alerts actually needed a response?</h4>
 <p>A threshold that made sense for one university service created noise for another. I tuned the thresholds by service and cut about 250 false alarms a week.</p>
 <h4>Research during my master’s</h4>
@@ -484,7 +489,7 @@
 <footer id="contact"><div class="wrap">
 <h2>Get in touch</h2><p>I’m looking for a senior data engineering role where I can design a platform, ship it and stay responsible for how it runs.</p>
 <a class="email" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a>
-<div class="social"><a class="btn primary" href="/static/resume.pdf?v=6432480b" download="NAREN.pdf"><svg><use href="#download"/></svg>Download resume</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="#home">Back to top</a></div>
+<div class="social"><a class="btn primary" href="/static/resume.pdf?v=1421fccf" download="NAREN.pdf"><svg><use href="#download"/></svg>Download resume</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="#home">Back to top</a></div>
 </div></footer>
 <dialog id="player" aria-labelledby="movie-title"><div class="cap"><strong id="movie-title">Replay</strong><button id="close">Close</button></div><video id="movie" controls playsinline preload="none"></video><a download id="savefilm">Download MP4</a></dialog>
 <script src="run-data.js"></script>

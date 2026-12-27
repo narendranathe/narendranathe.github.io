@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<title>Narendranath Edara, Data Engineer in Dallas, Texas</title>
+<title>Narendranath Edara, Dallas, Texas</title>
 <rect width="1200" height="630" fill="#101d31"/>
 <g font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9ff">
 <rect x="70" y="62" width="62" height="62" rx="14" fill="#204459"/>
@@ -8,6 +8,6 @@
 <text x="1129" y="104" text-anchor="end" font-size="31" fill="#91f0c4">Dallas, Texas</text>
 <path d="M70 164H1130M70 478H1130" stroke="#536b80" stroke-width="2"/>
 <text x="65" y="326" font-size="106" font-weight="500" letter-spacing="-3">Narendranath Edara</text>
-<text x="71" y="415" font-size="52" font-weight="500" fill="#91f0c4">Data Engineer at ExponentHR</text>
-<text x="70" y="562" font-size="36">Warehouse reliability, semantic modeling and AI tools</text>
+<text x="71" y="415" font-size="52" font-weight="500" fill="#91f0c4">Warehouse releases at ExponentHR</text>
+<text x="70" y="562" font-size="36">15 releases in 2026, recovery for eight clients and AI tools</text>
 </g></svg>

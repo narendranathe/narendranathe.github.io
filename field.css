@@ -39,7 +39,6 @@ nav a:hover,.social a:not(.btn):hover{color:var(--mint);text-decoration:underlin
 .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center;padding:clamp(44px,4.5vw,75px) 0 clamp(50px,5vw,80px)}
 .identity{gap:17px}
 .identity img{display:block;border-radius:50%;box-shadow:0 0 0 3px #ffffff29}
-.identity strong{font-size:1.19rem;display:block;color:var(--mint)}
 .identity span{color:#cedaea;font-size:1rem}
 .who p{font-size:clamp(1.07rem,1.38vw,1.22rem);color:#d9e3ef;letter-spacing:-.012em;line-height:1.52;max-width:49ch;margin:12px 0}
 .social{gap:26px;flex-wrap:wrap;margin-top:29px}
@@ -281,12 +280,12 @@ h1{font-size:9vw;margin-top:16px}.social{gap:14px;margin-top:23px}.social a{gap:
 @media(max-width:820px){
   .intro{gap:0;padding-block:28px 38px;grid-template-columns:minmax(0,1fr)}
   .who{display:contents}.identity,h1{order:-2}
-  .showcase{order:-1;width:100%;max-width:535px;justify-self:center;margin:8px auto 0}
+  .showcase{order:1;width:100%;max-width:535px;justify-self:center;margin:30px auto 0}
   .frames .demo{padding-top:14px;border:none;margin:0}
   .scenes{margin:0}.who p{margin:4px 0 8px}
 }
 @media(max-width:560px){
-  .showcase{margin:0 auto 0}
+  .showcase{margin:28px auto 0}
   .scenes{gap:5px}.scenes button{font-size:.88rem;padding-inline:11px}
   .nav{height:64px}.intro{padding-top:23px}
   .demo .case-note{font-size:.9rem}

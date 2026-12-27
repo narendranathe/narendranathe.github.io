@@ -550,7 +550,9 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     summary = html[positions[0]:positions[4]]
     for ref in ("refresh", "rollout", "role-missouri", "priorities", "definitions", "agent-demo", "videos", "try"):
         assert f'href="#{ref}"' in summary and html.count(f'id="{ref}"') == 1
-    assert "30 min" in summary and "&lt;8 min" in summary and "15 releases" in summary and "$3,200" in summary
+    assert summary.index("15 releases") < summary.index("8 clients") < summary.index("AI tools")
+    assert "30 min" not in summary and "&lt;8 min" not in summary and "$3,200" in summary
+    assert '<p>Data Engineer ' not in hero
     assert "Independent AI projects" in summary and 'data-watch="browser"' in summary
     assert "3,856" in summary and "601" in summary and "simulated" in summary
     assert 'class="detail-view"' in html and 'class="wrap return"' in html
@@ -1603,7 +1605,7 @@ def test_public_identity_surfaces_use_canonical_title() -> None:
         '<meta property="og:title" content="Narendranath Edara | '
         'Data Engineer in Dallas, TX">',
         "<title>Narendranath Edara | Data Engineer in Dallas, TX</title>",
-        '<p>Data Engineer <span>Dallas, Texas</span></p>',
+        '<p><span>Dallas, Texas</span></p>',
     ):
         assert required in archive_html, f"previous.html missing identity anchor: {required!r}"
 
@@ -1672,7 +1674,7 @@ def test_current_homepage_identity(homepage: str) -> None:
     assert person["worksFor"]["name"] == "ExponentHR"
     assert {"Apache Iceberg", "Delta Lake", "Databricks AI/BI Genie"} <= set(person["knowsAbout"])
     hero = homepage.split('id="hero"')[1].split("</section>")[0]
-    for required in ("Dallas, Texas", "ExponentHR", "E-REFRESH", "E-GENIE", "E2-CICD",
+    for required in ("Dallas, Texas", "ExponentHR", "E-SCOPE", "E-AICTX", "E2-CICD",
                      'alt="Narendranath Edara, Data Engineer"', 'fetchpriority="high"'):
         assert required in hero, required
     assert re.search(r'<img\b(?=[^>]*width="\d+")(?=[^>]*height="\d+")[^>]*>', hero)
@@ -1710,7 +1712,20 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
     ids = {name for _, name in tree.all_ids}
     for refs in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"]+)"', homepage):
         assert set(refs.split()) <= ids, refs
-    for required in ("30 min", "&lt;8 min", "15 releases", "$3,200", "572,140",
+    production = homepage.split('id="work"', 1)[1].split('</section>', 1)[0]
+    assert production.index("15 releases") < production.index("8 clients") < production.index("AI tools")
+    assert "30 min" not in homepage and "&lt;8 min" not in homepage
+    assert "<strong>Data Engineer</strong>" not in homepage.split('id="hero"',1)[1].split("</section>",1)[0]
+    cv = (REPO_ROOT / "resume/index.html").read_text().split('<article class="cv">')[1].split('</article>')[0]
+    assert cv.strip().startswith("<h1>Narendranath Edara</h1>")
+    assert not re.search(r"\bData Engineer\b", cv.split('id="experience"')[0])
+    assert "<strong>Data Engineer</strong> | <em>ExponentHR</em>" in cv
+    first_role = cv.split('id="experience"',1)[1].split("</section>",1)[0]
+    highlights = re.findall(r"<li>(.*?)</li>", first_role)
+    for bullet, phrase in zip(highlights[:3], ("15 production releases", "all eight", "Claude Code tool"), strict=True):
+        assert phrase in bullet and "1.4 seconds" not in bullet
+    assert "test server" in first_role and "66 to 1.4 seconds" in first_role
+    for required in ("8 clients", "AI tools", "15 releases", "$3,200", "572,140",
                      "Databricks AI/BI Genie", "Claude Code", "Model Context Protocol",
                      "E-SCOPE", "M-COST", "E-MCP", "E-AICTX", "P-CONTEXT", "P-PARITY"):
         assert required in homepage, required

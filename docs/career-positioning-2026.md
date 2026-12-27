@@ -11,7 +11,7 @@ Keep production examples and independent software separate. AI work belongs alon
 Before publishing, read just the introduction. Can someone introduce Naren accurately without describing a project? Then start from the GitHub profile. Can a developer find a named repository and its test file in one click? Automated checks can verify navigation and code, while the author decides whether the voice feels like him.
 
 ### Reading paths
-- A recruiter can find Naren’s title, location, warehouse scope, release ownership, contact details and résumé on the first screen. The refresh time comes first, followed by the release count including hotfixes and the separately attributed university savings.
+- Open with Naren’s name, location, warehouse ownership and contact details. Lead with 15 production releases including hotfixes, the eight-client recovery and his AI tools. The work history gives his title at ExponentHR. Keep SQL timings in the test-server case study and cloud savings with Missouri S&T.
 - An engineering manager can follow the metric to [incremental loads](https://narendranathe.github.io/#refresh), inspect [release planning](https://narendranathe.github.io/#rollout) or see [which other clients were affected](https://narendranathe.github.io/#priorities). The two experiments below those results show the failure cases and link to runnable code.
 - Test at phone and laptop widths and count how many viewports it takes to reach the end. Keep diagrams, the full timeline and individual model runs accessible via their own links.
 
