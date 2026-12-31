@@ -30,11 +30,10 @@
 <p class="stack">Python, Mistral-7B, QLoRA, FastAPI and PyTorch</p>
 <h2>A missing model returns an error</h2>
 <p>If the model isn’t loaded, callers get a 503 error. After five failures in a row, the service stops sending requests to the model for a while. After 30 seconds it lets requests through again to test the model. If they work, normal service resumes. If one fails, it waits again.</p>
-<p>Tests cover both paths, so I don’t have to crash a real model to check them.</p>
 <h2>Private text still reaches the model</h2>
 <p>The service checks for sensitive patterns after the model has read the text. The caller sees a warning, and the model has already seen the original. For private data I’d remove sensitive text first and test exactly what gets through.</p>
-<h2>A shift in labels is a reason to look</h2>
-<p>If the service starts returning more negative labels, the news may have changed or the model may have a problem. Monitoring can’t tell which. I’d compare a labeled sample before saying that accuracy changed.</p>
-<p class="code-links"><a href="https://github.com/narendranathe/fintune">Repository</a><a href="https://github.com/narendranathe/fintune/blob/main/src/serve.py">Prediction route</a><a href="https://github.com/narendranathe/fintune/blob/main/src/guardrails.py">Checks</a><a href="https://github.com/narendranathe/fintune/blob/main/tests/test_self_recovery.py">Recovery tests</a></p>
+<h2>Two parts aren’t finished</h2>
+<p>The code can measure a shift in labels, but the service has no baseline to compare with yet. I also haven’t published results from a trained model. I’d do both before anyone relied on the labels.</p>
+<p class="code-links"><a href="https://github.com/narendranathe/fintune">Repository</a><a href="https://github.com/narendranathe/fintune/blob/main/src/serve.py">Prediction route</a><a href="https://github.com/narendranathe/fintune/blob/main/src/guardrails.py">Checks</a><a href="https://github.com/narendranathe/fintune/blob/main/src/self_recovery.py">Recovery code</a></p>
 </article><nav class="next" aria-label="Related work"><a href="/case-studies/">All projects</a></nav></main>
 <footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

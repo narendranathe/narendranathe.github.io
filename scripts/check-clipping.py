@@ -17,8 +17,9 @@ import sys
 from playwright.sync_api import sync_playwright
 EXE = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
 DEFAULT_PAGES = [
-    "/index.html", "/autoapply-ai.html", "/tailor-resume.html",
-    "/jobscout.html", "/portfolio-risk.html", "/fintune.html",
+    "/index.html", "/impact/", "/case-studies/", "/case-studies/payments/",
+    "/case-studies/filing-lens/", "/trace/", "/replays.html", "/resume/",
+    "/portfolio-risk.html", "/fintune.html",
     "/fraud-detection.html",
     "/content/posts/repo-context-hooks-supply-chain.html",
 ]
