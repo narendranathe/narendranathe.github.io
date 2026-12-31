@@ -38,7 +38,7 @@
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=9624cb04" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=7fe26ee6" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
 <main id="main">
 <div class="intro"><p class="label">ExponentHR · July 2024 to present</p>
@@ -115,7 +115,7 @@
 <article class="story" id="releases" data-gt-id="E2-CICD,E-CADENCE,E-RELEASES-2025">
 <p class="result"><b>15</b><span>Production releases in 2026, including hotfixes</span></p>
 <div><h3>Releases went from every 3 months to a planned 14-day cycle</h3>
-<p>In 2025 I supported releases on the old schedule before I changed anything. Most of the time went to teams waiting on each other.</p>
+<p>We released every three months until we started two-week sprints at the end of 2025. I supported eight releases that year, and most of the time went to teams waiting on each other.</p>
 <p>In 2026 I took over releases in Azure DevOps across four environments. I automated the deployment steps for SSRS and Power BI and wrote the runbook IT uses. We try a change with one small client before rolling it out more widely.</p>
 <p>I kept the sign-off from QA, IT and the business. A deployment can succeed while the report is still wrong, so a person checks the numbers before clients see them.</p></div>
 </article>
@@ -133,6 +133,12 @@
 <p>The application held compliance data that nobody could report on. I designed the data model from scratch. I decided what one row stands for and linked it to the employee and organization tables other reports already use.</p>
 <p>For expense reporting, I scripted the first tables and rules in 2025 and supported the reports built on them in 2026.</p></div>
 </article>
+<article class="story" id="notebooks" data-gt-id="E-PYTHON,E-PYSPARK,E3-FABRIC,E-POWERBI">
+<p class="result"><b>PySpark</b><span>Notebooks in Fabric and Databricks</span></p>
+<div><h3>Notebooks and reports</h3>
+<p>I write PySpark notebooks in Microsoft Fabric and Databricks that read or write Delta tables, and I use Python scripts for work such as automation, data checks or deployment steps. I added primary keys to our reporting tables so they could be mirrored into Fabric, and they are now.</p>
+<p>In Power BI I build the models and measures, and I automated how reports are released through Azure DevOps.</p></div>
+</article>
 <article class="story" id="assistants" data-gt-id="E-AICTX,E-MCP,E-GENIE">
 <p class="result"><b>9</b><span>Business areas getting shared definitions, in progress</span></p>
 <div><h3>I built a tool that flags joins likely to count a payment twice</h3>
@@ -145,9 +151,7 @@
 <li>Shipped two urgent production fixes in 2025, outside the normal release schedule.</li>
 <li>Supplied the rule that keeps contractors out of W-4 tax data. A teammate made the fix.</li>
 <li>Stopped repeated time records from inflating project hours, then cleaned up the old records for the one client affected.</li>
-<li>Supported the data changes for a SECURE 2.0 release. SECURE 2.0 is a US retirement law with fixed deadlines.</li>
-<li data-gt-id="E3-FABRIC">Added primary keys to reporting tables to prepare them for Microsoft Fabric mirroring.</li>
-</ul></section>
+<li>Supported the data changes for a SECURE 2.0 release. SECURE 2.0 is a US retirement law with fixed deadlines.</li></ul></section>
 <section class="group"><h2 id="measurements">How I measured these results</h2>
 <div class="table-wrap cardrows" tabindex="0" role="region" aria-label="How each result was measured"><table><thead><tr><th scope="col">Result</th><th scope="col">Where the number comes from</th></tr></thead><tbody>
 <tr><td>30 minutes to under 8</td><td>Time per load before and after change data capture. The 67% drop in compute comes from server CPU metrics.</td></tr>

@@ -388,10 +388,26 @@ def test_role_is_accurate() -> None:
     assert "Narendranath Edara</text>" in (REPO_ROOT / "scripts/social-card.svg").read_text()
 
 
+def plain(markup: str) -> str:
+    """Markup as one line of readable text."""
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", markup)).replace("’", "'").split())
+
+
+def story(page: str, key: str) -> str:
+    """The text of one article or list, found by its id."""
+    tag, rest = re.search(rf'<(\w+)\b[^>]*\bid="{key}"[^>]*>(.*)', page, re.S).groups()
+    return plain(rest.split(f"</{tag}>", 1)[0])
+
+
+def states(text: str, *facts: str) -> None:
+    """Protect the facts and leave the wording free."""
+    for fact in facts:
+        assert re.search(fact, text, re.I), f"missing {fact!r} in: {text[:400]}"
+
+
 def test_exponenthr_facts_agree() -> None:
     """The same number means the same thing on the home page, results page, Resume and fact list."""
-    pages = {where: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", (REPO_ROOT / where).read_text())).split())
-             for where in EXPONENTHR_PAGES}
+    pages = {where: plain((REPO_ROOT / where).read_text()) for where in EXPONENTHR_PAGES}
     everywhere = " ".join(pages.values())
     assert not re.search(r"\b70 (?:times|pipeline runs|runs)\b", everywhere)
     for where in ("index.html", "impact/index.html", "resume/index.html", "static/claims-register.csv"):
@@ -400,15 +416,40 @@ def test_exponenthr_facts_agree() -> None:
         assert re.search(r"66 (?:seconds )?to 1[.]4", text) and "test server" in text, where
         assert re.search(r"five more", text) and re.search(r"all eight", text), where
         # Naren found the cause and built checks. IT added the retries.
-        assert re.search(r"IT (?:added|enabled)[\w ]* automatic retries", text), where
-    assert "since spring 2026" in pages["resume/index.html"] and "since spring 2026" in pages["impact/index.html"]
-    impact = pages["impact/index.html"]
-    for credit in ("A teammate and I worked out the eligibility rule together", "A teammate made the fix",
-                   "with the infrastructure team", "IT fixed the jobs", "This was a separate problem from the nightly failures"):
-        assert credit in impact, credit
-    assert "572,140 rows" in impact and "53 work items for 16 client organizations" in impact
-    dated = "merged, awaiting release as of december 22, 2026"
-    assert dated in impact.lower() and dated in pages["static/claims-register.csv"].lower()
+        assert re.search(r"\bIT (?:\w+ ){0,3}(?:added|enabled|configured|set up|turned on)[^.]* retries", text), where
+    for where in ("resume/index.html", "impact/index.html"):
+        states(pages[where], r"\bspring (?:of )?2026")
+    # Each story names the people who did their part.
+    impact = (REPO_ROOT / "impact/index.html").read_text()
+    states(story(impact, "paid-leave"), r"\bteammate\b[^.]*\beligib|\beligib[^.]*\bteammate\b", r"\bteam\b", r"\bfour clients\b|\b4 clients\b")
+    states(story(impact, "validation"), r"\binfrastructure team\b", r"\bcontrol table\b", r"\bproduction data\b")
+    states(story(impact, "clients"), r"(?-i:\bIT\b)[^.]*\bfixed\b|\bfixed\b[^.]*(?-i:\bIT\b)", r"\b(?:separate|different) (?:problem|issue)\b",
+           r"\b(?:all )?(?:eight|8)\b", r"\bfive more\b", r"\b(?:two|2) days\b")
+    states(story(impact, "nightly"), r"(?-i:\bIT\b)[^.]*\bretries\b", r"\bcompute\b", r"\bspring (?:of )?2026")
+    states(story(impact, "recovery"), r"(?-i:\bIT\b)[^.]*\b(?:freed|cleared|space)\b", r"\b15\b", r"\b13\b", r"\bthree\b")
+    states(story(impact, "releases"), r"\b15\b", r"\bplanned\b", r"\b14[- ]day\b", r"\bend of 2025\b", r"\beight releases\b")
+    contractors = next(p for p in re.findall(r"<li\b[^>]*>(.*?)</li>", impact, re.S) if "W-4" in p)
+    states(plain(contractors), r"\bteammate\b")
+    states(pages["impact/index.html"], r"572,140 rows", r"\b53 work items\b[^.]*\b16 client")
+    for row in (plain(re.search(r'<tr data-gt-id="E-VIEW">(.*?)</tr>', impact, re.S)[1]), pages["static/claims-register.csv"]):
+        states(row, r"\bmerged\b[^.]*\bawaiting release\b[^.]*December 22, 2026")
+
+
+def test_work_tools_have_examples(homepage: str) -> None:
+    """Show each tool Naren uses at work under ExponentHR. Sigstore belongs to his own package."""
+    group = homepage.split("<summary>ExponentHR</summary>")[1].split("</details>")[0]
+    tools = dict((tool, url) for url, tool in re.findall(r'<a href="([^"]+)" data-tool="([^"]+)">', group))
+    assert set(tools) == {"SQL Server · SSIS", "Azure DevOps", "Python", "PySpark", "Delta Lake", "Microsoft Fabric",
+                          "Databricks", "Power BI"}
+    impact = (REPO_ROOT / "impact/index.html").read_text()
+    notebooks = story(impact, "notebooks")
+    states(notebooks, r"\bPySpark\b", r"\bPython\b", r"\bDelta\b", r"\bFabric\b", r"\bDatabricks\b", r"\bPower BI\b")
+    first_role = (REPO_ROOT / "resume/index.html").read_text().split('id="experience"', 1)[1].split("</section>", 1)[0]
+    states(plain(first_role), r"\bPySpark\b", r"\bPython\b", r"\bDelta\b", r"\bFabric\b", r"\bDatabricks\b", r"\bPower BI\b")
+    for page in (group, impact, first_role):
+        assert "Sigstore" not in page
+    package = homepage.split("<summary>repo-context-hooks</summary>")[1].split("</details>")[0]
+    assert 'data-tool="Sigstore"' in package
 
 
 def test_claims_register_in_sync_with_page() -> None:
@@ -447,14 +488,15 @@ def test_current_homepage_identity(homepage: str) -> None:
     person = json.loads(homepage.split('type="application/ld+json">')[1].split("</script>")[0])
     assert (person["@type"], person["name"], person["jobTitle"]) == ("Person", name, "Data Engineer")
     assert person["worksFor"]["name"] == "ExponentHR"
-    assert {"Apache Iceberg", "Delta Lake", "Databricks AI/BI Genie"} <= set(person["knowsAbout"])
+    assert {"Apache Iceberg", "Delta Lake", "Databricks AI/BI Genie", "Databricks", "PySpark", "Microsoft Fabric",
+            "Power BI"} <= set(person["knowsAbout"])
     hero = homepage.split('id="hero"')[1].split("</section>")[0]
     for required in ("Dallas, Texas", "ExponentHR", "E-SCOPE", "E-CADENCE", "E-LOAD-METRICS", "E-MAINT", "E2-CICD",
                      'alt="Narendranath Edara, Data Engineer"', 'fetchpriority="high"'):
         assert required in hero, required
     assert re.search(r'<img\b(?=[^>]*width="\d+")(?=[^>]*height="\d+")[^>]*>', hero)
     for image in re.findall(r'src(?:set)?="([^"]+)"', hero):
-        assert image.startswith(("static/originals/", "static/tools/", "static/skills/")) and (REPO_ROOT / image).is_file(), image
+        assert image.startswith(("static/originals/", "static/tools/")) and (REPO_ROOT / image).is_file(), image
 
 
 def test_editorial_projects_and_proof(homepage: str) -> None:
@@ -467,22 +509,23 @@ def test_editorial_projects_and_proof(homepage: str) -> None:
     hero = section("hero").split('class="tools"', 1)[1].split('</nav>', 1)[0]
     tools = {extract_visible_text(content): url for url, content in
              re.findall(r'<a [^>]*href="([^"]+)".*?>(.*?)</a>', hero, re.S)}
-    assert set(tools) == {"SQL Server", "SSIS", "Python", "Azure DevOps", "Databricks Genie", "PySpark", "Kafka"}
+    # The top row holds tools from paid work. Each link opens the work behind it.
+    assert set(tools) == {"SQL Server", "SSIS", "Python", "Azure DevOps", "PySpark", "Microsoft Fabric", "Databricks", "Power BI"}
+    assert hero.count('title="Paid work') == len(tools)
     assert tools["SSIS"] == "#refresh" and "SSIS" in section("work")
+    assert {tools[t] for t in ("Python", "PySpark", "Microsoft Fabric", "Power BI")} == {"/impact/#notebooks"}
     personal = section("skills").split("<summary>portfolio-risk-analytics</summary>")[1].split("</details>")[0]
     assert 'data-kind="personal" data-gt-id="P-RISK"' in section("skills")
     for tool in ("PySpark", "Kafka"):
-        assert "/src/streaming/spark_kafka_consumer.py" in tools[tool]
-        assert f'href="{tools[tool]}" data-tool="{tool}"' in personal
+        assert re.search(rf'/src/streaming/spark_kafka_consumer.py[^"]*" data-tool="{tool}"', personal), tool
     projects = section("projects")
     assert 'class="feature" id="lakehouse"' in projects
     assert projects.index("lakehouse-decisions") < projects.index("portfolio-risk-analytics") < projects.index("$140")
     assert "repo-context-hooks" not in projects
     assert all(name in projects for name in ("Kafka", "PySpark", "Delta Lake"))
     refunds = projects.split('id="lakehouse"', 1)[1].split('</article>', 1)[0]
-    assert "Each one locked the SQLite database and checked the order again, so 15 found it already refunded." in refunds
-    assert "The log keeps all 16 attempts." in refunds
-    assert 'href="replays.html">See all demos' in projects
+    states(plain(refunds), r"\bSQLite\b", r"\b15\b[^.]*\balready refunded\b", r"\blog\b[^.]*\ball 16\b|\ball 16\b[^.]*\blog")
+    assert 'href="replays.html"' in projects
     for page in (projects, section("skills"), (REPO_ROOT / "portfolio-risk.html").read_text(),
                  (REPO_ROOT / "case-studies/market-data/index.html").read_text()):
         assert "Kafka record timestamp" in page and "processing-time windows" in page
@@ -522,7 +565,7 @@ def test_current_homepage_navigation(homepage: str) -> None:
     assert positions == sorted(positions)
     assert "Aug 2023 to Jul 2024" in homepage
     assert '<h3>ExponentHR</h3><span>Data Engineer</span><small>July 2024 to present</small>' in homepage
-    assert "Happy to talk about data platforms and reliability." in homepage
+    assert plain(homepage.split('id="contact"')[1].split("<h2", 1)[1].split("</h2>")[0].split(">", 1)[1])
     for link in ("/impact/", "/impact/#loads", "/impact/#copies", "/impact/#paid-leave", "/impact/#recovery", "/case-studies/payments/#audit"):
         assert f'href="{link}"' in homepage, link
     assert "actions/workflows/project-examples.yml" in homepage
@@ -533,26 +576,30 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
     # Each story has its own scope. The compute reduction belongs to CDC alone.
     assert production.index("E-NIGHTLY") < production.index("E-SCOPE") < production.index("E-REFRESH") < production.index("E-VALID")
     assert production.count('class="diagram"') == 4
-    nightly = production.split('id="clients"', 1)[0]
-    assert "IT added up to five automatic retries. Each retry used extra compute time." in nightly
-    assert "no silent failures in SSIS run history" in nightly
-    assert "built separate checks that read SSIS run history" in nightly
-    assert "restart missed or stuck jobs" in nightly
+    nightly = plain(production.split('id="clients"', 1)[0])
+    # Naren found the cause and built the checks. IT added the retries, which cost compute.
+    states(nightly, r"(?-i:\bIT\b)[^.]*\bfive\b[^.]*\bretr", r"\b(?:extra|more) compute\b", r"\bno silent failures?\b",
+           r"\bI (?:also )?(?:built|wrote|made)\b[^.]*\bchecks\b", r"\bSSIS run history\b|\bjob history\b",
+           r"\brestart", r"\bmissed\b", r"\bstuck\b", r"\balert")
     assert "67%" not in production.split('id="refresh"')[0]
     assert "67%" in production and "server CPU metrics" in production
-    assert "test server" in homepage and "66 seconds to 1.4 seconds" in homepage
-    measurement = (REPO_ROOT / "impact/index.html").read_text()
+    states(plain(homepage), r"\btest server\b[^.]*\b66 seconds to 1[.]4\b|\b66 seconds to 1[.]4\b[^.]*\btest server\b")
     assert 'href="/impact/"' in production
-    assert "We brought all eight clients up to date within two days." in measurement
-    assert "I projected that a new schedule table would reach about 42 million rows" in (
-        REPO_ROOT / "now/index.html").read_text()
+    schedule = plain(re.search(r'<p data-gt-id="E-VIEW">(.*?)</p>', (REPO_ROOT / "now/index.html").read_text(), re.S)[1])
+    states(schedule, r"\bproject(?:ed|ion)\b[^.]*\b42 million\b", r"\bawaiting release\b")
     hero = homepage.split('id="hero"',1)[1].split("</section>",1)[0]
     assert hero.count('role="listitem"') == 4
     assert hero.count('class="stat s') == 4
-    assert "67% less compute" in hero and "Planned release cycle" in hero
-    assert "I’m the primary developer of a payroll warehouse that serves hundreds of companies. I own its releases and lead recovery." in hero
-    assert hero.count("Up to date in 2 days. 3 reported it, I found 5 more.") == 2
-    assert hero.count("Loads running again in one day, with IT") == 2
+    lead = plain(re.search(r'<p class="lead"[^>]*>(.*?)</p>', hero, re.S)[1])
+    states(lead, r"\bprimary developer\b", r"\bpayroll\b", r"\bhundreds of companies\b", r"\brelease", r"\brecover")
+    # A screen reader and a sighted visitor get the same result.
+    results = {gt: (plain(spoken), plain(seen)) for gt, spoken, seen in re.findall(
+        r'<div class="stat s\d" data-gt-id="([^"]+)"[^>]*><span class="sr">(.*?)</span>(.*?)</div></div></div>', hero, re.S)}
+    for gt, facts in {"E-LOAD-METRICS": (r"\b30\b", r"\b8\b", r"\b67%[^.]*compute\b"), "E-CADENCE": (r"\bplanned\b", r"\b14 days\b"),
+                      "E-SCOPE": (r"\b8 clients\b", r"\b(?:2|two) days\b", r"\b(?:3|three)\b", r"\b(?:5|five)\b"),
+                      "E-MAINT": (r"\b15 databases\b", r"\b(?:1|one) day\b", r"(?-i:\bIT\b)")}.items():
+        for text in results[gt]:
+            states(text, *facts)
     assert "motion.js" not in homepage and "data-scene" not in hero
     assert "autoplay" not in homepage and 'id="screening"' in homepage
     script = (REPO_ROOT / "editorial.js").read_text()
@@ -569,20 +616,20 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
     for dest in ("https://doi.org/", "mailto:", "repo-context-hooks", "lakehouse-decisions"):
         assert any(dest in url for url in links)
     assert cv.strip().startswith("<h1>Narendranath Edara</h1>")
-    assert "Data Engineer on a payroll reporting warehouse" in cv
+    states(story(cv, "summary"), r"\bData Engineer\b", r"\bpayroll\b", r"\bwarehouse\b", r"\bhundreds of companies\b")
     skills = cv.split('id="technical"', 1)[1].split('id="experience"', 1)[0]
     assert re.findall(r'<strong>([^<]+)</strong>', skills) == [
         "Data Engineering:", "Streaming &amp; Storage:", "Cloud &amp; Delivery:", "BI &amp; AI:",
     ]
     assert "Used in Public Projects" not in cv
-    for tool in ("Apache Spark", "PySpark", "Kafka", "GitHub Actions", "Power BI", "SSRS"):
+    for tool in ("Apache Spark", "PySpark", "Kafka", "GitHub Actions", "Power BI", "SSRS", "Python", "Delta Lake",
+                 "Databricks", "Microsoft Fabric"):
         assert tool in skills, tool
     assert "<strong>Data Engineer</strong> | <em>ExponentHR</em>" in cv
     first_role = cv.split('id="experience"',1)[1].split("</section>",1)[0]
     assert "July 2024 - Present | Dallas, TX" in first_role
-    for phrase in ("15 production releases", "all eight", "Claude Code tool", "test server",
-                   "66 to 1.4 seconds", "67%", "IT added automatic retries", "15 databases"):
-        assert phrase in first_role, phrase
+    states(plain(first_role), r"\b15 production releases\b", r"\ball eight\b", r"\bClaude Code\b", r"\btest server\b",
+           r"\b66 (?:seconds )?to 1[.]4 seconds\b", r"\b67%", r"(?-i:\bIT\b)[^.]*\bretries\b", r"\b15 databases\b")
     for required in ("8 clients", "15 production releases", "$3,200", "Databricks AI/BI Genie",
                      "Claude Code", "Model Context Protocol", "E-SCOPE", "M-COST", "E-MCP", "E-AICTX"):
         assert required in homepage, required
@@ -603,7 +650,7 @@ def test_experience_tool_labels(homepage: str) -> None:
     """Keep the technical context visible before the story, even without images."""
     from xml.etree import ElementTree
     roles = {
-        "exponent": ["SQL Server", "SSIS", "Azure DevOps", "Microsoft Fabric", "Databricks Genie"],
+        "exponent": ["SQL Server", "SSIS", "Python", "PySpark", "Delta Lake", "Microsoft Fabric", "Databricks", "Power BI", "Azure DevOps"],
         "missouri": ["Microsoft Azure", "Kubernetes", "Service monitoring"],
         "c2fo": ["SQL", "Supplier interviews", "Product requirements"],
         "udaan": ["SQL", "Azure Synapse", "SSIS", "SSRS", "Excel"],
@@ -642,7 +689,7 @@ def test_current_project_replays(homepage: str) -> None:
     for key, claim in (("refunds", "P-REFUND"), ("renewals", "P-RENEW")):
         card = replay.split(f'id="{key}"')[1].split("</article>")[0]
         if key == "refunds":
-            assert "SQLite approved one simulated $84 refund and logged all 16 attempts." in card
+            states(plain(card), r"\bSQLite\b", r"\bsimulated \$84\b", r"\ball 16\b")
         assert f'data-gt-id="{claim}"' in card and f'{root}/tree/main/{key}' in card
         assert f'data-video="{key}"' in card and f'static/demos/{key}.mp4' in card
         video = (REPO_ROOT / "static/demos" / f"{key}.mp4").read_bytes()
@@ -776,37 +823,8 @@ def test_case_study_demos() -> None:
 
 
 # ------- Test runner -------
-TESTS = [
-    test_every_page_is_complete,
-    test_headings_state_facts,
-    test_ids_and_labels,
-    test_shared_header,
-    test_asset_versions_match,
-    test_nothing_points_outside_the_site_or_to_retired_pages,
-    test_retired_addresses_forward,
-    test_sitemap_lists_every_live_page,
-    test_all_local_links_resolve,
-    test_pages_staging,
-    test_no_banned_words_in_visible_copy,
-    test_no_en_or_em_dashes_in_public_copy,
-    test_withheld_claims_stay_off_every_page,
-    test_role_is_accurate,
-    test_exponenthr_facts_agree,
-    test_claims_register_in_sync_with_page,
-    test_current_homepage_identity,
-    test_editorial_projects_and_proof,
-    test_current_homepage_navigation,
-    test_current_homepage_claims_and_accessibility,
-    test_experience_tool_labels,
-    test_current_project_replays,
-    test_replay_fixtures,
-    test_project_pages,
-    test_recordings,
-    test_browser_code,
-    test_package_post,
-    test_portfolio_experiments,
-    test_case_study_demos,
-]
+# Every check in this file runs, in order.
+TESTS = [check for title, check in list(globals().items()) if title.startswith("test_")]
 
 
 def run_self_test() -> int:
@@ -817,7 +835,7 @@ def run_self_test() -> int:
         try:
             fn(homepage) if fn.__code__.co_argcount else fn()
             print(f"  ok    {fn.__name__}")
-        except (AssertionError, OSError, ValueError, KeyError, IndexError) as e:
+        except (AssertionError, OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, StopIteration) as e:
             failed += 1
             print(f"  FAIL  {fn.__name__}\n        {e}")
     if failed:

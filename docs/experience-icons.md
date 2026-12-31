@@ -1,6 +1,6 @@
 # Experience icons
 
-These icons identify the products used in each role. The product marks belong to their respective owners. The pipeline, monitoring, SQL, reports, interviews and requirements pictograms are custom illustrations.
+These icons identify the products used in each role. The product marks belong to their respective owners. The pipeline, monitoring, SQL, reports, interviews, requirements, Spark, Delta Lake and Power BI pictograms are custom illustrations.
 
 - [sql-server.svg](https://github.com/devicons/devicon/blob/master/icons/microsoftsqlserver/microsoftsqlserver-original.svg)
 - [azure-devops.svg](https://github.com/devicons/devicon/blob/master/icons/azuredevops/azuredevops-original.svg)

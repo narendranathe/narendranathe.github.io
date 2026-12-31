@@ -128,7 +128,9 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-CDC-PREP": (
         "In 2025 I tested how changing a source table affects SQL Server change data capture and wrote down safe steps for the team.",
         "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
-    "E-RELEASES-2025": ("I supported releases on the quarterly schedule in 2025.", "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
+    "E-RELEASES-2025": (
+        "We released every three months until we started two-week sprints at the end of 2025. I supported eight releases that year.",
+        "STATED", "Owner work record, January 2025 to August 2026, and owner account, December 31, 2026"),
     "E-MODELS": (
         "I designed a compliance data model from scratch. I wrote the first tables and rules for expense reporting in 2025 and supported its reports in 2026.",
         "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
@@ -138,7 +140,10 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
         "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
     "E-WORK-ITEMS": ("53 unique work items for 16 client organizations, January 2025 to August 2026.", "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
     "E-OWN": ('Authored 132 of 186 merged code PRs across seven repositories, started the weekly sprint meeting and wrote 13 guides including the IT runbook.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
-    "E3-FABRIC": ('Added primary keys to reporting tables to prepare for Microsoft Fabric mirroring.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
+    "E3-FABRIC": ("I added primary keys to our reporting tables so they could be mirrored into Microsoft Fabric. They are mirrored now.", "STATED", "Owner account, December 31, 2026"),
+    "E-PYTHON": ("I use Python scripts at ExponentHR for work such as automation, data checks or deployment steps.", "STATED", "Owner account, December 31, 2026"),
+    "E-PYSPARK": ("I write PySpark notebooks in Microsoft Fabric and Databricks at ExponentHR that read or write Delta Lake tables.", "STATED", "Owner account, December 31, 2026"),
+    "E-POWERBI": ("I build Power BI models and measures at ExponentHR. I automated how reports are released through Azure DevOps.", "STATED", "Owner account, December 31, 2026"),
     "E-GENIE": ("I am defining joins and metrics for Databricks AI/BI Genie across nine business areas at ExponentHR. This work is ongoing.", "STATED", OWNER_CONFIRMATION),
     # --- Certification ---
     "CERT-DP700": (

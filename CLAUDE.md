@@ -6,7 +6,7 @@ Use Narendranath Edara in the homepage heading, web app label and social preview
 
 The profile README should help a developer find independent projects. Identify the author, describe what each repository contains and point directly to source and tests. The website README is a setup and maintenance guide. The portfolio and these two READMEs have different readers. The profile must never imply Naren trained a model that he actually integrated.
 
-Write in the first person. Use short sentences, plain words and headings that state a fact or result. Avoid questions, slogans and sales language. Show the decision, the tradeoff and the outcome. Explain technical details through examples that a colleague outside the team could follow.
+Write in the first person, the way Naren talks. Start from his own words and edit lightly. Mix sentence lengths and join related facts with “and”, “but” or “because”. Use plain words. A heading can be a plain label such as “Paid leave rates” or state a result. Cut a last line that only sums up, staged contrasts and rows of three short sentences. Never invent a feeling, detail or number to sound natural. Avoid questions, slogans and sales language. Show the decision, the tradeoff and the outcome. Explain technical details through examples that a colleague outside the team could follow.
 
 Use Data Engineer at ExponentHR in Dallas from July 2024 to present across the site, Resume and PDF preview. Show responsibility through concrete decisions. Keep the nightly compute incident separate from the recovery for eight clients. Naren identified the compute problem and built the checks. IT configured the retries. Keep ongoing work and projections clearly labeled.
 
@@ -16,7 +16,7 @@ Distinguish paid work, personal projects and open source. Label invented inputs 
 
 ## Architecture
 
-Every story has one page. Link to it from anywhere else and don’t tell it twice.
+Every story has one page. Link to it from anywhere else and don’t tell it twice. Checks protect numbers, credit and meaning, so wording can change without editing them.
 
 | Page | What it holds | Files |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Every story has one page. Link to it from anywhere else and don’t tell it twic
 | `/lab/` | Six experiments, including the missing score check | `lab/` |
 | `/writing/`, `/now/`, `/resume/` | Notes, current work and the Resume as text | `reading.css` |
 
-Subpages share the header in `reader-nav.css` and the home page colors. State a fact in each heading. Keep the home page opening static, with four results linked to evidence, a local portrait and direct contact links. Keep the headline, warehouse scope and a measured result in the first viewport.
+Subpages share the header in `reader-nav.css` and the home page colors. Keep the home page opening static, with four results linked to evidence, a local portrait and direct contact links. Keep the headline, warehouse scope and a measured result in the first viewport.
 
 `scripts/stage-site.py` lists every public file. Its `FORWARDS` table sends each retired address to the page that replaced it, and `OLD_HOME` does the same for bookmarks to earlier home pages. Add a line there when a page or anchor moves. Test the browser Back button.
 
