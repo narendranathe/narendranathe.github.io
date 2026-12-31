@@ -40,6 +40,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -58,6 +59,8 @@ MAX_POSTS = 10  # popup shows max 3 at a time, but we keep 10 in the JSON so
                 # the per-trigger pin lookup (href -> post) can resolve older
                 # posts that aren't in the absolute top 3 anymore.
 EXCERPT_MAX_CHARS = 220
+# Keep personal updates out of the portfolio when the daily snapshot runs.
+EXCLUDED_PATHS = {"/p/jobscout-building-a-self-recovering"}
 # Substack uses <content:encoded> in the content namespace; we read
 # <description> instead (always present, plain HTML, shorter for excerpts).
 NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
@@ -113,9 +116,13 @@ def parse_feed(xml_text: str) -> dict:
     site_url = (channel.findtext("link") or "").strip()
 
     posts: list[dict] = []
-    for item in channel.findall("item")[:MAX_POSTS]:
+    for item in channel.findall("item"):
+        if len(posts) == MAX_POSTS:
+            break
         title = (item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()
+        if urllib.parse.urlsplit(link).path.rstrip("/") in EXCLUDED_PATHS:
+            continue
         pub_date = parse_rfc822((item.findtext("pubDate") or "").strip())
         excerpt = html_to_excerpt(item.findtext("description") or "")
         if title and link:

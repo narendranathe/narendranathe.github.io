@@ -22,8 +22,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v4
+      - name: Stage public files and check the deployed links
+        run: |
+          python3 scripts/stage-site.py
+          python3 scripts/verify-links.py --staged
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: dist
       - uses: actions/deploy-pages@v4
         id: deployment

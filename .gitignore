@@ -1,6 +1,12 @@
 # Personal configuration (contains user-specific data)
 config.js
 
+# New working notes and diagrams require explicit review before tracking.
+/docs/*
+/specs/*
+/assets/diagrams/
+/portfolio-private/
+
 # Keep the template
 !config.template.js
 

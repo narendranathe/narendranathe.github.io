@@ -1,18 +1,13 @@
 #!/usr/bin/env python3
 """
-Build the claims register from the page's own data-gt-id attributes.
+Build the claims register from evidence IDs and owner-confirmed results.
 
-The homepage and its linked archive cite evidence IDs in data-gt-id
-attributes. This script reads those attributes back out,
-joins them to the evidence status table below, and writes
-static/claims-register.csv.
+The homepage, archive and résumé cite evidence IDs in data-gt-id
+attributes. Calculate where each claim appears from those pages.
+Mark confirmed results that have no page yet as "Register only".
+The generated static/claims-register.csv is itself public.
 
-Generating the register from the page rather than maintaining it by hand
-is the whole point: a hand-kept register drifts the moment someone edits
-a section, and a register that disagrees with the page is worse than no
-register. If a claim moves, the row moves with it.
-
-Statuses follow GROUND_TRUTH.md:
+Evidence statuses:
 
   DOC      backed by something a third party can open: a public repo, a
            DOI, a certification, or the 2021 resume.
@@ -39,36 +34,70 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 INDEX_HTML = REPO_ROOT / "index.html"
 ARCHIVE_HTML = REPO_ROOT / "previous.html"
+RESUME_HTML = REPO_ROOT / "resume" / "index.html"
 REGISTER_CSV = REPO_ROOT / "static" / "claims-register.csv"
+OWNER_CONFIRMATION = "Owner account, December 30, 2026"
+
+# Owner-confirmed results without page copy. Once cited on a page,
+# the real location replaces the fallback label automatically.
+REGISTER_ONLY = ("E-NIGHTLY", "E-LOAD-METRICS", "E-CADENCE")
 
 # id -> (claim, status, how a reader checks it)
 #
-# The four project ids marked DOC were read directly from their public
-# repositories on 2026-08-15; the "evidence" column names the file or
-# artifact that settles each one. AutoApply is STATED precisely because
-# it is private: no amount of confidence makes a closed repo checkable.
+# DOC entries point to evidence a reader can inspect. Use STATED for
+# results supported by the owner's account or private records.
 EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-PLAN": ("Teammates consult Naren about architecture, priorities, the product lifecycle, deployment planning and scheduling.", "STATED", "Owner account, December 22, 2026"),
     "P-TRACE": ("Read-only settlement workflow, 4 tools, 15 synthetic regression cases. Six false clears with totals only and zero with the browser policy on seven unsafe cases.", "DOC", "trace/engine.mjs, trace/eval.mjs, trace/EVAL.md and trace/engine.test.mjs"),
     "P-QWEN": ("Local Qwen2.5 7B constrained action selection on B-071. First prompt stopped early. Revised replay used 595 or 456 input tokens with identical payout finding.", "DOC", "trace/benchmark.mjs, trace/score_cpu.py, trace/first.json, trace/qwen.json and trace/reverse.json"),
-    "E-REFRESH": ("Switched from full loads to replay-safe incremental merges.", "STATED", "Owner-supplied résumé, December 22, 2026 and docs/exponenthr-work-item-stories.md, story 3"),
-    "M-COST": ("Moving from fixed nodes to autoscaling at Missouri S&T saved $3,200 a month.", "STATED", "Owner-supplied résumé, December 22, 2026. Separate from ExponentHR costs."),
+    "M-COST": ("Moving from fixed nodes to autoscaling at Missouri S&T saved $3,200 a month.", "STATED", OWNER_CONFIRMATION),
     "P-RELEASE": ("Synthetic ledger ignores matching replays, rejects conflicting versions and tests 10,000 IDs. Eight retrieval cases keep all required evidence at 89 tokens, seven at 88.", "DOC", "lab/release.mjs, lab/engine.mjs and lab/release.test.mjs"),
     "P-KV": ("Fixed two-layer example computes 8 new KV projections instead of 40 after a two-token append.", "DOC", "lab/inference.mjs and lab/inference.test.mjs"),
     # --- ExponentHR ---
-    "E1-CDC": ('Compared source records, captured changes and job timestamps. Repaired the stale reports in under two days. Documented the shared marker separately.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
-    "E2-CICD": ('Data Engineer from August 2024. Release owner for a warehouse serving hundreds of companies. Ran or coordinated 15 production releases including hotfixes across four environments in 2026.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
-    "E-SCOPE": ('Three clients reported. A SQL check identified five more. IT and engineering brought all eight current within two days.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
-    "E-HISTORY": ('Preserved descriptions by year. Compared 29 report references. Set-based joins took 1.4 seconds versus 66 on the test server with identical results. Released in November.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
+    "E-NIGHTLY": (
+        "At ExponentHR, I added error handling and recovery checks for nightly loads. "
+        "We changed how the load procedures use temporary tables. "
+        "The job history shows no silent failures since those changes.",
+        "STATED", OWNER_CONFIRMATION),
+    "E-REFRESH": (
+        "I replaced full reloads with SQL Server change data capture. "
+        "The merge lets me rerun a batch without duplicating rows.",
+        "STATED", OWNER_CONFIRMATION),
+    "E-LOAD-METRICS": (
+        "After I replaced full reloads with change data capture at ExponentHR, load time fell "
+        "from 30 minutes to under 8 minutes. Compute fell 67%, measured with server CPU metrics.",
+        "STATED", OWNER_CONFIRMATION),
+    "E1-CDC": ('I compared source records, captured changes and job timestamps. I repaired the stale reports in under two days.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
+    "E2-CICD": (
+        "Data Engineer at ExponentHR in Dallas, July 2024 to present. "
+        "I own releases for a warehouse serving hundreds of companies. I manage deployments across four environments. "
+        "I ran or coordinated 15 production releases in 2026, including hotfixes.",
+        "STATED", OWNER_CONFIRMATION),
+    "E-CADENCE": (
+        "I drove the change at ExponentHR from a release every 3 months to a 14-day cycle. "
+        "Some sprints ran longer when IT had fewer people available.",
+        "STATED", OWNER_CONFIRMATION),
+    "E-SCOPE": (
+        "Three clients reported missing data. I searched every client's job history and found five more affected. "
+        "IT fixed the jobs. We brought all eight up to date within two days.",
+        "STATED", OWNER_CONFIRMATION),
+    "E-HISTORY": (
+        "I preserved descriptions by year and checked 29 report references. On a test server with about 280,000 rows, "
+        "set-based joins cut query time from 66 seconds to 1.4 seconds with identical results. We shipped the change in November 2026.",
+        "STATED", OWNER_CONFIRMATION),
     "E-VIEW": ('Projected up to 42 million rows at one client. SQL view matched 572,140 rows against two checks. Merged, awaiting release on December 22.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
-    "E-MAINT": ('Checked 13 batches and led a three-phase recovery of 15 databases with IT. All reloaded in one day.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
+    "E-MAINT": ("I checked 13 maintenance batches and led a phased recovery with IT. We recovered 15 databases in one day.", "STATED", OWNER_CONFIRMATION),
     "E-IDEM": ('Rebuilt the copy tool for SQL Server availability groups. About 70 pipeline runs in 2026.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E-OWN": ('Authored 132 of 186 merged code PRs across seven repositories, started the weekly sprint meeting and wrote 13 guides including the IT runbook.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E3-FABRIC": ('Added primary keys to reporting tables to prepare for Microsoft Fabric mirroring.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
-    "E-GENIE": ("Designing join and aggregation rules for nine business domains in Databricks AI/BI Genie", "STATED", "Owner account from November 2026. Work in progress."),
+    "E-GENIE": ("I am defining joins and metrics for Databricks AI/BI Genie across nine business areas at ExponentHR. This work is ongoing.", "STATED", OWNER_CONFIRMATION),
+    # --- Certification ---
+    "CERT-DP700": (
+        "Microsoft Certified Fabric Data Engineer Associate (DP-700)", "DOC",
+        "https://learn.microsoft.com/en-us/users/narendranathedara-5832/credentials/5e2a5d5c02717f71"),
     # --- Missouri S&T ---
     "M1": ('Flagged a memory leak four hours before a projected outage', 'STATED', 'Current resume, Missouri S&T'),
-    "M2": ('Filtered about 250 unnecessary alerts a week with per-service thresholds', 'STATED', 'Current resume, Missouri S&T'),
+    "M2": ("At Missouri S&T I tuned the thresholds by service and cut about 250 false alarms a week.", "STATED", OWNER_CONFIRMATION),
     "M3": ("Moved workloads from 20 fixed nodes to an autoscaling Azure Kubernetes Service cluster of 4 to 8 nodes", "STATED", "Employment record; no public artifact"),
     "M4": ("Co-authored study comparing VADER and RoBERTa sentiment analysis of museum reviews", "DOC", "DOI 10.1080/10495142.2025.2525123"),
     # --- C2FO ---
@@ -78,7 +107,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     # --- Udaan ---
     "U-DATA-TOOLS": ("Operational data integration and reporting with SQL, Excel automation, Azure Synapse Analytics, SSIS and SSRS", "STATED", "Owner-confirmed; no public artifact"),
     "U-FORECAST": ("Prepared inventory reporting and used demand forecasts for sourcing.", "STATED", "Owner work account"),
-    "U-FULFILL": ("Statistical demand analysis for capacity planning: 99.3% order fulfillment sustained", "STATED", "Employment record; no public artifact"),
+    "U-FULFILL": ("At Udaan I used demand forecasts to plan inventory. Our team filled 99.3% of orders during the launch.", "STATED", OWNER_CONFIRMATION),
     "U-RCA": ("Root-cause analysis on recurring value-chain failures with process flows rewritten", "DOC", "2021 resume"),
     "U-BCP": ("Business continuity plan devised and executed to keep delivery cycles running through application downtime", "DOC", "2021 resume"),
     # --- Zomato ---
@@ -120,15 +149,14 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "P-RISK": ('Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.', 'DOC', 'github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py'),
 }
 
-# Present in GROUND_TRUTH.md but deliberately absent from the page.
-# Anything listed here appearing in a data-gt-id is a build failure.
+# Withheld claims are build failures even if someone adds an evidence row.
 WITHHELD: dict[str, tuple[str, str]] = {
     "E-UPTIME": ("VERIFY", "Unconfirmed whether the 98% to 99.9% improvement was owner-driven"),
     "U-TEAM": ("VERIFY", "Verb unresolved: trained and mentored, or hired and managed"),
-    "E-SCALE": ("VERIFY", "400 databases / ~70 TB / 10 servers / 15-min cadence unverified against internal records"),
+    "E-SCALE": ("VERIFY", "Infrastructure scale unverified"),
     "U-4M": ("BLOCKED", "$4M savings needs a base roughly 7x documented city GMV"),
     "P-RISK-METRICS": ("BLOCKED", "15K+ records, 47.8 TPS, sub-5s, live risk views unsupported by the repo"),
-    "P-RECON": ("VERIFY", "In progress, and unresolved whether it is what earlier notes call SENTINEL"),
+    "P-RECON": ("VERIFY", "Project scope unconfirmed"),
 }
 
 SECTION_LABELS = {
@@ -178,11 +206,15 @@ def collect(html: str) -> list[tuple[str, str]]:
     return p.hits
 
 
-def build_rows(html: str, archive: str = "") -> list[dict]:
+def build_rows(html: str, archive: str = "", resume: str = "") -> list[dict]:
     where: dict[str, set[str]] = {}
     for prefix, page in (("", html), ("Archive / ", archive)):
         for gid, sec in collect(page):
             where.setdefault(gid, set()).add(prefix + SECTION_LABELS.get(sec, sec))
+    for gid, _ in collect(resume):
+        where.setdefault(gid, set()).add("HTML résumé")
+    for gid in REGISTER_ONLY:
+        where.setdefault(gid, {"Register only"})
 
     rows = []
     for gid in sorted(where):
@@ -217,7 +249,7 @@ def main() -> int:
     args = ap.parse_args()
 
     html = INDEX_HTML.read_text(encoding="utf-8")
-    rows = build_rows(html, ARCHIVE_HTML.read_text(encoding="utf-8"))
+    rows = build_rows(html, ARCHIVE_HTML.read_text(encoding="utf-8"), RESUME_HTML.read_text(encoding="utf-8"))
     generated = to_csv(rows)
 
     problems: list[str] = []
@@ -227,7 +259,7 @@ def main() -> int:
     if unknown:
         problems.append(f"data-gt-id with no evidence-table row: {unknown}")
 
-    # VERIFY and BLOCKED do not ship, per GROUND_TRUTH.md.
+    # VERIFY and BLOCKED do not ship, including register-only claims.
     bad = [f'{r["id"]} ({r["status"]})' for r in rows if r["status"] not in ("DOC", "STATED")]
     if bad:
         problems.append(f"unpublishable status on a visible claim: {bad}")

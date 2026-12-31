@@ -16,11 +16,15 @@ Usage
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
+import runpy
 import shutil
 import subprocess
 import re
 import sys
+import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -530,6 +534,10 @@ def test_reader_navigation() -> None:
     for directory in ("case-studies", "impact", "now", "principles", "resume", "writing"):
         pages.extend((REPO_ROOT / directory).rglob("index.html"))
     pdf = re.search(r'/static/resume[.]pdf[?]v=[0-9a-f]{8}', INDEX_HTML.read_text()).group()
+    metadata = json.loads((REPO_ROOT / ".well-known/resume.json").read_text())
+    digest = hashlib.sha256((REPO_ROOT / "static/resume.pdf").read_bytes()).hexdigest()
+    assert digest == metadata["sha256"] and digest[:8] == metadata["version_hash"]
+    assert pdf.endswith("?v=" + metadata["version_hash"])
     for page in pages:
         contents = page.read_text(encoding="utf-8")
         assert contents.count('<header class="naren-bar"') == 1, page
@@ -584,7 +592,7 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
                   "Delta tables", "Microsoft Fabric", "T-SQL", "SSIS", "Databricks AI/BI Genie", "MCP", "P-COVERAGE",
                   'id="data-platforms"', "score-coverage", "data-case=\"outage\""):
         assert token in skills, token
-    assert "August 2024 to present" in career and "Data Engineer</h3><strong>ExponentHR" in career
+    assert "July 2024 to present" in career and "Data Engineer</h3><strong>ExponentHR" in career
     assert '"jobTitle": "Data Engineer"' in html
     for body in (html, (REPO_ROOT / "resume/index.html").read_text()):
         assert not re.search(r'\bData Engineer (?:1|I)\b', body)
@@ -729,6 +737,40 @@ def test_claims_register_in_sync_with_page() -> None:
     assert result.returncode == 0, (
         f"claims register check failed:\n{result.stdout}\n{result.stderr}"
     )
+    with (REPO_ROOT / "static/claims-register.csv").open(encoding="utf-8") as f:
+        records = {row["id"]: row for row in csv.DictReader(f)}
+    assert "July 2024" in records["E2-CICD"]["claim"]
+    assert records["CERT-DP700"]["evidence"] in (REPO_ROOT / "resume/index.html").read_text()
+    assert not any(re.search(r"\b(?:docs|specs)/", row["evidence"]) for row in records.values())
+
+
+def test_pages_staging() -> None:
+    """Exercise the real staging command in an isolated directory with decoy files."""
+    workflow = (REPO_ROOT / ".github/workflows/deploy.yml").read_text()
+    assert "python3 scripts/stage-site.py" in workflow
+    assert "python3 scripts/verify-links.py --staged" in workflow
+    assert re.search(r"actions/upload-pages-artifact@\S+\s+with:\s+path: dist\s", workflow)
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "scripts").mkdir()
+        script = Path(shutil.copy(REPO_ROOT / "scripts/stage-site.py", root / "scripts"))
+        config = runpy.run_path(str(script))
+        for directory in config["PUBLIC_TREES"]:
+            (root / directory).mkdir()
+        excluded = ("docs/notes.md", "specs/plan.md", "CLAUDE.md", "config.js", "draft.html",
+                    "hld-cohort/index.html", "assets/diagrams/notes.svg", ".well-known/other.json",
+                    "static/.env", "lab/__pycache__/cache.pyc")
+        for name in (*config["PUBLIC_FILES"], *excluded, "static/resume.pdf", "dist/old.txt"):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        result = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+        public = root / "dist"
+        for name in ("index.html", "static/resume.pdf", ".well-known/resume.json"):
+            assert (public / name).is_file(), name
+        for name in (*excluded, "old.txt"):
+            assert not (public / name).exists(), name
 
 
 def test_no_never_publish_claims_on_public_surfaces() -> None:
@@ -1276,6 +1318,14 @@ def test_substack_snapshot_json_schema() -> None:
     for key in ("publication", "url", "fetched_at", "posts"):
         assert key in data, f"substack-latest.json missing required field: {key}"
     assert isinstance(data["posts"], list), "posts must be a list"
+    feed = runpy.run_path(str(SUBSTACK_SNAP_SCRIPT))
+    for path in feed["EXCLUDED_PATHS"]:
+        assert not any(urlsplit(p["url"]).path.rstrip("/") == path for p in data["posts"])
+        sample = f"""<rss><channel>
+            <item><title>Hidden</title><link>https://example.org{path}/?v=1</link></item>
+            <item><title>Public</title><link>https://example.org/public</link></item>
+            </channel></rss>"""
+        assert [p["title"] for p in feed["parse_feed"](sample)["posts"]] == ["Public"]
     # Parser keeps up to 10 posts so the per-trigger pin lookup can
     # resolve older posts that aren't in the absolute top 3 anymore.
     # The popup itself only shows max 3 at a time.
@@ -1698,6 +1748,9 @@ def test_current_homepage_navigation(homepage: str) -> None:
     positions = [homepage.index(f'id="role-{role}"') for role in roles]
     assert positions == sorted(positions)
     assert "Aug 2023 to Jul 2024" in homepage
+    assert '<b>ExponentHR</b><span>Data Engineer</span><small>July 2024 to present</small>' in homepage
+    for page in (homepage, ARCHIVE_HTML.read_text()):
+        assert "Happy to talk about data platforms and reliability." in page
     for fragment in ("refresh", "videos", "agent-demo", "systems"):
         assert f'previous.html#{fragment}' in homepage, fragment
 
@@ -1727,6 +1780,7 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
     assert not re.search(r"\bData Engineer\b", cv.split('id="experience"')[0])
     assert "<strong>Data Engineer</strong> | <em>ExponentHR</em>" in cv
     first_role = cv.split('id="experience"',1)[1].split("</section>",1)[0]
+    assert "July 2024 - Present | Dallas, TX" in first_role
     highlights = re.findall(r"<li>(.*?)</li>", first_role)
     for bullet, phrase in zip(highlights[:3], ("15 production releases", "all eight", "Claude Code tool"), strict=True):
         assert phrase in bullet and "1.4 seconds" not in bullet
@@ -1846,6 +1900,7 @@ TESTS = [
     test_personal_intro_and_project_navigation,
     test_reader_navigation,
     test_claims_register_in_sync_with_page,
+    test_pages_staging,
     test_no_banned_words_in_visible_copy,
     test_no_en_or_em_dashes_in_public_copy,
     test_sitemap_covers_every_public_page,

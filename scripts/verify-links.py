@@ -15,6 +15,7 @@ Stdlib-only. No new runtime deps.
 Usage
 -----
     python scripts/verify-links.py              # local-only
+    python scripts/verify-links.py --staged     # check the public artifact in dist/
     python scripts/verify-links.py --live       # local + external
     python scripts/verify-links.py --json       # machine-readable
 """
@@ -72,9 +73,6 @@ LENIENT_HOSTS: dict[str, frozenset[int]] = {
 HOST_ALLOWLIST: frozenset[str] = frozenset({
     "https://www.linkedin.com/in/narendranathe/",
     "https://linkedin.com/in/narendranathe/",
-    # Testimonial-author profiles — manually verified from a real
-    # browser. LinkedIn 404s these to unauthenticated bots.
-    "https://www.linkedin.com/in/pranav-s-47356a58/",
 })
 
 
@@ -146,7 +144,7 @@ def is_skip(href: str) -> bool:
     return href.startswith(SKIP_SCHEMES) or not href.strip()
 
 
-def resolve_local(href: str, file: Path) -> tuple[Path, str | None]:
+def resolve_local(href: str, file: Path, root: Path = REPO_ROOT) -> tuple[Path, str | None]:
     """Resolve a local href to (target_path, fragment).
 
     Fragment is the part after '#' if present, else None.
@@ -161,9 +159,9 @@ def resolve_local(href: str, file: Path) -> tuple[Path, str | None]:
     if not path_part and fragment:
         return file, fragment
 
-    # Absolute path (/static/foo.pdf) -> repo root
+    # Absolute path (/static/foo.pdf) -> the served root
     if path_part.startswith("/"):
-        target = REPO_ROOT / path_part.lstrip("/")
+        target = (root / path_part.lstrip("/")).resolve()
     else:
         # Relative path -> sibling of the HTML file
         target = (file.parent / path_part).resolve()
@@ -171,10 +169,12 @@ def resolve_local(href: str, file: Path) -> tuple[Path, str | None]:
     return target, fragment
 
 
-def check_local(ref: LinkRef, ids_by_file: dict[Path, set[str]]) -> str | None:
+def check_local(ref: LinkRef, ids_by_file: dict[Path, set[str]], root: Path = REPO_ROOT) -> str | None:
     """Return None if OK, else an error string."""
     href = ref.href
-    target, fragment = resolve_local(href, ref.file)
+    target, fragment = resolve_local(href, ref.file, root)
+    if not target.is_relative_to(root):
+        return "link points outside the public directory"
 
     # Strip query string from target path
     target_str = str(target)
@@ -282,13 +282,15 @@ def report_json(report: Report) -> str:
 # ---------- main ----------
 def main() -> int:
     p = argparse.ArgumentParser(description="Verify every link on the portfolio resolves.")
+    p.add_argument("--staged", action="store_true", help="Check all HTML and resolve links inside dist/")
     p.add_argument("--live", action="store_true", help="Also check external URLs (slow, network-dependent)")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
     p.add_argument("--max-workers", type=int, default=8,
                    help="Parallelism for external (--live) checks. Default 8; raise carefully — high values can trip bot guards on hostile hosts.")
     args = p.parse_args()
 
-    files = collect_html_files()
+    root = REPO_ROOT / "dist" if args.staged else REPO_ROOT
+    files = sorted(root.rglob("*.html")) if args.staged else collect_html_files()
     if not files:
         print("no HTML files found", file=sys.stderr)
         return 1
@@ -321,7 +323,7 @@ def main() -> int:
                 externals_to_check.append(ref)
             continue
         report.checked_local += 1
-        err = check_local(ref, ids_by_file)
+        err = check_local(ref, ids_by_file, root)
         if err:
             report.failures.append((ref, err))
 

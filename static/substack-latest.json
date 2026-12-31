@@ -34,12 +34,6 @@
       "excerpt": "Origin story for repo-context-hooks."
     },
     {
-      "title": "JobScout: Building a Self-Recovering Job Aggregation Platform",
-      "url": "https://narendranathe.substack.com/p/jobscout-building-a-self-recovering",
-      "published_at": "2026-05-15T21:25:34Z",
-      "excerpt": "How I turned manual job hunting into a 387-job, 15-company pipeline that scrapes itself, scores itself, and ships itself in Python, on a $0 budget."
-    },
-    {
       "title": "Karpathy’s LLM Wiki, applied to a multi-repo system - what changes and what doesn’t",
       "url": "https://narendranathe.substack.com/p/karpathys-llm-wiki-applied-to-a-multi",
       "published_at": "2026-04-21T13:11:57Z",
