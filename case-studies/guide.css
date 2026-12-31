@@ -146,3 +146,4 @@ footer a:last-child{margin-left:auto}
 .workbench dl{max-width:38rem}
 .decisions.width{max-width:52rem}
 @media(max-width:870px){.workbench form{grid-template-columns:1fr 1fr}.workbench form label:nth-of-type(4){grid-column:1/-1}.workbench form button{grid-column:1/-1}}
+@media(max-width:560px){.trail{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:0 28px}}

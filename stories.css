@@ -28,3 +28,5 @@ main{max-width:64rem}
 .worklinks li{margin:0;border-bottom:1px solid var(--rule)}
 .worklinks a{display:flex;align-items:center;min-height:44px;padding:.85rem 0;font:400 1.3rem/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.025em;text-decoration:none}
 .worklinks a:hover{text-decoration:underline}
+.worklinks li{padding-left:0}
+.group>.links{margin:1.1rem 0 0}.group>.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}

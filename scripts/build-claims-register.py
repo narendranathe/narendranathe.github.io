@@ -93,7 +93,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E1-CDC": ('I compared source records, captured changes and job timestamps. I repaired the stale reports in under two days.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E2-CICD": (
         "Data Engineer at ExponentHR in Dallas, July 2024 to present. "
-        "I own releases and lead recovery for a payroll warehouse that serves hundreds of companies. I manage CI/CD across four environments in Azure DevOps. "
+        "I’m the primary developer of a payroll warehouse that serves hundreds of companies. I own its releases and lead recovery. I manage CI/CD across four environments in Azure DevOps. "
         "I automated deployment steps for Power BI and SSRS. "
         "I ran or coordinated 15 production releases in 2026, including hotfixes.",
         "STATED", OWNER_CONFIRMATION),

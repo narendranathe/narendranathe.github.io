@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon-32.png">
 <link rel="stylesheet" href="/static/type/fonts.css">
-<link rel="stylesheet" href="/case-studies/guide.css?v=a51a48876">
+<link rel="stylesheet" href="/case-studies/guide.css?v=a86f10c74">
 <link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
 <script type="module" src="/case-studies/guide.mjs?v=d75c4aa8b"></script><script type="module" src="audit.mjs?v=25777e7f8"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
@@ -26,7 +26,7 @@
 <main data-case="payments" id="main">
 <nav class="trail" aria-label="Projects"><a href="/case-studies/">All projects</a><a href="/case-studies/payments/" aria-current="page">Payments</a><a href="/case-studies/filing-lens/">Filing Lens</a><a href="/case-studies/market-data/">Market data</a><a href="/case-studies/agent/">Reporting assistant</a></nav>
 <section class="opening">
-<div class="intro"><p class="eyebrow">Personal project · Payments · Sample data</p>
+<div class="intro"><p class="eyebrow">Personal project · Python, SQL and SQLite · Sample data</p>
 <h1>Finding a $140 error that matching totals hid</h1><p class="lead">A payment processor owes two shops $1,500 and pays out $1,500. Harbor still gets $140 too little, and Birch gets $140 too much. The batch total can’t show that.</p><p>I built a check that compares each shop, then joined it to a second check for missing fraud scores. Try the audit with five versions of the same batch. Every order is invented.</p>
 <div class="buttons"><a class="go" href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/batch-review">Source on GitHub</a><a class="go light" href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/51135419545">Passing tests</a></div></div>
 <div class="replay" id="audit" data-gt-id="P-SETTLEMENT"><p class="eyebrow">Sample data · Batch B-071</p><h2>Audit a payout batch</h2>
@@ -84,6 +84,6 @@ python3 -B review.py | diff -u example.json -
 python3 -B measure.py</code></pre>
 <p class="width">All 11 tests should pass and the diff should be empty. The last command times the check on your computer, so your numbers will differ.</p><div class="buttons"><a class="go" href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/batch-review">Open the project</a><a class="go light" href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/51135419545">View test run</a></div>
 <h3 class="further">Saved results and code</h3><div class="sources"><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/07090ef3ea52d1ca1f4f8ec2da576efd0ed02d5b/projects/batch-review/example.json">Five saved runs</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/07090ef3ea52d1ca1f4f8ec2da576efd0ed02d5b/projects/batch-review/benchmark.json">Timing results</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control">Payout audit code</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50834905598">Payout audit tests</a><a href="/lab/#scores">Late score demo</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247">Late score tests</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50922297187">Rust comparison</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/PROJECTS.md#check-the-published-numbers">How I check these numbers</a></div></section>
-<aside class="next"><p class="eyebrow">Next project</p><a href="/case-studies/filing-lens/">Using only the earnings figures public on that date</a></aside>
+<aside class="next"><p class="eyebrow">Next project</p><a href="/case-studies/filing-lens/">Showing which earnings figure was public on a date</a></aside>
 <footer><a href="/case-studies/">All projects</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="#main">Back to top</a></footer>
 </main></body></html>

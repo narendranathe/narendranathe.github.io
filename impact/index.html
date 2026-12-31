@@ -15,8 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon-32.png">
 <link rel="stylesheet" href="/static/type/fonts.css">
-<link rel="stylesheet" href="/reading.css?v=76af55ccc">
-<link rel="stylesheet" href="/stories.css?v=375ecf0cc">
+<link rel="stylesheet" href="/reading.css?v=eff0496f2">
+<link rel="stylesheet" href="/stories.css?v=90517716d">
 <link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
 <style>
 #history-lab{margin:1.3rem auto 2rem;padding:clamp(14px,3.1vw,26px);background:#10332e;border-radius:18px;color:#f6faf7}
@@ -43,10 +43,10 @@
 <main id="main">
 <div class="intro"><p class="label">ExponentHR · July 2024 to present</p>
 <h1>Production work at ExponentHR</h1>
-<p>ExponentHR runs payroll for hundreds of companies. I own releases and lead recovery for the warehouse behind their reports. In 2025 I mostly fixed wrong data across it. In 2026 I mostly rebuilt the pipelines and the release process.</p>
-<p class="scale" data-gt-id="E-WORK-ITEMS">53 work items for 16 client organizations, January 2025 to August 2026.</p></div>
-<nav class="onpage" aria-label="On this page"><a href="#trust">Data people can trust</a><a href="#running">Pipelines that keep running</a><a href="#faster">Faster, safer changes</a><a href="#built">New things I built</a></nav>
-<section class="group" id="trust"><h2>Data people can trust</h2>
+<p>ExponentHR runs payroll for hundreds of companies. I’m the primary developer of the warehouse behind their reports. I own its releases and lead recovery. In 2025 I mostly fixed wrong data across it. In 2026 I mostly rebuilt the pipelines and the release process.</p>
+<p class="scale" data-gt-id="E-LOAD-METRICS,E-CADENCE,E-WORK-ITEMS">Loads went from 30 minutes to under 8, with 67% less compute. Releases went from every 3 months to a planned 14-day cycle. 53 work items for 16 client organizations, January 2025 to August 2026.</p></div>
+<nav class="onpage" aria-label="On this page"><a href="#trust">Finding and fixing wrong data</a><a href="#running">Keeping nightly loads running</a><a href="#faster">Faster loads and releases</a><a href="#built">New data models and tools</a></nav>
+<section class="group" id="trust"><h2>Finding and fixing wrong data</h2>
 <article class="story" id="validation" data-gt-id="E-VALID">
 <p class="result"><b>Live</b><span>Runs on production data</span></p>
 <div><h3>I built checks so clients aren’t the first to find a data error</h3>
@@ -78,7 +78,7 @@
 <noscript><p>Joining on code alone gives four rows and $600. Adding the year returns two rows and $300.</p></noscript>
 <p><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/impact/history.sql">Run both joins in SQLite</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/scripts/test_history_sql.py">See the tests</a></p></div>
 </article></section>
-<section class="group" id="running"><h2>Pipelines that keep running</h2>
+<section class="group" id="running"><h2>Keeping nightly loads running</h2>
 <article class="story" id="nightly" data-gt-id="E-NIGHTLY">
 <p class="result"><b>0</b><span>Silent failures found in the job history since the change</span></p>
 <div><h3>Nightly jobs were failing without an error</h3>
@@ -104,7 +104,7 @@
 <p>A tester asked why a fix had missed one client. I compared every active load with our 13 maintenance batches and found 15 databases that weren’t in any of them.</p>
 <p>I planned the reloads in three phases with IT. Three failed when a log filled up, and I retried only those three. <a href="/writing/when-to-retry-a-reload/">Read how I planned it and what I’d change</a>.</p></div>
 </article></section>
-<section class="group" id="faster"><h2>Faster, safer changes</h2>
+<section class="group" id="faster"><h2>Faster loads and releases</h2>
 <article class="story" id="loads" data-gt-id="E-REFRESH,E-LOAD-METRICS,E-CDC-PREP">
 <p class="result"><b>67%</b><span>Less compute, measured with server CPU metrics</span></p>
 <div><h3>Loads went from 30 minutes to under 8</h3>
@@ -126,7 +126,7 @@
 <p>I rebuilt the copy tool in Azure DevOps so QA can start one directly. It refuses to run against a live production server. If a copy fails partway, it can be run again.</p>
 <p>I also found an old bug. The cleanup step erased its record of the scheduled jobs but left the jobs running. The tool now deletes the jobs themselves. It also catches a copy that gets stuck partway through a restore.</p></div>
 </article></section>
-<section class="group" id="built"><h2>New things I built</h2>
+<section class="group" id="built"><h2>New data models and tools</h2>
 <article class="story" id="models" data-gt-id="E-MODELS">
 <p class="result"><b>2</b><span>New subject areas, from first tables to reports</span></p>
 <div><h3>I designed two new subject areas in the warehouse</h3>

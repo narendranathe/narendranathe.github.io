@@ -23,7 +23,7 @@ li{margin-bottom:.8em;padding-left:.35em}
 ol,ul{padding-left:1.25rem}
 .label{font:600 .79rem/1.6 ui-monospace,Menlo,monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.15rem}
 .entry{border-top:1px solid var(--rule);padding-top:1.25rem;margin:1.8rem 0 .7rem;font-size:clamp(1.5rem,3vw,1.95rem);line-height:1.35}
-.entry a{display:inline-block;min-height:44px}
+.entry a{display:inline-block;padding:.5rem 0}
 figure{margin:2.2rem 0}
 svg{font-family:system-ui,sans-serif;width:100%;display:block}
 figcaption{font-size:.94rem;line-height:1.55;margin-top:.75rem;color:#3f5c53}
@@ -61,3 +61,4 @@ main .label{font-family:Mono,monospace;font-size:.82rem;letter-spacing:.075em}
 .system-diagram{--accent-warm:#116450;--fg-muted:#3d534e}
 hr{border:0;border-top:1px solid var(--rule);margin:2.5rem 0}
 main{max-width:52rem}
+@media(max-width:620px){main .table-wrap table{min-width:0;font-size:.9rem}main .table-wrap :is(td,th){padding:.6rem .35rem}}

@@ -574,7 +574,7 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
     assert hero.count('role="listitem"') == 4
     assert hero.count('class="stat s') == 4
     assert "67% less compute" in hero and "Planned release cycle" in hero
-    assert "I own releases and lead recovery for a payroll warehouse that serves hundreds of companies." in hero
+    assert "I’m the primary developer of a payroll warehouse that serves hundreds of companies. I own its releases and lead recovery." in hero
     assert hero.count("Up to date in 2 days. 3 reported it, I found 5 more.") == 2
     assert hero.count("Loads running again in one day, with IT") == 2
     assert "motion.js" not in homepage and "data-scene" not in hero
