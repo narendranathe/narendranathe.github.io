@@ -3,7 +3,7 @@ export const EXPECTED = Array.from({length: 50}, (_, i) => i + 1)
 const receipts = [...EXPECTED.slice(0, -1), 1]
 export const CASES = {
   duplicate: ['Repeated score', 'Transaction 1 was scored twice and transaction 50 wasn’t scored at all. There are still 50 receipts, so a count looks right.', 'Version 1 · read from Redis'],
-  late: ['Late score', 'Score 50 arrives and creates version 2. Readers ask for the new version, so the old count in Redis can’t be shown.', 'Version 2 · read from PostgreSQL'],
+  late: ['Late score', 'Score 50 arrives and the next check saves version 2. Readers look up the newest version, so they skip the old count in Redis.', 'Version 2 · read from PostgreSQL'],
   outage: ['Redis offline', 'Redis is down. The reviewer still sees the last finished check, read straight from PostgreSQL.', 'Version 2 · read from PostgreSQL']
 }
 export function scored(name) {

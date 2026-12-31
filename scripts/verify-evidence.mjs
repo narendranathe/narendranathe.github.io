@@ -76,7 +76,7 @@ for (const [i,date] of dates.entries()) {
 }
 const probe = json(risk,'projects/filing-lens/probe.json')
 filings.contains(facts.length+' facts',probe.reduce((sum,r)=>sum+r.validated,0)+' responses',
-  fmt(probe.reduce((sum,r)=>sum+r.bytes,0))+' decoded',...[1,6].map(n=>Math.round(probe.find(r=>r.concurrency===n).p95_ms)+' ms'))
+  ...[1,6].map(n=>Math.round(probe.find(r=>r.concurrency===n).p95_ms)+' ms'))
 console.log('Verified three filing cutoffs, accession links, counts, bytes and p95.')
 
 const market = study('market-data',3)

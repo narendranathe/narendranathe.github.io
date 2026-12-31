@@ -30,3 +30,4 @@ main{max-width:64rem}
 .worklinks a:hover{text-decoration:underline}
 .worklinks li{padding-left:0}
 .group>.links{margin:1.1rem 0 0}.group>.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+ul.smaller{margin-top:1.4rem}

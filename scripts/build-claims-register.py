@@ -128,7 +128,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-CDC-PREP": (
         "In 2025 I tested how changing a source table affects SQL Server change data capture and wrote down safe steps for the team.",
         "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
-    "E-RELEASES-2025": ("I supported eight releases in 2025.", "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
+    "E-RELEASES-2025": ("I supported releases on the quarterly schedule in 2025.", "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
     "E-MODELS": (
         "I designed a compliance data model from scratch. I wrote the first tables and rules for expense reporting in 2025 and supported its reports in 2026.",
         "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
