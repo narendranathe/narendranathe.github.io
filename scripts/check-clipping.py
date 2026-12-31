@@ -13,9 +13,10 @@ overflow-x:auto or overflow:hidden ancestor is clipped without the page
 ever growing, so that check passes while text is cut off. This one walks
 every element and reports both conditions.
 """
+import os
 import sys
 from playwright.sync_api import sync_playwright
-EXE = "/opt/pw-browsers/chromium-1194/chrome-linux/chrome"
+EXE = os.environ.get("CHROME", "/opt/pw-browsers/chromium")
 DEFAULT_PAGES = [
     "/index.html", "/impact/", "/case-studies/", "/case-studies/payments/",
     "/case-studies/filing-lens/", "/trace/", "/replays.html", "/resume/",

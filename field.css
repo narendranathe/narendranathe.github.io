@@ -186,7 +186,7 @@ h1{font-size:9vw;margin-top:16px}.social{gap:14px;margin-top:23px}.social a{gap:
 .reading a{display:block;font-size:1.05rem}.reading span{margin-top:6px;font-size:.89rem}
 .timeline summary span{font-size:.78rem}.columns{gap:34px}
 }
-@media(max-width:365px){.social a{font-size:.86rem}.social{gap:10px}.hero .social .btn{padding-inline:9px}.experiment{padding:18px 13px}.sequence span{padding-left:16px;font-size:.82rem}.cap{gap:5px}.cap span+span{font-size:.74rem}.options button{padding-inline:8px}}
+@media(max-width:365px){.social a{font-size:.86rem}.social{gap:10px}.hero .social .btn{padding-inline:9px}.experiment{padding:18px 13px}.sequence span{padding-left:16px;font-size:.82rem}.cap{gap:5px}.cap span+span{font-size:.76rem}.options button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media print{header,.demo,.experiment,.film,dialog,button{display:none!important}.intro,.pair{display:block}.hero,.who p,.identity strong,.identity span,footer,footer p{background:white;color:black}.wrap{width:100%}section,.projects,footer{padding-block:15px!important}article,.incident{break-inside:avoid}}
 

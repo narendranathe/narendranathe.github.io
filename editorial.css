@@ -379,3 +379,4 @@ footer .colophon a{font-size:13px;letter-spacing:0;font-weight:400;text-transfor
 }
 
 dialog video::cue{font-size:clamp(13px,3.6vw,23px)}
+@media(max-width:360px){.tools{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 16px}.tools a{font-size:12.5px}}
