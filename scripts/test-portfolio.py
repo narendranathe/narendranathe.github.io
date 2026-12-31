@@ -111,18 +111,22 @@ def extract_visible_text(html: str) -> str:
 FORBIDDEN_SCRAPPED_CLAIMS: tuple[str, ...] = (
     "400 enterprise client",
     "400+ enterprise client",
-    "catalog-driven nl-to-sql",
-    "faiss retrieval",
 )
+
+# Two and three word phrases that stay off every public file, stored as hashes.
+WITHHELD_HASHES = frozenset((
+    "fd7496359deeb9aee53b",
+    "709f9bbcb2681be9e1e6",
+    "1e717cb3f8e84ceabac2",
+    "88fe03c4c2b2cb4b82ed",
+    "f0080f9bd71c2f40bbc7",
+    "549b79b9c35bf80213f2",
+    "c2671b5d99a71db19f24",
+))
 
 # Phrases that stay off every public file. All entries are lowercase.
 NEVER_PUBLISH: tuple[str, ...] = (
     "containerized aag",
-    "foundry bi engine",
-    "architecture 4",
-    "faiss concept index",
-    "networkx join resolver",
-    "claude query planner",
     "47.8 tps",
     "15k+ records",
     "sub-5s",
@@ -355,6 +359,12 @@ def test_no_en_or_em_dashes_in_public_copy() -> None:
     assert not failures, "en or em dash in public copy:\n  " + "\n  ".join(failures[:20])
 
 
+def has_withheld_phrase(text: str) -> bool:
+    words = re.findall(r"[a-z0-9][a-z0-9-]*", text.lower())
+    return any(hashlib.sha256(" ".join(words[i:i + n]).encode()).hexdigest()[:20] in WITHHELD_HASHES
+               for n in (2, 3) for i in range(len(words) - n + 1))
+
+
 def test_withheld_claims_stay_off_every_page() -> None:
     failures: list[str] = []
     for page in public_surfaces():
@@ -363,10 +373,12 @@ def test_withheld_claims_stay_off_every_page() -> None:
         for phrase in NEVER_PUBLISH + FORBIDDEN_SCRAPPED_CLAIMS:
             if any(phrase in text for text in texts):
                 failures.append(f"{name(page)}: {phrase!r}")
+        failures += [f"{name(page)}: a withheld phrase" for text in texts if text and has_withheld_phrase(text)]
     assert not failures, "withheld claim on a public page:\n  " + "\n  ".join(failures)
 
 
 def test_role_is_accurate() -> None:
+    assert json.loads((REPO_ROOT / ".well-known/resume.json").read_text())["page_count"] == 1, "the Resume must fit on one page"
     for page in public_surfaces():
         body = page.read_text(encoding="utf-8")
         assert not re.search(r"senior (?:ai|data|ml|analytics)[\w /]*engineer", body, re.I), name(page)
