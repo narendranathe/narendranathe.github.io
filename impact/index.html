@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Production work at ExponentHR · Narendranath Edara</title>
-<meta name="description" content="What I fixed, rebuilt and designed for a payroll warehouse that serves hundreds of companies, with who did what and how I measured each result.">
+<meta name="description" content="Hundreds of companies run payroll with us. Most of 2025 was fixing data in the warehouse behind their reports. In 2026 it’s mostly been rebuilding the pipelines and how we release.">
 <link rel="canonical" href="https://narendranathe.github.io/impact/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Production work at ExponentHR">
 <meta property="og:url" content="https://narendranathe.github.io/impact/">
-<meta property="og:description" content="What I fixed, rebuilt and designed for a payroll warehouse that serves hundreds of companies, with who did what and how I measured each result.">
+<meta property="og:description" content="Hundreds of companies run payroll with us. Most of 2025 was fixing data in the warehouse behind their reports. In 2026 it’s mostly been rebuilding the pipelines and how we release.">
 <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,31 +43,31 @@
 <main id="main">
 <div class="intro"><p class="label">ExponentHR · July 2024 to present</p>
 <h1>Production work at ExponentHR</h1>
-<p>ExponentHR runs payroll for hundreds of companies. I’m the primary developer of the warehouse behind their reports. I own its releases and lead recovery. In 2025 I mostly fixed wrong data across it. In 2026 I mostly rebuilt the pipelines and the release process.</p>
-<p class="scale" data-gt-id="E-LOAD-METRICS,E-CADENCE,E-WORK-ITEMS">Loads went from 30 minutes to under 8, with 67% less compute. Releases went from every 3 months to a planned 14-day cycle. 53 work items for 16 client organizations, January 2025 to August 2026.</p></div>
+<p>I’m a data engineer at ExponentHR. Hundreds of companies run payroll with us, and I’m the primary developer of the warehouse behind their reports. The releases are mine, and when a load goes wrong I lead the recovery. Most of 2025 was fixing data. In 2026 it’s mostly been rebuilding the pipelines and how we release.</p>
+<p class="scale" data-gt-id="E-LOAD-METRICS,E-CADENCE,E-WORK-ITEMS">A load used to take 30 minutes and now it’s under 8, with 67% less compute. We went from releasing every 3 months to a planned 14-day cycle. My count from January 2025 to August 2026 includes 53 work items for 16 client organizations, and teammates finished some of them.</p></div>
 <nav class="onpage" aria-label="On this page"><a href="#trust">Finding and fixing wrong data</a><a href="#running">Keeping nightly loads running</a><a href="#faster">Faster loads and releases</a><a href="#built">New data models and tools</a></nav>
 <section class="group" id="trust"><h2>Finding and fixing wrong data</h2>
 <article class="story" id="validation" data-gt-id="E-VALID">
-<p class="result"><b>Live</b><span>Runs on production data</span></p>
-<div><h3>I built checks so clients aren’t the first to find a data error</h3>
-<p>In 2025 almost every data problem reached me the same way. A client noticed it first. I decided to change that without being asked.</p>
-<p>I built a framework where each check is a row in a control table. Adding a check means adding a row, so nobody has to write or release new code.</p>
-<p>To get it running I had to sort out security and connection problems with the infrastructure team. The checks now run on production data.</p></div>
+<p class="result"><b>Live</b><span>Checks on production data</span></p>
+<div><h3>The validation framework</h3>
+<p>I wanted us to catch data problems before a client did, so I built a framework where each check is a row in a control table.</p>
+<p>If you want another check, you add a row and there’s no new code to release.</p>
+<p>I worked with the infrastructure team to get the security and connections set up. It runs on production data now.</p></div>
 </article>
 <article class="story" id="paid-leave" data-gt-id="E-LEAVE">
-<p class="result"><b>4 clients</b><span>One cause, one table to fix it</span></p>
-<div><h3>Four paid leave complaints came from one design choice</h3>
-<p>Four clients reported paid leave problems that looked unrelated. One had the wrong accrual rate. Another saw rates on plans its employees couldn’t use.</p>
-<p>I traced the wrong rate in SQL. The load worked out every rate while it ran, so there was no stored rate to check and no place to record who was eligible. I could have corrected each client separately. The next client would have hit the same problem.</p>
-<p>I designed a table that stores each plan’s rates and keeps their history. A teammate and I worked out the eligibility rule together, and the team rolled the change out. Unused leave can turn into money when someone leaves the company, so these numbers have to be right.</p></div>
+<p class="result"><b>4 clients</b><span>One cause, one table for the rates</span></p>
+<div><h3>Paid leave rates</h3>
+<p>Four clients came to us with paid leave problems, and they didn’t look related. One had the wrong accrual rate, and another saw rates on plans its employees couldn’t use.</p>
+<p>I traced the wrong rate in SQL. The load worked out every rate while it ran and we never stored it, so there was nothing to check it against, and we had nowhere to record who was eligible.</p>
+<p>So I designed a table that holds the rates for each plan and keeps the history too. I worked out the eligibility rule with a teammate and the team rolled it out. The rate and eligibility problem is fixed now.</p></div>
 </article>
 <article class="story" id="rename" data-gt-id="E-HISTORY">
 <p class="result"><b>66 s → 1.4 s</b><span>Same rows, on a test server</span></p>
-<div><h3>A renamed pay code could double a total</h3>
-<p>I was tracing a missing employee through a report when I found a second problem. Renaming a pay code could give an old payment a new label, or make the payment appear twice.</p>
-<p>I mapped 29 places in existing reports that the change would touch. The business chose to keep the name that applied in each year. I moved the year into the table that stores descriptions, updated the full and incremental loads and built a repair for older records.</p>
-<p>My first correct query took 66 seconds on a test server with about 280,000 rows. I kept it as the reference and rewrote it with set-based joins. The new one took 1.4 seconds and returned the same rows. We released it in November 2026.</p>
-<p>Try the mistake below with two invented payments, $120 in 2024 and $180 in 2025. The total should be $300.</p>
+<div><h3>An old payment could show up twice</h3>
+<p>I was tracing a missing employee through a report when I noticed that renaming a pay code could give an old payment a new label or make it show up twice.</p>
+<p>I checked 29 places in the reports and kept the descriptions by year. I updated both the full and incremental loads and built a repair for older records.</p>
+<p>On a test server with about 280,000 rows, I got the query down from 66 seconds to 1.4 seconds with set-based joins, and it returned the same rows. We released the change in November 2026.</p>
+<p>Try it with two sample payments, $120 in 2024 and $180 in 2025. They should add up to $300.</p>
 <section id="history-lab" aria-label="Try two SQL joins" hidden>
 <p class="label">Interactive example · Sample data</p>
 <div class="buttons" role="group" aria-label="Match payments to descriptions by"><button data-key="code" aria-pressed="true">Code only</button><button data-key="year" aria-pressed="false">Code and year</button></div>
@@ -80,88 +80,88 @@
 </article></section>
 <section class="group" id="running"><h2>Keeping nightly loads running</h2>
 <article class="story" id="nightly" data-gt-id="E-NIGHTLY">
-<p class="result"><b>0</b><span>Silent failures found in the job history since the change</span></p>
-<div><h3>Nightly jobs were failing without an error</h3>
-<p>Our nightly jobs already started at different times. Some still stopped when no compute was free, and nothing recorded an error. I found three ways a job could fail without anyone knowing. It never started. It got stuck on one step. Or it crashed before writing an end time, so it looked as if it was still running.</p>
-<p>I built separate checks that read SSIS run history. They look for at least one completed run per client database, restart missed or stuck jobs and alert the team. IT added up to five automatic retries. Each retry uses extra compute time.</p>
-<p>Finding a failure early matters because SQL Server keeps its log of changed rows for a limited time. Once that passes, the missing changes can’t be read back. The checks have been live since spring 2026.</p></div>
+<p class="result"><b>0</b><span>Silent failures in the job history since spring 2026</span></p>
+<div><h3>A job could stop without an error</h3>
+<p>Our nightly jobs were competing for compute. We had already spread them across a fixed window, but when nothing was free a job would just stop and nothing recorded an error. I found the cause, and IT turned on up to five automatic retries around April 2026. The retries cost us some extra compute time, but without them those jobs would have failed without anyone noticing.</p>
+<p>I added error handling to record failures and built checks that read the SSIS run history for three kinds of failure. If a job has been sitting on one step for too long, they treat it as stuck and restart it, and if a job never started they start it. A job can also crash before it writes an end time, and then it looks like it’s still running, so the checks cover that too.</p>
+<p>They look for at least one completed run for every client database, and they alert the team. The job history shows no silent failures since the checks went live in spring 2026.</p></div>
 </article>
 <article class="story" id="clients" data-gt-id="E-SCOPE">
 <p class="result"><b>2 days</b><span>To bring all 8 clients up to date</span></p>
-<div><h3>Three clients reported missing data. I found five more.</h3>
-<p>We could have fixed only the three clients who reported it. I searched every client’s job history for loads that had ended early and found five more. This was a separate problem from the nightly failures above.</p>
-<p>IT fixed the jobs. We brought all eight clients up to date within two days.</p></div>
+<div><h3>The reports stopped updating</h3>
+<p>Three clients told us they were missing data. Their reports had stopped updating. I queried every client’s load history for jobs that had stopped after the first step, and that turned up five more with the same problem.</p>
+<p>IT fixed the jobs, and we had all eight up to date within two days. This was a separate problem from the jobs competing for compute.</p></div>
 </article>
 <article class="story" id="missing-updates" data-gt-id="E1-CDC">
 <p class="result"><b>Under 2 days</b><span>To restore one client’s data</span></p>
-<div><h3>I traced three missing updates from the source to the report</h3>
-<p>One client’s report showed old scores. SQL Server had recorded each change, and the job history showed the load had run afterward. The new scores still hadn’t reached the report.</p>
-<p>I followed three updates step by step until I found where they were lost. I tested a targeted repair against new and deleted records, then restored the client’s data.</p></div>
+<div><h3>One client’s scores</h3>
+<p>The report showed old scores and every job said it had run. I followed three updates from the source to the report. SQL Server had recorded each change and the load ran afterward, but the new scores never reached the report.</p>
+<p>I tested the repair against new and deleted records and had the client’s data back in under two days.</p></div>
 </article>
 <article class="story" id="recovery" data-gt-id="E-MAINT">
 <p class="result"><b>1 day</b><span>To get all 15 loading again, with IT</span></p>
-<div><h3>15 databases had been left out of maintenance</h3>
-<p>A tester asked why a fix had missed one client. I compared every active load with our 13 maintenance batches and found 15 databases that weren’t in any of them.</p>
-<p>I planned the reloads in three phases with IT. Three failed when a log filled up. IT freed space, and I retried only those three. <a href="/writing/when-to-retry-a-reload/">Read how I planned it and what I’d change</a>.</p></div>
+<div><h3>15 databases missing from maintenance</h3>
+<p>I found 15 databases that weren’t in any of our 13 maintenance batches and led the recovery with IT in three phases.</p>
+<p>When the log filled up, IT freed space and I reran just the three loads that failed. <a href="/writing/when-to-retry-a-reload/">The weekend reloads and what I’d change</a>.</p></div>
 </article></section>
 <section class="group" id="faster"><h2>Faster loads and releases</h2>
 <article class="story" id="loads" data-gt-id="E-REFRESH,E-LOAD-METRICS,E-CDC-PREP">
 <p class="result"><b>67%</b><span>Less compute, measured with server CPU metrics</span></p>
-<div><h3>Loads went from 30 minutes to under 8</h3>
-<p>I started in 2025 by testing what happens to SQL Server change data capture when someone changes a source table. It can miss a new column without raising an error. I wrote down safe steps for the team before I touched the loads.</p>
-<p>Then I replaced the full reloads. SSIS now reads only the changed rows, and a T-SQL merge matches them by key. If a batch runs twice, it updates the same rows again. The merge is harder to maintain than a full reload. I took that on because the old way reread every row, every time.</p>
+<div><h3>Full reloads and change data capture</h3>
+<p>A full reload read the whole table even on a quiet day. In 2025, before I changed anything, I tested what SQL Server change data capture does when someone changes the columns on a source table, because it can miss a new column and not give you an error. I wrote down the safe steps for the team.</p>
+<p>I replaced the full reloads, and now SSIS picks up only the changed rows and a T-SQL merge matches them by key, so if a batch runs twice it updates the same rows. A load used to take 30 minutes and now it’s under 8, with 67% less compute, and that number is from the server CPU metrics. The merge is more complex than a full reload, but I took that on because the old way kept rereading the whole table.</p>
 <p><a href="/replays.html#stock">Run a sample batch twice</a></p></div>
 </article>
 <article class="story" id="releases" data-gt-id="E2-CICD,E-CADENCE,E-RELEASES-2025">
 <p class="result"><b>15</b><span>Production releases in 2026, including hotfixes</span></p>
-<div><h3>Releases went from every 3 months to a planned 14-day cycle</h3>
-<p>We released every three months until we started two-week sprints at the end of 2025. I supported eight releases that year, and most of the time went to teams waiting on each other.</p>
-<p>In 2026 I took over releases in Azure DevOps across four environments. I automated the deployment steps for SSRS and Power BI and wrote the runbook IT uses. We try a change with one small client before rolling it out more widely.</p>
-<p>I kept the sign-off from QA, IT and the business. A deployment can succeed while the report is still wrong, so a person checks the numbers before clients see them.</p></div>
+<div><h3>From every 3 months to a planned 14-day cycle</h3>
+<p>We released every three months until we started two-week sprints at the end of 2025, which is how I ended up supporting eight releases that year. Most of the time went to teams waiting on each other.</p>
+<p>I drove the move to a planned 14-day cycle. We have a planning meeting every week with QA, IT and the business owners, and we set a date and agree on what to check. I manage releases across four environments in Azure DevOps. I automated the deployment steps for SSRS and Power BI, and I wrote the runbook IT uses.</p>
+<p>We’ve tried changes with one small client before rolling them out more widely. A deployment can finish fine and a report can still be wrong, so somebody still has to say if a change is ready. I coordinated sign-off with QA, IT and the business owners. I ran or coordinated 15 production releases in 2026, and that includes hotfixes.</p></div>
 </article>
 <article class="story" id="copies" data-gt-id="E-IDEM">
-<p class="result"><b>20 or more</b><span>Requests a day, each once about an hour of manual work</span></p>
-<div><h3>QA can request its own test databases</h3>
-<p>Testing a fix often needs a fresh copy of a client database. Each copy used to take someone about an hour of careful manual steps.</p>
-<p>I rebuilt the copy tool in Azure DevOps so QA can start one directly. It refuses to run against a live production server. If a copy fails partway, it can be run again.</p>
-<p>I also found an old bug. The cleanup step erased its record of the scheduled jobs but left the jobs running. The tool now deletes the jobs themselves. It also catches a copy that gets stuck partway through a restore.</p></div>
+<p class="result"><b>20 or more</b><span>Requests a day for test databases</span></p>
+<div><h3>Database copies for QA</h3>
+<p>Our old tool couldn’t copy databases into a contained SQL Server availability group, so developers and IT kept getting pulled in to finish the job. Each copy took about an hour by hand.</p>
+<p>I built the replacement in Azure DevOps, and QA can now ask for a copy directly. It checks disk space, sets up access, turns on change data capture, makes sure the database is reachable and emails the team.</p>
+<p>It won’t run against a live production server, and it catches a copy that gets stuck partway through a restore. If a copy fails, you can run it again. The old cleanup step erased its record of the scheduled jobs but left the jobs running, and the new one removes the jobs themselves.</p></div>
 </article></section>
 <section class="group" id="built"><h2>New data models and tools</h2>
 <article class="story" id="models" data-gt-id="E-MODELS">
-<p class="result"><b>2</b><span>New subject areas, one designed from scratch</span></p>
-<div><h3>I designed one new subject area and helped build another</h3>
-<p>The application held compliance data that nobody could report on. I designed the data model from scratch. I decided what one row stands for and linked it to the employee and organization tables other reports already use.</p>
-<p>For expense reporting, I scripted the first tables and rules in 2025 and supported the reports built on them in 2026.</p></div>
+<p class="result"><b>2</b><span>Reporting areas</span></p>
+<div><h3>Compliance and expense reporting</h3>
+<p>I designed the compliance data model from scratch.</p>
+<p>For expense reporting I wrote the first tables and rules in 2025, and in 2026 I supported the reports built on them.</p></div>
 </article>
 <article class="story" id="notebooks" data-gt-id="E-PYTHON,E-PYSPARK,E3-FABRIC,E-POWERBI">
 <p class="result"><b>PySpark</b><span>Notebooks in Fabric and Databricks</span></p>
-<div><h3>Notebooks and reports</h3>
-<p>I write PySpark notebooks in Microsoft Fabric and Databricks that read or write Delta tables, and I use Python scripts for work such as automation, data checks or deployment steps. I added primary keys to our reporting tables so they could be mirrored into Fabric, and they are now.</p>
-<p>In Power BI I build the models and measures, and I automated how reports are released through Azure DevOps.</p></div>
+<div><h3>PySpark notebooks and Power BI reports</h3>
+<p>I write PySpark notebooks in Microsoft Fabric and Databricks that work with Delta tables, and I use Python scripts for things like automation, data checks or deployment steps. Our reporting tables are mirrored into Fabric now, and I added the primary keys for that.</p>
+<p>In Power BI I build the models and measures. The reports get released through Azure DevOps, and I automated that part.</p></div>
 </article>
 <article class="story" id="assistants" data-gt-id="E-AICTX,E-MCP,E-GENIE">
-<p class="result"><b>9</b><span>Business areas getting shared definitions, in progress</span></p>
-<div><h3>I built a tool that flags joins likely to count a payment twice</h3>
-<p>It runs in Claude Code and knows how our tables relate. I also connected an onboarding assistant to our business definitions and table relationships through the Model Context Protocol.</p>
-<p>Now I’m defining which tables Databricks AI/BI Genie should join, and which rows each metric should count, across nine business areas. <a href="/replays.html#join-example">Try a sample join</a>.</p></div>
+<p class="result"><b>9</b><span>Business areas in the ongoing Genie work</span></p>
+<div><h3>Joins that can count a payment twice</h3>
+<p>I built a Claude Code tool that flags joins likely to count a payment twice, and I connected an onboarding assistant to our business definitions through the Model Context Protocol.</p>
+<p>I’m working out which tables Databricks AI/BI Genie should join and which rows each metric should count across nine business areas. <a href="/replays.html#join-example">Try a sample join</a>.</p></div>
 </article></section>
 <section class="group" id="smaller"><h2>Smaller fixes</h2>
 <ul class="smaller" data-gt-id="E-SMALLER">
-<li>Corrected employee history dates for one client, so looking up a date returns one row.</li>
-<li>Shipped two urgent production fixes in 2025, outside the normal release schedule.</li>
-<li>Supplied the rule that keeps contractors out of W-4 tax data. A teammate made the fix.</li>
-<li>Stopped repeated time records from inflating project hours, then cleaned up the old records for the one client affected.</li>
-<li>Supported the data changes for a SECURE 2.0 release. SECURE 2.0 is a US retirement law with fixed deadlines.</li></ul></section>
+<li>I corrected the dates in one client’s employee history, so when you look up a date you get one row.</li>
+<li>I shipped two urgent production fixes outside the normal release schedule in 2025.</li>
+<li>I supplied the rule that keeps contractors out of W-4 data, and a teammate made the fix.</li>
+<li>I stopped repeated time records from inflating project hours and cleaned up the old records for the one client affected.</li>
+<li>I supported the data changes for a SECURE 2.0 release.</li></ul></section>
 <section class="group"><h2 id="measurements">How I measured these results</h2>
 <div class="table-wrap cardrows" tabindex="0" role="region" aria-label="How each result was measured"><table><thead><tr><th scope="col">Result</th><th scope="col">Where the number comes from</th></tr></thead><tbody>
-<tr><td>30 minutes to under 8</td><td>Time per load before and after change data capture. The 67% drop in compute comes from server CPU metrics.</td></tr>
+<tr><td>30 minutes to under 8</td><td>The times are for one load before and after I switched to change data capture, and the 67% drop in compute comes from server CPU metrics.</td></tr>
 <tr><td>No silent failures</td><td>SSIS run history since the checks went live in spring 2026.</td></tr>
-<tr><td>66 seconds to 1.4</td><td>One query on a test server with about 280,000 rows. I compared every row with the first correct version.</td></tr>
-<tr data-gt-id="E-VIEW"><td>572,140 rows, no differences</td><td>A SQL view I proposed in place of a table projected to reach 42 million rows for one client. I checked it against the prototype and a separate calculation from the source. Merged, awaiting release as of December 22, 2026.</td></tr>
-<tr><td>14-day release cycle</td><td>The planned schedule. The 15 releases in 2026 include hotfixes between scheduled dates.</td></tr>
-<tr><td>20 or more copies a day</td><td>Typical daily requests. One hour is what a copy took by hand.</td></tr>
-<tr data-gt-id="E-OWN"><td>132 of 186 code changes</td><td>My share, 71%, of merged pull requests across seven repositories in 2026. I left out merges that only moved code between environments.</td></tr>
-<tr><td>53 work items</td><td>Tracked items from January 2025 to August 2026, each counted once. Teammates finished some of them.</td></tr>
+<tr><td>66 seconds to 1.4</td><td>Both queries returned the same rows on a test server with about 280,000 rows.</td></tr>
+<tr data-gt-id="E-VIEW"><td>572,140 rows, no differences</td><td>I projected about 42 million rows for one client and proposed a SQL view for schedules. All 572,140 rows matched in both checks. The view was merged and awaiting release as of December 22, 2026.</td></tr>
+<tr><td>Planned 14-day release cycle</td><td>The 15 production releases I ran or coordinated in 2026 include hotfixes between scheduled dates.</td></tr>
+<tr><td>20 or more requests a day</td><td>These are requests for test databases. A copy used to take about an hour by hand.</td></tr>
+<tr data-gt-id="E-OWN"><td>132 of 186 code changes</td><td>I wrote 71% of the code changes merged across seven repositories in 2026. I left out merges that only moved code between environments.</td></tr>
+<tr><td>53 work items</td><td>I counted each item once from January 2025 to August 2026, including the ones teammates finished.</td></tr>
 </tbody></table></div>
 <p>Results through December 22, 2026. I describe the work in general terms and leave out client names and internal system names.</p></section>
 <nav class="next" aria-label="Related work"><a href="/case-studies/">Personal projects you can run</a><a href="/resume/">Read my Resume</a></nav>
