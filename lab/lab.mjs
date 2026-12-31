@@ -1,5 +1,6 @@
-import {kv,lstm,rust} from './deep.mjs?v=38fe08b68';
-const additional={kv,lstm,rust};
+import {kv,lstm,rust} from './deep.mjs?v=00ba5df08';
+import {showScores} from './scores.mjs?v=439d57ad2';
+const additional={kv,lstm,rust,scores:()=>showScores($('view'))};
 import {evaluate} from './engine.mjs';
 import {investigate, classify} from './agent.mjs';
 const $ = id => document.getElementById(id);
@@ -12,28 +13,28 @@ const read = async name => {
 const repo='https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/';
 const pages={
  agent: {
-  title:'Tracing an extra $320 to a repeated order',lead:'The orders add up to $960. The report says $1,280. Ask the agent to trace the difference, then change the data and watch which checks it runs.',
-  source:'agent.mjs',tag:'Synthetic data',steps:[
-   ['Request','A question about revenue, freshness or missing scores.'],
-   ['Intent classifier','Compare words with 21 labeled examples. Stop on ambiguity.'],
-   ['Read-only tools','Pick a check, inspect its result and call a follow-up if needed.'],
-   ['Decision','Show the evidence and recommend whether to publish.']],
-  limit:'The router uses nearest-neighbor text classification and a fixed policy. The checks run locally on sample rows. No LLM or external database is called. A “hold” is a recommendation.'
+  title:'Tracing an extra $320 to a repeated order',lead:'The orders add up to $960 and the report says $1,280. Run the agent to find the difference, then change the data and see which checks it picks.',
+  source:'agent.mjs',tag:'Sample data',steps:[
+   ['Request','A question about revenue, late data or missing scores.'],
+   ['Choosing a check','Compare the words with 21 labeled examples. If two match equally well, ask again.'],
+   ['Read-only checks','Run one, read the result and run another if needed.'],
+   ['Decision','Show what was found and whether to publish.']],
+  limit:'It matches words and follows fixed rules. No language model or outside database is called. “Hold” is a recommendation, so a person still decides.'
  },
  context:{
-  title:'Finding the source a shorter prompt loses',lead:'Try to fit the reading material for eight questions into fewer tokens. Reduce the limit until an answer loses a source it needs.',
+  title:'How short a prompt can get before it loses a source',lead:'Eight questions share 12 short documents. Lower the token limit and watch which questions lose a source they need.',
   source:'engine.mjs',tag:'o200k_base',steps:[
-    ['Question set','Eight labeled questions, each requiring one or two sources.'],
-    ['Retrieval','BM25 ranks 12 short runbook entries for each question.'],
-    ['Token budget','Pack whole entries in rank order, skipping any that do not fit.'],
-    ['Evaluation','Check whether the selected set includes every required source.']],
-  limit:'The baseline includes all 12 documents for every question. Input counts cover retrieved text only, including headings and separators. Labels are used only after selection. These eight synthetic cases measure evidence coverage. They do not measure generated answers, latency or a change in an API bill.'
+    ['Questions','Eight, each needing one or two sources.'],
+    ['Ranking','BM25, a word-based ranking, sorts 12 short documents.'],
+    ['Token limit','Add whole documents in order and skip any that don’t fit.'],
+    ['Check','See whether every needed source is still there.']],
+  limit:'Token counts cover the documents only. The answers are checked after the documents are chosen, so the ranking can’t see them. Eight invented questions show which sources survive. They don’t show how good a written answer would be, or how fast.'
  },
 
 };
 function shell(key,settings){
   const p=pages[key];
-  document.title=p.title+' | Narendranath Edara';
+  document.title=p.title+' · Narendranath Edara';
   $('view').innerHTML=`<div class="flex"><h1>${p.title}</h1><span class="flag">${p.tag}</span></div>
   <p class="lead">${p.lead}</p>
   <div class="grid"><div class="settings">${settings}</div><div id="display" class="display" aria-live="polite" aria-atomic="true"></div></div>
@@ -41,8 +42,7 @@ function shell(key,settings){
   <div class="legs">${p.steps.map(([title,detail])=>`<div><b>${title}</b><p>${detail}</p></div>`).join('')}</div>
   <p>${p.limit}</p><a href="${repo+p.source}">View source</a><a href="${repo}checks.mjs">Regression tests</a>
   ${key==='context'?`<a href="${repo}tokenize.mjs">Tokenizer</a><a href="questions.json">Question set</a>`:''}
-  <a href="/static/demos/${key}.mp4">Watch MP4</a>
-  <a href="${{agent:'#lstm',context:'#kv'}[key]}">${{agent:'Forecast the next delay',context:'Inspect the KV cache'}[key]}</a>
+  <a href="${{agent:'#lstm',context:'#kv'}[key]}">${{agent:'Next: forecast a delay',context:'Next: reuse a prompt'}[key]}</a>
   <div id="proof"></div></section>`;
 }
 function buttons(labels,sel=0){
@@ -135,6 +135,6 @@ async function render(){
   if(key==='context') showContext(q,docs,counts);
   window.scrollTo(0,0);
 }
-function loadView(){return render().catch(()=>{$('view').innerHTML='<h1>Unable to load the data</h1><p><a href="/#projects">Watch the recordings</a> or reload to try again.</p>'});}
+function loadView(){return render().catch(()=>{$('view').innerHTML='<h1>The data didn’t load</h1><p>Reload to try again, or <a href="/case-studies/">read about the projects</a>.</p>'});}
 window.addEventListener('hashchange',loadView);
 loadView();

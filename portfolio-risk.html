@@ -1,54 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio risk analytics | Narendranath Edara</title>
-  <meta name="description" content="I built two ways to inspect a simulated market feed. One shows what Spark processed in the last five seconds. The other saves the original events so I can revisit them later.">
-  <meta name="author" content="Narendranath Edara">
-  <meta property="og:title" content="A Kafka and Spark pipeline for simulated market prices">
-  <meta property="og:description" content="I built two ways to inspect a simulated market feed. One shows what Spark processed in the last five seconds. The other saves the original events so I can revisit them later.">
-  <meta property="og:type" content="article">
-  <link rel="canonical" href="https://narendranathe.github.io/portfolio-risk.html">
-  <link rel="icon" href="/static/favicon.ico">
-  <link rel="stylesheet" href="/reading.css?v=76af55ccc">
-<link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Kafka and Spark pipeline for simulated market prices · Narendranath Edara</title>
+<meta name="description" content="Two views of a simulated price feed: what Spark processed in the last five seconds, and every original event kept in Delta Lake for replay.">
+<link rel="canonical" href="https://narendranathe.github.io/portfolio-risk.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Kafka and Spark pipeline for simulated market prices">
+<meta property="og:url" content="https://narendranathe.github.io/portfolio-risk.html">
+<meta property="og:description" content="Two views of a simulated price feed: what Spark processed in the last five seconds, and every original event kept in Delta Lake for replay.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicon-32.png">
+<link rel="stylesheet" href="/static/type/fonts.css">
+<link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
-  <main id="main"><article>
-      <p class="label">Portfolio risk analytics &middot; Spark Structured Streaming</p>
-      <h1>A Kafka and Spark pipeline for simulated market prices</h1>
-      <p class="lede">A price update reaches Spark a few seconds late. Should it appear in the window when the trade happened or the one when Spark saw it? I kept both clocks in a simulated market feed so I could answer each question.</p>
-      <p class="stack">Kafka, Spark Structured Streaming, Delta Lake, FastAPI and Streamlit</p>
-      <p><strong>Related project</strong> · <a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch">Market feed monitor on GitHub</a> · <a href="/case-studies/#lstm">View results</a> · <a href="/lab/#lstm">Interactive demo</a></p>
-      <section>
-        <h2>A late price lands in the next window</h2>
-        <p>Imagine a tick generated at 10:00:04 that reaches Spark at 10:00:07. An event-time calculation would place it in the window starting at 10:00:00. My processing-time job places it in the next window.</p>
-        <p>The Spark query adds a processing timestamp, uses a ten-second watermark and groups ticks by symbol in five-second processing-time windows. It prints the tick count, average, minimum, maximum and volume to the console.</p>
-      </section>
-      <section>
-        <h2>Every raw event stays in Delta Lake</h2>
-        <p>A separate consumer appends the raw events to Delta Lake. It keeps the event time, Kafka record timestamp and ingestion time. With that record, I can compare arrival order with market order and recompute a window under a different rule.</p>
-      </section>
-      <section>
-        <h2>What the dashboard reads</h2>
-        <p>The FastAPI service reads the latest processed CSV or generates sample prices when the file is missing or unreadable. It calculates historical value at risk for each symbol. Streamlit calls the API separately from the Spark jobs.</p>
-        <p>Before using this as a live dashboard, I would connect the API to a validated data source, show its age and mark simulated responses explicitly. An up-to-date screen can still be displaying old or simulated prices.</p>
-      </section>
-      <section>
-        <h2>Explore the code</h2>
-        <p class="code-links">
-          <a href="https://github.com/narendranathe/portfolio-risk-analytics">Repository</a>
-          <a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py">Windowing code</a>
-          <a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py">Delta writer</a>
-          <a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/api/main.py">API data source</a>
-        </p>
-      </section>
-</article><nav class="next" aria-label="Related work"><a href="fintune.html">Next project &middot; FinTune</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer>
-</body>
-</html>
+<main id="main"><article data-gt-id="P-RISK">
+<p class="label">Personal project · Simulated prices</p>
+<h1>A Kafka and Spark pipeline for simulated market prices</h1>
+<p>A trade happens at 10:00:04 and reaches Spark at 10:00:07. Those two times put it in different five-second windows. I kept both, so I can report on either one.</p>
+<p class="stack">Kafka, Spark Structured Streaming, Delta Lake, FastAPI and Streamlit</p>
+<h2>A late price lands in the next window</h2>
+<p>The Spark job groups trades by symbol in five-second processing-time windows. The late trade goes into the window that starts at 10:00:05, because that’s when it arrived. The job prints the count, average, lowest, highest and volume.</p>
+<p>That suits a view of how busy the feed is. For a price chart I’d group by trade time, with a rule for late corrections.</p>
+<h2>Every original event is kept</h2>
+<p>A second consumer saves the raw events to Delta Lake with the event time, the Kafka record timestamp and the time they were stored. If a rule changes, I can run it again on the original data.</p>
+<h2>The dashboard needs one more step</h2>
+<p>The API reads the latest saved file and makes up sample prices if that file is missing. A screen can look current while the prices are old or invented. Before live use, I’d show the age of the data and label sample prices clearly.</p>
+<p class="code-links"><a href="https://github.com/narendranathe/portfolio-risk-analytics">Repository</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py">Windowing code</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py">Delta writer</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/api/main.py">API</a></p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/market-data/">Spotting a price feed that has stopped</a><a href="/case-studies/">All projects</a></nav></main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

@@ -1,14 +1,14 @@
-# What should an assistant check before quoting revenue?
+# An assistant checks the total before it quotes revenue
 
 [Interactive case study](https://narendranathe.github.io/case-studies/agent/) · [Adjust the cost assumptions](https://narendranathe.github.io/case-studies/agent/#estimate) · [Test run](https://github.com/narendranathe/narendranathe.github.io/actions/runs/51130625067)
 
 The dashboard says $1,280. The order ledger says $960. I’d want the assistant to find the repeated order before it wrote a convincing explanation for the wrong number.
 
-At ExponentHR I built a Claude Code tool to help check table joins. I recreated a common trap with fictional orders. Both 81 and 82 are worth $320. Only 81 appears twice after the join. Which field should an assistant trust? [How I work with data and AI tools](https://narendranathe.github.io/#skills)
+At ExponentHR I built a Claude Code tool to help check table joins. I recreated a common trap with fictional orders. Both 81 and 82 are worth $320. Only 81 appears twice after the join. The assistant has to match on the order ID, because the amounts are the same.
 
 ## At the camera shop
 
-[Try all three decisions](https://narendranathe.github.io/#try). I use one order ledger to illustrate two different ways to get the wrong number. Joining to items can duplicate revenue at read time. Accepting a repeated correction can change a balance twice at write time. The retrieval exercise tests a different question. Will the assistant even see the definition of revenue?
+[Try the experiments](https://narendranathe.github.io/lab/). I use one order ledger to illustrate two different ways to get the wrong number. Joining to items can duplicate revenue at read time. Accepting a repeated correction can change a balance twice at write time. The retrieval exercise tests a different question. Will the assistant even see the definition of revenue?
 
 | Stage | Input and rule | What the visitor can inspect |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ The [10,000-ID regression](release.test.mjs) checks an out-of-order arrival and 
 
 Run `node lab/checks.mjs` from the repository root. [Merge implementation](release.mjs) · [Payment examples and cost model](https://narendranathe.github.io/case-studies/payments/)
 
-## Who would use this?
+## Where this fits
 
 An analytics team could use this as a release check when it changes runbooks, routing examples or the token budget for a support assistant.
 
@@ -81,7 +81,7 @@ The tests count 3,856 document tokens with the entire corpus and 601 after ranki
 
 [Change the budget](https://narendranathe.github.io/lab/#context) · [Tool code](https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/agent.mjs) · [Ranking code](https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/engine.mjs) · [Required sources](https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/questions.json) · [KV cache demo](https://narendranathe.github.io/lab/#kv) · [Historical names](https://narendranathe.github.io/impact/#rename)
 
-## What would the shorter input be worth?
+## What the shorter input saves
 
 For 100,000 similar questions, (3,856 − 601) ÷ 8 × 100,000 gives 40,687,500 fewer document tokens. At an assumed $1 per million, the modeled difference is $40.69 per month.
 

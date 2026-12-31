@@ -1,0 +1,30 @@
+/* Work and project pages. Each story keeps its result in the margin. */
+main{max-width:64rem}
+.intro{max-width:46rem}
+.scale{border-left:3px solid var(--link);padding-left:1rem;margin:1.6rem 0}
+.onpage{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1.6rem;border-top:1px solid var(--rule);margin:2.2rem 0 0}
+.onpage a{padding:.9rem 0;min-height:44px;line-height:1.35;font-weight:650;text-decoration:none;border-bottom:1px solid var(--rule)}
+.onpage a:hover{text-decoration:underline}
+.group>h2{margin:3.6rem 0 0;padding-bottom:1rem;border-bottom:2px solid var(--link)}
+.story{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:0 2.6rem;padding:2rem 0 1.4rem;border-bottom:1px solid var(--rule);scroll-margin-top:5.5rem}
+.group .story:last-child{border-bottom:0}
+.story h3{font:400 1.55rem/1.22 Georgia,'Times New Roman',serif;letter-spacing:-.03em;margin:0 0 .8rem;text-wrap:balance}
+.story>div{min-width:0}
+.story p{margin-bottom:.95em}
+.result{margin:0;color:var(--ink)}
+.result b{display:block;font:400 1.72rem/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.04em;color:var(--link)}
+.result span{display:block;font-size:.94rem;line-height:1.42;margin-top:.45rem;color:#3d534e}
+.smaller li{margin-bottom:.75em}
+@media(max-width:760px){
+ .onpage{grid-template-columns:1fr 1fr}
+ .story{grid-template-columns:1fr;gap:.9rem 0;padding:1.6rem 0 1rem}
+ .result{order:2;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .7rem;border-left:3px solid var(--link);padding-left:.8rem;margin-bottom:.8rem}
+ .result b{font-size:1.35rem}.result span{margin-top:0}
+ .group>h2{margin-top:2.6rem}
+}
+.story .links{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;margin:0}
+.story .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.worklinks{list-style:none;padding:0;margin:0}
+.worklinks li{margin:0;border-bottom:1px solid var(--rule)}
+.worklinks a{display:flex;align-items:center;min-height:44px;padding:.85rem 0;font:400 1.3rem/1.3 Georgia,'Times New Roman',serif;letter-spacing:-.025em;text-decoration:none}
+.worklinks a:hover{text-decoration:underline}

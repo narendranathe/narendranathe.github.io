@@ -10,6 +10,10 @@
 <meta property="og:url" content="https://narendranathe.github.io/resume/">
 <meta property="og:description" content="Data Engineer on a payroll reporting warehouse serving hundreds of companies. I own releases, lead recovery when data goes missing and build checks that catch failed loads.">
 <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon-32.png?v=0e3a4ccb">
 <link rel="stylesheet" href="/static/type/fonts.css">
 <link rel="stylesheet" href="/reader-nav.css?v=38f449f36">
@@ -73,7 +77,7 @@ footer{margin-top:0;justify-content:space-between;padding-bottom:2.5rem}
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
 <main id="main">
 <article class="cv">
@@ -90,15 +94,16 @@ footer{margin-top:0;justify-content:space-between;padding-bottom:2.5rem}
   <h3><span><strong>Data Engineer</strong> | <em>ExponentHR</em></span> <span class="date">July 2024 - Present | Dallas, TX</span></h3>
   <p class="role-summary"><em>Primary developer for a multi-tenant payroll warehouse built on SQL Server and SSIS.</em></p>
   <ul>
-    <li data-gt-id="E-NIGHTLY">Traced silent failures in nightly jobs to competition for compute. Built error handling and checks that restart missed or stuck jobs and alert the team. IT added automatic retries. Job history shows <strong>no silent failures</strong> since.</li>
+    <li data-gt-id="E-NIGHTLY">Traced silent failures in nightly jobs to competition for compute. Built error handling and checks that restart missed or stuck jobs and alert the team. IT added automatic retries. Job history shows <strong>no silent failures</strong> since spring 2026.</li>
     <li data-gt-id="E-LOAD-METRICS, E-REFRESH">Replaced full reloads with change data capture, cutting load time from <strong>30 minutes to under 8</strong> and compute by <strong>67%</strong>, measured with server CPU metrics. Changes merge by key, so a rerun does not duplicate rows.</li>
     <li data-gt-id="E-CADENCE, E2-CICD">Drove the move from quarterly releases to a planned <strong>14-day cycle</strong>. Ran or coordinated <strong>15 production releases</strong> in 2026, including hotfixes, across four environments with QA, IT and business owners.</li>
+    <li data-gt-id="E-VALID">Built a <strong>data validation framework</strong> for production data. Each check is a row in a control table, so adding one needs no new code.</li>
     <li data-gt-id="E-SCOPE">Checked every client’s job history after three clients reported missing data and found five more affected. Worked with IT to bring <strong>all eight</strong> up to date within two days.</li>
     <li data-gt-id="E-MAINT">Found <strong>15 databases</strong> missing from scheduled maintenance. Led a phased recovery with IT and retried only the three failed loads after IT freed log space. All 15 resumed scheduled loads that evening.</li>
+    <li data-gt-id="E-LEAVE, E-MODELS">Traced paid leave errors at <strong>four clients</strong> to one cause and designed the table that fixed it. Also designed a new compliance data model.</li>
     <li data-gt-id="E-HISTORY">Kept past payroll reports accurate when pay codes changed names by storing descriptions by year. On a test server with about 280,000 rows, set-based joins cut query time from <strong>66 to 1.4 seconds</strong> with identical results.</li>
-    <li data-gt-id="E-IDEM">Rebuilt a SQL Server database copy tool so QA could request its own test databases. Automated disk checks, cleanup and notifications in Azure Pipelines. The workflow ran about <strong>70 times</strong> in 2026.</li>
-    <li data-gt-id="E-AICTX, E-MCP">Built a <strong>Claude Code tool</strong> that helps developers catch SQL joins that could count a payment twice. Connected an employee onboarding assistant to business definitions and table relationships through MCP.</li>
-    <li data-gt-id="E-GENIE">Defining how tables join and which rows each metric counts across <strong>nine business areas</strong> in Databricks AI/BI Genie.</li>
+    <li data-gt-id="E-IDEM">Rebuilt the database copy tool so QA can request its own test databases. It handles <strong>20 or more requests a day</strong>, each once about an hour of manual work, and can’t run against a live production server.</li>
+    <li data-gt-id="E-AICTX, E-MCP, E-GENIE">Built a <strong>Claude Code tool</strong> that flags SQL joins that could count a payment twice and connected an onboarding assistant to business definitions through MCP. Defining joins and metrics for Databricks AI/BI Genie across <strong>nine business areas</strong>.</li>
   </ul>
 </section>
 <section class="cv-role" data-gt-id="M2, M3, M-COST">
@@ -149,5 +154,5 @@ footer{margin-top:0;justify-content:space-between;padding-bottom:2.5rem}
 <p class="edu"><span>Gayatri Vidya Parishad College of Engineering - B.Tech. in Mechanical Engineering</span> <span class="date">May 2017</span></p>
 <p><a href="https://learn.microsoft.com/en-us/users/narendranathedara-5832/credentials/5e2a5d5c02717f71" data-gt-id="CERT-DP700">Microsoft Certified Fabric Data Engineer Associate (DP-700)</a> | <a href="https://doi.org/10.1080/10495142.2025.2525123" data-gt-id="M4">Peer-reviewed research on visitor sentiment, 2025</a></p>
 </article>
-<nav class="next" aria-label="Related work"><a href="/lab/#agent">Try the data quality agent</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>
+<nav class="next" aria-label="Related work"><a href="/impact/">Production work in detail</a><a href="/case-studies/">Projects you can run</a></nav></main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

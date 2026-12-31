@@ -85,3 +85,8 @@ nav a:focus:not(:focus-visible){outline:none}
  .deep .settings:has(#length){display:flex;flex-direction:column}.deep .settings:has(#length) .subcase{margin-top:9px;padding-top:12px}
  .deep label{font-size:.95rem}.deep .range{margin:4px 0}.deep .subcase small{font-size:.83rem}
 }
+
+.scoregrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:16px 0 18px}
+.scoregrid span{background:#1c5546;border-radius:4px;text-align:center;color:#d3ebbd;font:normal .88rem/1.9 var(--mono)}
+.scoregrid .missing{background:#ffaf74;color:#10292b;font-weight:bold}
+.display p.large{font-size:clamp(1.9rem,3.6vw,2.9rem);letter-spacing:-.045em;font-weight:400;margin-bottom:.7rem}

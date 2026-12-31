@@ -10,7 +10,7 @@ const lineTo=(x,y,b,c,color,w=2)=>`<path fill="none" stroke="${color}" stroke-wi
 export function screen(out,step=out.calls,policy='Local policy') {
   const last=step===out.calls, current=out.trace[step-1], hasRows=out.trace.slice(0,step).some(t=>t.tool==='reconcile_shops');
   const warning=last&&out.status!=='clear';
-  const heading=last?out.headline:current?.tool==='read_batch'?'The batch balances.':current?.tool==='check_receipts'?'Both charges have scores.':hasRows?'The payments diverge.':'Did each shop get paid?';
+  const heading=last?out.headline:current?.tool==='read_batch'?'The batch balances.':current?.tool==='check_receipts'?'Both charges have scores.':hasRows?'One shop is short.':'Checking what each shop got.';
   const sub=last?(out.status==='review'?('Birch got '+usd(out.discrepancy)+' extra. Send both records to review.'):out.status==='clear'?'Both charges have scores and the payouts match.':out.detail):
     !step?'Two shops. One settlement. Check the payout records.':current.tool==='read_batch'?'The processor paid $1,500. The ledger expected $1,500.':current.tool==='check_receipts'?'One score arrived twice. Each charge ID counts once.':'Follow the two payout IDs to find where the money went.';
   const subtitle=sub.length>70?sub.split('. ')[0]+'.':sub;

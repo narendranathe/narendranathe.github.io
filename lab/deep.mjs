@@ -21,11 +21,11 @@ const projects={
   "rust": "https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation"
 };
 function scaffold(key,title,tag,intro,left,story,links) {
-  document.title=title+' | Narendranath Edara';
+  document.title=title+' · Narendranath Edara';
   $('view').innerHTML=`<section class="deep ${key}"><div class="flex"><h1>${title}</h1><span class="flag">${tag}</span></div>
   <p class="lead">${intro}</p>
   <div class="grid"><div class="settings">${left}</div><div class="display" id="display" aria-live="polite" aria-atomic="true"></div></div>
-  <nav class="lab-project" aria-label="Applied project"><a href="${projects[key]}">GitHub project</a><a href="${key==='kv'?'/lab/#context':'/case-studies/#'+key}">${key==='kv'?'Try retrieval':'Business case &amp; results'}</a><a href="/static/demos/${key}.mp4">Watch MP4</a></nav>
+  <nav class="lab-project" aria-label="Project links"><a href="${projects[key]}">Source</a><a href="${{kv:'/lab/#context',lstm:'/case-studies/market-data/',rust:'/case-studies/payments/'}[key]}">${key==='kv'?'Next: shorten a prompt':'Design and results'}</a></nav>
   <div class="investigate">${story}</div>
   <div class="resources">${links.map(([label,url])=>`<a href="${url}">${label}</a>`).join('')}</div></section>`;
 }
@@ -55,7 +55,7 @@ export function kv(){
     const {warm,cold,base,maxError}=cacheRun(change,added),n=warm.words.length;
     $('quick').textContent=`${warm.reused} tokens reused · ${warm.projections} of ${cold.projections} K/V projections`;
     $('count').textContent=added;
-    $('editText').textContent=['Keep the original eight tokens and add a short follow-up.','Change “week” to “month”. Every token from position six needs fresh context.','Change “use” to “read”. Even words that look unchanged now have a different history.'][change];
+    $('editText').textContent=['Keep the original eight tokens and add a short follow-up.','Change “week” to “month”. Every token from position six needs fresh context.','Change “use” to “read”. Even the words that look the same now follow a different start.'][change];
     const wordrow=(words,old)=>`<div class="wordrow" style="--n:${n}">${warm.words.map((w,i)=>`<span class="${old?'original':i<warm.reused?'reused':i>=8?'added':'changed'}">${words[i]||'·'}</span>`).join('')}</div>`;
     const weights=warm.maps.at(-1);
     $('display').innerHTML=`<div class="flex"><p class="eyebrow">Cached prefix</p><span class="key">${warm.reused} of ${n} reused</span></div>
@@ -118,7 +118,7 @@ export async function lstm(){
     $('quick').textContent=`Forecast ${pred.toFixed(1)} min · ${pass?'Below':'Above'} target`;
     $('display').innerHTML=`<div class="flex"><span class="eyebrow">Feed lag · minutes</span><span class="key">${reset?'History cleared':'History retained'}</span></div>
     ${spark(seq,pred)}${stats('14 min','Latest observation',pred.toFixed(1)+' min','Predicted next lag')}
-    ${alertBox(pass?'Below the 15-minute target':'Above the 15-minute target',reset?'Only the final 14-minute reading can influence this forecast.':scenario===2?'A sudden spike can reverse quickly. Confirm the next reading before acting.':pass?'The model sees a recovering feed. The last reading alone hides that change.':'The trend suggests a delay. Check the queue before the next refresh.',!pass)}`;
+    ${alertBox(pass?'Below the 15-minute target':'Above the 15-minute target',reset?'Only the final 14-minute reading can influence this forecast.':scenario===2?'A sudden spike can drop again. Check the next reading before acting.':pass?'The model sees a recovering feed. The last reading alone hides that change.':'The trend suggests a delay. Check the queue before the next refresh.',!pass)}`;
     gates();
   }
   bind('trend',k=>{scenario=k;update()});bind('memory',k=>{reset=!!k;update()});$('tick').oninput=gates;update();
@@ -137,11 +137,11 @@ export async function rust(){
     `<article><p class="eyebrow">01 / Design reference</p><h2>Compare the work in stages</h2>
     <p>Anthropic described checking its Messages API migration by comparing the Python and Rust paths at intermediate checkpoints. A response can look correct because two mistakes cancel each other, or because a later check masks an earlier one.</p>
     <p>I used the same idea for a smaller problem. The inputs combine 31 lag values, six possible score counts and two approval states. The browser calls a compiled Rust function on every tuple. No external action runs twice.</p></article>
-    <article><p class="eyebrow">02 / Release decision</p><h2>Why one result is enough to stop</h2>
+    <article><p class="eyebrow">02 / Release decision</p><h2>One wrong decision is enough to stop</h2>
     <p>A strict comparison rejects exactly 15 minutes. Twelve cases disagree on freshness. Only one changes the final action because the other eleven already fail a different condition. Skipping approval has a different footprint.</p>
     <p>The fixed candidate must agree on every checkpoint. Passing this finite input grid establishes agreement for this rule and range. Performance, load and production safety still require separate tests.</p></article>
-    <aside><h3>Where Claude fits</h3><p>The Bun team used Claude Fable 5 during its Zig-to-Rust rewrite. Anthropic’s API migration started in Python. Both illustrate the value of a way to check generated code. This independent experiment ports a synthetic reporting rule. The two faulty candidates are deliberate test cases.</p><p><a href="#claims">See how an MCP worker handles an approval failure</a>.</p></aside>`,
-    [['Python reference',code+'replay.py'],['Rust source',code+'policy.rs'],['Test suite',code+'inference.test.mjs'],['Anthropic · Messages API','https://www.anthropic.com/research/migrating-api-to-rust'],['Bun · Fable 5','https://bun.com/blog/bun-in-rust']]);
+    <aside><h3>What this doesn’t test</h3><p>I put both bugs in on purpose. This grid shows that the two versions agree on one small rule. It says nothing about speed or a real system under load.</p></aside>`,
+    [['Python reference',code+'replay.py'],['Rust source',code+'policy.rs'],['Test suite',code+'inference.test.mjs'],['Anthropic · Messages API','https://www.anthropic.com/research/migrating-api-to-rust']]);
   function update(mode){
     const {rows,changed,divergent,first}=compare(reference,wasm,mode);
     $('quick').textContent=changed?`${divergent} paths differ · ${changed} changed decision${changed===1?'':'s'}`:'All 372 cases match';

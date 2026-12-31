@@ -1,12 +1,12 @@
 # Settlement agent
 
-[Run the browser version](https://narendranathe.github.io/#investigate) · [Watch the payout check](https://narendranathe.github.io/static/demos/trace.mp4) · [Watch Qwen choose tools](https://narendranathe.github.io/static/demos/planner.mp4) · [Check the prompts](qwen.json)
+[Run the browser version](https://narendranathe.github.io/trace/) · [Watch the payout check](https://narendranathe.github.io/static/demos/trace.mp4) · [Check the prompts](qwen.json)
 
 I used to start reconciliation with the batch total. That check passes here. The processor sent $1,500 and the ledger expected $1,500. But Harbor received $820 of the $960 it earned. I built a small investigator to find where the other $140 went and give a reviewer the two payout IDs.
 
 This is an independent experiment on a synthetic ledger. I used the [payment pipeline](https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/batch-review) as the starting point. The public app has no connection to a payment system.
 
-## What can the model decide?
+## What the model is allowed to decide
 
 The model can ask for a read or stop. I kept amounts, eligibility and the final verdict in ordinary code. That way a model stopping early cannot certify that a payment was right.
 
@@ -83,6 +83,6 @@ node trace/benchmark.mjs /path/to/model.gguf --reverse
 
 The two captioned films are eight three-second views each. [capture.mjs](capture.mjs) renders the actual browser component for each state. [model-film.mjs](model-film.mjs) reads saved Qwen results. The videos compress the viewing time. The [payment architecture](https://narendranathe.github.io/case-studies/payments/) covers replay, independent pipeline benchmarks and assumptions for a larger deployment.
 
-## What would change in production?
+## What I’d change for production
 
 Replace the in-memory fixture with a versioned read replica, enforce tenant membership before retrieval, and keep a durable audit of the snapshot, model version and decisions. Use idempotency keys on a separate human-approved workflow if a correction is allowed. A retry of the investigator must never issue a payout. Track false clears, unnecessary holds, stale inputs, token counts per completed case and p95 latency on a held-out set before increasing traffic.

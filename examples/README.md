@@ -10,7 +10,7 @@ python3 examples/evaluate.py
 
 A successful run prints nine settlement decisions and scores for three queries. A **HOLD** is an expected result when the feed disagrees with the statement. The script exits with an error if an expected decision or query result changes.
 
-## 1. Should we publish a settlement report?
+## 1. Holding a settlement report when a shop is short
 
 [Interactive payment feed](https://narendranathe.github.io/#reconciliation) · [SQL comparison](settlement.sql) · [Fixtures and assertions](evaluate.py)
 
@@ -29,7 +29,7 @@ The reference statement assigns $600 to account A and $400 to B. The first test 
 
 **Tradeoff.** Holding the whole batch protects downstream readers but can delay unaffected accounts. With real feeds I would agree on a lateness policy with operations, store the statement version, and track exactly which exceptions block publication. The exercise assumes a trusted statement and does not model balance carryover, currency conversion or a transactional release to downstream systems.
 
-## 2. Why did a second deduction double a paycheck?
+## 2. A second deduction can double a paycheck
 
 [Interactive paycheck example](https://narendranathe.github.io/#modeling) · [Worked SQL](payroll-grain.sql) · [Query comparisons](evaluate.py)
 

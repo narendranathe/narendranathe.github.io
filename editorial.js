@@ -1,15 +1,11 @@
 'use strict';
-// Keep bookmarks to the two earlier layouts working without hijacking new anchors.
-const archived = new Set(["site-header", "menu", "home", "overview", "hero", "work", "production-title", "projects", "agent-work", "projects-title", "contact", "refresh", "refresh-title", "retry-actions", "deliver", "restore", "batch-result", "decisions", "work-title", "design", "priorities", "rollout", "incidents", "systems", "experience", "diagram-az-title", "diagram-az-desc", "pipeline", "provisioning", "releases", "maintenance-recovery", "engineering", "skills", "skills-title", "definitions", "incremental", "data-platforms", "score-grid", "score-count", "score-note", "score-source", "agent-lab", "agent-demo", "replay-qwen", "investigate", "agent-screen", "case-form", "scenario", "amount-field", "shift", "mode", "trace", "trace-mode", "counter", "flow", "observation", "model", "prompts", "prompt-list", "evaluation", "eval-chart", "eval-status", "cases", "case-results", "rerun", "gallery", "videos", "filings", "context", "kv", "lstm", "settlement", "payouts", "allocation", "harbor", "birch", "delta", "allocation-decision", "rust", "agent", "streaming", "fraud", "hooks", "challenges", "try", "try-title", "progress", "audit", "order-lines", "total-label", "order-sum", "audit-answer", "retry", "send", "clash", "replay-answer", "ledger", "commit-state", "balances", "writes", "duplicates", "balance", "budget", "cap", "minus", "limit", "plus", "budget-answer", "evidence", "coverage-count", "evidence-list", "token-use", "next-demo", "finish-demo", "reset-demo", "about", "career-title", "role-exponent", "role-missouri", "role-c2fo", "role-udaan", "role-zomato", "research", "reconciliation", "settlement-demo", "scenario-label", "feed-case", "ref-a", "raw-a", "ref-b", "raw-b", "ref-sum", "raw-sum", "decision", "why", "modeling", "inflated", "explain", "footer-year", "player", "movie-title", "close-video", "movie", "open-lab", "open-source", "open-mp4"]);
-const replayIds = new Set(['advance', 'again', 'anim-refunds', 'anim-renewals', 'available', 'back', 'balance', 'bar', 'bl-card', 'bl-desc', 'bl-face', 'bl-lattice', 'bl-paper', 'bl-title', 'changed', 'choices', 'close', 'contact', 'data-platforms', 'decision', 'definitions', 'deliver', 'download', 'events', 'fade', 'flowstatus', 'form', 'fresh', 'git', 'green', 'grid', 'held', 'hero', 'home', 'inspect', 'join-example', 'ledger', 'linkedin', 'links', 'mail', 'mask', 'math', 'movie', 'movie-title', 'next', 'paid', 'pd', 'play', 'player', 'portability', 'portable', 'projects', 'pt', 'question', 'reconciliation', 'refunds', 'renewals', 'repeat', 'reserved', 'restart', 'restore', 'retry', 'rt-desc', 'rt-lattice', 'rt-lid', 'rt-money', 'rt-package', 'rt-scan', 'rt-side', 'rt-title', 'savefilm', 'side', 'skills', 'step', 'stock', 'sum', 'tile', 'top', 'trail', 'units', 'why']);
+// Bookmarks to earlier home pages go through previous.html, which knows where each part moved.
 function followBookmark() {
   const key = location.hash.slice(1);
   if (!key) return;
   const target = document.getElementById(key);
   if (!target) {
-    const archiveFirst = ['systems','data-platforms','reconciliation','retry'].includes(key);
-    const page = archiveFirst ? 'previous.html' : replayIds.has(key) ? 'replays.html' : archived.has(key) ? 'previous.html' : '';
-    if (page) location.replace(page + '#' + key);
+    location.replace('/previous.html#' + key);
     return;
   }
   if (key === 'resume') target.querySelector('h2').scrollIntoView();
@@ -129,7 +125,7 @@ viewer.addEventListener('close', () => {
 // Only the hosted site looks up a public run. Leave the workflow link in place
 // when offline, throttled or when GitHub has no matching run.
 async function showSiteChecks() {
-  const endpoint = 'https://api.github.com/repos/narendranathe/narendranathe.github.io/actions/workflows/deploy.yml/runs?branch=main&per_page=1';
+  const endpoint = 'https://api.github.com/repos/narendranathe/narendranathe.github.io/actions/workflows/project-examples.yml/runs?branch=main&per_page=1';
   try {
     const response = await fetch(endpoint, {credentials:'omit', referrerPolicy:'no-referrer'});
     if (!response.ok) return;
@@ -142,7 +138,7 @@ async function showSiteChecks() {
       || (run.conclusion || run.status || 'unknown').replaceAll('_',' ');
     const age = Date.now() - when > 7 * 86400000 ? ' · Over a week old' : '';
     const link = document.getElementById('site-checks');
-    link.textContent = 'Site checks and deploy · ' + status + ' · ' + date + age + ' ↗';
+    link.textContent = 'Project tests · ' + status + ' · ' + date + age + ' ↗';
     link.href = 'https://github.com/narendranathe/narendranathe.github.io/actions/runs/' + run.id;
   } catch { /* The static link still opens the public run history. */ }
 }

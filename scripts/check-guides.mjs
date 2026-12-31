@@ -33,7 +33,8 @@ for (const [name, states, x, y, cost] of configurations) {
     for (const match of html.matchAll(/(?:src|poster)="(\/[^"]+)"/g)) {
       assert.ok(existsSync(path(match[1].split('?')[0])), match[1])
     }
-    for (const snippet of ['<track kind="captions"', 'git clone https://github.com/', '/actions/runs/', 'Before going live', 'No billing', 'id="architecture"', 'id="estimate"', 'id="choices"', 'id="repeat"']) {
+    if (html.includes('<video')) assert.ok(html.includes('<track kind="captions"'))
+    for (const snippet of ['git clone https://github.com/', '/actions/runs/', 'Before going live', 'No billing', 'id="architecture"', 'id="estimate"', 'id="choices"', 'id="repeat"']) {
       assert.ok(html.includes(snippet), snippet)
     }
     const values = [...html.matchAll(/<input [^>]*type="range"[^>]* value="([0-9.]+)"/g)].map(m => Number(m[1]))

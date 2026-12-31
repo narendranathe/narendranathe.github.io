@@ -2,31 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Interactive engineering notes | Narendranath Edara</title>
-<meta name="description" content="Run a KV cache, forecast delays with an LSTM and compare a Rust port against Python. Test retrieval, tool use and semantic models.">
+<title>AI experiments you can run · Narendranath Edara</title>
+<meta name="description" content="Six small experiments that run in your browser: prompt caching, prompt length, late data, a Rust port, repeated orders and a missing fraud score.">
 <link rel="canonical" href="https://narendranathe.github.io/lab/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Can a data agent spot the extra $320?">
+<meta property="og:title" content="AI experiments you can run">
 <meta property="og:url" content="https://narendranathe.github.io/lab/">
-<meta property="og:description" content="A report shows $1,280 for four orders worth $960. Follow the agent as it compares order IDs and checks which amount to publish.">
-<meta property="og:image" content="https://narendranathe.github.io/static/share-agent.jpg?v=811848c8">
+<meta property="og:description" content="Six small experiments that run in your browser, with the code and the limits of each one.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The sample report shows $1,280 across five rows. Four unique orders add up to $960. The agent catches a repeated $320.">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon-32.png">
 <link rel="stylesheet" href="/static/type/fonts.css">
 <link rel="stylesheet" href="lab.css?v=5771be7f0">
-<link rel="stylesheet" href="deep.css?v=cafefb1bd">
-<script type="module" src="lab.mjs?v=f02d902e6"></script>
+<link rel="stylesheet" href="deep.css?v=f3063234c">
+<script type="module" src="lab.mjs?v=5c1ce00c6"></script>
 <link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
 <body>
 <header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
-<main class="frame">
-<nav aria-label="Experiments"><a id="kv" href="#kv">KV cache</a><a id="lstm" href="#lstm">LSTM</a><a id="rust" href="#rust">Rust port</a><a id="agent" href="#agent">Data agent</a><a id="context" href="#context">Token budget</a><a href="https://financial-data-lab.narendranath9.chatgpt.site/">Financial Data Lab ↗</a></nav>
+<main data-gt-id="P-AGENT,P-CONTEXT,P-KV,P-LSTM,P-RUST,P-COVERAGE" class="frame">
+<nav aria-label="Experiments"><a id="agent" href="#agent">Repeated orders</a><a id="context" href="#context">Prompt length</a><a id="scores" href="#scores">Missing score</a><a id="kv" href="#kv">Prompt caching</a><a id="lstm" href="#lstm">Late data forecast</a><a id="rust" href="#rust">Rust port</a></nav>
 <div id="view" tabindex="-1"><p>Loading the examples…</p></div>
-<noscript><p>Enable JavaScript to run the demos or <a href="/#projects">watch the recordings on the portfolio</a>.</p></noscript>
+<noscript><p>These experiments need JavaScript. You can <a href="/case-studies/">read about the projects</a> without it.</p></noscript>
 </main></body></html>

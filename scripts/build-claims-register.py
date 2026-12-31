@@ -2,8 +2,8 @@
 """
 Build the claims register from evidence IDs and owner-confirmed results.
 
-The homepage, replay page, archive and Resume cite evidence IDs in data-gt-id
-attributes. Calculate where each claim appears from those pages.
+Pages cite evidence IDs in data-gt-id attributes. Calculate where each claim
+appears from the pages listed in PAGES.
 Mark confirmed results that have no page yet as "Register only".
 The generated static/claims-register.csv is itself public.
 
@@ -32,9 +32,24 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-INDEX_HTML = REPO_ROOT / "index.html"
-ARCHIVE_HTML = REPO_ROOT / "previous.html"
-RESUME_HTML = REPO_ROOT / "resume" / "index.html"
+PAGES: dict[str, str] = {
+    "index.html": "Home",
+    "impact/index.html": "Production work",
+    "case-studies/index.html": "Projects",
+    "case-studies/payments/index.html": "Payments project",
+    "case-studies/filing-lens/index.html": "Filings project",
+    "replays.html": "Demos",
+    "trace/index.html": "Payment agent",
+    "lab/index.html": "Experiments",
+    "writing/why-distinct-loses-paychecks/index.html": "Writing",
+    "writing/when-to-retry-a-reload/index.html": "Writing",
+    "content/posts/repo-context-hooks-supply-chain.html": "Writing",
+    "fraud-detection.html": "Fraud pipeline",
+    "portfolio-risk.html": "Market pipeline",
+    "fintune.html": "FinTune",
+    "now/index.html": "Now",
+    "resume/index.html": "HTML Resume",
+}
 REGISTER_CSV = REPO_ROOT / "static" / "claims-register.csv"
 OWNER_CONFIRMATION = "Owner account, December 30, 2026"
 
@@ -57,7 +72,8 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-NIGHTLY": (
         "I traced silent failures at ExponentHR to nightly jobs competing for compute. "
         "We had already staggered the jobs within a fixed window. When no compute was free, jobs stopped without logging an error. "
-        "Around April 2026, IT enabled up to five automatic retries. Retries cost extra compute time. "
+        "Around April 2026, IT enabled up to five automatic retries. Retries cost extra compute time. The checks have been live since spring 2026. "
+        "They catch three kinds of failure: a job that never started, one stuck on a step and one that crashed before recording an end time. "
         "I added error handling to record failures. I built separate checks that read SSIS run history for at least one completed run per client database. "
         "They flag jobs pending too long on one step, start missed jobs, rerun stuck jobs and alert the team. "
         "We changed how the load procedures use temporary tables. "
@@ -97,7 +113,30 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
         "I checked 13 maintenance batches and led a phased recovery with IT. "
         "After IT freed log space, I retried only the three failed loads. We recovered 15 databases in one day.",
         "STATED", OWNER_CONFIRMATION),
-    "E-IDEM": ('Rebuilt the copy tool for SQL Server availability groups. About 70 pipeline runs in 2026.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
+    "E-IDEM": (
+        "I rebuilt the database copy tool so QA can request test databases. It handles 20 or more requests a day. Each copy once took about an hour by hand. "
+        "It refuses to run against a live production server, can be rerun after a failure and removes scheduled jobs that the old cleanup left running.",
+        "STATED", "Owner account, December 31, 2026"),
+    "E-VALID": (
+        "I built a data validation framework where each check is a row in a control table, so adding one needs no new code. "
+        "The infrastructure team helped with security and connections. It runs on production data.",
+        "STATED", "Owner account, December 31, 2026"),
+    "E-LEAVE": (
+        "I traced paid leave errors reported by four clients to rates calculated during the load, and designed a versioned table that stores each plan's rates. "
+        "A teammate and I worked out the eligibility rule. The team rolled out the change, and the problem is fixed.",
+        "STATED", "Owner account, December 31, 2026"),
+    "E-CDC-PREP": (
+        "In 2025 I tested how changing a source table affects SQL Server change data capture and wrote down safe steps for the team.",
+        "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
+    "E-RELEASES-2025": ("I supported eight releases in 2025.", "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
+    "E-MODELS": (
+        "I designed a compliance data model from scratch. I wrote the first tables and rules for expense reporting in 2025 and supported its reports in 2026.",
+        "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
+    "E-SMALLER": (
+        "Corrected employee history dates for one client. Shipped two urgent production fixes in 2025. Supplied the rule that keeps contractors out of W-4 data, and a teammate made the fix. "
+        "Stopped repeated time records from inflating project hours. Supported a SECURE 2.0 release.",
+        "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
+    "E-WORK-ITEMS": ("53 unique work items for 16 client organizations, January 2025 to August 2026.", "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
     "E-OWN": ('Authored 132 of 186 merged code PRs across seven repositories, started the weekly sprint meeting and wrote 13 guides including the IT runbook.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E3-FABRIC": ('Added primary keys to reporting tables to prepare for Microsoft Fabric mirroring.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E-GENIE": ("I am defining joins and metrics for Databricks AI/BI Genie across nine business areas at ExponentHR. This work is ongoing.", "STATED", OWNER_CONFIRMATION),
@@ -167,8 +206,6 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
         "DOC", "https://github.com/narendranathe/repo-context-hooks/blob/main/.github/workflows/publish.yml and content/posts/repo-context-hooks-supply-chain.html"),
     "P-FRAUD": ('Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits', 'DOC', 'github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py'),
     "P-FINTUNE": ('Financial sentiment service with post-inference checks and a circuit breaker', 'DOC', 'github.com/narendranathe/fintune, src/serve.py'),
-    "P-TAILOR": ('Resume parsing, scoring and rendering pipeline with extraction tests', 'DOC', 'github.com/narendranathe/tailor-resume, tests/test_pdf_extractor_deep.py'),
-    "P-AUTOAPPLY": ('Personal application drafting prototype using a browser extension and retrieval', 'STATED', 'Owner account. Public repository unavailable.'),
     "P-RISK": (
         "I used Apache Spark Structured Streaming with PySpark to group Kafka market events by symbol in five-second processing-time windows on sample data. "
         "A separate Delta Lake writer saves the event time, Kafka record timestamp and ingestion time. The API reads CSV or samples.",
@@ -185,61 +222,29 @@ WITHHELD: dict[str, tuple[str, str]] = {
     "P-RECON": ("VERIFY", "Project scope unconfirmed"),
 }
 
-SECTION_LABELS = {
-    "hero": "Introduction",
-    "open-source": "Open source",
-    "work": "Design and delivery",
-    "refresh": "Incremental refresh",
-    "decisions": "Release decisions",
-    "trace": "Settlement experiment",
-    "videos": "Video gallery",
-    "agent-demo": "Settlement demo",
-    "try": "Interactive challenges",
-    "about": "Career history",
-    "skills": "Technical skills and score coverage",
-    "proof": "Measured outcomes",
-    "experience": "Experience",
-    "systems": "Production systems",
-    "projects": "Projects",
-    "fit": "Where this fits",
-    "research": "Research and writing",
-    "modeling": "AI analytics and SQL",
-    "reconciliation": "Financial reconciliation",
-}
-
-
 class Collector(HTMLParser):
-    """Record every data-gt-id together with the section it sits in."""
+    """Record every data-gt-id on a page."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.section: str | None = None
-        self.hits: list[tuple[str, str]] = []  # (id, section)
+        self.hits: list[str] = []
 
     def handle_starttag(self, tag: str, attrs_list: list) -> None:
-        attrs = dict(attrs_list)
-        if tag == "section" and attrs.get("id") in SECTION_LABELS:
-            self.section = attrs["id"]
-        gid = attrs.get("data-gt-id")
-        if gid:
-            for one in (x.strip() for x in gid.split(",")):
-                if one:
-                    self.hits.append((one, self.section or "unknown"))
+        gid = dict(attrs_list).get("data-gt-id") or ""
+        self.hits += [one.strip() for one in gid.split(",") if one.strip()]
 
 
-def collect(html: str) -> list[tuple[str, str]]:
+def collect(html: str) -> list[str]:
     p = Collector()
     p.feed(html)
     return p.hits
 
 
-def build_rows(html: str, archive: str = "", resume: str = "", replays: str = "") -> list[dict]:
+def build_rows() -> list[dict]:
     where: dict[str, set[str]] = {}
-    for prefix, page in (("", html), ("Archive / ", archive), ("Replays / ", replays)):
-        for gid, sec in collect(page):
-            where.setdefault(gid, set()).add(prefix + SECTION_LABELS.get(sec, sec))
-    for gid, _ in collect(resume):
-        where.setdefault(gid, set()).add("HTML Resume")
+    for path, label in PAGES.items():
+        for gid in collect((REPO_ROOT / path).read_text(encoding="utf-8")):
+            where.setdefault(gid, set()).add(label)
     for gid in REGISTER_ONLY:
         where.setdefault(gid, {"Register only"})
 
@@ -275,9 +280,7 @@ def main() -> int:
                     help="fail if the committed CSV is out of sync with the page")
     args = ap.parse_args()
 
-    html = INDEX_HTML.read_text(encoding="utf-8")
-    rows = build_rows(html, ARCHIVE_HTML.read_text(encoding="utf-8"), RESUME_HTML.read_text(encoding="utf-8"),
-                      (INDEX_HTML.parent / "replays.html").read_text(encoding="utf-8"))
+    rows = build_rows()
     generated = to_csv(rows)
 
     problems: list[str] = []

@@ -1,3 +1,4 @@
+import {CASES,EXPECTED,scored} from './scores.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {investigate, classify} from './agent.mjs';
@@ -27,14 +28,12 @@ for (const [budget,n,total] of [[60,3,315],[90,8,601],[Infinity,8,3856]]) {
   const v=evaluate(q,docs,counts,budget);
   assert.equal(v.used,total); assert.equal(v.complete,n); assert(v.runs.every(r=>r.used<=budget));
 }
-for (const r of load('races').runs) {
-  assert.equal(r.claims.length,r.count);
-  assert.deepEqual(r.claims.filter(c=>c[1]==='claimed'),[[r.winner,'claimed']]);
-  assert.equal(r.claims.filter(c=>c[1]==='already_claimed').length,r.count-1);
-  assert.equal(r.blocked,'approval_required');
-  assert.equal(r.state,'awaiting_approval');
+for (const [name,missing] of [['duplicate',[50]],['late',[]],['outage',[]]]) {
+  const got=scored(name);
+  assert.deepEqual(EXPECTED.filter(id=>!got.includes(id)),missing);
+  assert.equal(CASES[name].length,3);
 }
-console.log('PASS: 15 routing examples, 14 tool paths, 3 retrieval budgets, 3 SQLite race traces');
+console.log('PASS: 15 routing examples, 14 tool paths, 3 retrieval budgets, 3 score coverage cases');
 
 await import("./inference.test.mjs");
 

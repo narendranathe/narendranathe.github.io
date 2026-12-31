@@ -35,7 +35,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-HTML_GLOBS: tuple[str, ...] = ("*.html", "lab/*.html", "content/posts/*.html", "case-studies/**/*.html", "writing/**/*.html", "principles/*.html", "impact/*.html", "resume/*.html", "now/*.html", "decisions/*.html", "postmortems/*.html")
+HTML_GLOBS: tuple[str, ...] = ("*.html", "lab/*.html", "trace/*.html", "content/posts/*.html", "case-studies/**/*.html", "writing/**/*.html", "impact/*.html", "resume/*.html", "now/*.html")
 LINK_TAGS: dict[str, str] = {
     "a": "href",
     "link": "href",

@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project demos | Narendranath Edara</title>
-<meta name="description" content="Run the same inventory batch twice, test a refund and replay a debit with sample data.">
+<title>Project demos · Narendranath Edara</title>
+<meta name="description" content="Four small demos with sample data: the same batch run twice, a refund checked before it is paid, a repeated bank charge and a join that counts an order twice.">
 <link rel="canonical" href="https://narendranathe.github.io/replays.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Project demos with sample data">
+<meta property="og:url" content="https://narendranathe.github.io/replays.html">
+<meta property="og:description" content="Run a batch twice, check a refund before it is paid, replay a bank charge and fix a join that counts an order twice.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf9f4">
 <link rel="icon" href="/static/favicon-32.png?v=0e3a4ccb">
 <link rel="manifest" href="/static/site.webmanifest">
@@ -29,7 +38,7 @@
 <header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
 <main>
 <section class="hero" id="hero">
@@ -37,9 +46,9 @@
 <div class="who">
 <div class="kicker">Personal projects · Sample data</div>
 <h1>Project demos</h1>
-<p>Try delivering the same inventory update twice. The first run sets the stock to 22 units. A second delivery should leave it at 22.</p>
-<p>Then try a refund or a bill. These examples run in your browser.</p>
-<div class="social"><a href="#refunds">Refunds</a><a href="#renewals">Bills</a><a href="#join-example">SQL joins</a></div>
+<p>Send the same stock update twice. The first run sets the total to 22 units, and the second leaves it at 22.</p>
+<p>The other three check a refund, a repeated bank charge and a SQL join. All four run in your browser.</p>
+<div class="social"><a href="#refunds">Refunds</a><a href="#renewals">Budget ledger</a><a href="#join-example">SQL join</a></div>
 </div>
 <div class="showcase" role="region" aria-label="Animated project examples with sample data">
 <div class="scenes" role="group" aria-label="Select an animation" hidden>
@@ -104,7 +113,7 @@
 </figcaption><div class="sample">Sample inventory · Started with A=10 and B=6</div>
 </figure>
 <figure class="demo" id="anim-refunds" hidden>
-<div class="labtitle">Which $84 refund should wait?</div>
+<div class="labtitle">B42 needs another check first</div>
 <svg viewBox="0 0 500 248" class="case-art" role="img" aria-labelledby="rt-title rt-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="rt-title">Two simulated returns, one inspection rule</title>
   <desc id="rt-desc">A17 arrived before its inspection and qualifies for an $84 refund. B42 was inspected before arrival. A new passing inspection after receipt releases the second $84.</desc>
@@ -180,7 +189,7 @@
 <div class="sample case-note">B42 needs a fresh check after arrival.</div>
 </figure>
 <figure class="demo" id="anim-renewals" hidden>
-<div class="labtitle">Did the bank charge me twice?</div>
+<div class="labtitle">One bank charge arrived twice</div>
 <svg viewBox="0 0 500 248" class="case-art" role="img" aria-labelledby="bl-title bl-desc" xmlns="http://www.w3.org/2000/svg">
   <title id="bl-title">One simulated $19 bill, two copies of a debit</title>
   <desc id="bl-desc">From a $250 balance, a renewal email increases the reserve from $12 to $19. The posted debit reduces the bank balance to $231 and releases the reserve. A repeated transaction ID leaves $231 available.</desc>
@@ -251,24 +260,24 @@
 </section>
 <section class="projects" id="projects"><div class="wrap">
 <div class="section-head"><h2>Refunds and a budget ledger</h2><a href="https://github.com/narendranathe/lakehouse-decisions">Project repository</a></div>
-<p class="hint">These independent projects replay sample data from local Python runs. <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">See all 26 passing tests</a></p>
+<p class="hint">Two personal projects. The demos replay saved results from the Python code. <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">See all 26 passing tests</a></p>
 <article class="pair" id="refunds" data-gt-id="P-REFUND">
-<div class="story"><div class="kicker">Returns · Event sequencing</div>
+<div class="story"><div class="kicker">Refunds · Order of events</div>
 <h3>One of two $84 returns qualifies</h3>
-<p>Both items passed inspection. One record says the check happened before the warehouse even received the item. I built a check that holds the refund until it finds a passing inspection after arrival.</p>
+<p>Both items passed inspection, but one record says the inspection happened before the item arrived. My check holds that refund until a new inspection passes.</p>
 <p>Then I sent 16 requests for the same order at once. SQLite approved one simulated $84 refund and logged all 16 attempts.</p>
 <div class="stack">Python · SQLite · Delta Lake · DuckDB</div>
 <div class="actions"><a class="btn film" data-video="refunds" href="static/demos/refunds.mp4"><svg><use href="#play"/></svg>Watch 21s</a><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/refunds">Code &amp; tests</a></div>
-<details><summary>Architecture and tradeoffs</summary>
+<details><summary>How it’s built</summary>
 <ol class="stages" aria-label="Refund data flow">
 <li><b>SQLite</b>Check the order, approve the simulated refund and log the decision in one transaction.</li>
 <li><b>Delta Lake</b>Append new events and save the last event ID with the batch.</li>
 <li><b>DuckDB</b>Read the reporting data from the latest Delta Lake snapshot for the support queue.</li>
 </ol>
-<p>The policy requires inspection after receipt. A unique index blocks a second payout. Sixteen concurrent requests produced one simulated refund and 15 no-ops.</p>
-<p>Single-order lookups go straight to SQLite. I cache group queries by agent and Delta version. Twenty identical requests against one version took one scan and 19 cache hits. A third uncached query in the session hit the agent’s limit.</p>
-<p>The caller is scripted. A real payment service would also need an idempotency key and a way to reconcile timeouts.</p>
-<a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">Reproduce the concurrency test</a></details>
+<p>A unique index blocks a second refund, so 15 of the 16 requests changed nothing.</p>
+<p>Reports are cached by data version. Twenty identical requests needed one read of the data.</p>
+<p>The requests come from a script. A real payment service would also need its own request IDs and a way to settle a payment that timed out.</p>
+<a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">Run the 16-request test</a></details>
 </div>
 <div class="experiment refund">
 <div class="cap"><span>Return history</span><span>$84 each</span></div>
@@ -281,20 +290,20 @@
 </div>
 </article>
 <article class="pair" id="renewals" data-gt-id="P-RENEW">
-<div class="story"><div class="kicker">Budgeting · Apache Iceberg</div>
+<div class="story"><div class="kicker">Budget ledger · Apache Iceberg</div>
 <h3>A repeated debit keeps the balance at $231</h3>
-<p>My budget says $12. The renewal email says $19. Then the same bank charge shows up twice. I built a ledger that can explain exactly how much is left.</p>
+<p>The budget says $12, the renewal email says $19, and then the same charge arrives twice. The ledger counts it once and can show how it reached the balance.</p>
 <div class="stack">PyIceberg · Parquet · DuckDB · SQL</div>
 <div class="actions"><a class="btn film" data-video="renewals" href="static/demos/renewals.mp4"><svg><use href="#play"/></svg>Watch 21s</a><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/renewals">Code &amp; tests</a></div>
-<details><summary>Architecture and tradeoffs</summary>
+<details><summary>How it’s built</summary>
 <ol class="stages" aria-label="Budget data flow">
 <li><b>Notice parser</b>Extract the price, merchant and date from the email.</li>
 <li><b>DuckDB</b>Calculate the new reserve and check it against a Python calculation.</li>
 <li><b>Apache Iceberg</b>Commit the accepted event to Parquet and keep the previous snapshot.</li>
 </ol>
-<p>I match a notice to a bill by merchant and renewal date, keep the exact text span and parser version, then recalculate only that bill. The debit releases the reserve.</p>
-<p>Three accepted events produced three snapshots. I rolled back to the notice, replayed the debit and compared the result with a full rebuild. Both showed $231 available. The parser handles one notice format, and I’d batch the small files before scaling this up.</p>
-<a href="https://github.com/narendranathe/lakehouse-decisions/blob/main/renewals/metric.sql">Read the metric in SQL</a></details>
+<p>A notice is matched to a bill by merchant and renewal date. The ledger keeps the exact words it used and recalculates only that bill.</p>
+<p>I rolled back to the notice, sent the charge again and compared the result with a full rebuild. Both showed $231. It reads one notice format so far, and many small files would need merging at a larger size.</p>
+<a href="https://github.com/narendranathe/lakehouse-decisions/blob/main/renewals/metric.sql">Read the SQL</a></details>
 </div>
 <div class="experiment budget">
 <div class="cap"><span>Available to spend</span><span id="step">1 of 5</span></div>
@@ -307,42 +316,28 @@
 <div class="footnote" id="portability" data-gt-id="P-PARITY"><h3>Three local checks agreed on all 15 values</h3><p id="portable">I checked five refund metrics across three snapshots. DuckDB, local Spark and Snowpark’s local test mode agreed on all 15 values. Spark ran my Databricks SQL unchanged and a translation of my Snowflake SQL. I haven’t run these queries on either managed service.</p><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/portability">Compare the queries</a></div>
 </div></section>
 <section id="skills" class="wrap depth">
-<div class="section-head"><h2>SQL and data checks</h2><a href="previous.html#videos">More project videos</a></div>
+<div class="section-head"><h2>A SQL join that counts an order twice</h2><a href="/writing/why-distinct-loses-paychecks/">The same error with paychecks</a></div>
 <div class="ai-intro" id="definitions">
 <div class="ai-work"><div class="kicker">Sample data</div><h3>Two orders add up to $240</h3>
-<p>One order contains two items. Joining the orders to the items gives us three rows. Adding up the rows now counts one order twice. Compare the three ways of summing sales.</p></div>
+<p>One order has two items, so joining orders to items gives three rows. Adding up the rows counts that order twice. Compare three ways to add up the sales.</p></div>
 <div class="joinlab" id="join-example">
 <div class="kicker">Interactive example · Sample orders</div>
 <h3>Two $120 orders can look like $360</h3>
-<p>Order S17 has two items. Watch what happens to the order total when I join each order to its items.</p>
+<p>Order S17 has two items, so its $120 total appears on two rows.</p>
 <table><caption>Joined rows</caption><thead><tr><th scope="col">Order</th><th scope="col">Item</th><th scope="col">Order total</th></tr></thead>
 <tbody><tr><td>S17</td><td>Jacket</td><td>$120</td></tr><tr><td>S17</td><td>Cap</td><td>$120</td></tr><tr><td>S42</td><td>Boots</td><td>$120</td></tr></tbody></table>
-<div class="joinmodes" role="group" aria-label="Change the aggregation"><button type="button" data-total="rows" aria-pressed="true">Sum rows</button><button type="button" data-total="distinct" aria-pressed="false">Distinct amounts</button><button type="button" data-total="orders" aria-pressed="false">By order ID</button></div>
+<div class="joinmodes" role="group" aria-label="Change how the total is added up"><button type="button" data-total="rows" aria-pressed="true">Sum rows</button><button type="button" data-total="distinct" aria-pressed="false">Distinct amounts</button><button type="button" data-total="orders" aria-pressed="false">By order ID</button></div>
 <div id="math" role="status"><div><strong id="sum">$360</strong><span id="form">$120 + $120 + $120</span></div><p id="why">S17 appears twice. Counting both rows adds $120 to the actual sales total.</p></div>
-<a href="/lab/#agent">Try the data quality agent</a>
+<a href="/lab/#agent">More experiments</a>
 </div>
 </div>
-<div class="case-label kicker">Independent AI experiments · What I measured</div>
-<div class="columns ai-cases">
-<article data-gt-id="P-TRACE,P-QWEN"><h3>Matching totals hid a $140 shortfall</h3>
-<p>Two shops were owed $1,500 in total. They got $1,500, but $140 went to the wrong shop. I tested a read-only agent on nine simulated batches. Matching totals alone would have cleared six of seven bad batches. The agent checked each shop, traced payout IDs and checked for stale or missing records. It flagged all seven and cleared both valid batches.</p>
-<p>In a separate test, I let Qwen choose which record to read next. The first prompt let it stop too early. I revised the instructions and kept the calculations in a separate verifier. The replay caught the $140 error.</p>
-<div class="inline"><a href="previous.html#agent-demo">Follow the agent</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/EVAL.md">Inspect the tests</a></div>
-</article>
-<article data-gt-id="P-CONTEXT"><h3>Five answers lost a source at 60 tokens</h3>
-<p>I wrote eight questions and listed the evidence each answer needed. Then I ranked the passages with BM25 and changed the token limit. At 90 tokens per question, all eight still had the right sources. At 60, five lost one.</p>
-<div class="tokens" aria-label="Across eight questions, document tokens fell from 3,856 to 601"><div><span>All passages</span><b>3,856 tokens</b></div><i></i><div><span>Selected passages</span><b>601 tokens</b></div><i></i></div>
-<a href="/lab/#context">Change the token budget</a>
-</article>
-</div>
-<details class="other"><summary>More projects and cost estimates</summary>
-<div class="inline"><a href="/case-studies/payments/">Merchant payments</a><a href="/case-studies/market-data/">Market data delays</a><a href="/case-studies/filing-lens/">Financial filings</a><a href="/case-studies/agent/">Retrieval costs</a><a id="data-platforms" href="previous.html#data-platforms">Trace a missing fraud score</a><a id="reconciliation" href="previous.html#reconciliation">Reconcile two totals</a><a href="https://financial-data-lab.narendranath9.chatgpt.site/">Explore Filing Lens</a></div>
-</details></section>
+<p class="hint">More projects: <a href="/case-studies/payments/">a $140 payout error</a>, <a href="/case-studies/filing-lens/">numbers from financial filings</a> and <a href="/trace/">a read-only payment agent</a>.</p>
+</div></section>
 </main>
 <footer id="contact"><div class="wrap">
 <h2>Get in touch</h2><p>Happy to talk about data platforms and reliability.</p>
 <a class="email" href="mailto:edara.narendranath@gmail.com">edara.narendranath@gmail.com</a>
-<div class="social"><a class="btn primary" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf"><svg><use href="#download"/></svg>Download Resume</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="#home">Back to top</a></div>
+<div class="social"><a class="btn primary" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf"><svg><use href="#download"/></svg>Download Resume</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="#home">Back to top</a></div>
 </div></footer>
 <dialog id="player" aria-labelledby="movie-title">
 <div class="cap"><strong id="movie-title">Replay</strong><button type="button" id="close">Close</button></div>

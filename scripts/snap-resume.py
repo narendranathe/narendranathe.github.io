@@ -497,7 +497,7 @@ def main(argv: list[str] | None = None) -> int:
         + ")"
     )
 
-    # 5. Keep every PDF download and the previous edition’s hover preview in sync.
+    # 5. Keep every PDF download and the previous edition in sync.
     if not args.no_rewrite_html and INDEX_HTML.exists():
         pages = list(REPO_ROOT.glob("*.html"))
         for directory in ("lab", "case-studies", "content", "principles", "resume", "impact", "now", "writing"):

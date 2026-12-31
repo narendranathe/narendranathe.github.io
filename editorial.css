@@ -184,6 +184,8 @@ button{background:none;border:0;padding:0}
 .stories,.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,46px)}
 .stories article{display:flex;flex-direction:column;align-items:flex-start}
 .stories h3{min-height:3.36em}
+@media(min-width:1180px){.stories{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,32px)}.stories h3{font-size:clamp(20px,1.55vw,24px);min-height:4.6em}}
+@media(min-width:761px) and (max-width:1179px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stories .diagram{width:100%;height:auto;margin:16px 0 19px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;background:#eef1e9;border-radius:5px;padding:8px}
 .diagram text{fill:var(--muted);stroke:none;font:700 13px dm,sans-serif;text-anchor:middle}
 .diagram .warning{fill:#f6e4cd;stroke:#9e5e24}

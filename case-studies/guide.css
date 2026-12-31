@@ -124,3 +124,25 @@ footer a:last-child{margin-left:auto}
   [data-case=payments] .choices button{grid-column:span 2;padding-inline:.4rem}
   [data-case=payments] .choices button:nth-child(n+4){grid-column:span 3}
 }
+/* The two tools that run on a project page. */
+.replay h3{font-size:1.35rem}
+.replay a{color:var(--accent)}
+.replay table{width:100%;border-collapse:collapse;font-size:1rem;margin:.4rem 0 0}
+.replay th,.replay td{text-align:right;padding:.62rem .4rem;border-top:1px solid #3b7566;font-weight:400}
+.replay :is(th,td):first-child{text-align:left;padding-left:0}
+.replay :is(th,td):last-child{padding-right:0}
+.replay thead th{border:0;color:#c3d7d0;font-size:.92rem}
+.replay td{font:.96rem/1.4 Mono,monospace}
+.replay .state{font:400 2rem/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.04em;color:var(--accent);margin:1.2rem 0 .7rem}
+.replay .note{color:#e7efe9;border-top:1px solid #5c8d80;padding-top:1rem;margin:0;min-height:5.2em}
+.replay details{border-top:1px solid #3b7566;margin-top:.4rem;padding-top:.3rem}
+.replay summary{cursor:pointer;padding:.6rem 0;color:#e7efe9;font-weight:700}
+.scroll{overflow-x:auto}
+.workbench{margin-top:1.8rem}
+.workbench form{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr auto;gap:14px;align-items:end;margin:1.4rem 0 .4rem}
+.workbench label{color:#c3d7d0;font-size:.95rem;min-width:0}
+.workbench :is(input,select){display:block;width:100%;margin-top:.35rem;min-height:44px;padding:.45rem .6rem;font:1rem DM,sans-serif;color:var(--ink);background:#fff;border:1px solid #6f9c8f;border-radius:6px}
+.workbench form button{min-height:44px;padding:.45rem 1.2rem;border:0;border-radius:50px;background:var(--accent);color:var(--dark);font:700 1rem DM,sans-serif;cursor:pointer}
+.workbench dl{max-width:38rem}
+.decisions.width{max-width:52rem}
+@media(max-width:870px){.workbench form{grid-template-columns:1fr 1fr}.workbench form label:nth-of-type(4){grid-column:1/-1}.workbench form button{grid-column:1/-1}}

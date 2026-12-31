@@ -1,53 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FinTune | Narendranath Edara</title>
-  <meta name="description" content="I built FinTune to study the decisions around serving a financial sentiment model. What should a caller see if the model is unavailable, uncertain or repeatedly failing?">
-  <meta name="author" content="Narendranath Edara">
-  <meta property="og:title" content="A model service that tells callers when it is down">
-  <meta property="og:description" content="I built FinTune to study the decisions around serving a financial sentiment model. What should a caller see if the model is unavailable, uncertain or repeatedly failing?">
-  <meta property="og:type" content="article">
-  <link rel="canonical" href="https://narendranathe.github.io/fintune.html">
-  <link rel="icon" href="/static/favicon.ico">
-  <link rel="stylesheet" href="/reading.css?v=76af55ccc">
-<link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A model service that tells callers when it is down · Narendranath Edara</title>
+<meta name="description" content="FinTune serves a sentiment model for financial news. When the model is missing or keeps failing, callers get a clear error instead of a guess.">
+<link rel="canonical" href="https://narendranathe.github.io/fintune.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A model service that tells callers when it is down">
+<meta property="og:url" content="https://narendranathe.github.io/fintune.html">
+<meta property="og:description" content="FinTune serves a sentiment model for financial news. When the model is missing or keeps failing, callers get a clear error instead of a guess.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicon-32.png">
+<link rel="stylesheet" href="/static/type/fonts.css">
+<link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
-  <main id="main"><article>
-      <p class="label">FinTune &middot; Machine learning systems</p>
-      <h1>A model service that tells callers when it is down</h1>
-      <p class="lede">Imagine asking whether a piece of financial news is positive or negative and getting no answer. Was the article ambiguous, or was the model down? I built FinTune to see how a service could tell its callers the difference.</p>
-      <p class="stack">Python, Mistral-7B, QLoRA, FastAPI and PyTorch</p>
-      <section>
-        <h2>Make failure visible to the caller</h2>
-        <p>A missing model returns a 503 response. After five inference failures the circuit breaker opens and rejects requests for a cooldown period. A trial request then helps determine whether to resume service.</p>
-        <p>I wrote tests for the transition back to a healthy state and for a failed trial that must reopen the circuit. Those cases are easier to check in isolation than by repeatedly crashing a model.</p>
-      </section>
-      <section>
-        <h2>Check where each safeguard runs</h2>
-        <p>The current prediction route passes the original text to the classifier before it checks confidence, validates the label and flags sensitive patterns. A caller can see those flags in the response.</p>
-        <p>For private input, I would move redaction ahead of inference and test exactly what reaches the classifier. The current check alone cannot keep sensitive text out of the model.</p>
-      </section>
-      <section>
-        <h2>Look for a change in behavior</h2>
-        <p>A shift in predicted labels can reflect a new mix of documents or a model problem. I use distribution monitoring as a prompt to inspect samples. To establish a change in accuracy, I would compare labeled examples and baseline classifiers on the same split.</p>
-      </section>
-      <section>
-        <h2>Explore the code</h2>
-        <p class="code-links">
-          <a href="https://github.com/narendranathe/fintune">Repository</a>
-          <a href="https://github.com/narendranathe/fintune/blob/main/src/serve.py">Prediction route</a>
-          <a href="https://github.com/narendranathe/fintune/blob/main/src/guardrails.py">Guardrails</a>
-          <a href="https://github.com/narendranathe/fintune/blob/main/tests/test_self_recovery.py">Recovery tests</a>
-        </p>
-      </section>
-</article><nav class="next" aria-label="Related work"><a href="/case-studies/#filings">Next project &middot; Filing Lens</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer>
-</body>
-</html>
+<main id="main"><article data-gt-id="P-FINTUNE">
+<p class="label">Personal project · Machine learning service</p>
+<h1>A model service that tells callers when it is down</h1>
+<p>FinTune labels financial news as positive, negative or neutral. An unclear article and a broken model can look the same to the person waiting for an answer. I built the service so they don’t.</p>
+<p class="stack">Python, Mistral-7B, QLoRA, FastAPI and PyTorch</p>
+<h2>A missing model returns an error</h2>
+<p>If the model isn’t loaded, callers get a 503 error. After five failures in a row, the service stops sending requests to the model for a while. After 30 seconds it lets requests through again to test the model. If they work, normal service resumes. If one fails, it waits again.</p>
+<p>Tests cover both paths, so I don’t have to crash a real model to check them.</p>
+<h2>Private text still reaches the model</h2>
+<p>The service checks for sensitive patterns after the model has read the text. The caller sees a warning, and the model has already seen the original. For private data I’d remove sensitive text first and test exactly what gets through.</p>
+<h2>A shift in labels is a reason to look</h2>
+<p>If the service starts returning more negative labels, the news may have changed or the model may have a problem. Monitoring can’t tell which. I’d compare a labeled sample before saying that accuracy changed.</p>
+<p class="code-links"><a href="https://github.com/narendranathe/fintune">Repository</a><a href="https://github.com/narendranathe/fintune/blob/main/src/serve.py">Prediction route</a><a href="https://github.com/narendranathe/fintune/blob/main/src/guardrails.py">Checks</a><a href="https://github.com/narendranathe/fintune/blob/main/tests/test_self_recovery.py">Recovery tests</a></p>
+</article><nav class="next" aria-label="Related work"><a href="/case-studies/">All projects</a></nav></main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

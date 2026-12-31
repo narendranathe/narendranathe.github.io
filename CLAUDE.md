@@ -16,7 +16,27 @@ Distinguish paid work, personal projects and open source. Label invented inputs 
 
 ## Architecture
 
-The Editorial home page uses editorial.css and editorial.js. Keep its opening static with four results linked to evidence, a local portrait and direct contact links. The sample exercises live in replays.html and use field.css, field.js and the motion files. Preserve old fragment links when moving a demonstration. Use the supplied one-page Resume PDF as the source. Copy it into the ignored scripts/_in/resume.pdf and run python3 scripts/snap-resume.py to strip metadata and update the site previews. Keep the TeX source outside the repository. Match resume/index.html to the PDF. Keep the headline, warehouse scope and a measured result in the first viewport. Preserve existing deep links and test the browser Back button. Every subpage shares the header and serif headings in reader-nav.css. Use the home page colors and state a fact in each heading. A bare visit to previous.html opens the home page. Its demos still open by fragment. The previous edition uses lifecycle.mjs and loads the settlement experiment from trace/. Keep the saved model runs, the browser entry point and the recorded-screen component in sync. The gallery uses portfolio.css and portfolio.mjs. The interactive payment comparison lives in the Settlement Control project. Five experiments run in the browser. The two financial tools share a public read-only API. For each, show an input change, the mechanism, a failure mode and the engineering decision. Keep the training code, weights, Rust source, WebAssembly and replay fixtures reproducible. Link industry examples to original write-ups and distinguish them from this lab’s measurements. Static recordings and local fonts live under static/demos and static/type. Existing project articles and SQL exercises remain addressable.
+Every story has one page. Link to it from anywhere else and don’t tell it twice.
+
+| Page | What it holds | Files |
+| --- | --- | --- |
+| `/` | Who Naren is, four results, four production stories, projects, experience | `editorial.css`, `editorial.js` |
+| `/impact/` | All ExponentHR work, with credit for each part and a table of where each number comes from | `stories.css`, `impact/history.mjs` |
+| `/case-studies/` | Four projects. The payment audit and Filing Lens run on their own pages | `stories.css`, `case-studies/guide.css`, `case-studies/guide.mjs` |
+| `/replays.html` | Batch rerun, refunds, budget ledger and a SQL join | `field.css`, `field.js`, `motion.css`, `motion.js`, `run-data.js` |
+| `/trace/` | The read-only payment agent | `trace/` |
+| `/lab/` | Six experiments, including the missing score check | `lab/` |
+| `/writing/`, `/now/`, `/resume/` | Notes, current work and the Resume as text | `reading.css` |
+
+Subpages share the header in `reader-nav.css` and the home page colors. State a fact in each heading. Keep the home page opening static, with four results linked to evidence, a local portrait and direct contact links. Keep the headline, warehouse scope and a measured result in the first viewport.
+
+`scripts/stage-site.py` lists every public file. Its `FORWARDS` table sends each retired address to the page that replaced it, and `OLD_HOME` does the same for bookmarks to earlier home pages. Add a line there when a page or anchor moves. Test the browser Back button.
+
+The engines and data in `case-studies/payments` and `case-studies/filing-lens` are copies from the project repositories. `scripts/check-tools.mjs` tests their answers and `scripts/verify-evidence.mjs` compares them with the pinned source. Keep the saved model runs, the browser entry point and the recorded-screen component in `trace/` in sync. Keep the training code, weights, Rust source, WebAssembly and saved results reproducible. For each experiment, show an input change, the mechanism, a failure and the engineering decision. Link industry examples to original write-ups and keep them apart from this site’s measurements.
+
+Use the supplied one-page Resume PDF as the source. Copy it into the ignored `scripts/_in/resume.pdf` and run `python3 scripts/snap-resume.py` to strip metadata and update the previews. Keep the TeX source outside the repository. Match `resume/index.html` to the PDF.
+
+After editing CSS, JavaScript or an image, run `python3 scripts/version-assets.py`. Recordings live in `static/demos` and fonts in `static/type`. Existing project articles and SQL exercises remain addressable.
 
 ## Checks and deployment
 
@@ -26,6 +46,8 @@ Run the following from the repository root. Preview the staged site with `python
 node --test trace/*.test.mjs
 node trace/eval.mjs
 node lab/checks.mjs
+node --test scripts/check-guides.mjs scripts/check-tools.mjs
+python3 scripts/version-assets.py --check
 python3 scripts/test-portfolio.py --self-test
 python3 scripts/verify-links.py
 python3 scripts/build-claims-register.py --check

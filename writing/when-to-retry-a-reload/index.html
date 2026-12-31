@@ -1,36 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Why I retried only the three loads that failed · Narendranath Edara</title><meta name="description" content="Follow a partial write through a local rehearsal. Use the checklist to decide when to stop, retry or preserve the old report.">
-<link rel="canonical" href="https://narendranathe.github.io/writing/when-to-retry-a-reload/"><meta property="og:title" content="A checklist for partial failures">
-<meta property="og:url" content="https://narendranathe.github.io/writing/when-to-retry-a-reload/"><meta property="og:description" content="Follow a partial write through a local rehearsal. Use the checklist to decide when to stop, retry or preserve the old report.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=76af55ccc">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15 databases missed maintenance. Three reloads failed. · Narendranath Edara</title>
+<meta name="description" content="How I found 15 databases that were never in a maintenance batch, reloaded them in one day with IT, and why I retried only the three that failed.">
+<link rel="canonical" href="https://narendranathe.github.io/writing/when-to-retry-a-reload/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="15 databases missed maintenance. Three reloads failed.">
+<meta property="og:url" content="https://narendranathe.github.io/writing/when-to-retry-a-reload/">
+<meta property="og:description" content="How I found 15 databases that were never in a maintenance batch, reloaded them in one day with IT, and why I retried only the three that failed.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicon-32.png">
+<link rel="stylesheet" href="/static/type/fonts.css">
+<link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
+</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
-<main id="main"><article><p class="label">Engineering notes · December 14, 2026</p>
-<h1>Why I retried only the three loads that failed</h1>
-<p>During a weekend recovery, three of our reloads stopped because the transaction log filled up. A retry would make the exact same demand for space. Before I could decide what to repeat, I needed to understand what had already finished.</p>
-<p>I had grouped 15 databases into three phases by priority and size. Once we freed space with IT, I reran the affected loads. All 15 were back on schedule that evening. <a href="/case-studies/postmortems/failed-reload/">Read the incident review</a>.</p>
-<h2 id="the-choices-i-d-make-under-time-pressure">The choices I’d make under time pressure</h2>
-<p>A stale report can leave payroll teams without current information when they need to make a decision. An early publish can put an incomplete reload in front of the same teams. I’d use the freshness target to decide when to escalate and the validation checks to decide whether a candidate is ready to publish. As the recovery window narrows, I’d call the owners sooner and narrow the recovery to the work we can verify within the window. If the only way to reopen by the deadline meant treating an unchecked subset as complete, I’d refuse that handoff and explain which checks were still pending.</p>
-<p>A retry makes sense when the cause has cleared, the failed scope is identifiable, and the inputs or source boundary are still valid. If a wrong result has already reached readers and I can identify a precise correction, I’d consider fixing it forward against a preserved source boundary. That approach can preserve legitimate changes that arrived after the release. A restore becomes more attractive when the output is broadly untrustworthy and we have a verified prior snapshot. I’d first work out how to recover changes after that snapshot, how long restoration would take, and who can authorize it. Otherwise the rollback can introduce another data gap.</p>
-<p>For the historical rebuild, the documented recovery was a scoped retry after IT freed space. The checks below are proposed controls I’d use to rehearse the next event.</p>
-<h2 id="a-partial-write-in-the-rehearsal">A partial write in the rehearsal</h2>
-<p>In the local rehearsal, the east batch finishes first. West is supposed to produce <code>c2 = 3</code> and <code>c3 = 9</code>, but an interruption leaves only <code>c2 = 3</code> in staging. All IDs and values come from an invented fixture. The publish attempt holds and readers keep the previous snapshot. A west replay also holds until the rehearsal marks capacity as restored. On a real system, I’d ask database operations to verify capacity before starting that retry.</p>
-<p>Next the rehearsal feeds west a deliberately wrong result with the amounts swapped. The keys are both present, and the total still matches. If I validated only the count and sum, I’d accept an allocation that put the wrong amount against each key. Comparing values by key against the manifest holds the candidate. The correct replay brings west into agreement with the manifest. A repeated request for east skips the already verified work. Once south is ready, the rehearsal publishes the full candidate.</p>
-<p>Publishing the report leaves a separate question about restarting change capture. An attempt to resume incremental processing from a different source boundary holds after publication. The matching boundary lets the rehearsal resume. In a real handoff I’d check read access, then trace a new source change through to the reader. A successful report query tells me the published view is readable. Seeing the new change tells me the refresh path is working again. <a href="/proof/failed-reload/demo.py">Run the rehearsal</a> · <a href="/proof/failed-reload/RUNBOOK.md">Read the proposed runbook</a></p>
-<h2 id="the-checklist-i-d-use-before-pressing-retry">The checklist I’d use before pressing retry</h2>
+<main id="main"><article data-gt-id="E-MAINT"><p class="label">ExponentHR · Incident review</p>
+<h1>15 databases missed maintenance. Three reloads failed.</h1>
+<p>A tester asked why a fix we had released missed one client. That client had never been in a maintenance batch. Before I asked for an outage, I wanted to know who else we had missed.</p>
+<h2 id="found">I compared two lists</h2>
+<p>I took every client with an active load and compared it with the 13 maintenance batches. Fifteen databases weren’t in any batch. Two colleagues checked the list with me.</p>
+<p>The maintenance list alone would never have shown this. You can’t find a missing name by reading the list it’s missing from.</p>
+<h2 id="plan">I ran the reloads in three phases</h2>
+<p>Running all 15 together could have finished sooner. It could also have filled the transaction log, the file where SQL Server records each change before it’s final. Running them one at a time would have been safer and too slow for the weekend.</p>
+<p>I grouped them by priority and size. Planning took longer, and a failure would only affect one group. We got approval to take reporting offline and set the schedule with IT.</p>
+<h2 id="timeline">Three reloads ran out of space</h2>
+<figure><svg viewBox="0 0 680 69" role="img" aria-labelledby="flowtitle"><title id="flowtitle">Changes were paused, the three failed loads were retried after IT freed space, then reporting reopened.</title><rect x="3" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="106.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">Pause changes</text><path d="M211 34h21l-6 -5m6 5l-6 5" stroke="#116450" fill="none" stroke-width="2"/><rect x="236" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="339.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">Retry failed loads</text><path d="M444 34h21l-6 -5m6 5l-6 5" stroke="#116450" fill="none" stroke-width="2"/><rect x="469" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="572.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">Reopen, then resume</text></svg></figure>
+<p>The log filled up anyway, and three loads stopped. Retrying right away would have asked for the same space and failed again. IT and I freed space first. Then I reran those three. The finished loads were left alone, because writing them again would have used time and space we needed.</p>
+<p>All 15 databases were reloaded in one day, and scheduled loads were running again that evening. On Monday I wrote up the work and sent it to the testing team for sign-off.</p>
+<h2 id="change">What I’d change</h2>
+<p>I’d measure peak log use in a rehearsal and check free space before every phase. A check at the start misses the space that earlier loads use up. I’d also agree with IT on a minimum reserve, and pause the next phase if it would use that reserve.</p>
+<h2 id="checklist">My checklist before a retry</h2>
 <ol>
-<li><strong>Record the failure and the remaining time.</strong> Save the error, affected workloads, last verified view, and the time needed to restore if the next attempt fails.</li>
-<li><strong>Verify the dependency that blocked progress.</strong> Ask its owner for evidence that the next attempt can finish. For storage, I’d look at free space and how much the preceding wave used.</li>
-<li><strong>Pin the source boundary and mark what finished.</strong> Identify the inputs and checkpoint for the replay. Compare completed work with the expected output before deciding what to skip.</li>
-<li><strong>Check the effect of repeating the failed work.</strong> Determine whether a partial write is still private, and whether replay can replace it safely. If readers already saw it, account for who consumed it and what they may have done with it.</li>
-<li><strong>Set the publish and abandon criteria.</strong> Agree on the key and value checks, who reviews them, and the latest point at which a restore still fits in the window.</li>
-<li><strong>Verify the handoff in stages.</strong> Confirm users can read the report and then follow a fresh change through the incremental path. Give each milestone its own status in the handoff.</li>
+<li><strong>Save the error and the time left.</strong> Include how long a restore would take if the retry fails too.</li>
+<li><strong>Confirm the cause is gone.</strong> For a full log, that means looking at the free space.</li>
+<li><strong>List what finished.</strong> Compare it with the expected rows before skipping anything.</li>
+<li><strong>Check that running it twice is safe.</strong> A half-written result has to be replaced, never added to.</li>
+<li><strong>Agree when to stop.</strong> Pick the latest time a restore still fits in the window, and who makes that call.</li>
+<li><strong>Follow one new change after reopening.</strong> A report that opens isn’t proof that new changes are arriving.</li>
 </ol>
-<p>The decision I want ready before the window starts is when to stop retrying. If a failed batch is isolated and capacity is verified, I can make progress without discarding work that passed. If capacity remains uncertain or the source boundary has changed, I’d hold the candidate and ask the service owner to choose between a correction and a restore while there is still time to execute it.</p>
-</article><nav class="next" aria-label="Related work"><a href="/case-studies/postmortems/failed-reload/#timeline">Read the case study</a><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>
+<h2 id="rehearsal">A small rehearsal you can run</h2>
+<p>Later I wrote a Python version with invented data. It stops a load halfway, swaps two amounts and checks that readers keep the last good report until every row matches. It shows the checks I’d want next time. It isn’t the code we ran that weekend.</p>
+<p><a href="/proof/failed-reload/demo.py">Python rehearsal</a> · <a href="/proof/failed-reload/RUNBOOK.md">Proposed runbook</a></p>
+</article><nav class="next" aria-label="Related work"><a href="/impact/#recovery">Production work at ExponentHR</a><a href="/writing/">More notes</a></nav></main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

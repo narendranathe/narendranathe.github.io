@@ -1,260 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A sampling bug escaped my unit tests. Here is how I used property tests, five review passes and signed PyPI releases to make the package easier to verify.">
-  <meta name="author" content="Narendranath Edara">
-  <meta name="robots" content="index, follow">
-  <meta property="og:title" content="What I changed before publishing repo-context-hooks 1.0">
-  <meta property="og:description" content="A sampling bug escaped my unit tests. Here is how I used property tests, five review passes and signed PyPI releases to make the package easier to verify.">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html">
-  <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=85e1ce9f">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html">
-
-  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png?v=2026-09-22">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2aa590ee">
-  <meta name="theme-color" content="#176447">
-
-  <title>What I changed before publishing repo-context-hooks 1.0 | Narendranath Edara</title>
-
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "What I changed before publishing repo-context-hooks 1.0",
-    "description": "A sampling bug escaped my unit tests. Here is how I used property tests, five review passes and signed PyPI releases to make the package easier to verify.",
-    "datePublished": "2026-04-29",
-    "dateModified": "2026-12-13",
-    "author": {
-      "@type": "Person",
-      "name": "Narendranath Edara",
-      "jobTitle": "Data Engineer",
-      "url": "https://narendranathe.github.io",
-      "sameAs": [
-        "https://www.linkedin.com/in/narendranathe",
-        "https://github.com/narendranathe"
-      ]
-    },
-    "keywords": "Sigstore, OIDC Trusted Publisher, PyPI, Claude Code plugin, supply chain hardening, CodeQL, Hypothesis property tests, multi-agent code review, PEP 740, xz utils CVE-2024-3094",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html"
-    }
-  }
-  </script>
-<link rel="stylesheet" href="/reading.css?v=76af55ccc"><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My tests passed and the sampling was still wrong · Narendranath Edara</title>
+<meta name="description" content="An invalid number got past my unit tests and turned off a feature without an error. What I changed before releasing version 1.0 of my Python package.">
+<link rel="canonical" href="https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="My tests passed and the sampling was still wrong">
+<meta property="og:url" content="https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html">
+<meta property="og:description" content="An invalid number got past my unit tests and turned off a feature without an error. What I changed before releasing version 1.0 of my Python package.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicon-32.png">
+<link rel="stylesheet" href="/static/type/fonts.css">
+<link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
+<meta name="author" content="Narendranath Edara">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"My tests passed and the sampling was still wrong","datePublished":"2026-04-29","dateModified":"2026-12-31","author":{"@type":"Person","name":"Narendranath Edara","jobTitle":"Data Engineer","url":"https://narendranathe.github.io"},"mainEntityOfPage":"https://narendranathe.github.io/content/posts/repo-context-hooks-supply-chain.html"}
+</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
-
-  <main id="main"><article>
-
-      <p class="label">Open source · April 29, 2026</p>
-      <h1>What I changed before publishing repo-context-hooks 1.0</h1>
-      <p class="post-deck">My sampler passed the unit tests I’d written for it. It still picked the wrong samples. Before publishing the package, I changed how I tested it and what other developers could verify about the release.</p>
-    
-
-    <!-- ===== PROBLEM ===== -->
-    <section class="post-section" id="problem">
-      <h2>What someone installing my package can verify</h2>
-      <p>Before I released version 1.0 of <a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks</a>, I had a reason to doubt my tests. The package helps coding assistants pick up work across sessions. A setting that controls how often it collects local measurements had accepted an invalid number in a previous release. Ordinary unit tests passed.</p>
-      <p>That raised two separate questions. How would I find inputs I had overlooked? And once I fixed the code, how could another developer verify that the package on PyPI came from the release they reviewed?</p>
-      <p>I added property tests for the first question and signed releases for the second. I also asked five Claude agents to review the same change from different perspectives. The reviews overlapped. I had to check each report against the code before deciding what to fix.</p>
-    </section>
-
-    <!-- ===== CONSTRAINTS ===== -->
-    <section class="post-section" id="constraints">
-      <h2>Constraints</h2>
-
-      <p>Four constraints shaped every decision below.</p>
-
-      <ol class="post-list">
-        <li><strong>Solo maintainer, side-project hours.</strong> No security team to review the publish pipeline. No internal SBOM service. No ability to negotiate a custom GitHub Enterprise feature.</li>
-        <li><strong>Zero runtime dependencies.</strong> The package's <code>pyproject.toml</code> declares <code>dependencies = []</code>. Hooks call into the standard library and read checked-in workspace files. This was a constraint <em>before</em> threat modeling, but it doubled as a supply-chain reduction: there is no transitive graph to compromise, only the package itself.</li>
-        <li><strong>End users are agents, not humans.</strong> A coding agent (Claude Code, Codex, Cursor) installs the package via <code>pip</code> on behalf of a developer who may never run a verification command. The hardening has to be machine-checkable, ideally automatic, with the human verification path as a fallback rather than the default.</li>
-        <li><strong>The package is small enough that one motivated reviewer should find every defect.</strong> About 6,700 lines of Python (verified with <code>wc -l</code> on the v1.0 tag, excluding tests), four GitHub Actions workflows, one CLI, and a bundle of skill files. If a reviewer can't find every defect, the review process is broken - not the package size.</li>
-      </ol>
-    </section>
-
-    <!-- ===== DESIGN ===== -->
-    <section class="post-section" id="design">
-      <h2>Design</h2>
-
-      <p>Five layers. An attacker has to defeat all of them - independently - to ship a poisoned wheel. A single compromised credential or merged bad commit isn't enough.</p>
-
-      <figure class="system-diagram-figure" role="figure" aria-labelledby="diagram-pipeline-title" aria-describedby="diagram-pipeline-desc">
-        <svg class="system-diagram" viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img">
-          <title id="diagram-pipeline-title">Five-layer supply-chain hardening pipeline</title>
-          <desc id="diagram-pipeline-desc">Local development flows into a CI stage running CodeQL, Hypothesis property tests, and a five-critic parallel agent review. CI passes a built distribution to OIDC Trusted Publisher on PyPI, which is signed in flight by Sigstore. End users install with pip and verify the wheel attestation with the GitHub CLI.</desc>
-
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/>
-            </marker>
-          </defs>
-
-          <g fill="none" stroke="currentColor" stroke-width="1.4" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">
-
-            <!-- Stage 1: Dev -->
-            <rect x="20" y="80" width="100" height="60" rx="6"/>
-            <text x="70" y="105" text-anchor="middle" fill="currentColor">dev commit</text>
-            <text x="70" y="122" text-anchor="middle" fill="currentColor" font-size="9">PR + branch</text>
-
-            <!-- Stage 2: CI -->
-            <rect x="160" y="40" width="200" height="140" rx="6" stroke="var(--accent-warm, #b5752a)" stroke-width="2"/>
-            <text x="260" y="62" text-anchor="middle" fill="var(--accent-warm, #b5752a)" font-weight="600">CI gates</text>
-            <text x="260" y="82" text-anchor="middle" fill="currentColor" font-size="10">CodeQL (Python)</text>
-            <text x="260" y="100" text-anchor="middle" fill="currentColor" font-size="10">Hypothesis property tests</text>
-            <text x="260" y="118" text-anchor="middle" fill="currentColor" font-size="10">pytest 80% coverage gate</text>
-            <text x="260" y="136" text-anchor="middle" fill="currentColor" font-size="10">Dependabot pip + actions</text>
-            <text x="260" y="158" text-anchor="middle" fill="currentColor" font-size="10" font-style="italic">5-critic agent review</text>
-
-            <!-- Stage 3: Trusted Publisher -->
-            <rect x="400" y="60" width="140" height="100" rx="6"/>
-            <text x="470" y="84" text-anchor="middle" fill="currentColor" font-weight="600">PyPI</text>
-            <text x="470" y="102" text-anchor="middle" fill="currentColor" font-size="10">OIDC Trusted Publisher</text>
-            <text x="470" y="120" text-anchor="middle" fill="currentColor" font-size="10">no API tokens</text>
-            <text x="470" y="142" text-anchor="middle" fill="var(--accent-warm, #b5752a)" font-size="10">Sigstore + PEP 740</text>
-
-            <!-- Stage 4: User -->
-            <rect x="580" y="80" width="120" height="60" rx="6"/>
-            <text x="640" y="105" text-anchor="middle" fill="currentColor">end user / agent</text>
-            <text x="640" y="122" text-anchor="middle" fill="currentColor" font-size="9">gh attestation verify</text>
-
-            <!-- Arrows -->
-            <line x1="120" y1="110" x2="160" y2="110" marker-end="url(#arrow)"/>
-            <line x1="360" y1="110" x2="400" y2="110" marker-end="url(#arrow)"/>
-            <line x1="540" y1="110" x2="580" y2="110" marker-end="url(#arrow)"/>
-
-            <!-- Layer counter -->
-            <text x="360" y="205" text-anchor="middle" fill="var(--fg-muted, #9b9490)" font-size="10">5 layers, each independent. Compromise one - the others still hold.</text>
-          </g>
-        </svg>
-        <figcaption class="post-figcaption">Figure 1: hardening pipeline. Inline SVG, dark-mode + print aware, total payload &lt;3 KB.</figcaption>
-      </figure>
-
-      <h3>Layer 1: OIDC Trusted Publisher (no API tokens)</h3>
-
-      <p>Every PyPI maintainer who lost a package to a phished API token in 2024-2025 was running the same flow: a long-lived <code>PYPI_API_TOKEN</code> secret stored in GitHub Actions, used by <code>twine upload</code>. <a href="https://docs.pypi.org/trusted-publishers/">PyPI Trusted Publishers</a> retire that pattern. The publish job is authenticated by a short-lived OIDC token issued by GitHub Actions, scoped to a specific repository and a specific environment. There is no secret to steal.</p>
-
-      <p>The publish workflow declares the OIDC permissions, a TestPyPI gate that smoke-tests the wheel before promoting to real PyPI, and an explicit <code>environment</code> name that PyPI matches against the configured Trusted Publisher.</p>
-
-      <pre><code>permissions:
-  id-token: write       # OIDC for Trusted Publisher + Sigstore
-  attestations: write   # PEP 740 provenance
-
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    needs: test-on-testpypi
-    environment: pypi
-    steps:
-      - uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          attestations: true</code></pre>
-
-      <h3>Layer 2: Sigstore signing on every release</h3>
-
-      <p>Trusted Publisher prevents <em>token</em> theft. Sigstore prevents <em>wheel</em> tampering anywhere downstream - a malicious mirror, a man-in-the-middle inside a corporate proxy, a poisoned cache. The publish workflow signs the built distributions with <a href="https://github.com/sigstore/gh-action-sigstore-python">gh-action-sigstore-python</a> and uploads PEP 740 attestations alongside the wheel. End users (or their agents) verify with one command:</p>
-
-      <pre><code>gh attestation verify repo_context_hooks-0.6.0-py3-none-any.whl \
-    --repo narendranathe/repo-context-hooks</code></pre>
-
-      <p>It's still optional today. It will not be optional in 2027. Putting it in v1.0 means anyone scripting verification today gets a reproducible answer; the README documents the command so the agent layer can learn it.</p>
-
-      <h3>Layer 3: CodeQL + Dependabot in CI</h3>
-
-      <p>CodeQL runs on every PR and every Sunday at 04:00 UTC. The schedule matters: a vulnerability disclosed Friday afternoon shouldn't wait for the next merge to surface. Dependabot watches both <code>pip</code> and <code>github-actions</code> dependencies, because pinning <code>actions/checkout@v4</code> is half-protection if you don't upgrade when v4 itself ships a fix.</p>
-
-      <h3>Layer 4: Property-tested telemetry hot paths</h3>
-
-      <p>The package's only network surface is an opt-in telemetry endpoint that emits hook execution events. Two functions there had quietly been the source of bugs: <code>is_sampled()</code>, which gated whether an event was recorded, and <code>deduplicate_hooks()</code>, which collapsed duplicate hook firings. Both were unit-tested. Both still shipped a regression in v0.5: a <code>NaN</code> sample rate would silently disable telemetry instead of falling back to the default.</p>
-
-      <p>Hypothesis-based property tests catch this class of bug because the input space they explore is much wider than the cases I'd have hand-written. The fix was small - add <code>math.isnan(rate)</code> to the validator - but the property test is what surfaced it. Coverage went to 80% on the gate (the spec asked for 85%; see &ldquo;Tradeoffs&rdquo; below).</p>
-
-      <h3>Layer 5: Five-critic parallel agent code review</h3>
-
-      <p>The hardening layers above are mechanical. They don't catch design flaws, missing edge cases, or the kind of subtle issue a senior reviewer surfaces by reading the diff with intent. For that, I dispatched five parallel Claude agents against the v1.0 PR, each with a single review lens:</p>
-
-      <ul class="post-list">
-        <li><strong>Critic 1 (test depth):</strong> coverage by line is a lower bound on real coverage. Where are the branch and edge gaps?</li>
-        <li><strong>Critic 2 (CI correctness):</strong> are the CI gates actually gating, or is one of them an advisory check that nobody reads?</li>
-        <li><strong>Critic 3 (security posture):</strong> is the publish pipeline meaningfully different from the threat models in the SentinelOne and Trail of Bits write-ups?</li>
-        <li><strong>Critic 4 (maintainability):</strong> can a future maintainer change one workflow without breaking another? Are config files forward-incompatible?</li>
-        <li><strong>Critic 5 (spec compliance):</strong> does the implementation match the issue's acceptance criteria, and where it doesn't, is the deviation documented?</li>
-      </ul>
-
-      <p>Each agent ran in isolation against the same diff. They returned 51 raw findings; after deduplication, <strong>41 distinct issues</strong> remained. About a third would have surfaced under careful solo review. The other two-thirds wouldn't have, because they required holding two parts of the system in mind at once - for example, a CI environment variable that the publish workflow reads but no other workflow sets.</p>
-    </section>
-
-    <!-- ===== TRADEOFFS ===== -->
-    <section class="post-section" id="tradeoffs">
-      <h2>Tradeoffs</h2>
-
-      <p>Four decisions were worth revisiting after the release.</p>
-
-      <h3>The 85% coverage gate became 80%</h3>
-
-      <p>Issue #71's acceptance criteria asked for <code>fail_under=85</code>. I shipped 80. Two of the bundle scripts are thin shells that would have required test scaffolding worth more than the bug-finding it bought. The honest read is that the spec was written before the implementation surfaced where the marginal coverage hour goes. I documented the deviation in the PR description and CHANGELOG, and added a follow-up issue to revisit at v1.1. A reviewer who reads &ldquo;80% gate&rdquo; without that context is right to push back; the deviation must travel with the package.</p>
-
-      <h3>The NaN sample rate bug shipped in v0.5</h3>
-
-      <p>The Hypothesis property test caught it on the v1.0 hardening branch - not before v0.5 was already in users' environments. <code>math.isnan</code> is a one-liner; the bug is small. The lesson is sharper: I had unit tests for <code>is_sampled()</code> that all passed, and they all passed because I'd written them after thinking about which cases mattered. Property-based tests don't share that bias. Every hot-path validator should have one before it ships, not after.</p>
-
-      <h3>Don&rsquo;t gate on a third-party SaaS upload</h3>
-
-      <p>Critic 2 flagged that the coverage upload step was configured as a hard failure on the publish gate. If the upstream service is down for any reason, the publish pipeline blocks. The fix was to gate on local <code>pytest --cov-fail-under</code> and treat the upload as a soft step - the gating signal stays inside CI even when an external service is degraded. Lesson: third-party SaaS in the publish path should never be a hard dependency on a job whose only purpose is to ship.</p>
-
-      <h3>The five critics overlapped more than expected</h3>
-
-      <p>I'd designed the lenses to be orthogonal. They weren't. About 20% of the raw findings were duplicates - two critics, sometimes three, surfacing the same issue from different framings. That's not pure waste; convergence on a finding is itself signal. But the dedup pass took ~40 minutes that I hadn't budgeted, and the <em>weakest</em> findings were the ones only one critic raised, which I had to re-evaluate manually. Next time I would either tighten the lens prompts to be more explicitly disjoint, or accept the overlap and pre-budget the dedup time.</p>
-    </section>
-
-    <!-- ===== OUTCOME ===== -->
-    <section class="post-section" id="outcome">
-      <h2>Outcome</h2>
-
-      <p>v1.0 shipped on schedule. All 41 distinct findings closed. The release is signed, OIDC-published, attested under PEP 740, and verifiable from any client with the GitHub CLI. The CodeQL run is green. The Dependabot graph is clean. Coverage is 80% with a documented path to 85%.</p>
-
-      <p>The defender-side playbook this post documents is the artifact I wish had existed when I started. As a checklist:</p>
-
-      <ol class="post-list">
-        <li>Configure PyPI Trusted Publisher; delete every <code>PYPI_API_TOKEN</code> secret.</li>
-        <li>Add <code>sigstore/gh-action-sigstore-python</code> to the publish job; flip <code>attestations: true</code> on <code>pypa/gh-action-pypi-publish</code>.</li>
-        <li>Wire CodeQL with both PR triggers and a weekly cron; wire Dependabot for <code>pip</code> and <code>github-actions</code>.</li>
-        <li>Add Hypothesis property tests to every validator on a network or sampling hot path before it ships, not after a regression.</li>
-        <li>Run a multi-critic agent review on the release PR. Budget time for dedup. Treat convergent findings as high-confidence.</li>
-      </ol>
-
-      <p>None of these are novel on their own. The contribution is the order, the dependencies, and the cost of getting any one of them wrong. If you're shipping a Claude Code plugin (or any small PyPI package) in 2026, you can clone these patterns directly - the workflows, configs, and the agent-review prompts are all visible in the <a href="https://github.com/narendranathe/repo-context-hooks/tree/main/.github/workflows">repo-context-hooks repository</a> under MIT.</p>
-
-      <p>What I'd do differently for v2.0: bring the coverage gate back to 85%, add SLSA build provenance on top of Sigstore (SLSA L3 vs Sigstore alone is the natural next comparison), and tighten the critic prompts so the dedup pass is shorter. The threat model for plugin authors is going to keep evolving. The pipeline above buys a year of runway.</p>
-
-      <p>The discipline of reviewing it every release is what buys the rest.</p>
-
-      <hr class="post-rule">
-
-      <p class="post-cta">
-        <span class="post-cta-label">Keep reading.</span>
-        <a href="/impact/" class="text-link">How I measured my work</a>
-        <span class="post-cta-sep" aria-hidden="true"> &middot; </span>
-        <a href="https://github.com/narendranathe/repo-context-hooks" class="text-link" target="_blank" rel="noreferrer">repo-context-hooks on GitHub</a>
-      </p>
-
-      <p class="post-bio">
-        <strong>Narendranath Edara</strong> designs payroll pipelines and leads database releases at ExponentHR. He maintains repo-context-hooks as an independent project. <a href="../../index.html">Portfolio</a> &middot; <a href="https://www.linkedin.com/in/narendranathe">LinkedIn</a> &middot; <a href="https://github.com/narendranathe">GitHub</a>.
-      </p>
-
-    </section>
-</article></main>
-<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas. Post and code samples are under the MIT license.</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer>
-
-</body>
-</html>
+<main id="main"><article data-gt-id="P-HOOKS">
+<p class="label">Open source · April 29, 2026</p>
+<h1>My tests passed and the sampling was still wrong</h1>
+<p><a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks</a> is a Python package I maintain. It helps coding assistants pick up work where the last session stopped. Before version 1.0 I found a bug that every one of my tests had missed.</p>
+<section id="problem"><h2>One invalid number turned a feature off</h2>
+<p>The package can record how often its hooks run. It’s off unless you turn it on, and a setting between 0 and 1 controls how many events it keeps.</p>
+<p>In version 0.5, that setting accepted <code>NaN</code>, a value that means “not a number”. Every comparison with <code>NaN</code> is false. The package recorded nothing and showed no error. It should have used the default.</p>
+<p>My unit tests passed because I wrote them after deciding which inputs mattered. <code>NaN</code> wasn’t on my list.</p></section>
+<section id="design"><h2>Random inputs found it</h2>
+<p>I added tests with Hypothesis, a library that makes up inputs and tries to break a rule you give it. My rule was simple. Any setting outside 0 to 1 must fall back to the default. Hypothesis tried <code>NaN</code> and the test failed.</p>
+<p>The fix is one line that checks for <code>math.isnan(rate)</code>. I now write this kind of test for any function that reads a setting, before I release it.</p>
+<h2>Five reviews found 41 problems</h2>
+<p>I also asked five Claude agents to review the same release. Each had one job: tests, build checks, security, upkeep or missing requirements. They returned 51 findings. After I removed repeats, 41 were left, and I fixed or answered all of them.</p>
+<p>The most useful one was in my release process. A coverage report was uploaded to an outside service, and a failed upload would have blocked the release. The check now runs inside the build, and the upload is optional.</p>
+<p>Sorting the repeats took about 40 minutes I hadn’t planned for. About one finding in five was a repeat. I’d give each reviewer a narrower job next time.</p></section>
+<section id="release"><h2>Anyone can check where the package came from</h2>
+<p>A stolen upload password is an easy way to replace a package with a harmful copy. I removed mine. GitHub now proves its identity to PyPI for each release, so there’s no long-lived password to steal. PyPI calls this <a href="https://docs.pypi.org/trusted-publishers/">trusted publishing</a>.</p>
+<p>Each release is also signed. You can check that a file came from this repository with one command.</p>
+<pre><code>gh attestation verify &lt;downloaded file&gt; --repo narendranathe/repo-context-hooks</code></pre>
+<p>The package has no runtime dependencies, so there’s nothing else to check behind it. CodeQL scans the code on every pull request and once a week.</p></section>
+<section id="tradeoffs"><h2>What I left out</h2>
+<p>I had planned for tests to cover 85% of the code. I shipped 80%. Two small scripts would have needed more test code than they were worth. I wrote that down in the release notes so nobody has to guess.</p>
+<p>Signing shows where a file came from. It doesn’t show that the code is safe. That still takes tests and a person reading the changes.</p></section>
+<p><a href="https://github.com/narendranathe/repo-context-hooks">Source on GitHub</a> · <a href="https://github.com/narendranathe/repo-context-hooks/tree/main/.github/workflows">Release workflows</a></p>
+</article><nav class="next" aria-label="Related work"><a href="/writing/">More notes</a><a href="/case-studies/">Projects</a></nav></main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

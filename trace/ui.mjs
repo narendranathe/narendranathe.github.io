@@ -1,6 +1,6 @@
 import {runAgent} from './engine.mjs';
 import {scorecard} from './eval.mjs';
-import {screen} from './view.mjs?v=91a9d2a5d';
+import {screen} from './view.mjs?v=718fb99b8';
 const by=id=>document.getElementById(id);
 const text=(tag,value,cls='')=>{const el=document.createElement(tag); el.textContent=value; if(cls)el.className=cls; return el};
 const load=async name=>{const r=await fetch(new URL(name+'.json',import.meta.url));if(!r.ok)throw new Error(name);return r.json()};

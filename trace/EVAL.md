@@ -1,4 +1,4 @@
-# Would you clear this payout?
+# How I test the settlement agent
 
 The ledger owes two shops $1,500 and the processor paid $1,500. In case C03, Harbor still came up $140 short. Birch got the other $140. I wanted to catch that error without raising an alarm every time a payout arrived twice.
 

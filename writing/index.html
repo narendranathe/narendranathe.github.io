@@ -1,23 +1,36 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Engineering notes · Narendranath Edara</title><meta name="description" content="Reproduce a SQL join error and walk through a decision to retry a failed reload.">
-<link rel="canonical" href="https://narendranathe.github.io/writing/"><meta property="og:title" content="Payroll SQL and recovery notes">
-<meta property="og:url" content="https://narendranathe.github.io/writing/"><meta property="og:description" content="Reproduce a SQL join error and walk through a decision to retry a failed reload.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=76af55ccc">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes on SQL, recovery and testing · Narendranath Edara</title>
+<meta name="description" content="Three short notes: a query that lost a paycheck, a recovery that ran out of space and a bug my tests missed.">
+<link rel="canonical" href="https://narendranathe.github.io/writing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Notes on SQL, recovery and testing">
+<meta property="og:url" content="https://narendranathe.github.io/writing/">
+<meta property="og:description" content="Three short notes: a query that lost a paycheck, a recovery that ran out of space and a bug my tests missed.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicon-32.png">
+<link rel="stylesheet" href="/static/type/fonts.css">
+<link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
+</head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
 <main id="main"><article><p class="label">Writing</p>
-<h1>Notes from my work</h1>
-<p>Sometimes the first fix makes a problem harder to see. These are my notes on a SQL query that dropped a paycheck, a reload that needed more disk space and a bug my tests missed.</p>
-<p class="entry"><a href="/writing/why-distinct-loses-paychecks/">How DISTINCT can make a paycheck disappear</a></p>
-<p>Two people each earn $2,400. One query pays them $7,200 on paper. A common fix drops the total to $2,400. I walk through both mistakes, row by row.</p>
-<p class="entry"><a href="/writing/when-to-retry-a-reload/">Why I retried only the three loads that failed</a></p>
-<p>A transaction log filled up during a weekend rebuild. I explain why I waited for IT before retrying the failed loads.</p>
-<p class="entry"><a href="/content/posts/repo-context-hooks-supply-chain.html">How I reviewed a Python release</a></p>
-<p>My unit tests passed even though the sampling code was wrong. Here’s the test that caught it and what I changed before publishing.</p>
-</article><nav class="next" aria-label="Related work"><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>
+<h1>Notes on SQL, recovery and testing</h1>
+<p>Three problems where the first answer looked right.</p>
+<p class="entry"><a href="/writing/when-to-retry-a-reload/">15 databases missed maintenance. Three reloads failed.</a></p>
+<p>How I found them, why I retried only three loads and the checklist I use now.</p>
+<p class="entry"><a href="/writing/why-distinct-loses-paychecks/">Why DISTINCT loses paychecks</a></p>
+<p>Two $2,400 paychecks turned into $7,200, then into $2,400. The fix is to group before joining.</p>
+<p class="entry"><a href="/content/posts/repo-context-hooks-supply-chain.html">My tests passed and the sampling was still wrong</a></p>
+<p>What I found while checking my own Python package before release.</p>
+</article><nav class="next" aria-label="Related work"><a href="/impact/">Production work at ExponentHR</a><a href="https://narendranathe.substack.com/">Longer posts on Substack</a></nav></main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

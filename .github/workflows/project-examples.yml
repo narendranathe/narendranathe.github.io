@@ -2,20 +2,6 @@ name: Check interactive project examples
 on:
   push:
     branches: [main]
-    paths:
-      - 'impact/**'
-      - 'case-studies/**'
-      - 'scripts/check-guides.mjs'
-      - 'scripts/verify-evidence.mjs'
-      - 'PROJECTS.md'
-      - 'index.html'
-      - 'examples/**'
-      - 'lab/**'
-      - 'trace/**'
-      - 'proof/**'
-      - 'scripts/check-history.mjs'
-      - 'scripts/test_history_sql.py'
-      - '.github/workflows/project-examples.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,7 +17,7 @@ jobs:
         with:
           node-version: 22
       - name: Verify the four case studies and cost models
-        run: node --test scripts/check-guides.mjs
+        run: node --test scripts/check-guides.mjs scripts/check-tools.mjs
       - name: Compare SQL rows with the browser and check missing labels
         run: |
           python3 -B scripts/test_history_sql.py -v

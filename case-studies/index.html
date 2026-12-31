@@ -1,105 +1,65 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data engineering case studies · Narendranath Edara</title><meta name="description" content="Trace an SEC filing, audit merchant payouts and investigate delayed market data. See the inputs, checks, limits and code behind each decision.">
-<link rel="canonical" href="https://narendranathe.github.io/case-studies/"><meta property="og:title" content="Engineering decisions and working demos">
-<meta property="og:url" content="https://narendranathe.github.io/case-studies/"><meta property="og:description" content="Trace an SEC filing, audit merchant payouts and investigate delayed market data. See the inputs, checks, limits and code behind each decision.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=76af55ccc"><link rel="stylesheet" href="/case-studies/runs.css?v=1279705b9">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script><link rel="stylesheet" href="/case-studies/routes.css?v=91c8c052f">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work and projects · Narendranath Edara</title>
+<meta name="description" content="Production work at ExponentHR, then four personal projects you can run: payments, SEC filings, market data and a reporting assistant.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Work and projects">
+<meta property="og:url" content="https://narendranathe.github.io/case-studies/">
+<meta property="og:description" content="Production work at ExponentHR, then four personal projects you can run: payments, SEC filings, market data and a reporting assistant.">
+<meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/static/favicon-32.png">
+<link rel="stylesheet" href="/static/type/fonts.css">
+<link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<link rel="stylesheet" href="/stories.css?v=375ecf0cc">
+<link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
 <details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
-<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
-<main id="main"><article><p class="label">Data engineering</p>
-<h1>Data engineering case studies</h1>
-<p>A shop is missing $140. A stock screen uses a figure that wouldn’t be public for another year. I built these examples to find out which checks would catch the mistake before someone acted on it. Choose a question to follow the data, change an assumption and run the tests.</p>
-<nav class="study-routes" aria-label="Explore a design decision">
-<a href="/case-studies/payments/" data-gt-id="P-BATCH-REVIEW"><span><small>Payment review</small>Finding a $140 error that matching totals hid</span></a>
-<a href="/case-studies/filing-lens/" data-gt-id="P-FILINGS"><span><small>Filing Lens</small>Using only the earnings figures public on that date</span></a>
-<a href="/case-studies/market-data/" data-gt-id="P-LSTM"><span><small>Market data</small>Spotting a price feed that has stopped</span></a>
-<a href="/case-studies/agent/" data-gt-id="P-AGENT, P-CONTEXT"><span><small>Reporting assistant</small>Cutting prompt text by 84% and keeping every source</span></a>
-</nav>
-<h2>Lab notes and recordings</h2>
-<nav class="jump" aria-label="Jump to a project"><a href="#filings">SEC filings</a><a href="#settlement">Payouts</a><a href="#lstm">Feed alerts</a><a href="#rust">Fraud operations</a></nav>
-<section class="run" id="filings">
-<p class="label">Equity research · Filing Lens</p><h2>Why NVIDIA reported two earnings figures for 2024</h2>
-<div class="run-links"><a class="repo-link" href="https://financial-data-lab.narendranath9.chatgpt.site/">Compare filings ↗</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens">GitHub project</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50835258877">Test run</a><a href="/case-studies/filing-lens/">Design and cost</a></div>
-<p>Suppose you’re recreating an investment screen from February 2024. Today’s copy of NVIDIA’s accounts gives you a figure that reflects a stock split announced months later. Using it would give your past self information you couldn’t have had.</p>
-<figure class="report"><strong>NVIDIA · Fiscal year ended January 28, 2024</strong>
-<p>February 20, 2024 &nbsp; · &nbsp; <b>Hold</b> &nbsp; No annual filing yet</p>
-<p>February 21, 2024 &nbsp; · &nbsp; <b>$11.93</b> &nbsp; Original diluted EPS</p>
-<p>February 26, 2025 &nbsp; · &nbsp; <b>$1.19</b> &nbsp; Later comparison after a <a href="https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2025/">10-for-1 split</a></p></figure>
-<h3>The filing date decides the answer</h3><p>I pulled 117 annual figures for three companies from SEC Companyfacts. I kept the filing identifier and date alongside each figure. The date decides which filings are eligible. That’s why moving the cutoff by a single day can change an answer.</p>
-<p>A classifier called a linear support vector machine maps a short question to one of six metrics. A small financial ontology lists the units, tags and formulas each metric allows. An agent can use three read-only MCP tools to inspect those definitions, look up a figure or investigate a payout.</p>
-<p>Try Apple free cash flow. The calculation subtracts $12.715 billion in equipment and property purchases from $111.482 billion in operating cash. If the two inputs come from different reports, the tool holds the answer. The same control blocks NVIDIA cash flow calculations when the required tag is missing.</p>
-<p>I ran 46 regression checks and validated 72 live requests across both tools. At six concurrent clients the 24-request sample had a p95 of 100.44 ms. The sample is small and uses one client region. Historical intraday decisions would also need filing acceptance timestamps.</p>
-<p><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/61b505caee1477c28db2898ac3753c030705ba3f/projects/filing-lens/facts.json">Versioned data</a> · <a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens#flow-of-evidence">Architecture &amp; tests</a></p>
-<details class="local"><summary>Run this project locally</summary><p>Use Node 22.13 or later.</p><pre><code>git clone https://github.com/narendranathe/portfolio-risk-analytics.git
-cd portfolio-risk-analytics/projects/filing-lens
-node --test tests.mjs</code></pre></details>
-<p class="watch-note"><a href="/static/demos/filings.mp4">Watch MP4 · 22 s</a></p>
-<video controls playsinline preload="none" poster="/static/demos/filings.webp" aria-label="NVIDIA 2024 diluted EPS and the SEC accession behind it" style="display:block;width:100%;aspect-ratio:1280/900"><source src="/static/demos/filings.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/static/demos/filings.vtt"></video>
-</section>
-<section class="run" id="settlement">
-<p class="label">Payments · Settlement Control</p><h2>The missing $140 in Harbor’s payout</h2>
-<div class="run-links"><a class="repo-link" href="https://financial-data-lab.narendranath9.chatgpt.site/?view=settlement">Audit a batch ↗</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control">GitHub project</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50834905598">Test run</a><a href="/case-studies/payments/">Design and cost</a></div>
-<p>Harbor and Birch are two shops in a payment simulation I wrote. Put yourself in Harbor’s shoes. You expected $960 from the processor. Your account shows $820. Where did the other $140 go?</p>
-<figure class="report"><strong>Simulated settlement · Batch B-071</strong><p>Harbor &nbsp; · &nbsp; $1,050 charged − $60 refunded − $30 in fees = <b>$960 due</b>. Paid $820.</p><p>Birch &nbsp; · &nbsp; $560 charged − $20 in fees = <b>$540 due</b>. Paid $680.</p><p><b>$140 misallocated</b> &nbsp; · &nbsp; One discrepancy with two sides.</p></figure>
-<h3>How I traced the difference</h3><p>I check the processor’s event IDs first. A repeat of the same payment counts once. If the second copy shows a different amount, I stop and ask for the original record. SQL computes the net amount due in cents for each merchant, batch and currency. Operations can trace an exception back to the event and ask the processor for the original record.</p>
-<p>All five browser scenarios matched an independent SQLite implementation. I tested late arrivals, ordering, invalid inputs and separate currencies. Three local runs on 100,000 synthetic events took 0.58 to 1.20 seconds including validation and SQL. Persistence and network costs are outside this measurement.</p>
-<p>The control cannot detect a missing entire batch or confirm bank settlement. It exposes a potential shortfall in simulated data. No money was moved or recovered.</p>
-<p><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/99d15b9f03a9912d763d4fd855710e0e0e4ea1f3/projects/settlement-control/cases.json">Versioned data</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control#architecture">Architecture &amp; tests</a></p>
-<details class="local"><summary>Run this project locally</summary><p>Use Python 3.11+ and Node 22.13+.</p><pre><code>git clone https://github.com/narendranathe/fraud-detection-ml-platform.git
-cd fraud-detection-ml-platform/projects/settlement-control
-python3 -m unittest -v
-python3 reconcile.py --bench
-node parity.mjs</code></pre></details>
-<p class="watch-note"><a href="/static/demos/settlement.mp4">Watch MP4 · 22 s</a></p>
-<video controls playsinline preload="none" poster="/static/demos/settlement.webp" aria-label="Merchant ledger showing offsetting $140 differences" style="display:block;width:100%;aspect-ratio:1280/900"><source src="/static/demos/settlement.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/static/demos/settlement.vtt"></video>
-</section>
-<section class="run" id="lstm">
-<p class="label">Market data · LSTM forecasting</p><h2>Forecasts missed every late price update</h2>
-<p>If the price on your screen hasn’t moved, has trading slowed down or has the feed stopped? I started by testing whether the timing of earlier updates would help me predict the next delay.</p>
-<div class="run-links"><a class="repo-link" href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch">GitHub project</a><a href="/lab/#lstm">Compare trends</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50662172384">Test run</a><a href="/case-studies/market-data/">Design and cost</a></div>
-<figure class="report"><strong>Mean absolute error on the test set</strong><div class="metric"><span>Last reading</span><div class="rail" aria-hidden="true"><i style="width:100.00%"></i></div><b>3.491 ms</b></div><div class="metric"><span>Median of eight</span><div class="rail" aria-hidden="true"><i style="width:70.53%"></i></div><b>2.462 ms</b></div><div class="metric"><span>LSTM</span><div class="rail" aria-hidden="true"><i style="width:85.48%"></i></div><b>2.985 ms</b></div><div class="metric"><span>Linear regression</span><div class="rail" aria-hidden="true"><i style="width:69.26%"></i></div><b>2.418 ms</b></div><figcaption>A low average error still missed all six spikes.</figcaption></figure>
-<p>I used the arrival times of 2,063 simulated ticks captured through Kinesis. The first 1,233 prediction targets trained the models, the next 411 selected a model and the final 411 tested it. Each prediction used only the previous eight arrivals.</p><p>Linear regression had the lowest average error. Every method missed all six test spikes above the 110 ms example limit. I kept the alarm tied to observed delay and added a timer for silent symbols. Advancing the clock after the capture flags three of five symbols.</p>
-<p><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json">Saved results</a> · <a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/watch.json">Silence test</a></p>
-<details class="local"><summary>Run this project locally</summary><p>Use Python 3.11 or newer and NumPy. The repository includes the sample inputs.</p><pre><code>git clone https://github.com/narendranathe/portfolio-risk-analytics.git
-cd portfolio-risk-analytics
-python3 -m pip install -r projects/feed-watch/requirements.txt
-python3 projects/feed-watch/feed_watch.py</code></pre></details>
-<p class="watch-note">The video uses a separate example in minutes to show how an LSTM remembers a trend. <a href="/static/demos/lstm.mp4">MP4 · 33 s</a></p>
-<video controls playsinline preload="none" poster="/static/demos/lstm.webp" aria-label="LSTM forecasting demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/lstm.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/lstm.vtt"><a href="/static/demos/lstm.mp4">Open MP4</a></video>
-</section>
-<section class="run" id="rust">
-<p class="label">Fraud operations · Python to Rust</p><h2>How one duplicate hid a missing fraud score</h2>
-<p>I gave the fraud model 50 transactions and got 50 receipts back. Counting them suggested the batch was complete. Matching the IDs showed one transaction twice and another missing entirely.</p>
-<div class="run-links"><a class="repo-link" href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-reconciliation">GitHub project</a><a href="/lab/#rust">Test the port</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50662178086">Test run</a><a href="/case-studies/payments/">Design and cost</a></div>
-<figure class="report"><strong>Release audit</strong><div class="batches" aria-hidden="true"><i class="held"></i><i class="held"></i><i class="held"></i><i class="held"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="color-key" aria-hidden="true"><span>Ready</span><span>Held</span></div><figcaption>86 batches ready · 4 held for review. Each square represents a batch of 50.</figcaption></figure>
-<p>I replayed 4,500 synthetic transaction IDs in 90 batches. SQL checked identity and model version. Python and Rust independently evaluated freshness, completeness and approval. I deliberately introduced four failures and one harmless replay.</p><p>The audit held the duplicate that masked a missing ID, a stale result, a batch without approval and a wrong model version. An exact retry with all IDs present passed. The Rust and Python decisions agreed across all 90 batches and 372 additional test cases.</p>
-<p><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json">Saved results</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-reconciliation/audit.sql">Reconciliation SQL</a></p>
-<h3>The count updates when the late score arrives</h3>
-<p>In a follow-up test, I stored each check in PostgreSQL and cached the counts in Redis. When transaction 50 arrived, the next check had its own revision number. A reviewer saw all 50 scores even though the original count of 49 was still in the cache. I also took Redis out of the read path to check that the report would remain available.</p>
-<p><a href="/previous.html#data-platforms">Replay the late score and cache outage</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">PostgreSQL schema and code</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247">Integration test</a></p>
-<details class="local"><summary>Run this project locally</summary><p>Use Python 3.11 or newer and the Rust compiler. The repository includes the sample inputs.</p><pre><code>git clone https://github.com/narendranathe/fraud-detection-ml-platform.git
-cd fraud-detection-ml-platform
-python3 projects/score-reconciliation/reconcile.py --verify-rust</code></pre></details>
-<p class="watch-note">The smaller browser example shows how one boundary error can change a release. <a href="/static/demos/rust.mp4">MP4 · 30 s</a></p>
-<video controls playsinline preload="none" poster="/static/demos/rust.webp" aria-label="Python to Rust demo" style="display:block;width:100%;aspect-ratio:1280 / 840;background:#0c282b;border-radius:12px" width="1280" src="/static/demos/rust.mp4"><track kind="captions" label="English" srclang="en" src="/static/demos/rust.vtt"><a href="/static/demos/rust.mp4">Open MP4</a></video>
-</section>
-<h2>Agent workflows</h2><p><a href="/case-studies/agent/">Why I separated retrieval from calculation</a></p>
-<p class="entry"><a href="/lab/#agent">The order that showed up twice</a></p>
-<p>Change the number of line items on an order. Follow the checks that catch a duplicate before the assistant reports revenue.</p>
-<p class="entry"><a href="/lab/#context">Which source disappears when the prompt gets shorter?</a></p>
-<p>Move between two token limits and inspect the sources each question loses. The tighter limit breaks five of the eight examples.</p>
-<h2>Reporting and recovery</h2>
-<p class="entry"><a href="/case-studies/which-reviews-count/#decision">Correcting which reviews a report counts</a></p>
-<p><strong>Work account</strong> · I corrected a report and shipped a backfill. The example uses sample data to show how one omission can cancel out one extra row.</p>
-<p class="entry"><a href="/case-studies/postmortems/failed-reload/#timeline">Which loads needed a retry?</a></p>
-<p><strong>Work account</strong> · A transaction log filled during a planned rebuild. See how IT and I got reporting back within the window.</p>
-<p class="entry"><a href="/case-studies/paycheck-grain/#results">Which join preserves each paycheck?</a></p>
-<p><strong>Synthetic exercise</strong> · Compare three queries. Swap deductions without changing the total, then inspect what the row check catches.</p>
-<p><a href="/case-studies/decisions/">Decision records</a> · <a href="/case-studies/postmortems/">Recovery timeline</a></p>
-</article><nav class="next" aria-label="Related work"><a href="/case-studies/">All case studies</a></nav></main>
-<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer></body></html>
+<main id="main"><div class="intro"><p class="label">Case studies</p>
+<h1>Work and projects</h1>
+<p>My strongest work is in production at ExponentHR, so it comes first. The projects below it use invented or public data, and you can run all of them.</p></div>
+<section class="group" id="work"><h2>In production at ExponentHR</h2>
+<ul class="worklinks">
+<li><a href="/impact/#validation">Checks that find a data error before a client does</a></li>
+<li><a href="/impact/#paid-leave">Four paid leave complaints from one design choice</a></li>
+<li><a href="/impact/#nightly">Nightly jobs that failed without an error</a></li>
+<li><a href="/impact/#loads">Loads cut from 30 minutes to under 8</a></li>
+<li><a href="/writing/when-to-retry-a-reload/">15 databases left out of maintenance</a></li></ul>
+<p><a href="/impact/">All production work, with how I measured it</a></p></section>
+<section class="group" id="projects"><h2>Personal projects</h2>
+<article class="story" id="settlement" data-gt-id="P-SETTLEMENT,P-BATCH-REVIEW">
+<p class="result"><b>$140</b><span>Short at one shop while the total matched</span></p>
+<div><h3><a href="/case-studies/payments/">Finding a $140 error that matching totals hid</a></h3>
+<p>A payout batch adds up to $1,500, exactly what two shops are owed. One shop is still $140 short. I compare each shop and each order, so the totals can’t hide it.</p>
+<p id="rust" data-gt-id="P-RUST,P-COVERAGE">The same repository checks for missing fraud scores. I wrote those rules in Python and in Rust, and both versions agreed on 90 sample batches and 372 extra cases. <a href="/lab/#scores">See what happens when a score arrives late</a>.</p>
+<p class="links"><a href="/case-studies/payments/#audit">Audit a sample batch</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/settlement-control">Source</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50834905598">Passing tests</a><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/99d15b9f03a9912d763d4fd855710e0e0e4ea1f3/projects/settlement-control/cases.json">Saved results</a></p></div></article>
+<article class="story" id="filings" data-gt-id="P-FILINGS">
+<p class="result"><b>$11.93 or $1.19</b><span>NVIDIA’s 2024 earnings per share, depending on the date</span></p>
+<div><h3><a href="/case-studies/filing-lens/">Using only the earnings figures public on that date</a></h3>
+<p>A later filing restated the same year after a stock split. Filing Lens shows what was public on the date you choose and links to the SEC filing. If an input is missing, it gives no number.</p>
+<p class="links"><a href="/case-studies/filing-lens/#lookup">Look up a figure</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens">Source</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50835258877">Passing tests</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/61b505caee1477c28db2898ac3753c030705ba3f/projects/filing-lens/facts.json">Saved data</a></p></div></article>
+<article class="story" id="lstm" data-gt-id="P-LSTM">
+<p class="result"><b>0 of 6</b><span>Late updates that any forecast caught</span></p>
+<div><h3><a href="/case-studies/market-data/">Spotting a price feed that has stopped</a></h3>
+<p>I tested four forecasts on simulated prices, including a small neural network. All four missed every late update. A timer for each symbol caught what they couldn’t.</p>
+<p class="links"><a href="/lab/#lstm">Try a forecast</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/feed-watch">Source</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/actions/runs/50662172384">Passing tests</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/fe06055d31656f7cbf4c16d73b40c2f5b5e741fd/projects/feed-watch/example.json">Saved results</a></p></div></article>
+<article class="story" id="agent" data-gt-id="P-AGENT,P-CONTEXT">
+<p class="result"><b>84%</b><span>Less prompt text, with every source kept</span></p>
+<div><h3><a href="/case-studies/agent/">Catching repeated orders before an assistant quotes revenue</a></h3>
+<p>The assistant checks orders by ID before it answers, so one repeated $320 order can’t raise the total. I also measured how short its prompt can get before a question loses a source.</p>
+<p class="links"><a href="/lab/#agent">Run the order check</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/lab">Source</a><a href="https://github.com/narendranathe/narendranathe.github.io/actions/runs/51130625067">Passing tests</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/questions.json">Test questions</a></p></div></article></section>
+<section class="group" id="more"><h2>More to try</h2>
+<ul class="smaller"><li><a href="/replays.html">Refunds, renewals and repeated batches</a>, from my lakehouse project.</li>
+<li><a href="/lab/">AI experiments</a> with working code for prompt length, prompt caching, forecasting and a Rust port.</li>
+<li><a href="/trace/">A payment agent that can read but never pay</a>, with 15 test cases.</li></ul></section>
+</main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

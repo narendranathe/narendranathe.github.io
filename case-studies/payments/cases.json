@@ -1,0 +1,468 @@
+{
+  "offset": {
+    "events": [
+      {
+        "id": "C-18",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 105000
+      },
+      {
+        "id": "R-44",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "refund",
+        "cents": 6000
+      },
+      {
+        "id": "F-03",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 3000
+      },
+      {
+        "id": "C-27",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 56000
+      },
+      {
+        "id": "F-04",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 2000
+      },
+      {
+        "id": "P-01",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 82000
+      },
+      {
+        "id": "P-02",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 68000
+      }
+    ],
+    "result": {
+      "status": "review",
+      "retries": 0,
+      "groups": {
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 150000,
+          "short": 14000,
+          "excess": 14000
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 68000,
+          "short": 0,
+          "excess": 14000
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 82000,
+          "short": 14000,
+          "excess": 0
+        }
+      ]
+    }
+  },
+  "retry": {
+    "events": [
+      {
+        "id": "C-18",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 105000
+      },
+      {
+        "id": "R-44",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "refund",
+        "cents": 6000
+      },
+      {
+        "id": "F-03",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 3000
+      },
+      {
+        "id": "C-27",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 56000
+      },
+      {
+        "id": "F-04",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 2000
+      },
+      {
+        "id": "P-01",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 96000
+      },
+      {
+        "id": "P-02",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 54000
+      },
+      {
+        "id": "P-01",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 96000
+      }
+    ],
+    "result": {
+      "status": "clear",
+      "retries": 1,
+      "groups": {
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 150000,
+          "short": 0,
+          "excess": 0
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 54000,
+          "short": 0,
+          "excess": 0
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 96000,
+          "short": 0,
+          "excess": 0
+        }
+      ]
+    }
+  },
+  "conflict": {
+    "events": [
+      {
+        "id": "C-18",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 105000
+      },
+      {
+        "id": "R-44",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "refund",
+        "cents": 6000
+      },
+      {
+        "id": "F-03",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 3000
+      },
+      {
+        "id": "C-27",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 56000
+      },
+      {
+        "id": "F-04",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 2000
+      },
+      {
+        "id": "P-01",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 96000
+      },
+      {
+        "id": "P-02",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 54000
+      },
+      {
+        "id": "P-01",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 82000
+      }
+    ],
+    "result": {
+      "status": "quarantine",
+      "conflicts": [
+        "P-01"
+      ],
+      "rows": []
+    }
+  },
+  "currency": {
+    "events": [
+      {
+        "id": "C-18",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 105000
+      },
+      {
+        "id": "R-44",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "refund",
+        "cents": 6000
+      },
+      {
+        "id": "F-03",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 3000
+      },
+      {
+        "id": "C-27",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 56000
+      },
+      {
+        "id": "F-04",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 2000
+      },
+      {
+        "id": "P-01",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 96000
+      },
+      {
+        "id": "P-02",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "EUR",
+        "kind": "payout",
+        "cents": 54000
+      }
+    ],
+    "result": {
+      "status": "review",
+      "retries": 0,
+      "groups": {
+        "B-071/EUR": {
+          "expected": 0,
+          "paid": 54000,
+          "short": 0,
+          "excess": 54000
+        },
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 96000,
+          "short": 54000,
+          "excess": 0
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "EUR",
+          "merchant": "Birch",
+          "expected": 0,
+          "paid": 54000,
+          "short": 0,
+          "excess": 54000
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 0,
+          "short": 54000,
+          "excess": 0
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 96000,
+          "short": 0,
+          "excess": 0
+        }
+      ]
+    }
+  },
+  "clear": {
+    "events": [
+      {
+        "id": "C-18",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 105000
+      },
+      {
+        "id": "R-44",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "refund",
+        "cents": 6000
+      },
+      {
+        "id": "F-03",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 3000
+      },
+      {
+        "id": "C-27",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "charge",
+        "cents": 56000
+      },
+      {
+        "id": "F-04",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "fee",
+        "cents": 2000
+      },
+      {
+        "id": "P-01",
+        "batch": "B-071",
+        "merchant": "Harbor",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 96000
+      },
+      {
+        "id": "P-02",
+        "batch": "B-071",
+        "merchant": "Birch",
+        "currency": "USD",
+        "kind": "payout",
+        "cents": 54000
+      }
+    ],
+    "result": {
+      "status": "clear",
+      "retries": 0,
+      "groups": {
+        "B-071/USD": {
+          "expected": 150000,
+          "paid": 150000,
+          "short": 0,
+          "excess": 0
+        }
+      },
+      "rows": [
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Birch",
+          "expected": 54000,
+          "paid": 54000,
+          "short": 0,
+          "excess": 0
+        },
+        {
+          "batch": "B-071",
+          "currency": "USD",
+          "merchant": "Harbor",
+          "expected": 96000,
+          "paid": 96000,
+          "short": 0,
+          "excess": 0
+        }
+      ]
+    }
+  }
+}
