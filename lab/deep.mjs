@@ -32,7 +32,7 @@ function scaffold(key,title,tag,intro,left,story,links) {
 const stats=(a,x,b,y)=>`<div class="twins"><div><strong>${a}</strong><span>${x}</span></div><div><strong>${b}</strong><span>${y}</span></div></div>`;
 const alertBox=(title,detail,warning=false)=>`<div class="takeaway${warning?' warning':''}"><strong>${title}</strong><p>${detail}</p></div>`;
 export function kv(){
-  scaffold('kv','What does a model remember between requests?','KV caching','Start a second request with the same eight tokens. Now edit one of them. The KV cache shows how much of the earlier work the model can reuse.',
+  scaffold('kv','Reusing a model’s work between requests','KV caching','Start a second request with the same eight tokens. Now edit one of them. The KV cache shows how much of the earlier work the model can reuse.',
     `<p class="eyebrow">Second request</p>${controls('edit',['Append','Edit #6','Edit #1'])}
     <p class="quick" aria-hidden="true" id="quick"></p>
     <p class="hint" id="editText"></p>
@@ -85,18 +85,18 @@ export async function lstm(){
   const model=await resource('lstm.json');
   if(location.hash!=='#lstm')return;
   const errors=model.mae;
-  scaffold('lstm','Is the delay getting better or worse?','LSTM forecasting','All three feeds are 14 minutes behind. One is catching up. Switch between their histories to see how a long short-term memory network (LSTM) predicts the next delay.',
+  scaffold('lstm','Forecasting how late a feed will be','LSTM forecasting','All three feeds are 14 minutes behind. One is catching up. Switch between their histories to see how a long short-term memory network (LSTM) predicts the next delay.',
     `<p class="eyebrow">Feed history</p>${controls('trend',['Rising','Falling','Spike'])}
     <div class="sequence" id="seriesValues"></div>
     <div class="subcase"><p class="eyebrow">Recurrent state</p>${controls('memory',['Keep history','Reset each step'])}
     <p class="quick" aria-hidden="true" id="quick"></p>
     <p class="hint" id="why"></p></div>
     <p class="note">8 observations · 1 forecast<br>Trained on 4,096 synthetic sequences</p>`,
-    `<article><p class="eyebrow">01 / Inside the cell</p><h2>What survives the next update?</h2>
+    `<article><p class="eyebrow">01 / Inside the cell</p><h2>What the cell keeps at each update</h2>
     <p>An LSTM is a recurrent neural network. It carries a cell state and a hidden state between readings. The forget gate scales old memory. The input gate scales a proposed update. The output gate controls what becomes visible to the next step.</p>
     <label>Inspect reading <output id="which"></output><input class="range" type="range" id="tick" min="1" max="8" value="8"></label>
     <div id="cell"></div></article>
-    <article><p class="eyebrow">02 / Test results</p><h2>Does the extra complexity pay?</h2>
+    <article><p class="eyebrow">02 / Test results</p><h2>Four forecasts on the same test data</h2>
     <p>Mean absolute error in minutes on 512 held-out synthetic sequences. Lower is better. Each method receives the same test sequences.</p>
     <div class="evaltable">${[['Use last reading','last'],['Linear regression','linear'],['LSTM','lstm'],['LSTM with state reset','reset']].map(([title,k])=>`<div><span>${title}</span><strong>${errors[k].toFixed(3)}</strong></div>`).join('')}</div>
     <p>Linear regression came within a quarter of a second of the LSTM’s average error. I would start with regression and test both models on real incidents before deploying the LSTM.</p></article>
@@ -127,7 +127,7 @@ export async function lstm(){
 export async function rust(){
   const [reference,wasm]=await Promise.all([resource('reference.json'),resource('policy.wasm')]);
   if(location.hash!=='#rust')return;
-  scaffold('rust','Can the Rust port replace Python?','Rust · WebAssembly','A rewrite has to make the same decision as the original. Try 372 sample requests and see which one makes the Rust and Python versions disagree.',
+  scaffold('rust','Checking a Rust port against the Python original','Rust · WebAssembly','A rewrite has to make the same decision as the original. Try 372 sample requests and see which one makes the Rust and Python versions disagree.',
     `<p class="eyebrow">Rust candidate</p>${controls('version',['Boundary bug','Approval bug','Fixed'])}
     <div id="patch" class="calculation"></div>
     <p class="quick" aria-hidden="true" id="quick"></p>

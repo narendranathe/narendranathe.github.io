@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" fetchpriority="high" href="static/type/fonts.css">
-  <link rel="stylesheet" fetchpriority="high" href="portfolio.css?v=fb0738ac2">
+  <link rel="stylesheet" fetchpriority="high" href="portfolio.css?v=a912f9e85">
   <link rel="preload" as="font" href="/static/type/SpaceGrotesk_700Bold.woff" crossorigin fetchpriority="high">
   <link rel="preload" as="font" href="/static/type/DMSans_400Regular.woff" crossorigin fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" href="static/originals/headshot-hero-800.avif" fetchpriority="high">
@@ -37,7 +37,7 @@
   <link rel="icon" type="image/x-icon" sizes="any" href="/static/favicon.ico?v=2026-09-22">
   <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2aa590ee">
   <link rel="manifest" href="/static/site.webmanifest?v=20261222n">
-  <meta name="theme-color" content="#111e33">
+  <meta name="theme-color" content="#faf9f4">
   <meta name="msapplication-TileColor" content="#111e33">
 
   <title>Narendranath Edara | Data Engineer in Dallas, TX</title>
@@ -72,22 +72,28 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="case-studies/routes.css">
-  <link rel="stylesheet" href="workshop.css?v=1222b">
-<link rel="stylesheet" fetchpriority="high" href="trace/site.css?v=p3">
-<link rel="stylesheet" href="personal.css?v=6373f9e3">
+<link rel="stylesheet" href="case-studies/routes.css?v=91c8c052f">
+  <link rel="stylesheet" href="workshop.css?v=381d2fe6b">
+<link rel="stylesheet" fetchpriority="high" href="trace/site.css?v=9d7699e50">
+<link rel="stylesheet" href="personal.css?v=97ec83d4b">
+<script>
+// The home page replaced this overview. Its live demos still open here by name.
+(()=>{const moved=['','#home','#hero','#overview','#work','#projects','#contact','#about'];
+const go=()=>{if(moved.includes(location.hash))location.replace('/'+(['#work','#projects','#contact','#about'].includes(location.hash)?location.hash:''))};
+go();addEventListener('hashchange',go)})();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#home">Skip to content</a>
 <header class="mast" id="site-header"><div class="wrap bar">
-<a class="brand" href="#home" aria-label="Narendranath Edara, home"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#133c33"/><path d="M10 30V10L30 30V10" stroke="#c6f979" stroke-width="4.3" stroke-linejoin="round" fill="none"/></svg><span>Narendranath Edara</span></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#projects">AI projects</a><a href="#about">Experience</a><a href="#research">Writing</a><a href="#contact">Contact</a></nav>
+<a class="brand" href="/" aria-label="Narendranath Edara, home"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#133c33"/><path d="M10 30V10L30 30V10" stroke="#c6f979" stroke-width="4.3" stroke-linejoin="round" fill="none"/></svg><span>Narendranath Edara</span></a>
+<nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/#projects">Projects</a><a href="/#about">Experience</a><a href="/writing/">Writing</a><a href="/#contact">Contact</a></nav>
 <a href="/static/resume.pdf?v=288d0d1a" class="pdf" data-hover-preview="/static/resume-page1-preview.png?v=0681627b" data-hover-title="Resume - last updated Dec 31, 2026" data-hover-caption="One-page PDF" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
 <button class="mobile-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
 </div>
 <nav id="menu" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
 <a href="/static/resume.pdf?v=288d0d1a" class="mobile-link" data-hover-preview="/static/resume-page1-preview.png?v=0681627b" data-hover-title="Resume - last updated Dec 31, 2026" data-hover-caption="One-page PDF" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Download Resume <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg></a>
-<a class="mobile-link" href="#work">Work</a><a class="mobile-link" href="#projects">AI projects</a><a class="mobile-link" href="#about">Experience</a><a class="mobile-link" href="#research">Writing</a><a class="mobile-link" href="#contact">Contact</a><a href="mailto:edara.narendranath@gmail.com" class="mobile-link">Email me</a><a class="mobile-link" href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Dallas TX">LinkedIn</a>
+<a class="mobile-link" href="/#work">Work</a><a class="mobile-link" href="/#projects">Projects</a><a class="mobile-link" href="/#about">Experience</a><a class="mobile-link" href="/writing/">Writing</a><a class="mobile-link" href="/#contact">Contact</a><a href="mailto:edara.narendranath@gmail.com" class="mobile-link">Email me</a><a class="mobile-link" href="https://www.linkedin.com/in/narendranathe/" data-hover-preview="/static/preview-linkedin.png" data-hover-title="Narendranath Edara on LinkedIn" data-hover-caption="Data Engineer - Dallas TX">LinkedIn</a>
 <a class="mobile-link" href="https://github.com/narendranathe" data-hover-preview="/static/preview-github.png?v=b724d3eb" data-hover-title="GitHub - @narendranathe" data-hover-caption="Data engineering projects and open source">GitHub</a>
 <a class="mobile-link" href="https://narendranathe.substack.com" data-hover-preview="/static/preview-substack.png?v=460cb1f4" data-hover-embed="substack-feed" data-hover-feed="/static/substack-latest.json" data-hover-title="Substack - narendranathe" data-hover-caption="Notes on data engineering">Substack</a>
 </nav></header>
@@ -140,7 +146,7 @@
 <div class="tools"><a href="#agent-demo">Try the agent <i aria-hidden="true">↗</i></a><a href="/static/demos/browser.mp4" data-watch="browser" aria-label="Play the agent walkthrough, 37 seconds"><i aria-hidden="true">▶</i> 37s</a><a href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code</a></div>
 </article>
 <article data-gt-id="P-CONTEXT">
-<h3>How much context is enough?</h3>
+<h3>Cutting prompt text without losing a source</h3>
 <p>I tested BM25 retrieval on eight questions. A 90-token budget per question kept every required source. At 60 tokens, five questions lost a source.</p>
 <div class="reading"><div>Document tokens across eight questions</div>
 <div>All documents<span class="meter" aria-hidden="true"></span><b>3,856</b></div>
@@ -163,11 +169,11 @@
 </section>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
+<a class="wrap return" href="/#work">← Production work</a>
 <section class="wrap replay-case" id="refresh" aria-labelledby="refresh-title">
 <div data-gt-id="E-REFRESH, E2-CICD">
 <p class="label">ExponentHR · SQL Server and SSIS</p>
-<h2 id="refresh-title">What happens if the same batch runs twice?</h2>
+<h2 id="refresh-title">Loading the same batch twice changes nothing</h2>
 <p>A full reload read the whole table even on a quiet day. I wanted the work to scale with the number of changes.</p>
 <p>First I tested how changes to the source schema affected SQL Server change data capture. I documented the deployment steps before switching the pipeline over.</p>
 <p>Now SSIS reads the changes. A T-SQL merge updates existing rows and inserts new ones. Replaying the same batch leaves the same data. That property is called idempotency.</p>
@@ -189,7 +195,7 @@
 </aside>
 </section></div>
 <div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
+<a class="wrap return" href="/#work">← Production work</a>
 <section class="decisions" id="decisions" aria-labelledby="work-title"><div class="wrap">
 <div class="section-top"><div><p class="label">On the job · ExponentHR</p><h2 id="work-title">How I work</h2></div><a href="#about">Full experience ↗</a></div>
 <div class="choices" role="group" aria-label="Explore my role" hidden>
@@ -198,7 +204,7 @@
 <button type="button" aria-pressed="false" aria-controls="rollout">Releases</button>
 </div>
 <article class="decision" id="design" data-gt-id="E-IDEM, E-PLAN">
-<div><h3>QA needed a fresh database. Why did it take three teams?</h3>
+<div><h3>QA can request its own test database</h3>
 <p>Our old .NET tool couldn’t copy databases into a contained SQL Server availability group. Developers and IT kept getting pulled in to finish the job.</p>
 <p>I built and deployed a replacement in Azure DevOps. QA can now request a copy directly. The pipeline checks disk space, configures access, enables change data capture and checks that the database is reachable before it emails the team.</p>
 <a href="/impact/#measurements">How I measured the change ↗</a></div>
@@ -225,12 +231,12 @@
 <nav class="more-work" aria-label="Related work"><a href="#systems">Trace a missed update</a><a href="#skills">Data architecture</a><a href="/impact/">Measurements</a></nav></div></section>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
+<a class="wrap return" href="/#work">← Production work</a>
 <div class="chapter" id="incidents">
 <section id="systems" class="panel dark"><div class="wrap">
-<div class="heading" id="experience"><div><p class="label">Current work · ExponentHR</p><h2>A report was months behind. Every job said it had run.</h2></div><p><a href="/impact/">Results and measurements</a><br><a href="/static/cases.pdf">Four short case studies (PDF)</a></p></div>
+<div class="heading" id="experience"><div><p class="label">Current work · ExponentHR</p><h2>I traced three missing updates from the source to the report</h2></div><p><a href="/impact/">Results and measurements</a></p></div>
 <div class="enterprise"><div>
-<h3>I followed three missing updates.</h3>
+<h3>One client’s report showed old scores</h3>
 <p data-gt-id="E1-CDC">A client’s report showed old scores. I traced three updates from the source to the report. SQL Server had recorded each change, and the job history showed the load ran afterward. The new scores never reached the report.</p>
 <p data-gt-id="E1-CDC">I tested a targeted repair against new and deleted records, then restored the client’s data in under two days.</p>
 </div><figure><p class="micro">How I traced one update</p><svg class="system-diagram" viewBox="0 0 540 258" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-az-title" aria-describedby="diagram-az-desc">
@@ -262,7 +268,7 @@
 </div>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#work">← Production work</a>
+<a class="wrap return" href="/#work">← Production work</a>
 <div class="chapter" id="engineering">
 <section class="panel" id="skills" aria-labelledby="skills-title"><div class="wrap">
 <div class="heading"><div><p class="label">Engineering decisions</p><h2 id="skills-title">What I build and why</h2></div></div>
@@ -297,7 +303,7 @@
 </div>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#projects">← AI projects</a>
+<a class="wrap return" href="/#projects">← Projects</a>
 <div class="chapter" id="agent-lab">
 <section class="agent-lab" id="agent-demo"><div class="wrap lab-layout">
 <div><p class="label">Independent project · Simulated data</p>
@@ -307,7 +313,7 @@
 <div class="actions"><button type="button" class="solid" id="replay-qwen">Replay Qwen <span aria-hidden="true">↻</span></button>
 <a class="watch" href="/static/demos/trace.mp4" data-watch="trace" aria-label="Play settlement agent walkthrough, 24 seconds"><i aria-hidden="true"></i>Watch 24s</a></div></div>
 <div class="desk" id="investigate" data-gt-id="P-TRACE, P-QWEN">
-<div class="display" id="agent-screen" aria-live="off"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="544" viewBox="0 0 960 544" role="img" aria-label="Harbor is $140 short. Birch got $140 extra. Send both records to review."><rect x="0" y="0" width="960" height="544" rx="0" fill="#111e33"/><circle cx="46" cy="47" r="8" fill="#86f1c6"/><text x="68" y="55" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#f5f5f0" font-weight="700" text-anchor="start">Settlement agent</text><text x="918" y="54" font-family="Menlo,monospace" font-size="21" fill="#b4bfd1" font-weight="400" text-anchor="end">Qwen2.5 7B · Replay  /  B-071</text><rect x="40" y="88" width="880" height="2" rx="0" fill="#35435a"/><text x="40" y="157" font-family="Helvetica Neue,Arial,sans-serif" font-size="49" fill="#ffb379" font-weight="700" text-anchor="start">Harbor is $140 short.</text><text x="42" y="204" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" fill="#f5f5f0" font-weight="400" text-anchor="start">Birch got $140 extra. Send both records to review.</text><text x="42" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="start">SHOP</text><text x="243" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="start">PAID</text><text x="740" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="end">DUE</text><text x="918" y="260" font-family="Menlo,monospace" font-size="20" fill="#b4bfd1" font-weight="400" text-anchor="end">DIFF</text><text x="40" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Harbor</text><text x="242" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$820</text><rect x="345" y="290" width="260" height="22" rx="4" fill="#303e57"/><rect x="345" y="290" width="142.13333333333333" height="22" rx="3" fill="#86f1c6"/><rect x="487.1333333333333" y="290" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M511.4 282L511.4 320"/><text x="740" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$960</text><text x="918" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">−$140</text><text x="40" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Birch</text><text x="242" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$680</text><rect x="345" y="362" width="260" height="22" rx="4" fill="#303e57"/><rect x="345" y="362" width="93.6" height="22" rx="3" fill="#86f1c6"/><rect x="438.6" y="362" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M438.6 354L438.6 392"/><text x="740" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$540</text><text x="918" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">+$140</text><rect x="40" y="428" width="880" height="2" rx="0" fill="#35435a"/><circle cx="57" cy="481" r="15" fill="#86f1c6"/><text x="57" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">1</text><text x="85" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Batch</text><path fill="none" stroke="#35435a" stroke-width="3" d="M175 481L209 481"/><circle cx="249" cy="481" r="15" fill="#86f1c6"/><text x="249" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">2</text><text x="277" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Receipts</text><path fill="none" stroke="#35435a" stroke-width="3" d="M417 481L453 481"/><circle cx="493" cy="481" r="15" fill="#86f1c6"/><text x="493" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">3</text><text x="521" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Shops</text><path fill="none" stroke="#35435a" stroke-width="3" d="M629 481L661 481"/><circle cx="701" cy="481" r="15" fill="#86f1c6"/><text x="701" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#111e33" font-weight="700" text-anchor="middle">4</text><text x="729" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Payout IDs</text></svg></div>
+<div class="display" id="agent-screen" aria-live="off"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="544" viewBox="0 0 960 544" role="img" aria-label="Harbor is $140 short. Birch got $140 extra. Send both records to review."><rect x="0" y="0" width="960" height="544" rx="0" fill="#123f34"/><circle cx="46" cy="47" r="8" fill="#86f1c6"/><text x="68" y="55" font-family="Helvetica Neue,Arial,sans-serif" font-size="28" fill="#f5f5f0" font-weight="700" text-anchor="start">Settlement agent</text><text x="918" y="54" font-family="Menlo,monospace" font-size="21" fill="#c3d6cd" font-weight="400" text-anchor="end">Qwen2.5 7B · Replay  /  B-071</text><rect x="40" y="88" width="880" height="2" rx="0" fill="#3b7566"/><text x="40" y="157" font-family="Helvetica Neue,Arial,sans-serif" font-size="49" fill="#ffb379" font-weight="700" text-anchor="start">Harbor is $140 short.</text><text x="42" y="204" font-family="Helvetica Neue,Arial,sans-serif" font-size="26" fill="#f5f5f0" font-weight="400" text-anchor="start">Birch got $140 extra. Send both records to review.</text><text x="42" y="260" font-family="Menlo,monospace" font-size="20" fill="#c3d6cd" font-weight="400" text-anchor="start">SHOP</text><text x="243" y="260" font-family="Menlo,monospace" font-size="20" fill="#c3d6cd" font-weight="400" text-anchor="start">PAID</text><text x="740" y="260" font-family="Menlo,monospace" font-size="20" fill="#c3d6cd" font-weight="400" text-anchor="end">DUE</text><text x="918" y="260" font-family="Menlo,monospace" font-size="20" fill="#c3d6cd" font-weight="400" text-anchor="end">DIFF</text><text x="40" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Harbor</text><text x="242" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$820</text><rect x="345" y="290" width="260" height="22" rx="4" fill="#2c6a5b"/><rect x="345" y="290" width="142.13333333333333" height="22" rx="3" fill="#86f1c6"/><rect x="487.1333333333333" y="290" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M511.4 282L511.4 320"/><text x="740" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$960</text><text x="918" y="311" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">−$140</text><text x="40" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="30" fill="#f5f5f0" font-weight="700" text-anchor="start">Birch</text><text x="242" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="700" text-anchor="start">$680</text><rect x="345" y="362" width="260" height="22" rx="4" fill="#2c6a5b"/><rect x="345" y="362" width="93.6" height="22" rx="3" fill="#86f1c6"/><rect x="438.6" y="362" width="24.26666666666667" height="22" rx="1" fill="#ffb379"/><path fill="none" stroke="#f5f5f0" stroke-width="3" d="M438.6 354L438.6 392"/><text x="740" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="27" fill="#f5f5f0" font-weight="400" text-anchor="end">$540</text><text x="918" y="383" font-family="Helvetica Neue,Arial,sans-serif" font-size="29" fill="#ffb379" font-weight="700" text-anchor="end">+$140</text><rect x="40" y="428" width="880" height="2" rx="0" fill="#3b7566"/><circle cx="57" cy="481" r="15" fill="#86f1c6"/><text x="57" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#123f34" font-weight="700" text-anchor="middle">1</text><text x="85" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Batch</text><path fill="none" stroke="#3b7566" stroke-width="3" d="M175 481L209 481"/><circle cx="249" cy="481" r="15" fill="#86f1c6"/><text x="249" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#123f34" font-weight="700" text-anchor="middle">2</text><text x="277" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Receipts</text><path fill="none" stroke="#3b7566" stroke-width="3" d="M417 481L453 481"/><circle cx="493" cy="481" r="15" fill="#86f1c6"/><text x="493" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#123f34" font-weight="700" text-anchor="middle">3</text><text x="521" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Shops</text><path fill="none" stroke="#3b7566" stroke-width="3" d="M629 481L661 481"/><circle cx="701" cy="481" r="15" fill="#86f1c6"/><text x="701" y="488" font-family="Helvetica Neue,Arial,sans-serif" font-size="19" fill="#123f34" font-weight="700" text-anchor="middle">4</text><text x="729" y="490" font-family="Helvetica Neue,Arial,sans-serif" font-size="25" fill="#86f1c6" font-weight="700" text-anchor="start">Payout IDs</text></svg></div>
 <div class="runner">
 <form id="case-form" aria-label="Local decision tree on synthetic data">
 <div><label for="scenario">Test case</label><select id="scenario"><option value="mismatch">Wrong shop</option><option value="clean">Correct payouts</option><option value="missing">Missing score</option><option value="stale">Stale export</option><option value="conflict">Conflicting ID</option><option value="write">Send money</option></select></div>
@@ -319,7 +325,7 @@
 </div>
 </div></section>
 <section id="trace" class="wrap walkthrough" data-gt-id="P-TRACE, P-QWEN">
-<div class="flow-heading"><div><p class="label">Settlement agent &nbsp; / &nbsp; Independent project</p><h2>Where did the $140 go?</h2></div>
+<div class="flow-heading"><div><p class="label">Settlement agent &nbsp; / &nbsp; Independent project</p><h2>Tracing the missing $140</h2></div>
 <a data-source="trace" href="https://github.com/narendranathe/narendranathe.github.io/tree/main/trace">Code and architecture ↗</a></div>
 <p class="flow-lede">The agent can read the ledger, check fraud scores, compare shops or trace a payout. It can also stop. I kept the math in a separate verifier that checks every cent. Only a person can act on the result.</p>
 <div class="trace-meta"><span id="trace-mode">Saved Qwen2.5 7B run</span><span id="counter">4 tool calls · 0 writes</span></div>
@@ -336,7 +342,7 @@
 <details id="prompts"><summary>Compare model runs and prompts</summary><div id="prompt-list">Loading the saved traces…</div></details>
 </article>
 <article id="evaluation" data-gt-id="P-TRACE"><p class="label">02 &nbsp; / &nbsp; Regression tests</p>
-<h3>Which mistakes slip through?</h3>
+<h3>Mistakes each check misses</h3>
 <p>I wrote seven test cases that should stop or go to review. A totals check missed six, including a duplicated score hiding a missing one. The browser agent caught all seven.</p>
 <div id="eval-chart"></div>
 <p id="eval-status">The full suite also checks clean payouts, corrupt records and requests the agent must refuse.</p>
@@ -349,7 +355,7 @@
 </div>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#projects">← AI projects</a>
+<a class="wrap return" href="/#projects">← Projects</a>
 <div class="chapter" id="gallery">
 <section id="videos" class="panel"><div class="wrap">
 <div class="heading"><div><p class="label">Independent projects</p><h2>Seven short demos</h2></div><p>Watch a walkthrough, change the inputs or <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/PROJECTS.md">check the code and tests</a>.</p></div>
@@ -360,7 +366,7 @@
 </div>
 <div class="gallery">
 <article class="project" id="filings" data-gt-id="P-FILINGS" data-group="models">
-<div class="story"><p class="micro">Filing Lens · Equity research</p><h3>Which earnings figure was public?</h3><p>NVIDIA reported $11.93 per diluted share for fiscal 2024. After a split, a later filing showed $1.19 for that year. I made the research date part of the lookup so tomorrow’s filing can’t change yesterday’s answer.</p><p class="stack">SEC XBRL · Semantic modeling · scikit-learn · MCP</p>
+<div class="story"><p class="micro">Filing Lens · Equity research</p><h3>Using only the earnings figures public on that date</h3><p>NVIDIA reported $11.93 per diluted share for fiscal 2024. After a split, a later filing showed $1.19 for that year. I made the research date part of the lookup so tomorrow’s filing can’t change yesterday’s answer.</p><p class="stack">SEC XBRL · Semantic modeling · scikit-learn · MCP</p>
 <div class="actions"><a class="solid" href="https://financial-data-lab.narendranath9.chatgpt.site/">Compare filings</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/tree/main/projects/filing-lens" data-source="filings">GitHub</a><a href="/case-studies/filing-lens/">Design and cost</a><a href="/case-studies/#filings">Test notes</a></div></div>
 <div class="movie"><a href="/static/demos/filings.mp4" class="still" data-watch="filings" aria-label="Play filings walkthrough, 22 seconds"><img src="/static/demos/filings.webp" loading="lazy" width="1280" height="900" alt="NVIDIA 2024 diluted EPS and the SEC accession behind it"><span><i aria-hidden="true"></i> Play demo · 0:22</span></a></div>
 </article>
@@ -370,7 +376,7 @@
 <div class="movie"><a href="/static/demos/context.mp4" class="still" data-watch="context" aria-label="Play Context engineering walkthrough, 20 seconds"><img src="/static/demos/context.webp" loading="lazy" width="1280" height="800" alt="Context engineering running in the browser"><span><i aria-hidden="true"></i> Play demo · 0:20</span></a></div>
 </article>
 <article class="project" id="kv" data-group="workflows" data-gt-id="P-KV">
-<div class="story"><p class="micro">KV caching · Inference</p><h3>What can the next request reuse?</h3>
+<div class="story"><p class="micro">KV caching · Inference</p><h3>Reusing work between requests</h3>
 <p>I built a two-layer attention model with fixed weights. Appending two tokens took 8 new key and value projections instead of 40. Edit the first word and all 40 run again. My tests compare the outputs from both paths.</p>
 <p class="stack">Causal attention · Prefix reuse · Memory</p>
 <div class="actions"><a href="/lab/#kv" class="solid">Change the prefix</a><a data-source="kv" href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.mjs">View code</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/inference.test.mjs">Tests</a></div></div>
@@ -428,7 +434,7 @@
 </div>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#projects">← AI projects</a>
+<a class="wrap return" href="/#projects">← Projects</a>
 <div class="chapter" id="challenges">
 <section class="workshop" id="try" aria-labelledby="try-title" data-gt-id="P-RELEASE, P-AGENT, P-CONTEXT">
 <div class="wrap">
@@ -445,7 +451,7 @@
   <div id="audit" class="mission">
     <div class="brief">
       <p class="eyeline">Reporting assistant · Sample orders</p>
-      <h3>Would you publish $1,280 in sales?</h3>
+      <h3>Check $1,280 in sales before publishing</h3>
       <p>Four orders, five items. The dashboard added the order total on every row. Should the assistant share that number?</p>
     <figure class="receipt">
       <figcaption>Sales report <span>USD</span></figcaption>
@@ -473,7 +479,7 @@
   <div id="retry" class="mission" hidden>
     <div class="brief">
       <p class="eyeline">Idempotent merge · Sample orders</p>
-      <h3>What if the same batch arrives twice?</h3>
+      <h3>Send the same batch twice</h3>
       <p>Order 84 changed from $80 to $110. Apply the correction, then send the batch again. Can you keep the new total without writing any order twice?</p>
       <div class="picks">
         <button type="button" id="send">Apply correction</button>
@@ -491,7 +497,7 @@
   <div id="budget" class="mission" hidden>
     <div class="brief">
       <p class="eyeline">AI retrieval · Eight test questions</p>
-      <h3>How short can the prompt go?</h3>
+      <h3>Shorten the prompt and keep every source</h3>
       <p>I marked which sources each answer needs. Find the smallest budget that keeps them all. Each question gets its own limit.</p>
       <label for="limit">Document tokens per question <output id="cap" for="limit">88</output></label>
       <div class="adjust">
@@ -515,9 +521,9 @@
 </div>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#hero">← Overview</a>
+<a class="wrap return" href="/">← Home</a>
 <section class="panel career" id="about" aria-labelledby="career-title"><div class="wrap chapters">
-<div class="chapter-title"><p class="label">Experience</p><h2 id="career-title">How I got here</h2>
+<div class="chapter-title"><p class="label">Experience</p><h2 id="career-title">Experience</h2>
 <p class="offclock">I got into data engineering in Hyderabad, working with restaurant owners. A competitor could change prices before my weekly report reached them. I wanted to get them the numbers while they could still do something about it.</p>
 <nav class="stops" aria-label="Jump to an employer">
 <a href="#role-exponent"><span>Now</span>ExponentHR</a>
@@ -553,7 +559,7 @@
 </ol></div></section>
 </div>
 <div class="detail-view">
-<a class="wrap return" href="#hero">← Overview</a>
+<a class="wrap return" href="/">← Home</a>
 <section class="panel" id="research"><div class="wrap">
 <div class="heading"><div><p class="label">Research and writing</p><h2>What a star rating leaves out</h2></div></div>
 <div class="paper" data-gt-id="M4"><div><p>A visitor loved the exhibition and spent half an hour looking for parking. How many stars did they give the museum?</p>
@@ -642,7 +648,7 @@
 <video id="movie" controls playsinline preload="none"></video>
 <div class="playerbar"><a id="open-lab" href="/lab/">Try it yourself</a><a id="open-source" hidden>GitHub</a><a id="open-mp4" href="/static/demos/context.mp4" download>Download MP4</a></div></dialog>
 <script type="module" src="/lifecycle.mjs?v=5"></script>
-<script type="module" src="/trace/ui.mjs?v=p2"></script>
+<script type="module" src="/trace/ui.mjs?v=b9763eb40"></script>
 <script type="module" src="/workshop.mjs?v=1222b"></script>
 <script defer src="app.js?v=20261213b"></script><script type="module" src="/portfolio.mjs?v=trace5"></script>
   <!-- Telemetry: privacy-respecting, no cookies, your view only -->

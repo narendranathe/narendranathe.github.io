@@ -2,7 +2,7 @@
 
 Source for [Narendranath Edara’s portfolio](https://narendranathe.github.io/). The site uses static HTML, CSS and JavaScript modules. The Pages workflow stages public files from `main` in `dist/`.
 
-[Try the refund and renewal replays](https://narendranathe.github.io/replays.html#refunds) · [Compare the two editions](https://narendranathe.github.io/compare.html)
+[Try the refund and renewal replays](https://narendranathe.github.io/replays.html#refunds)
 
 The [lakehouse-decisions repository](https://github.com/narendranathe/lakehouse-decisions) contains the Python, SQL, tests and checked results for the refund and subscription projects. The browser reads [a local copy of the fixtures](run-data.js) and replays the decisions. It never contacts a bank, warehouse or model.
 
@@ -26,7 +26,7 @@ Open [localhost:8080](http://localhost:8080/). Run the staging command again aft
 | --- | --- | --- |
 | Homepage and work examples | [HTML](index.html), [layout](editorial.css), [tool map and bookmarks](editorial.js) | [Page checks](scripts/test-portfolio.py) |
 | [Interactive replays](replays.html) | [layout](field.css), [replays](field.js), [animated diagrams](motion.js) | [Page checks](scripts/test-portfolio.py) |
-| [Previous edition](previous.html) and video gallery | [Player](portfolio.mjs), [media](static/demos/) | [Browser recording test](scripts/record-settlement.cjs) |
+| [Interactive demos and video gallery](previous.html#videos) | [Player](portfolio.mjs), [media](static/demos/) | [Browser recording test](scripts/record-settlement.cjs) |
 | Settlement investigation | [Read-only tools](trace/engine.mjs), [model runner](trace/benchmark.mjs) | [Saved decisions](trace/replay.test.mjs), [test cases](trace/EVAL.md) |
 | Retrieval and replay exercises | [Retrieval](lab/engine.mjs), [order ledger](lab/release.mjs) | [Lab checks](lab/checks.mjs) |
 | Reporting history | [SQL](impact/history.sql), [browser implementation](impact/history.mjs) | [SQLite tests](scripts/test_history_sql.py) |

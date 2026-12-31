@@ -13,38 +13,20 @@ async function main(){
   const page = await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'no-preference'});
   page.setDefaultTimeout(6500);
   await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
-  await page.goto(origin+'/previous.html', {waitUntil:'domcontentloaded'});
-  await page.locator('#overview').waitFor();
-  await page.evaluate(()=>document.fonts.ready);
+  // A bare visit goes to the home page. Each demo opens by its fragment.
   for (const width of [390,1280]) {
     await page.setViewportSize({width,height:800});
-    assert(await page.locator('#hero h1').isVisible());
-    assert.equal(await page.locator('#agent-screen').isVisible(),false);
-    const metrics=await page.evaluate(()=>({
-      screens: document.documentElement.scrollHeight / innerHeight,
-      words: document.body.innerText.trim().split(/\s+/).length,
-      refresh: document.querySelector('#work strong').getBoundingClientRect().bottom + scrollY,
-      overflow: document.documentElement.scrollWidth - innerWidth
-    }));
-    console.log(width, metrics);
-    assert(metrics.words<=360 && metrics.screens <= (width<700 ? 4.5 : 2.8));
-    assert(metrics.refresh < 800 && metrics.overflow<=1);
-    const labels = page.locator('#projects .reading b');
-    assert.equal(await labels.count(),4);
-    assert(await labels.evaluateAll(values=>values.every(el=>
-      el.scrollWidth<=el.clientWidth+1 && el.clientHeight < parseFloat(getComputedStyle(el).lineHeight)*1.5
-    )), 'Chart values should fit in one line');
-    await page.locator('#work a[href="#rollout"]').click();
+    await page.goto('about:blank');
+    await page.goto(origin+'/previous.html#rollout', {waitUntil:'domcontentloaded'});
     await page.locator('#rollout').waitFor();
+    await page.evaluate(()=>document.fonts.ready);
     for (const id of ['priorities','rollout','design']) {
       await page.locator('[aria-controls="'+id+'"]').click();
       assert(await page.locator('#'+id).isVisible());
       assert.equal(await page.locator('.decision:visible').count(),1);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+width+' '+id);
     }
-    await page.locator('.detail-view:visible .return').click();
-    await page.locator('#overview').waitFor();
-    await page.locator('#work a[href="#refresh"]').click();
+    await page.goto(origin+'/previous.html#refresh');
     await page.locator('#refresh').waitFor();
     await page.locator('#deliver').click();
     assert.match(await page.locator('#batch-result').innerText(),/3 items · 22 units · 2 changes/);
@@ -53,9 +35,11 @@ async function main(){
     await page.locator('#restore').click();
     assert.match(await page.locator('#batch-result').innerText(),/2 items · 16 units/);
     await page.goBack();
-    await page.locator('#overview').waitFor();
+    await page.locator('#rollout, #design').first().waitFor();
   }
-  await page.locator('a[href="#agent-demo"]').click();
+  await page.goto(origin+'/previous.html');
+  await page.waitForURL(origin+'/');
+  await page.goto(origin+'/previous.html#agent-demo');
   await page.waitForURL(origin+'/previous.html#agent-demo');
   await page.locator('#agent-screen svg').waitFor();
   await page.getByText('Saved Qwen2.5 7B run',{exact:true}).waitFor();

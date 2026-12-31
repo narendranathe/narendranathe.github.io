@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data replays | Narendranath Edara</title>
+<title>Project demos | Narendranath Edara</title>
 <meta name="description" content="Run the same inventory batch twice, test a refund and replay a debit with sample data.">
 <link rel="canonical" href="https://narendranathe.github.io/replays.html">
-<meta name="theme-color" content="#101d31">
+<meta name="theme-color" content="#faf9f4">
 <link rel="icon" href="/static/favicon-32.png?v=0e3a4ccb">
 <link rel="manifest" href="/static/site.webmanifest">
 <link rel="stylesheet" href="static/type/fonts.css">
-<link rel="preload" href="/static/type/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/static/type/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="field.css?v=d0ad457a8">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script>
 <noscript><style>#deliver,.experiment button,.joinmodes{display:none}</style></noscript>
 </head>
 <body id="home">
@@ -26,20 +26,17 @@
 <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
 </svg>
-<header>
-<div class="wrap nav">
-<a class="brand" href="/" aria-label="Narendranath Edara, home"><svg width="48" height="34" viewBox="0 0 52 35" fill="none" role="img" aria-label="NE"><path stroke="currentColor" stroke-width="5" d="M4 32V5l20 24V3M31 5h18M31 17h13M31 29h18"/></svg></a>
-<nav id="links" aria-label="Main"><a href="/">Portfolio</a><a href="#hero">Inventory</a><a href="#refunds">Refunds</a><a href="#renewals">Bills</a><a href="#skills">SQL</a><a href="#contact">Contact</a></nav>
-<a class="btn resume" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf"><svg><use href="#download"/></svg>Resume</a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-</div>
-</header>
+<header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
+<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+</div></header>
 <main>
 <section class="hero" id="hero">
 <div class="wrap intro">
 <div class="who">
 <div class="kicker">Personal projects · Sample data</div>
-<h1>Data replays</h1>
+<h1>Project demos</h1>
 <p>Try delivering the same inventory update twice. The first run sets the stock to 22 units. A second delivery should leave it at 22.</p>
 <p>Then try a refund or a bill. These examples run in your browser.</p>
 <div class="social"><a href="#refunds">Refunds</a><a href="#renewals">Bills</a><a href="#join-example">SQL joins</a></div>
@@ -253,7 +250,7 @@
 </div>
 </section>
 <section class="projects" id="projects"><div class="wrap">
-<div class="section-head"><h2>Two decisions you can test</h2><a href="https://github.com/narendranathe/lakehouse-decisions">Project repository</a></div>
+<div class="section-head"><h2>Refunds and a budget ledger</h2><a href="https://github.com/narendranathe/lakehouse-decisions">Project repository</a></div>
 <p class="hint">These independent projects replay sample data from local Python runs. <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">See all 26 passing tests</a></p>
 <article class="pair" id="refunds" data-gt-id="P-REFUND">
 <div class="story"><div class="kicker">Returns · Event sequencing</div>
@@ -327,7 +324,7 @@
 </div>
 <div class="case-label kicker">Independent AI experiments · What I measured</div>
 <div class="columns ai-cases">
-<article data-gt-id="P-TRACE,P-QWEN"><h3>The books balanced. One shop was $140 short.</h3>
+<article data-gt-id="P-TRACE,P-QWEN"><h3>Matching totals hid a $140 shortfall</h3>
 <p>Two shops were owed $1,500 in total. They got $1,500, but $140 went to the wrong shop. I tested a read-only agent on nine simulated batches. Matching totals alone would have cleared six of seven bad batches. The agent checked each shop, traced payout IDs and checked for stale or missing records. It flagged all seven and cleared both valid batches.</p>
 <p>In a separate test, I let Qwen choose which record to read next. The first prompt let it stop too early. I revised the instructions and kept the calculations in a separate verifier. The replay caught the $140 error.</p>
 <div class="inline"><a href="previous.html#agent-demo">Follow the agent</a><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/trace/EVAL.md">Inspect the tests</a></div>
@@ -354,6 +351,6 @@
 </dialog>
 <script src="run-data.js"></script>
 <script src="motion.js"></script>
-<script src="field.js"></script>
+<script src="field.js?v=4525167e6"></script>
 </body>
 </html>

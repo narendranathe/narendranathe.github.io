@@ -3,33 +3,33 @@
 <title>What I’m testing · Narendranath Edara</title><meta name="description" content="Tracing filing dates, finding misallocated payments and testing how much evidence an agent needs.">
 <link rel="canonical" href="https://narendranathe.github.io/now/"><meta property="og:title" content="Financial data and agent evaluation">
 <meta property="og:url" content="https://narendranathe.github.io/now/"><meta property="og:description" content="Tracing filing dates, finding misallocated payments and testing how much evidence an agent needs.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
-<a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
 <a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read Resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article><p class="label">Engineering practice</p>
 <h1>What I’m working on</h1>
 <p>At ExponentHR I’m defining how Databricks AI/BI Genie should join and aggregate data across nine business areas. I’ve also been checking a reporting design against two independent answers. <small>Updated December 22, 2026</small></p>
-<h2>When is a table too large to justify?</h2>
+<h2>A view replaced a projected 42 million row table</h2>
 <p>At one client, I projected that a proposed schedule table would reach about 42 million rows. I replaced the design with a view that calculates the answer on demand. It matched the prototype and a separate source calculation across 572,140 rows. The change was approved and merged, awaiting release as of December 22, 2026.</p>
-<h2>How should an assistant count orders?</h2>
+<h2>Counting each order once after a join</h2>
 <p>In my <a href="/lab/#agent">independent agent demo</a>, an extra line in a join adds $320 to the sales total. A similar question came up in a <a href="/impact/#rename">reporting model I changed at work</a>. What makes one row unique?</p>
-<h2>Can a late score get stuck in a cache?</h2>
+<h2>Showing a late score while the cache is out of date</h2>
 <p>I tested what a reviewer sees when a missing prediction arrives while an older result is still in Redis. <a href="/previous.html#data-platforms">Try the three cases</a> or <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">run the PostgreSQL tests</a>.</p>
-<h2>Can the same year have two correct earnings figures?</h2>
+<h2>Two correct earnings figures for the same year</h2>
 <p>I built <a href="/case-studies/#filings">Filing Lens</a> to trace a financial answer to its source and the day it became available. NVIDIA’s later report adjusts the prior year’s earnings for a stock split. Moving the date back shows what someone reading the original filing would have seen.</p>
-<h2>When is a payment really a duplicate?</h2>
+<h2>Telling a repeated payment from a changed one</h2>
 <p>In <a href="/case-studies/#settlement">Settlement Control</a>, I send the same payment twice. Next I change the amount on the second copy. A processor can safely ignore the first kind of retry. The second needs someone to look up the original record.</p>
-<h2>When a smaller context loses evidence</h2>
+<h2>Cutting prompt text without losing a source</h2>
 <p>I gave eight questions the same collection of 12 short technical notes. Each question needs one or two specific sources. I wanted to know how much text I could remove before a question lost an essential fact.</p>
 <p>At 90 tokens per question the retriever kept all the required sources. At 60, five questions lost evidence. Take the question about assigning a task. A document that explains who owns the lease can’t tell you whether that worker has permission to finish it. The answer needs the approval rule too.</p>
 <p><a href="/lab/#context">Try a different token limit</a>.</p>
-<h2>When an agent asks again</h2>
+<h2>Reusing work between an agent’s questions</h2>
 <p>Retrieval controls which text reaches the model. I also wanted to know how much work an agent can reuse between questions. In my <a href="/lab/#kv">KV cache experiment</a>, I change one word and compare every output against a clean run.</p>
-<h2>When the data arrives late</h2>
+<h2>Forecasting late data</h2>
 <p>I trained an <a href="/lab/#lstm">LSTM to forecast delays</a>. Linear regression was nearly as accurate on the test set. To keep predictions separate from permission to publish, I also built a <a href="/lab/#rust">Python and Rust replay</a> that uses the observed delay and the reviewer’s decision.</p>
 <h2>What I’d test next</h2>
 <p>My next test would use questions written by someone who hasn’t seen the corpus. I’d measure the cost per correct answer and track how often the agent asks for clarification when a source is missing.</p>

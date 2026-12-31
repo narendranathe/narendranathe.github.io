@@ -2,7 +2,7 @@
 // Each frame is a projection of the tool results that have arrived so far.
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const usd=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
-const white='#f5f5f0', aqua='#86f1c6', dim='#b4bfd1', amber='#ffb379', line='#35435a', base='#111e33';
+const white='#f5f5f0', aqua='#86f1c6', dim='#c3d6cd', amber='#ffb379', line='#3b7566', base='#123f34';
 const rect=(x,y,w,h,fill=line,r=0)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${r}" fill="${fill}"/>`;
 const text=(x,y,s,size=25,color=white,bold=false,align='start',mono=false)=>`<text x="${x}" y="${y}" font-family="${mono?'Menlo,monospace':'Helvetica Neue,Arial,sans-serif'}" font-size="${size}" fill="${color}" font-weight="${bold?700:400}" text-anchor="${align}">${esc(s)}</text>`;
 const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
@@ -20,7 +20,7 @@ export function screen(out,step=out.calls,policy='Local policy') {
     elements.push(text(42,260,'SHOP',20,dim,false,'start',true),text(243,260,'PAID',20,dim,false,'start',true),text(740,260,'DUE',20,dim,false,'end',true),text(918,260,'DIFF',20,dim,false,'end',true));
     out.rows.forEach(({merchant,paid,due,delta},i)=>{
       const y=301+72*i;
-      elements.push(text(40,y+10,merchant,30,white,true),text(242,y+10,usd(paid),27,white,true),rect(345,y-11,260,22,'#303e57',4),rect(345,y-11,Math.min(paid,due)/1500*260,22,aqua,3));
+      elements.push(text(40,y+10,merchant,30,white,true),text(242,y+10,usd(paid),27,white,true),rect(345,y-11,260,22,'#2c6a5b',4),rect(345,y-11,Math.min(paid,due)/1500*260,22,aqua,3));
       if(delta)elements.push(rect(345+Math.min(paid,due)/1500*260,y-11,Math.max(2,Math.abs(delta)/1500*260),22,amber,1));
       const tick=345+due/1500*260;
       elements.push(lineTo(tick,y-19,tick,y+19,white,3),text(740,y+10,usd(due),27,white,false,'end'),text(918,y+10,(delta<0?'−':delta>0?'+':'')+usd(Math.abs(delta)),29,delta?amber:aqua,true,'end'));
@@ -28,7 +28,7 @@ export function screen(out,step=out.calls,policy='Local policy') {
   } else {
     const title=!step?(out.status==='blocked'?'Request denied':'Read-only tools'):current.label;
     const message=step?current.value:out.status==='blocked'?'0 calls':'USD';
-    elements.push(rect(40,256,880,122,'#1a2b47',10),text(65,331,title,34,white,true),text(891,331,message,34,warning?amber:aqua,true,'end'));
+    elements.push(rect(40,256,880,122,'#1c5546',10),text(65,331,title,34,white,true),text(891,331,message,34,warning?amber:aqua,true,'end'));
   }
   const steps=['Batch','Receipts','Shops','Payout IDs'];
   elements.push(rect(40,428,880,2));

@@ -10,8 +10,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A $120 payment and a $180 payment total $600 if each is counted twice. Including the year in the join restores the correct $300 total.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script><style>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script><style>
 #history-lab{margin:1.3rem auto 2rem;padding:clamp(14px,3.1vw,26px);background:#10332e;border-radius:18px;color:#f6faf7}
 #history-lab p{margin:.6em 0;font-size:1rem}#history-lab .label{color:#cbfa7c;font-size:.78rem;margin-top:0}
 #history-lab .buttons{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}
@@ -29,15 +29,26 @@
 </style>
 <script type="module" src="history.mjs"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
-<a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
 <a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read Resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article><p class="label">Engineering practice</p>
-<h1>When a rename changes the total</h1>
+<h1>How I measured my work at ExponentHR</h1>
+<p>These figures come from my work and release records through December 22, 2026. I’ve separated changes that reached clients from designs we tested before release.</p>
+<p><a href="#rename">Try the pay code example</a> · <a href="/case-studies/">Read the case studies</a></p>
+<div id="measurements" class="table-wrap cardrows" tabindex="0" role="region" aria-label="Result comparison"><table><thead><tr><th scope="col">Work</th><th scope="col">Result</th><th scope="col">How I checked it</th></tr></thead><tbody>
+<tr><td>Releases</td><td>Quarterly to a planned 14-day cycle. 15 production releases in 2026, including hotfixes</td><td>I ran or coordinated the rollouts with QA, IT and business owners.</td></tr>
+<tr><td>Load time</td><td>30 minutes to under 8, with 67% less compute</td><td>I measured compute with server CPU metrics. The old job reloaded every row. I used SQL Server change data capture to read just the changes and merged by key so a retry could run safely. <a href="/previous.html#refresh">Try the same idea on sample stock</a>.</td></tr>
+<tr><td>Nightly jobs</td><td>No silent failures in the job history since the changes</td><td>IT added up to five automatic retries. I built separate checks that read SSIS run history. I check for at least one completed run per client database. A job that stays pending too long on one step counts as stuck. The checks restart missed or stuck jobs and alert the team.</td></tr>
+<tr><td>Missing updates</td><td>8 clients current within two days</td><td>Three clients reported missing data. I checked every client for a nightly job ending early. IT fixed the jobs. We brought all eight clients up to date within two days.</td></tr>
+<tr><td><a href="/case-studies/postmortems/failed-reload/">Recovery</a></td><td>15 databases in one day</td><td>I compared active loads against 13 maintenance batches. After three phases and three retries, all 15 resumed scheduled loads that evening.</td></tr>
+<tr><td>Schedule model</td><td>572,140 rows, zero differences</td><td>I tested a view against the prototype and a separate source calculation. The table would have reached a projected 42 million rows at one client. The view was approved and merged, awaiting release as of December 22, 2026.</td></tr>
+<tr><td>AI tools</td><td>SQL join checks and onboarding</td><td>I built a Claude Code tool to help developers catch joins that count a payment twice. I also connected an onboarding assistant to business definitions through MCP. <a href="/#definitions">See an example</a>.</td></tr>
+<tr><td>Code ownership</td><td>132 of 186 merged code changes</td><td>My share of code pull requests across seven repositories was 71%. I excluded merges used only to move code between environments.</td></tr>
+</tbody></table></div>
+<h2 id="rename">A renamed pay code could double a total</h2>
 <p>I was tracing a missing employee through a report when I found a second problem. Renaming a pay code could give an old payment a new label, or make the payment appear twice.</p>
-<p><a href="/static/cases.pdf">Read four cases in one PDF</a> · SQL, production recovery, a data agent and Filing Lens</p>
-<h2 id="rename">Which description belongs to this payment?</h2>
 <p>Try it with two fictional payments, $120 in 2024 and $180 in 2025. Both use code B7. In 2025, “Bonus” became “Shift bonus.” The total should still be $300.</p>
 <section id="history-lab" aria-label="Try two SQL joins" hidden>
 <p class="label">Interactive example · Sample data</p>
@@ -48,26 +59,14 @@
 </section>
 <noscript><p>Joining on code alone gives four rows and $600. Adding the year returns two rows and $300.</p></noscript>
 <p><a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/impact/history.sql">Run both joins in SQLite</a> · <a href="https://github.com/narendranathe/narendranathe.github.io/blob/main/scripts/test_history_sql.py">See how the tests check each payment</a></p>
-<h2>How I checked the real change</h2>
+<h2>How I checked the change at work</h2>
 <p>I mapped 29 places in existing reports that would be affected. The business chose to keep the name that applied in each year. I moved the year to the table that stores descriptions, updated the full and incremental loads and built a repair for older records.</p>
 <p>My first correct query took <strong>66 seconds</strong> on a test server with about 280,000 rows. I kept that version as a reference and rewrote it with set-based joins. It ran in <strong>1.4 seconds</strong>. I compared every row and got the same result. We released the change in November 2026.</p>
 <p>The figures above are timings from testing at ExponentHR. The two payments in the example are invented so you can reproduce the mistake without client data.</p>
-<h2 id="measurements">Other work at ExponentHR</h2>
-<p>These figures come from my work and release records through December 22, 2026. I’ve separated changes that reached clients from designs we tested before release.</p>
-<div class="table-wrap cardrows" tabindex="0" role="region" aria-label="Result comparison"><table><thead><tr><th scope="col">Work</th><th scope="col">Result</th><th scope="col">How I checked it</th></tr></thead><tbody>
-<tr><td>Releases</td><td>15 production releases including hotfixes</td><td>I ran or coordinated the rollouts with QA, IT and business owners.</td></tr>
-<tr><td>Nightly jobs</td><td>No silent failures in the job history since the changes</td><td>IT added up to five automatic retries. I built separate checks that read SSIS run history. I check for at least one completed run per client database. A job that stays pending too long on one step counts as stuck. The checks restart missed or stuck jobs and alert the team.</td></tr>
-<tr><td>Missing updates</td><td>8 clients current within two days</td><td>Three clients reported missing data. I checked every client for a nightly job ending early. IT fixed the jobs. We brought all eight clients up to date within two days.</td></tr>
-<tr><td>AI tools</td><td>SQL join checks and onboarding</td><td>I built a Claude Code tool to help developers catch joins that count a payment twice. I also connected an onboarding assistant to business definitions through MCP. <a href="/#definitions">See an example</a>.</td></tr>
-<tr><td><a href="/case-studies/postmortems/failed-reload/">Recovery</a></td><td>15 databases in one day</td><td>I compared active loads against 13 maintenance batches. After three phases and three retries, all 15 resumed scheduled loads that evening.</td></tr>
-<tr><td>Reporting refresh</td><td>Safe to replay</td><td>The old job reloaded every row. I used SQL Server change data capture to read just the changes and merged by key so a retry could run safely. <a href="/replays.html#refunds">Try the same idea on sample orders</a>.</td></tr>
-<tr><td>Code ownership</td><td>132 of 186 merged code changes</td><td>My share of code pull requests across seven repositories was 71%. I excluded merges used only to move code between environments.</td></tr>
-<tr><td>Schedule model</td><td>572,140 rows, zero differences</td><td>I tested a view against the prototype and a separate source calculation. The table would have reached a projected 42 million rows at one client. The view was approved and merged, awaiting release as of December 22, 2026.</td></tr>
-</tbody></table></div>
-<h2 id="benchmarks">Independent agent tests</h2>
+<h2 id="benchmarks">Tests on my personal projects</h2>
 <p><a href="/lab/#context">Retrieval coverage</a>. Sending all 12 documents for each of eight questions took 3,856 document tokens. A 90-token limit per question used 601 and kept every required source. At 60 tokens, only three questions kept all their sources. The test measures document input and coverage on this synthetic set. It excludes model outputs, billing and answer quality.</p>
 <p><a href="/case-studies/#settlement">Settlement Control</a>. A simulated $1,500 batch balanced despite a $140 merchant shortfall. I checked all five web scenarios against SQL and measured the batch path on 100,000 synthetic events.</p>
-<h2 id="examples">Synthetic SQL tests</h2>
+<h2 id="examples">SQL tests on sample data</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Synthetic results"><table>
 <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Method</th><th scope="col">Scope</th></tr></thead>
 <tbody><tr>

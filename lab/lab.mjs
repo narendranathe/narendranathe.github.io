@@ -1,4 +1,4 @@
-import {kv,lstm,rust} from './deep.mjs?v=a5d923bec';
+import {kv,lstm,rust} from './deep.mjs?v=38fe08b68';
 const additional={kv,lstm,rust};
 import {evaluate} from './engine.mjs';
 import {investigate, classify} from './agent.mjs';
@@ -12,7 +12,7 @@ const read = async name => {
 const repo='https://github.com/narendranathe/narendranathe.github.io/blob/main/lab/';
 const pages={
  agent: {
-  title:'Where did the extra $320 come from?',lead:'The orders add up to $960. The report says $1,280. Ask the agent to trace the difference, then change the data and watch which checks it runs.',
+  title:'Tracing an extra $320 to a repeated order',lead:'The orders add up to $960. The report says $1,280. Ask the agent to trace the difference, then change the data and watch which checks it runs.',
   source:'agent.mjs',tag:'Synthetic data',steps:[
    ['Request','A question about revenue, freshness or missing scores.'],
    ['Intent classifier','Compare words with 21 labeled examples. Stop on ambiguity.'],
@@ -21,7 +21,7 @@ const pages={
   limit:'The router uses nearest-neighbor text classification and a fixed policy. The checks run locally on sample rows. No LLM or external database is called. A “hold” is a recommendation.'
  },
  context:{
-  title:'Which source did the shorter prompt lose?',lead:'Try to fit the reading material for eight questions into fewer tokens. Reduce the limit until an answer loses a source it needs.',
+  title:'Finding the source a shorter prompt loses',lead:'Try to fit the reading material for eight questions into fewer tokens. Reduce the limit until an answer loses a source it needs.',
   source:'engine.mjs',tag:'o200k_base',steps:[
     ['Question set','Eight labeled questions, each requiring one or two sources.'],
     ['Retrieval','BM25 ranks 12 short runbook entries for each question.'],

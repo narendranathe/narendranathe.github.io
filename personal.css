@@ -9,12 +9,12 @@
 .decision:not([hidden]){display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;margin:34px 0 22px}
 .decision h3{font-size:clamp(1.6rem,2.35vw,2.03rem);line-height:1.15;letter-spacing:-.037em;text-wrap:pretty}
 .decision p,.lab-layout>div:first-child>p:not(.label){margin:14px 0 17px;color:var(--muted);font-size:1.08rem;line-height:1.56}
-.illustration{background:#14273c;color:white;padding:32px 30px;border-radius:14px}
+.illustration{background:#123f34;color:white;padding:32px 30px;border-radius:14px}
 .illustration figcaption{font:normal .95rem/1.3 var(--mono);color:#bccee1}
 .illustration p{font-size:1.07rem;margin:23px 0 0;border-top:1px solid #50657d;color:white;padding-top:15px}
 .illustration strong{font:700 1.47rem/1.25 Space,sans-serif;color:#8bf0ce}
 .process{padding:0;margin:27px 0 8px;list-style:none;display:flex;gap:22px}
-.process li{position:relative;flex:1;font-weight:bold;line-height:1.23;font-size:1rem;text-align:center;color:#e3f6ff;background:#263f58;padding:16px 8px;display:grid;place-items:center;border:1px solid #46627d;border-radius:6px}
+.process li{position:relative;flex:1;font-weight:bold;line-height:1.23;font-size:1rem;text-align:center;color:#e3f6ff;background:#1c5546;padding:16px 8px;display:grid;place-items:center;border:1px solid #46627d;border-radius:6px}
 .process li+li:before{content:"→";color:#8bf0ce;position:absolute;left:-21px}
 .people-dots,.dot-key,.release-fig{display:flex;gap:12px;align-items:center}
 .people-dots{margin:28px 0 10px}.people-dots i{border-radius:50%;flex:1;aspect-ratio:1;background:#89edce}.people-dots i:nth-child(-n+3){background:#f9bc85}
@@ -45,7 +45,7 @@
   .detail-view:not(:has(:target)),main:has(.detail-view :target) #overview{display:none}
 }
 html{scroll-behavior:auto;scroll-padding-top:72px}
-:root{--paper:#fcfcfa;--ink:#142332;--deep:#122435;--green:#155540;--line:#d5ddd8;--muted:#44535d}
+:root{--paper:#fcfcfa;--ink:#192d28;--deep:#144f42;--green:#155540;--line:#d5ddd8;--muted:#44535d}
 body{background:var(--paper)}
 .bar,#overview .wrap,footer.wrap{max-width:1080px}
 .bar{height:67px}.bar .brand{margin:0}.bar .brand svg{display:block;width:34px;height:34px}
@@ -89,7 +89,7 @@ body{background:var(--paper)}
 .incident p{font-size:1.005rem;line-height:1.46}
 .incident a{margin-left:auto}.dotline{display:flex;gap:4px}.dotline i{height:10px;width:10px;border-radius:50%;background:#16634b}
 .dotline i:nth-child(-n+3){background:#b36024}
-#projects{padding:46px 0 32px;background:#102e2c;color:#f6faf8}
+#projects{padding:46px 0 32px;background:#123f34;color:#f6faf8}
 #projects a{color:#c1f2ad;text-decoration:none}#projects a:hover{text-decoration:underline}
 .studies,.closing{display:grid;grid-template-columns:1fr 1fr;gap:8%}
 .studies{margin-block:26px 30px}.studies article{display:flex;flex-direction:column;border-top:1px solid #4a6963;padding-top:24px}
@@ -157,7 +157,7 @@ footer.wrap{border-top:1px solid var(--line);font-size:.88rem}
 .replay-case h2{font-size:clamp(2rem,3.25vw,3rem);line-height:1.12}
 .replay-case p{margin-bottom:16px;color:var(--muted)}
 .replay-case h2,.replay-case h3{margin-bottom:20px}
-.retry-sample{background:#123531;color:white;padding:clamp(18px,2.4vw,32px);border-radius:12px}
+.retry-sample{background:#123f34;color:white;padding:clamp(18px,2.4vw,32px);border-radius:12px}
 .retry-sample>p{color:#dae7e1;line-height:1.45}.retry-sample p:first-child{font-size:.94rem;color:#bdecbd}
 .retry-sample h3{font-size:1.7rem;letter-spacing:-.025em}
 .retry-sample table{width:100%;margin:20px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -174,3 +174,14 @@ footer.wrap{border-top:1px solid var(--line);font-size:.88rem}
 .identity p span:only-child{border:0;padding-left:0}
 .incident a{white-space:normal}
 .incident a:first-child{margin-left:0}
+
+/* Match the home page. */
+:root{--paper:#faf9f4;--ink:#192d28;--muted:#3d534e;--green:#116450;--line:#c6d0c8;--lime:#d3ebbd;--deep:#144f42;--title:Georgia,'Times New Roman',serif}
+body main :is(h1,h2,h3),.mast .brand,.bench h2,.outcome-card h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.04em}
+.mast .brand svg{display:none}
+.mast .bar nav a{font-weight:400}
+.mast .pdf{background:#116450;border-color:#116450;color:#faf9f4;border-radius:50px;padding-inline:18px}
+.mast .bar .brand span{display:inline;position:static;clip-path:none;width:auto;height:auto;white-space:nowrap;font-size:1.5rem}
+.decisions,.chapter,.panel#projects,#gallery,#agent-lab,#engineering,#skills{background-color:var(--paper)}
+#replay-qwen{background:#116450;border-color:#116450}
+@media(max-width:860px){.mast .bar .brand span{font-size:1.2rem}}

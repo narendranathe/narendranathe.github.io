@@ -1,8 +1,8 @@
-:root{color-scheme:light;--ink:#101d31;--body:#36475b;--muted:#526579;--mint:#91f0c4;--green:#006750;--line:#d8e1e7;--soft:#f1f6f7;--mono:Mono,monospace;--display:Space,DM,Arial,sans-serif}
+:root{color-scheme:light;--ink:#192d28;--dark:#144f42;--body:#3d534e;--muted:#4d625d;--mint:#b9efd0;--green:#116450;--line:#c6d0c8;--soft:#edf0e9;--mono:Mono,monospace;--display:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body,h1,h2,h3,p,figure{margin:0}
-body{font:1.0625rem/1.55 DM,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font:1.0625rem/1.55 DM,Arial,sans-serif;background:#faf9f4;color:var(--ink);-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 .wrap{width:min(1152px,89vw);margin:auto}
 .icons{position:absolute;width:0;height:0;overflow:hidden}
@@ -14,12 +14,12 @@ button:disabled{cursor:default;opacity:.48}
 :focus-visible{outline:3px solid #e47a37;outline-offset:5px}
 a.skip{position:absolute;background:white;left:15px;top:-60px;z-index:5;padding:12px}
 .skip:focus{top:10px}
-h1,h2,h3,.labtitle,.cash strong,.metrics strong{font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.053em;text-wrap:balance}
+h1,h2,h3,.labtitle,.cash strong,.metrics strong{font-family:var(--display);font-weight:400;line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
 h1{font-size:clamp(2.8rem,4.7vw,3.91rem);line-height:1.08;margin:21px 0 16px}
 h2{font-size:clamp(2rem,3.1vw,2.76rem)}
 h3{font-size:clamp(1.6rem,2.25vw,2.06rem)}
 p{color:var(--body);margin:14px 0;max-width:62ch}
-header,.hero,footer{background:var(--ink);color:#f8fbff}
+header,.hero,footer{background:var(--dark);color:#f8fbff}
 header a,.hero a,footer a{color:inherit}
 .nav,nav,.btn,.social,.social a,.brand,.identity,.actions,.section-head,.cap,.options,.inline,.cash,.count,figcaption,.incident{display:flex;align-items:center}
 .nav{height:84px;gap:40px;border-bottom:1px solid #ffffff24;position:relative}
@@ -27,15 +27,15 @@ nav{margin-left:auto;gap:32px}
 .nav a,.social a,.btn{text-decoration:none;font-size:1rem}
 nav a:hover,.social a:not(.btn):hover{color:var(--mint);text-decoration:underline}
 .brand{color:var(--mint)}
-.btn{display:inline-flex;padding:12px 20px;min-height:44px;background:var(--ink);color:white;justify-content:center;gap:9px;line-height:1.35;border-radius:8px;transition:background .2s,color .2s,transform .2s}
-.btn:hover,.options button:not(:disabled):hover{transform:translateY(-2px);background:#234366}
+.btn{display:inline-flex;padding:12px 20px;min-height:44px;background:var(--green);color:white;justify-content:center;gap:9px;line-height:1.35;border-radius:50px;transition:background .2s,color .2s,transform .2s}
+.btn:hover,.options button:not(:disabled):hover{transform:translateY(-2px);background:#0c4b3c}
 .btn svg,.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .btn.resume,.demo .btn{padding:10px 16px;border:1px solid #91f0c478;background:transparent;color:var(--mint)}
 .btn.resume:hover,.demo .btn:hover,.primary{color:var(--ink);background:var(--mint)}
 .social .btn.primary{color:var(--ink)}
 .primary:hover{color:var(--ink);background:#bcffe2}
 .menu{display:none}
-.hero{background:radial-gradient(ellipse 39% 80% at 76% 54%,#133049 0%,transparent 98%),var(--ink)}
+.hero{background:var(--dark)}.hero .kicker{color:var(--mint)}
 .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center;padding:clamp(44px,4.5vw,75px) 0 clamp(50px,5vw,80px)}
 .identity{gap:17px}
 .identity img{display:block;border-radius:50%;box-shadow:0 0 0 3px #ffffff29}
@@ -101,7 +101,7 @@ details p{font-size:1rem}
 #decision,#ledger{font-size:1rem;color:var(--body)}
 #decision:not(:empty){margin-bottom:14px}
 .options{gap:9px;flex-wrap:wrap;margin-top:18px}
-.options button{padding:10px 15px;min-height:44px;font-size:.98rem;border:1px solid #b8cbd1;border-radius:8px;transition:transform .2s,background .2s}
+.options button{padding:10px 15px;min-height:44px;font-size:.98rem;border:1px solid #b8cbd1;border-radius:50px;transition:transform .2s,background .2s}
 .options button:not(:disabled):hover{color:#fff}
 #advance,#inspect{background:#07664f;color:white;border-color:transparent}
 #advance:hover,#inspect:hover{background:#075341}

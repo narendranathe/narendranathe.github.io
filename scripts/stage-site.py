@@ -9,7 +9,7 @@ DEST = ROOT / "dist"
 # Only these entry points and public trees may enter the Pages artifact.
 # Keep individual exceptions narrow, especially under .well-known.
 PUBLIC_FILES = (
-    "index.html", "previous.html", "replays.html", "compare.html", "fintune.html",
+    "index.html", "previous.html", "replays.html", "fintune.html",
     "portfolio-risk.html", "fraud-detection.html", "autoapply-ai.html",
     "jobscout.html", "tailor-resume.html", "robots.txt", "sitemap.xml",
     ".well-known/resume.json",

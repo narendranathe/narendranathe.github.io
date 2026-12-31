@@ -1,4 +1,4 @@
-:root{--page:#faf9f4;--ink:#102c2d;--copy:#314e4b;--tone:#07634f;--line:#cdd7ce;--mint:#eaf1e6;--accent:#c6fa71;--dark:#0c282b}
+:root{--page:#faf9f4;--ink:#192d28;--copy:#3d534e;--tone:#116450;--line:#c6d0c8;--mint:#edf0e9;--accent:#d3ebbd;--dark:#144f42}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:1.08rem/1.6 DM,system-ui,sans-serif}
 a{color:var(--tone);text-decoration-thickness:1px;text-underline-offset:4px}
@@ -9,7 +9,7 @@ a:hover{text-decoration-thickness:2px}
 [hidden]{display:none!important}
 main{max-width:1160px;margin:auto;padding:0 30px}
 p{margin:0 0 1.05rem;color:var(--copy)}
-h1,h2,h3{font:700 1.3rem/1.16 Space,DM,sans-serif;letter-spacing:-.035em;margin:0 0 .9rem;text-wrap:balance}
+h1,h2,h3{font:400 1.45rem/1.18 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:0 0 .9rem;text-wrap:balance}
 h1{font-size:clamp(2.45rem,4.4vw,3.9rem);line-height:1.05;letter-spacing:-.053em;margin-bottom:1.35rem}
 h2{font-size:clamp(1.9rem,3.2vw,2.65rem)}
 .eyebrow{margin-bottom:1rem;color:var(--tone);font: .8rem/1.45 Mono,monospace;letter-spacing:.078em;text-transform:uppercase}
@@ -24,26 +24,26 @@ nav a,footer a,.buttons a,.sources a{font-size:.965rem;font-weight:700;display:i
 .opening>* , .split>*{min-width:0}
 .lead{font-size:clamp(1.15rem,1.47vw,1.31rem);line-height:1.52;color:var(--ink)}
 .buttons{margin-top:1.65rem;gap:10px}
-a.go{color:white;background:var(--ink);border:1px solid var(--ink);text-decoration:none;padding:.72rem 1.1rem;border-radius:7px}
+a.go{color:white;background:var(--tone);border:1px solid var(--tone);text-decoration:none;padding:.72rem 1.3rem;border-radius:50px}
 a.go.light{background:transparent;color:var(--ink);border-color:#99aca2}
-a.go:hover{background:var(--tone);color:#fff}
-.replay,pre{background:var(--dark);color:#fff;border-radius:18px;padding:clamp(21px,3vw,34px)}
+a.go:hover{background:#0c4b3c;color:#fff}
+.replay,pre{background:var(--dark);color:#fff;border-radius:8px;padding:clamp(21px,3vw,34px)}
 .replay h2{font-size:1.6rem;letter-spacing:-.03em}
 .replay .eyebrow{color:#b1d2c8;margin-bottom:.55rem}
 .choices{gap:7px;margin:1.3rem 0 .6rem}
-.choices button{border:1px solid #618080;padding:.49em .82em;border-radius:30px;background:transparent;color:#fff;font:700 .91rem/1.4 DM,sans-serif;min-height:39px;cursor:pointer}
+.choices button{border:1px solid #6f9c8f;padding:.49em .82em;border-radius:30px;background:transparent;color:#fff;font:700 .91rem/1.4 DM,sans-serif;min-height:39px;cursor:pointer}
 .choices button:hover{border-color:var(--accent)}
 .choices [aria-pressed=true]{color:var(--dark);background:var(--accent);border-color:var(--accent)}
 .choices:not([hidden])+div .snapshot{display:none}
 .snapshot{color:var(--accent);display:block;padding-top:1rem}
 .reading{display:flex;gap:18px;align-items:center;padding:1rem 0 1.3rem}
 .reading span{color:#cee1db;font-size:1rem;line-height:1.34;max-width:12rem}
-.reading strong,#cost{font:700 clamp(2.6rem,4.8vw,4rem)/1.1 Space,sans-serif;letter-spacing:-.05em;color:var(--accent);flex-shrink:0}
+.reading strong,#cost{font:400 clamp(2.6rem,4.8vw,4rem)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;color:var(--accent);flex-shrink:0}
 dl,dd{margin:0}
-dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid #365051;padding:.61rem 0;font-size:.97rem}
+dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid #3b7566;padding:.61rem 0;font-size:.97rem}
 dd{text-align:right;font: .93rem/1.4 Mono,monospace}
 dt{color:#c3d7d0}
-.verdict{border-top:1px solid #537071;padding-top:1.05rem;margin:.22rem 0 0;font-size:1rem;color:#e7efe9;line-height:1.5;min-height:8.6em}
+.verdict{border-top:1px solid #5c8d80;padding-top:1.05rem;margin:.22rem 0 0;font-size:1rem;color:#e7efe9;line-height:1.5;min-height:8.6em}
 .verdict b{display:block;color:var(--accent);margin-bottom:.2rem}
 .contents{padding:.55rem 0;gap:4px 32px}
 .section,.contents,footer{border-top:1px solid var(--line)}
@@ -84,7 +84,7 @@ code{font: .945rem/1.7 Mono,monospace}
 .further{margin-top:2.5rem;margin-bottom:.4rem}
 .sources{gap:3px 19px}
 .next{background:var(--mint);padding:2rem;border-radius:13px;margin-bottom:2rem}
-.next a{font:700 1.65rem/1.35 Space,sans-serif}
+.next a{font:400 1.8rem/1.3 Georgia,'Times New Roman',serif}
 footer{padding:1.25rem 0 2.4rem}
 footer a:last-child{margin-left:auto}
 @media(max-width:870px){

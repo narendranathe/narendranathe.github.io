@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Which reviews count? · Narendranath Edara</title><meta name="description" content="I corrected a report and shipped a backfill. Try the review ID check with sample data.">
-<link rel="canonical" href="https://narendranathe.github.io/case-studies/which-reviews-count/"><meta property="og:title" content="Which reviews count?">
+<title>Correcting which reviews a report counts · Narendranath Edara</title><meta name="description" content="I corrected a report and shipped a backfill. Try the review ID check with sample data.">
+<link rel="canonical" href="https://narendranathe.github.io/case-studies/which-reviews-count/"><meta property="og:title" content="Correcting which reviews a report counts">
 <meta property="og:url" content="https://narendranathe.github.io/case-studies/which-reviews-count/"><meta property="og:description" content="I corrected a report and shipped a backfill. Try the review ID check with sample data.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
-<a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
 <a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read Resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article><p class="label">Reporting at work · Sample data</p>
-<h1>Which reviews count?</h1>
+<h1>Correcting which reviews a report counts</h1>
 <h2 id="stakes-and-constraints">The two errors I found</h2>
 <p>The report included some reviews that didn’t belong there and left out others that did. I corrected the report and shipped a backfill. The example below uses sample data.</p>
-<h2 id="decision">Who decides which reviews belong?</h2>
+<h2 id="decision">The business owns the rule</h2>
 <p>In this example, I’d compare three options by how quickly they restore known records, how easily we can undo the change, and who gets to define membership.</p>
 <ol>
 <li><strong>Encode a complete rule in ETL.</strong> This would give reporting one immediate answer and unblock a full rerun. I’d reject it because every disputed record would inherit an engineering assumption, and other reports could still apply a different rule.</li>

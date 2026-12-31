@@ -18,15 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png?v=2aa590ee">
   <meta name="theme-color" content="#176447">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   <title>What I changed before publishing repo-context-hooks 1.0 | Narendranath Edara</title>
-  <link rel="stylesheet" href="../../styles.css">
-  <link rel="stylesheet" href="../../styles-2.css">
-  <link rel="stylesheet" href="../../styles-3.css">
-  <link rel="stylesheet" href="../../styles-4.css">
 
 
   <script type="application/ld+json">
@@ -54,34 +46,24 @@
     }
   }
   </script>
-<link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script></head>
-<body class="post-body">
+<link rel="stylesheet" href="/reading.css?v=76af55ccc"><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
-<a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
 <a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read Resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 
-  <header class="post-header">
-    <div class="post-container">
+  <main id="main"><article>
 
-      <div class="post-meta">
-        <span class="post-meta-item">Architecture write-up</span>
-        <span class="post-meta-sep" aria-hidden="true">&middot;</span>
-        <span class="post-meta-item">Apr 29, 2026</span>
-        <span class="post-meta-sep" aria-hidden="true">&middot;</span>
-        <span class="post-meta-item">~12 min read</span>
-      </div>
-      <h1 class="post-title">What I changed before publishing repo-context-hooks 1.0</h1>
+      <p class="label">Open source · April 29, 2026</p>
+      <h1>What I changed before publishing repo-context-hooks 1.0</h1>
       <p class="post-deck">My sampler passed the unit tests I’d written for it. It still picked the wrong samples. Before publishing the package, I changed how I tested it and what other developers could verify about the release.</p>
-    </div>
-  </header>
-
-  <main class="post-container post-prose">
+    
 
     <!-- ===== PROBLEM ===== -->
     <section class="post-section" id="problem">
-      <h2>What can someone installing my package verify?</h2>
+      <h2>What someone installing my package can verify</h2>
       <p>Before I released version 1.0 of <a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks</a>, I had a reason to doubt my tests. The package helps coding assistants pick up work across sessions. A setting that controls how often it collects local measurements had accepted an invalid number in a previous release. Ordinary unit tests passed.</p>
       <p>That raised two separate questions. How would I find inputs I had overlooked? And once I fixed the code, how could another developer verify that the package on PyPI came from the release they reviewed?</p>
       <p>I added property tests for the first question and signed releases for the second. I also asked five Claude agents to review the same change from different perspectives. The reviews overlapped. I had to check each report against the code before deciding what to fix.</p>
@@ -261,7 +243,7 @@ jobs:
 
       <p class="post-cta">
         <span class="post-cta-label">Keep reading.</span>
-        <a href="../../previous.html#systems" class="text-link">Production engineering work</a>
+        <a href="/impact/" class="text-link">How I measured my work</a>
         <span class="post-cta-sep" aria-hidden="true"> &middot; </span>
         <a href="https://github.com/narendranathe/repo-context-hooks" class="text-link" target="_blank" rel="noreferrer">repo-context-hooks on GitHub</a>
       </p>
@@ -271,14 +253,8 @@ jobs:
       </p>
 
     </section>
-
-  </main>
-
-  <footer class="post-footer">
-    <div class="post-container">
-      <p>&copy; 2026 Narendranath Edara. Post and code samples licensed under MIT. <a href="../../index.html">Back to portfolio</a>.</p>
-    </div>
-  </footer>
+</article></main>
+<footer><p>Narendranath Edara · Data Engineer · Dallas, Texas. Post and code samples are under the MIT license.</p><nav aria-label="More"><a href="/principles/">Principles</a><a href="/now/">What I’m testing</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://narendranathe.substack.com/">Substack</a></nav></footer>
 
 </body>
 </html>

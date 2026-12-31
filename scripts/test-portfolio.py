@@ -616,7 +616,7 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
             assert destination in section, destination
     masthead = html.split('<header class="mast"',1)[1].split('</header>',1)[0]
     assert 'download="Narendranath-Edara-Resume.pdf"' in masthead
-    assert masthead.count('href="#contact"') == 2
+    assert masthead.count('href="/#contact"') == 2
     project = html.split('<article class="project" id="settlement"',1)[1].split("</article>",1)[0]
     assert all(f'data-payout="{n}"' in project for n in ("offset","clear"))
     assert "$140 short" in project and "$1,500" in project and "P-SETTLEMENT" in project
@@ -1807,8 +1807,9 @@ def test_current_homepage_navigation(homepage: str) -> None:
     for anchor in ("work", "projects", "about", "research"):
         assert f'href="#{anchor}"' in nav and f'id="{anchor}"' in homepage, anchor
     # The four Editorial nav links fit both widths without a collapsed menu.
+    # The demos page uses the same header as every other subpage.
     replay = (REPO_ROOT / "replays.html").read_text()
-    assert 'aria-controls="links"' in replay and 'aria-expanded="false"' in replay
+    assert replay.count('<header class="naren-bar"') == 1 and "<details><summary>" in replay
     sections = ["hero","work","projects","open-source","skills","about","resume","research","contact"]
     positions = [homepage.index(f'id="{s}"') for s in sections]
     assert positions == sorted(positions)

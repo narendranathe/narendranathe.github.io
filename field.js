@@ -1,23 +1,6 @@
 'use strict';
 const byId=id=>document.getElementById(id);
 const money=c=>'$'+(c/100).toLocaleString('en-US');
-const toggle=document.querySelector('.menu');
-function menu(open){
-  toggle.setAttribute('aria-expanded',String(open));
-  byId('links').classList.toggle('show',open);
-  toggle.textContent=open?'Close':'Menu';
-}
-toggle.onclick=()=>{
-  const open=toggle.getAttribute('aria-expanded')!=='true';
-  menu(open);
-  // The desktop navigation precedes the mobile toggle in the tab order.
-  if(open) byId('links').querySelector('a').focus();
-};
-document.addEventListener('focusin',event=>{
-  if(toggle.getAttribute('aria-expanded')==='true' && !event.target.closest('header')) menu(false);
-});
-byId('links').onclick=()=>menu(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus()}});
 let stock=new Map([['A',10],['B',6]]), round=0;
 function apply(){
   let changes=0;

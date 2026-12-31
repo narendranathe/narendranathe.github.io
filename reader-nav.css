@@ -1,17 +1,18 @@
-/* Navigation shared by the Resume, articles and interactive labs. */
+/* Header and headings shared by every page behind the home page. */
 html {scroll-padding-top:5.75rem}
 body .skip {z-index:100}
-body .naren-bar {display:block;position:sticky;top:0;z-index:30;width:100%;max-width:none;margin:0;padding:0;border:0;border-bottom:1px solid #ccd7cf;background:#faf9f4;color:#122e28;font:600 1rem/1.45 DM,system-ui,sans-serif}
+body .naren-bar {display:block;position:sticky;top:0;z-index:30;width:100%;max-width:none;margin:0;padding:0;border:0;border-bottom:1px solid #c6d0c8;background:#faf9f4;color:#192d28;font:400 1rem/1.45 DM,system-ui,sans-serif}
 .naren-bar .naren-links{display:flex;max-width:1160px;margin:0 auto;box-sizing:border-box;padding:0 30px;height:68px;gap:clamp(14px,2.25vw,30px);align-items:center}
 .naren-bar .naren-links a,.naren-bar .naren-links summary{color:inherit;font:inherit;font-size:.96rem;letter-spacing:normal;text-decoration:none;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
-.naren-bar .naren-links .naren-name{margin-right:auto;font:700 1.35rem/1.2 Space,system-ui,sans-serif;letter-spacing:-.045em}
+.naren-bar .naren-links .naren-name{margin-right:auto;font:400 1.5rem/1.2 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+.naren-bar .naren-links .download-file:hover{background:#0c4b3c}
 .naren-bar .naren-links a:hover,.naren-bar .naren-links summary:hover{text-decoration:underline;text-underline-offset:4px}
-.naren-bar .naren-links .download-file{border:1px solid #122e28;padding:0 13px;border-radius:8px}
+.naren-bar .naren-links .download-file{border:1px solid #116450;background:#116450;color:#faf9f4;font-weight:700;padding:0 18px;border-radius:50px}
 .naren-bar .naren-links details{margin:0;padding:0;border:0;position:relative;background:none}
 .naren-bar .naren-links details summary{list-style:none;padding:0}
 .naren-bar summary::-webkit-details-marker{display:none}
-.naren-bar .naren-links details>div{display:grid;gap:0;position:absolute;top:100%;right:0;width:235px;max-height:calc(100dvh - 82px);overflow:auto;box-sizing:border-box;padding:12px 20px;background:#fff;border:1px solid #ccd7cf;border-radius:10px;box-shadow:0 6px 28px #06222224}
-.naren-bar .naren-links details>div a{color:#14583e}
+.naren-bar .naren-links details>div{display:grid;gap:0;position:absolute;top:100%;right:0;width:235px;max-height:calc(100dvh - 82px);overflow:auto;box-sizing:border-box;padding:12px 20px;background:#fff;border:1px solid #c6d0c8;border-radius:8px;box-shadow:0 6px 28px #06222224}
+.naren-bar .naren-links details>div a{color:#116450}
 .naren-bar .naren-links .mobile-portfolio{display:none}
 @media(max-width:960px){
  .naren-bar .naren-links{padding-inline:20px;gap:18px;height:62px}
@@ -35,3 +36,7 @@ body .naren-bar {display:block;position:sticky;top:0;z-index:30;width:100%;max-w
  .naren-bar .naren-links{padding-inline:10px;gap:10px}
  .naren-bar .naren-links .naren-name{max-width:125px}
 }
+
+/* Same serif headings as the home page. */
+body main :is(h1,h2){font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.035em}
+body main h1{letter-spacing:-.05em}

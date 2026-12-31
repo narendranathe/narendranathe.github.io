@@ -1,5 +1,5 @@
 :root{
- --paper:#f8faf5;--ink:#102c2d;--muted:#465d5d;--green:#136048;--line:#cdd9d2;--lime:#c6fa71;--deep:#0c282b;
+ --paper:#f8faf5;--ink:#192d28;--muted:#465d5d;--green:#136048;--line:#cdd9d2;--lime:#c6fa71;--deep:#123f34;
  --title:Space,DM,Arial,sans-serif;--mono:Mono,monospace;--fg:var(--ink);--fg-muted:var(--muted);--bg:white;--border:var(--line);--accent:var(--green)
 }
 *{box-sizing:border-box}
@@ -37,7 +37,7 @@ em{font-style:normal;color:var(--green)}
 .tag{color:#d4e7d9;border:1px solid #52716c;border-radius:18px;padding:3px 11px;font-size:.78rem}
 .bench h4{font-size:clamp(1.95rem,3.05vw,2.85rem);letter-spacing:-.05em;margin:17px 0 23px}
 .options{gap:6px;flex-wrap:wrap}.options button{font-size:.95rem;color:#d9e5dd;border:1px solid #567773;border-radius:7px;padding:8px 16px;transition:.2s ease}
-.options button[aria-pressed=true]{background:var(--lime);color:#102c2d;border-color:var(--lime);font-weight:700}
+.options button[aria-pressed=true]{background:var(--lime);color:#192d28;border-color:var(--lime);font-weight:700}
 .options button:hover{border-color:var(--lime)}
 #flow{width:100%;min-height:112px;margin:20px auto 7px}
 #flow .signal{stroke-dasharray:3 115;animation:pulse 6s linear 1}

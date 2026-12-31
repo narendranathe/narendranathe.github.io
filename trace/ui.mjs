@@ -1,6 +1,6 @@
 import {runAgent} from './engine.mjs';
 import {scorecard} from './eval.mjs';
-import {screen} from './view.mjs';
+import {screen} from './view.mjs?v=91a9d2a5d';
 const by=id=>document.getElementById(id);
 const text=(tag,value,cls='')=>{const el=document.createElement(tag); el.textContent=value; if(cls)el.className=cls; return el};
 const load=async name=>{const r=await fetch(new URL(name+'.json',import.meta.url));if(!r.ok)throw new Error(name);return r.json()};
@@ -35,7 +35,7 @@ function display(out,model,animate) {
     by('mode').textContent=source+' · '+out.calls+(out.calls===1?' read':' reads')+' · 0 writes';
     by('trace-mode').textContent=saved?'Saved Qwen2.5 7B run':'Browser · ID3 decision tree';
     by('counter').textContent=out.calls+(out.calls===1?' tool call':' tool calls')+' · '+out.writes+' writes';
-    by('trace').querySelector('h2').textContent=out.discrepancy?'Where did the '+dollar(out.discrepancy)+' go?':out.headline;
+    by('trace').querySelector('h2').textContent=out.discrepancy?'Tracing the missing '+dollar(out.discrepancy):out.headline;
     host.replaceChildren();
     tools.forEach((row,i)=>{
       const button=text('button','');

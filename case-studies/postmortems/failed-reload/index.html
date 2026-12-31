@@ -10,20 +10,20 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="One report led to 15 affected databases. Three reloads needed a retry. All 15 were back on schedule that evening.">
-<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=308473043">
-<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=585fcb77c"><script src="/reader-nav.js?v=b54331077" defer></script></head>
+<link rel="icon" href="/static/favicon-32.png"><link rel="stylesheet" href="/reading.css?v=76af55ccc">
+<script defer data-domain="narendranathe.github.io" src="https://plausible.io/js/script.js"></script><link rel="stylesheet" href="/static/type/fonts.css"><link rel="stylesheet" href="/reader-nav.css?v=38f449f36"><script src="/reader-nav.js?v=b54331077" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
-<a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<a href="/" class="naren-name">Narendranath Edara</a><a href="/#work" class="desktop-portfolio">Work</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/writing/" class="desktop-portfolio">Writing</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="/#work" class="mobile-portfolio">Work</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/">Case studies</a><a href="/resume/">Read Resume online</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a></div></details>
 <a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read Resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article><p class="label">Incident review · ExponentHR</p>
 <h1>The weekend our reporting reload ran out of space</h1>
 <p>A tester asked why a fix we’d released had missed one client. That client had never been included in maintenance. I wanted to know who else we’d missed before asking for an outage.</p>
-<h2 id="stakes-amp-constraints">Which databases needed a reload?</h2>
+<h2 id="stakes-amp-constraints">Finding the databases that needed a reload</h2>
 <p>I compared the clients with active loads against the clients in all 13 maintenance batches. Two colleagues reviewed the list with me. We agreed that 15 databases needed work.</p>
 <p>I grouped the databases into three phases by priority and size. We got approval to take reporting offline for the weekend work and scheduled the reloads with IT.</p>
-<h2 id="options-considered">How much could we run at once?</h2>
+<h2 id="options-considered">How much we could run at once</h2>
 <p>I split the reloads into waves by workload. Looking back, I’d judge the alternatives by peak demand for transaction log space, time to finish and how much work a failure would force us to repeat.</p>
 <p><strong>Run everything together.</strong> This could finish fastest if every server had capacity to spare. But several heavy loads writing at once could exhaust available space before any of them finished. A failure could leave us sorting through overlapping work.</p>
 <p><strong>Run each database in sequence.</strong> This makes it easier to identify a failed load and limits simultaneous writes. It also leaves capacity idle on other servers while the longest load runs. The weekend deadline made that expensive.</p>
@@ -37,7 +37,7 @@
 <p>For a future rehearsal, I’d interrupt a load after a write but before completion. I’d compare paycheck keys and amounts at a common source boundary to catch duplicate deductions or missing changes before reopening reports.</p>
 <h2 id="what-stopped-the-opening-wave">What IT and I did when the log filled</h2>
 <p>Three reloads failed when the transaction log filled up. We freed space with IT. I reran the three affected loads and finished the remaining work.</p>
-<h2 id="results-at-handoff">What was back online that evening?</h2>
+<h2 id="results-at-handoff">What was back online that evening</h2>
 <p>We reloaded <strong>all 15 databases in one day</strong>. Scheduled loads were running again that evening. I recorded the work on Monday and sent it to the testing team for sign-off.</p>
 <h2 id="what-another-engineer-could-reuse">What I’d check first next time</h2>
 <p>Compare the list of clients receiving regular updates with the list receiving maintenance. A check that starts with the maintenance list alone will never find someone missing from it.</p>
