@@ -214,12 +214,12 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
 
 # Withheld claims are build failures even if someone adds an evidence row.
 WITHHELD: dict[str, tuple[str, str]] = {
-    "E-UPTIME": ("VERIFY", "Unconfirmed whether the 98% to 99.9% improvement was owner-driven"),
-    "U-TEAM": ("VERIFY", "Verb unresolved: trained and mentored, or hired and managed"),
-    "E-SCALE": ("VERIFY", "Infrastructure scale unverified"),
-    "U-4M": ("BLOCKED", "$4M savings needs a base roughly 7x documented city GMV"),
-    "P-RISK-METRICS": ("BLOCKED", "15K+ records, 47.8 TPS, sub-5s, live risk views unsupported by the repo"),
-    "P-RECON": ("VERIFY", "Project scope unconfirmed"),
+    "E-UPTIME": ("VERIFY", "No public source yet"),
+    "U-TEAM": ("VERIFY", "No public source yet"),
+    "E-SCALE": ("VERIFY", "No public source yet"),
+    "U-4M": ("BLOCKED", "No public source yet"),
+    "P-RISK-METRICS": ("BLOCKED", "No public source yet"),
+    "P-RECON": ("VERIFY", "No public source yet"),
 }
 
 class Collector(HTMLParser):

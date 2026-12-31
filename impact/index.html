@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were recovered in one day.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon-32.png">
 <link rel="stylesheet" href="/static/type/fonts.css">
@@ -89,7 +89,7 @@
 <article class="story" id="clients" data-gt-id="E-SCOPE">
 <p class="result"><b>2 days</b><span>To bring all 8 clients up to date</span></p>
 <div><h3>Three clients reported missing data. I found five more.</h3>
-<p>We could have fixed the three clients who called. I searched every client’s job history for loads that had ended early and found five more. This was a separate problem from the nightly failures above.</p>
+<p>We could have fixed only the three clients who reported it. I searched every client’s job history for loads that had ended early and found five more. This was a separate problem from the nightly failures above.</p>
 <p>IT fixed the jobs. We brought all eight clients up to date within two days.</p></div>
 </article>
 <article class="story" id="missing-updates" data-gt-id="E1-CDC">
@@ -102,7 +102,7 @@
 <p class="result"><b>1 day</b><span>To get all 15 loading again, with IT</span></p>
 <div><h3>15 databases had been left out of maintenance</h3>
 <p>A tester asked why a fix had missed one client. I compared every active load with our 13 maintenance batches and found 15 databases that weren’t in any of them.</p>
-<p>I planned the reloads in three phases with IT. Three failed when a log filled up, and I retried only those three. <a href="/writing/when-to-retry-a-reload/">Read how I planned it and what I’d change</a>.</p></div>
+<p>I planned the reloads in three phases with IT. Three failed when a log filled up. IT freed space, and I retried only those three. <a href="/writing/when-to-retry-a-reload/">Read how I planned it and what I’d change</a>.</p></div>
 </article></section>
 <section class="group" id="faster"><h2>Faster loads and releases</h2>
 <article class="story" id="loads" data-gt-id="E-REFRESH,E-LOAD-METRICS,E-CDC-PREP">
@@ -128,15 +128,15 @@
 </article></section>
 <section class="group" id="built"><h2>New data models and tools</h2>
 <article class="story" id="models" data-gt-id="E-MODELS">
-<p class="result"><b>2</b><span>New subject areas, from first tables to reports</span></p>
-<div><h3>I designed two new subject areas in the warehouse</h3>
+<p class="result"><b>2</b><span>New subject areas, one designed from scratch</span></p>
+<div><h3>I designed one new subject area and helped build another</h3>
 <p>The application held compliance data that nobody could report on. I designed the data model from scratch. I decided what one row stands for and linked it to the employee and organization tables other reports already use.</p>
 <p>For expense reporting, I scripted the first tables and rules in 2025 and supported the reports built on them in 2026.</p></div>
 </article>
 <article class="story" id="assistants" data-gt-id="E-AICTX,E-MCP,E-GENIE">
 <p class="result"><b>9</b><span>Business areas getting shared definitions, in progress</span></p>
-<div><h3>Developers get a warning when a join counts a payment twice</h3>
-<p>I built a Claude Code tool that flags joins likely to count a payment twice. I also connected an onboarding assistant to our business definitions and table relationships through the Model Context Protocol.</p>
+<div><h3>I built a tool that flags joins likely to count a payment twice</h3>
+<p>It runs in Claude Code and knows how our tables relate. I also connected an onboarding assistant to our business definitions and table relationships through the Model Context Protocol.</p>
 <p>Now I’m defining which tables Databricks AI/BI Genie should join, and which rows each metric should count, across nine business areas. <a href="/replays.html#join-example">Try a sample join</a>.</p></div>
 </article></section>
 <section class="group" id="smaller"><h2>Smaller fixes</h2>
@@ -157,7 +157,7 @@
 <tr><td>14-day release cycle</td><td>The planned schedule. The 15 releases in 2026 include hotfixes between scheduled dates.</td></tr>
 <tr><td>20 or more copies a day</td><td>Typical daily requests. One hour is what a copy took by hand.</td></tr>
 <tr data-gt-id="E-OWN"><td>132 of 186 code changes</td><td>My share, 71%, of merged pull requests across seven repositories in 2026. I left out merges that only moved code between environments.</td></tr>
-<tr><td>53 work items</td><td>Tracked items from January 2025 to August 2026, each counted once.</td></tr>
+<tr><td>53 work items</td><td>Tracked items from January 2025 to August 2026, each counted once. Teammates finished some of them.</td></tr>
 </tbody></table></div>
 <p>Results through December 22, 2026. I describe the work in general terms and leave out client names and internal system names.</p></section>
 <nav class="next" aria-label="Related work"><a href="/case-studies/">Personal projects you can run</a><a href="/resume/">Read my Resume</a></nav>

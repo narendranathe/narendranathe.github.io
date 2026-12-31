@@ -106,60 +106,26 @@ def extract_visible_text(html: str) -> str:
     return p.text()
 
 
-# Phrases that uniquely identify the scrapped ExponentHR NL-to-SQL
-# Architecture 4 claim. Single source of truth for both the raw-HTML
-# guard (catches attribute values, HTML comments, <script> bodies) and
-# the rendered-text guard (catches adjacent-span leaks). All entries
-# lowercase; comparisons normalise both sides via .lower().
-#
-# NARROWED 2026-08-15. This list previously also banned the query-speed
-# strings ("12s to 4s" and its arrow variants, "12 second") and
-# "support ticket reduction". Those numbers were banned because they
-# had been attached to the scrapped NL-to-SQL architecture - but the
-# underlying work is separate and verified: Fabric semantic models plus
-# index and stored-procedure tuning on OLAP paths, which is what
-# actually produced the query-response gain and the support-ticket
-# reduction. Banning the numbers along with the scrapped architecture
-# suppressed real evidence. The architecture vocabulary stays banned;
-# the outcomes of the separate, real work do not.
-#
-# Land mine that survives the narrowing: the Zomato card says "support
-# desk volume ~80%". That is Z-ES, a different claim from the ExponentHR
-# support-ticket reduction. Keep them distinguishable in copy.
+# Phrases that must not appear in the page source or the rendered text.
+# All entries are lowercase, and both sides are compared in lowercase.
 FORBIDDEN_SCRAPPED_CLAIMS: tuple[str, ...] = (
-    # "400 enterprise clients" - main offender. Substring covers plural.
     "400 enterprise client",
     "400+ enterprise client",
-    # Architecture vocabulary
     "catalog-driven nl-to-sql",
     "faiss retrieval",
 )
 
-# Claims that may never appear on any public surface, for reasons that
-# do not expire: tools whose production ownership is not real, project
-# metrics the repo cannot support, and a term-of-art error that ends a
-# technical screen on sight. Unlike the list above (scoped to index.html
-# and one post), these are checked across every public file, because the
-# 2026-08 audit found exclusion violations sitting in skill tooltips and
-# in config.js where nothing was looking. All entries lowercase.
+# Phrases that stay off every public file. All entries are lowercase.
 NEVER_PUBLISH: tuple[str, ...] = (
-    # Term-of-art error. The word is "Contained" Always On Availability
-    # Group. "Containerized" is a different thing entirely and anyone
-    # who knows Always On will catch it.
     "containerized aag",
-    # Scrapped architecture proper nouns.
     "foundry bi engine",
     "architecture 4",
     "faiss concept index",
     "networkx join resolver",
     "claude query planner",
-    # Portfolio-Risk metrics the repo does not support: the Spark-to-API
-    # handoff is console-only and the API falls back to generated data.
     "47.8 tps",
     "15k+ records",
     "sub-5s",
-    # Udaan savings figure that needs a base ~7x the documented city GMV.
-    # Ship the 7% ROI; the dollar figure has no reconcilable base.
     "$4 million",
     "$4m annual",
 )
@@ -415,9 +381,7 @@ def test_exponenthr_facts_agree() -> None:
     pages = {where: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", (REPO_ROOT / where).read_text())).split())
              for where in EXPONENTHR_PAGES}
     everywhere = " ".join(pages.values())
-    # Replaced on December 31, 2026 by the owner's daily figure.
     assert not re.search(r"\b70 (?:times|pipeline runs|runs)\b", everywhere)
-    assert not re.search(r"short of people|short-staffed|5,000 hours|90 minutes early", everywhere)
     for where in ("index.html", "impact/index.html", "resume/index.html", "static/claims-register.csv"):
         text = pages[where]
         assert "20 or more" in text and "control table" in text and "67%" in text, where

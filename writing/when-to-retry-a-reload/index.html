@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were restored in one day.">
+<meta property="og:image:alt" content="Narendranath Edara, Data Engineer at ExponentHR in Dallas. Loads went from 30 minutes to under 8. Eight clients were current in two days and 15 databases were recovered in one day.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/static/favicon-32.png">
 <link rel="stylesheet" href="/static/type/fonts.css">
@@ -34,7 +34,7 @@
 <p>I grouped them by priority and size. Planning took longer, and a failure would only affect one group. We got approval to take reporting offline and set the schedule with IT.</p>
 <h2 id="timeline">Three reloads ran out of space</h2>
 <figure><svg viewBox="0 0 680 69" role="img" aria-labelledby="flowtitle"><title id="flowtitle">Changes were paused, the three failed loads were retried after IT freed space, then reporting reopened.</title><rect x="3" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="106.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">Pause changes</text><path d="M211 34h21l-6 -5m6 5l-6 5" stroke="#116450" fill="none" stroke-width="2"/><rect x="236" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="339.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">Retry failed loads</text><path d="M444 34h21l-6 -5m6 5l-6 5" stroke="#116450" fill="none" stroke-width="2"/><rect x="469" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="572.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">Reopen, then resume</text></svg></figure>
-<p>The log filled up anyway, and three loads stopped. Retrying right away would have asked for the same space and failed again. IT and I freed space first. Then I reran those three. The finished loads were left alone, because writing them again would have used time and space we needed.</p>
+<p>The log filled up anyway, and three loads stopped. Retrying right away would have asked for the same space and failed again. IT freed space first. Then I reran those three. The finished loads were left alone, because writing them again would have used time and space we needed.</p>
 <p>All 15 databases were reloaded in one day, and scheduled loads were running again that evening. On Monday I wrote up the work and sent it to the testing team for sign-off.</p>
 <h2 id="change">What I’d change</h2>
 <p>I’d measure peak log use in a rehearsal and check free space before every phase. A check at the start misses the space that earlier loads use up. I’d also agree with IT on a minimum reserve, and pause the next phase if it would use that reserve.</p>
