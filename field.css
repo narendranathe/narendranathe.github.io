@@ -314,3 +314,5 @@ h1{font-size:9vw;margin-top:16px}.social{gap:14px;margin-top:23px}.social a{gap:
   .history h3{text-wrap:pretty}
 }
 @media(max-width:430px){.role-tools,.role-tools.tools-3{gap:12px 14px}.role-tools li{font-size:.88rem;gap:6px}}
+
+dialog video::cue{font-size:clamp(13px,3.6vw,23px)}

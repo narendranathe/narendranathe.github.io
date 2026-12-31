@@ -1,4 +1,4 @@
-/* Navigation shared by the résumé, articles and interactive labs. */
+/* Navigation shared by the Resume, articles and interactive labs. */
 html {scroll-padding-top:5.75rem}
 body .skip {z-index:100}
 body .naren-bar {display:block;position:sticky;top:0;z-index:30;width:100%;max-width:none;margin:0;padding:0;border:0;border-bottom:1px solid #ccd7cf;background:#faf9f4;color:#122e28;font:600 1rem/1.45 DM,system-ui,sans-serif}

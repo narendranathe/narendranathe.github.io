@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000 line:2%
+Two buyers each request an $84 refund.
+
+00:00:04.000 --> 00:00:08.000 line:2%
+B42 passed inspection before it arrived.
+
+00:00:08.000 --> 00:00:12.500 line:2%
+A17 gets $84. B42 stays on hold.
+
+00:00:12.500 --> 00:00:16.400 line:2%
+Retrying A17 pays $0 more.
+
+00:00:16.400 --> 00:00:21.000 line:2%
+B42 passes a new inspection. Each buyer gets $84 once.

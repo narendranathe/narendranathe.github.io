@@ -18,8 +18,8 @@
 <body>
 <header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
-<a class="download-file" href="/static/resume.pdf?v=b63c58ab" download="NAREN.pdf" aria-label="Download resume as a PDF">Resume ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read Resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
   <div class="note">
     <main>
@@ -31,11 +31,11 @@
       <section>
         <h2>The clock changes the answer</h2>
         <p>Imagine a tick generated at 10:00:04 that reaches Spark at 10:00:07. An event-time calculation would place it in the window starting at 10:00:00. My processing-time job places it in the next window.</p>
-        <p>The Spark query adds a processing timestamp, uses a ten-second watermark and groups each symbol into five-second windows. It prints the tick count, average, minimum, maximum and volume to the console.</p>
+        <p>The Spark query adds a processing timestamp, uses a ten-second watermark and groups ticks by symbol in five-second processing-time windows. It prints the tick count, average, minimum, maximum and volume to the console.</p>
       </section>
       <section>
         <h2>Keep the original observations</h2>
-        <p>A separate consumer appends the raw events to Delta Lake. It retains the original timestamp alongside Kafka and ingestion timestamps. With that record, I can compare arrival order with market order and recompute a window under a different rule.</p>
+        <p>A separate consumer appends the raw events to Delta Lake. It keeps the event time, Kafka record timestamp and ingestion time. With that record, I can compare arrival order with market order and recompute a window under a different rule.</p>
       </section>
       <section>
         <h2>What the dashboard reads</h2>

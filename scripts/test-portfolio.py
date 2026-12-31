@@ -74,9 +74,8 @@ HOVER_PREVIEW_MIN_RESUME_TRIGGERS = 3
 # keen, efficient, expertly) rather than shown in evidence. Two remain, both
 # pointing at the owner's own profile.
 HOVER_PREVIEW_MIN_LINKEDIN_TRIGGERS = 1
-# Was 5, when three writing CTAs plus a hero follow button pointed at
-# Substack. The rebuild kept one link in Research and one in the footer.
-HOVER_PREVIEW_MIN_SUBSTACK_TRIGGERS = 1
+# The archive has a Substack link in both the mobile menu and contact links.
+HOVER_PREVIEW_MIN_SUBSTACK_TRIGGERS = 2
 
 REQUIRED_POST_SECTIONS = ("problem", "constraints", "design", "tradeoffs", "outcome")
 POST_MIN_WORDS = 1500
@@ -305,6 +304,9 @@ NEVER_PUBLISH: tuple[str, ...] = (
 # can reach without asking for anything.
 PUBLIC_SURFACES: tuple[str, ...] = (
     "index.html",
+    "replays.html",
+    "editorial.js",
+    "resume/index.html",
     "previous.html",
     "field.js",
     "run-data.js",
@@ -538,11 +540,19 @@ def test_reader_navigation() -> None:
     digest = hashlib.sha256((REPO_ROOT / "static/resume.pdf").read_bytes()).hexdigest()
     assert digest == metadata["sha256"] and digest[:8] == metadata["version_hash"]
     assert pdf.endswith("?v=" + metadata["version_hash"])
+    assert "static/resume-full.webp?v=" + digest[:8] in INDEX_HTML.read_text()
+    for name in ("index.html", "previous.html", "replays.html", "resume/index.html"):
+        page = (REPO_ROOT / name).read_text()
+        assert pdf in page
+        assert 'download="Narendranath-Edara-Resume.pdf"' in page
+    og_hash = hashlib.sha256((REPO_ROOT / "static/og-image.jpg").read_bytes()).hexdigest()[:8]
+    for name in ("index.html", "previous.html", "resume/index.html"):
+        assert "og-image.jpg?v=" + og_hash in (REPO_ROOT / name).read_text()
     for page in pages:
         contents = page.read_text(encoding="utf-8")
         assert contents.count('<header class="naren-bar"') == 1, page
         nav = contents.split('<header class="naren-bar"', 1)[1].split("</header>", 1)[0]
-        assert re.search(r'download="(?:Naren|NAREN)[.]pdf"', nav), page
+        assert re.search(r'download="Narendranath-Edara-Resume[.]pdf"', nav), page
         for token in (pdf, "mailto:", "linkedin.com/in/narendranathe",
                       "github.com/narendranathe", "narendranathe.substack.com", '/#about', '/#projects'):
             assert token in nav, f"{page.name} missing {token}"
@@ -600,12 +610,12 @@ def test_personal_intro_and_project_navigation(html: str) -> None:
     assert "67%" not in html and "90 minutes early" not in html
     assert periods == sorted(periods)
     contact = html[positions[3]:positions[4]]
-    assert "narendranathe.substack.com" in contact and 'download="NAREN.pdf"' in contact
+    assert "narendranathe.substack.com" in contact and 'download="Narendranath-Edara-Resume.pdf"' in contact
     for section in (hero, contact):
         for destination in ("mailto:", "linkedin.com/in/narendranathe", "github.com/narendranathe"):
             assert destination in section, destination
     masthead = html.split('<header class="mast"',1)[1].split('</header>',1)[0]
-    assert 'download="NAREN.pdf"' in masthead
+    assert 'download="Narendranath-Edara-Resume.pdf"' in masthead
     assert masthead.count('href="#contact"') == 2
     project = html.split('<article class="project" id="settlement"',1)[1].split("</article>",1)[0]
     assert all(f'data-payout="{n}"' in project for n in ("offset","clear"))
@@ -1129,12 +1139,23 @@ def test_hover_preview_resume_triggers_count(html: str) -> None:
     )
 
 
+def profile_preview_count(html: str, asset: Path, caption: str) -> int:
+    """Require every card to use the current PNG and its approved caption."""
+    version = hashlib.sha256(asset.read_bytes()).hexdigest()[:8]
+    path = f'/static/{asset.name}'
+    triggers = re.findall(r'<a\b[^>]*data-hover-preview="' + re.escape(path) + r'[^"]*"[^>]*>', html)
+    for link in triggers:
+        assert f'data-hover-preview="{path}?v={version}"' in link, link
+        assert f'data-hover-caption="{caption}"' in link, link
+    return len(triggers)
+
+
 def test_hover_preview_contact_icons_annotated(html: str) -> None:
     """GitHub and LinkedIn must each carry a data-hover-preview somewhere on the
     page. Both annotations now sit on the footer icons: the contact section was
     reduced to one sentence, one mailto and the resume link, which removed the
     profile links it used to hold."""
-    assert 'data-hover-preview="/static/preview-github.png"' in html, (
+    assert profile_preview_count(html, GITHUB_PREVIEW_PNG, "Data engineering projects and open source") >= 3, (
         "GitHub contact icon missing data-hover-preview annotation"
     )
     assert 'data-hover-preview="/static/preview-linkedin.png"' in html, (
@@ -1204,9 +1225,8 @@ def test_hover_preview_linkedin_trigger_count(html: str) -> None:
 
 
 def test_hover_preview_substack_trigger_count(html: str) -> None:
-    """At least 5 Substack hover-preview triggers — covers writing CTAs +
-    hero follow CTA + peer CTA + contact + footer."""
-    n = len(re.findall(r'data-hover-preview="/static/preview-substack\.png"', html))
+    """Both archive links need the same fallback when the feed is unavailable."""
+    n = profile_preview_count(html, SUBSTACK_PREVIEW_PNG, "Notes on data engineering")
     assert n >= HOVER_PREVIEW_MIN_SUBSTACK_TRIGGERS, (
         f"Substack hover-preview triggers: {n} < expected {HOVER_PREVIEW_MIN_SUBSTACK_TRIGGERS}."
     )
@@ -1319,6 +1339,13 @@ def test_substack_snapshot_json_schema() -> None:
         assert key in data, f"substack-latest.json missing required field: {key}"
     assert isinstance(data["posts"], list), "posts must be a list"
     feed = runpy.run_path(str(SUBSTACK_SNAP_SCRIPT))
+    for suffix in feed["EXCLUDED_SUFFIXES"]:
+        assert not any(urlsplit(p["url"]).path.rstrip("/").endswith(suffix) for p in data["posts"])
+        sample = f"""<rss><channel>
+            <item><title>Hidden</title><link>https://example.org/p/name{suffix}/?v=1</link></item>
+            <item><title>Public</title><link>https://example.org/p/public</link></item>
+            </channel></rss>"""
+        assert [p["title"] for p in feed["parse_feed"](sample)["posts"]] == ["Public"]
     for path in feed["EXCLUDED_PATHS"]:
         assert not any(urlsplit(p["url"]).path.rstrip("/") == path for p in data["posts"])
         sample = f"""<rss><channel>
@@ -1713,7 +1740,7 @@ def test_case_study_demos() -> None:
 # ------- Current homepage and local project replays -------
 def test_current_homepage_identity(homepage: str) -> None:
     name = "Narendranath Edara"
-    assert re.findall(r"<h1[^>]*>(.*?)</h1>", homepage) == [name]
+    assert re.findall(r"<h1[^>]*>(.*?)</h1>", homepage) == [name + " <span>Data Engineer</span>"]
     assert f"<title>{name} | Data Engineer" in homepage
     assert f'property="og:title" content="{name} | Data Engineer' in homepage
     assert '<link rel="canonical" href="https://narendranathe.github.io/">' in homepage
@@ -1724,31 +1751,83 @@ def test_current_homepage_identity(homepage: str) -> None:
     assert person["worksFor"]["name"] == "ExponentHR"
     assert {"Apache Iceberg", "Delta Lake", "Databricks AI/BI Genie"} <= set(person["knowsAbout"])
     hero = homepage.split('id="hero"')[1].split("</section>")[0]
-    for required in ("Dallas, Texas", "ExponentHR", "E-SCOPE", "E-AICTX", "E2-CICD",
+    for required in ("Dallas, Texas", "ExponentHR", "E-SCOPE", "E-CADENCE", "E-LOAD-METRICS", "E-MAINT", "E2-CICD",
                      'alt="Narendranath Edara, Data Engineer"', 'fetchpriority="high"'):
         assert required in hero, required
     assert re.search(r'<img\b(?=[^>]*width="\d+")(?=[^>]*height="\d+")[^>]*>', hero)
     for image in re.findall(r'src(?:set)?="([^"]+)"', hero):
-        assert image.startswith("static/originals/") and (REPO_ROOT / image).is_file(), image
+        assert image.startswith(("static/originals/", "static/tools/", "static/skills/")) and (REPO_ROOT / image).is_file(), image
+
+
+def test_editorial_projects_and_proof(homepage: str) -> None:
+    def section(key):
+        return homepage.split(f'id="{key}"', 1)[1].split('</section>', 1)[0]
+
+    stories = re.findall(r"<h[34]\b[^>]*>(.*?)</h[34]>", homepage, re.S)
+    assert len(stories) >= 15
+    assert sum(bool(re.match(r"^I\b", extract_visible_text(h))) for h in stories) <= 3
+    hero = section("hero").split('class="tools"', 1)[1].split('</nav>', 1)[0]
+    tools = {extract_visible_text(content): url for url, content in
+             re.findall(r'<a [^>]*href="([^"]+)".*?>(.*?)</a>', hero, re.S)}
+    assert set(tools) == {"SQL Server", "SSIS", "Python", "Azure DevOps", "Databricks Genie", "PySpark", "Kafka"}
+    assert tools["SSIS"] == "#refresh" and "SSIS" in section("work")
+    personal = section("skills").split("<summary>portfolio-risk-analytics</summary>")[1].split("</details>")[0]
+    assert 'data-kind="personal" data-gt-id="P-RISK"' in section("skills")
+    for tool in ("PySpark", "Kafka"):
+        assert "/src/streaming/spark_kafka_consumer.py" in tools[tool]
+        assert f'href="{tools[tool]}" data-tool="{tool}"' in personal
+    projects = section("projects")
+    assert 'class="feature" id="lakehouse"' in projects
+    assert projects.index("lakehouse-decisions") < projects.index("portfolio-risk-analytics") < projects.index("$140")
+    assert "repo-context-hooks" not in projects
+    assert all(name in projects for name in ("Kafka", "PySpark", "Delta Lake"))
+    refunds = projects.split('id="lakehouse"', 1)[1].split('</article>', 1)[0]
+    assert "A unique index in SQLite blocked a second refund for the order." in refunds
+    assert "SQLite logged all 16 attempts. DuckDB read the reporting data." in refunds
+    assert 'href="replays.html">See all demos' in projects
+    for page in (projects, section("skills"), (REPO_ROOT / "previous.html").read_text(),
+                 (REPO_ROOT / "portfolio-risk.html").read_text(),
+                 (REPO_ROOT / "case-studies/market-data/index.html").read_text()):
+        assert "Kafka record timestamp" in page and "processing-time windows" in page
+    for file in ("previous.html", "impact/index.html", "now/index.html", "static/claims-register.csv"):
+        page = (REPO_ROOT / file).read_text()
+        dated = "merged, awaiting release as of December 22, 2026"
+        assert dated in page and "awaiting release" not in page.replace(dated, ""), file
+    contributions = section("open-source")
+    assert "December 2026" in contributions and "August 2026" in contributions
+    for page in (contributions, (REPO_ROOT / "resume/index.html").read_text()):
+        assert page.index("debussy-labs/debussy/pull/245") < page.index("mex-memory/mex/pull/126") < page.index("narendranathe/repo-context-hooks")
+    assert "Some sprints ran longer" not in homepage
+    for page in (homepage, (REPO_ROOT / "resume/index.html").read_text()):
+        assert "Resume" in page and not re.search(r"r[ée]sumé|résume", page, re.I)
 
 
 def test_current_homepage_navigation(homepage: str) -> None:
     nav = homepage.split("<nav ")[1].split("</nav>")[0]
-    for anchor in ("work", "projects", "skills", "about", "research", "contact"):
+    for anchor in ("work", "projects", "about", "research"):
         assert f'href="#{anchor}"' in nav and f'id="{anchor}"' in homepage, anchor
-    assert 'aria-controls="links"' in homepage and 'aria-expanded="false"' in homepage
+    # The four Editorial nav links fit both widths without a collapsed menu.
+    replay = (REPO_ROOT / "replays.html").read_text()
+    assert 'aria-controls="links"' in replay and 'aria-expanded="false"' in replay
+    sections = ["hero","work","projects","open-source","skills","about","resume","research","contact"]
+    positions = [homepage.index(f'id="{s}"') for s in sections]
+    assert positions == sorted(positions)
+    assert 'id="tool-map"' in homepage and 'id="tool-list"' in homepage
+    assert set(re.findall('data-kind="([^"]+)"', homepage)) == {"paid","personal","open"}
+    assert len(re.findall('data-tool="',homepage)) >= 10
+    assert 'src="static/resume-full.webp' in homepage and 'href="/resume/"' in homepage
     for section in ("hero", "contact"):
         part = homepage.split(f'id="{section}"')[1].split("</section>")[0].split("</footer>")[0]
         for destination in ("mailto:edara.narendranath@gmail.com", "linkedin.com/in/narendranathe/",
                             "github.com/narendranathe"):
             assert destination in part, destination
-    pdfs = re.findall(r'href="(/static/resume[.]pdf[?]v=[0-9a-f]{8})"[^>]*download="NAREN.pdf"', homepage)
+    pdfs = re.findall(r'href="(/static/resume[.]pdf[?]v=[0-9a-f]{8})"[^>]*download="Narendranath-Edara-Resume.pdf"', homepage)
     assert len(pdfs) >= 2 and len(set(pdfs)) == 1 and pdfs[0] in ARCHIVE_HTML.read_text()
     roles = ("exponent", "missouri", "c2fo", "udaan", "zomato")
     positions = [homepage.index(f'id="role-{role}"') for role in roles]
     assert positions == sorted(positions)
     assert "Aug 2023 to Jul 2024" in homepage
-    assert '<b>ExponentHR</b><span>Data Engineer</span><small>July 2024 to present</small>' in homepage
+    assert '<h3>ExponentHR</h3><span>Data Engineer</span><small>July 2024 to present</small>' in homepage
     for page in (homepage, ARCHIVE_HTML.read_text()):
         assert "Happy to talk about data platforms and reliability." in page
     for fragment in ("refresh", "videos", "agent-demo", "systems"):
@@ -1761,37 +1840,78 @@ def test_current_homepage_claims_and_accessibility(homepage: str) -> None:
     test_strip_count_matches_expected(tree.strips)
     test_no_scrapped_exponenthr_outcomes(homepage)
     test_no_scrapped_exponenthr_outcomes_in_rendered_text(homepage)
-    assert not re.search(r'job-?scout|role radar|/lab/#claims|67%|90 minutes early', homepage, re.I)
+    assert not re.search(r'job-?scout|role radar|/lab/#claims|90 minutes early', homepage, re.I)
     ids = {name for _, name in tree.all_ids}
     for refs in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"]+)"', homepage):
         assert set(refs.split()) <= ids, refs
     production = homepage.split('id="work"', 1)[1].split('</section>', 1)[0]
-    assert production.index("15 releases") < production.index("8 clients") < production.index("AI tools")
-    assert "30 min" not in homepage and "&lt;8 min" not in homepage
-    assert "<strong>Data Engineer</strong>" not in homepage.split('id="hero"',1)[1].split("</section>",1)[0]
+    # Each story has its own scope. The compute reduction belongs to CDC alone.
+    assert production.index("E-NIGHTLY") < production.index("E-SCOPE") < production.index("E-REFRESH")
+    assert production.count('class="diagram"') == 3
+    nightly = production.split('id="clients"', 1)[0]
+    assert "IT added up to five automatic retries. Each retry used extra compute time." in nightly
+    assert "no silent failures in SSIS run history" in nightly
+    assert "built separate checks that read SSIS run history" in nightly
+    assert "restart missed or stuck jobs" in nightly
+    assert "67%" not in production.split('id="refresh"')[0]
+    assert "67%" in production and "server CPU metrics" in production
+    assert "test server" in homepage and "66 seconds to 1.4 seconds" in homepage
+    measurement = (REPO_ROOT / "impact/index.html").read_text()
+    assert 'href="/impact/"' in production
+    assert "572,140 rows" in measurement and "projected 42 million rows" in measurement
+    assert "We brought all eight clients up to date within two days." in measurement
+    assert "I projected that a proposed schedule table would reach about 42 million rows." in (
+        REPO_ROOT / "now/index.html").read_text()
+    hero = homepage.split('id="hero"',1)[1].split("</section>",1)[0]
+    assert hero.count('role="listitem"') == 4
+    assert hero.count('class="stat s') == 4
+    assert "67% less compute" in hero and "Planned release cycle" in hero
+    assert "I own releases and lead recovery for a payroll warehouse that serves hundreds of companies." in hero
+    assert hero.count("Up to date in 2 days. 3 reported it, I found 5 more.") == 2
+    assert hero.count("Loads running again in one day, with IT") == 2
+    assert "motion.js" not in homepage and "data-scene" not in hero
+    assert "autoplay" not in homepage and 'id="screening"' in homepage
+    script = (REPO_ROOT / "editorial.js").read_text()
+    for film in ("trace", "settlement"):
+        assert f'data-film="{film}"' in homepage
+        for ext in ("vtt","mp4","jpg" if film=="trace" else "webp"):
+            assert (REPO_ROOT / "static/demos" / (film + "." + ext)).is_file()
+    assert "captions.default = true" in script and "film.play()" not in script
     cv = (REPO_ROOT / "resume/index.html").read_text().split('<article class="cv">')[1].split('</article>')[0]
     links = re.findall(r'<a href="([^"]+)"', cv)
-    assert len(set(links)) == 8, links
+    assert len(set(links)) == 11, links
     assert all(url.startswith(("mailto:", "https://")) for url in links)
     assert any("learn.microsoft.com/" in url and "/credentials/" in url for url in links)
-    assert any(url.startswith("https://doi.org/") for url in links)
-    assert any(url.startswith("mailto:") for url in links)
+    for dest in ("https://doi.org/", "mailto:", "repo-context-hooks", "lakehouse-decisions"):
+        assert any(dest in url for url in links)
     assert cv.strip().startswith("<h1>Narendranath Edara</h1>")
-    assert not re.search(r"\bData Engineer\b", cv.split('id="experience"')[0])
+    assert "Data Engineer on a payroll reporting warehouse" in cv
+    skills = cv.split('id="technical"', 1)[1].split('id="experience"', 1)[0]
+    assert re.findall(r'<strong>([^<]+)</strong>', skills) == [
+        "Data Engineering:", "Streaming &amp; Storage:", "Cloud &amp; Delivery:", "BI &amp; AI:",
+    ]
+    assert "Used in Public Projects" not in cv
+    for tool in ("Apache Spark", "PySpark", "Kafka", "GitHub Actions", "Power BI", "SSRS"):
+        assert tool in skills, tool
     assert "<strong>Data Engineer</strong> | <em>ExponentHR</em>" in cv
     first_role = cv.split('id="experience"',1)[1].split("</section>",1)[0]
     assert "July 2024 - Present | Dallas, TX" in first_role
-    highlights = re.findall(r"<li>(.*?)</li>", first_role)
-    for bullet, phrase in zip(highlights[:3], ("15 production releases", "all eight", "Claude Code tool"), strict=True):
-        assert phrase in bullet and "1.4 seconds" not in bullet
-    assert "test server" in first_role and "66 to 1.4 seconds" in first_role
-    for required in ("8 clients", "AI tools", "15 releases", "$3,200", "572,140",
-                     "Databricks AI/BI Genie", "Claude Code", "Model Context Protocol",
-                     "E-SCOPE", "M-COST", "E-MCP", "E-AICTX", "P-CONTEXT", "P-PARITY"):
+    for phrase in ("15 production releases", "all eight", "Claude Code tool", "test server",
+                   "66 to 1.4 seconds", "67%", "IT added automatic retries", "15 databases"):
+        assert phrase in first_role, phrase
+    for required in ("8 clients", "15 production releases", "$3,200", "Databricks AI/BI Genie",
+                     "Claude Code", "Model Context Protocol", "E-SCOPE", "M-COST", "E-MCP", "E-AICTX"):
         assert required in homepage, required
-    assert 'id="stock"' in homepage and 'role="status" id="flowstatus"' in homepage
-    assert "22 units" in homepage and "prefers-reduced-motion" in (REPO_ROOT / "field.css").read_text()
-    assert homepage.index('src="run-data.js') < homepage.index('src="field.js')
+    replay = (REPO_ROOT / "replays.html").read_text()
+    replay_tree = collect(replay)
+    test_all_ids_unique(replay_tree.all_ids)
+    ids = {name for _, name in replay_tree.all_ids}
+    for refs in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"]+)"', replay):
+        assert set(refs.split()) <= ids, refs
+    for required in ("P-CONTEXT", "P-PARITY", 'id="stock"', 'role="status" id="flowstatus"', "22 units"):
+        assert required in replay, required
+    assert "prefers-reduced-motion" in (REPO_ROOT / "field.css").read_text()
+    assert replay.index('src="run-data.js') < replay.index('src="field.js')
     code = (REPO_ROOT / "field.js").read_text()
     assert set(re.findall(r"""byId\(['"]([^'"]+)['"]\)""", code)) <= ids
     for button in ("deliver", "restore", "choices", "retry", "inspect", "again",
@@ -1821,7 +1941,10 @@ def test_experience_tool_labels(homepage: str) -> None:
 
 
 def test_current_project_replays(homepage: str) -> None:
-    hero = homepage.split('id="hero"')[1].split("</section>")[0]
+    for destination in ("refunds", "renewals", "join-example"):
+        assert f'href="replays.html#{destination}"' in homepage
+    replay = (REPO_ROOT / "replays.html").read_text()
+    hero = replay.split('id="hero"')[1].split("</section>")[0]
     assert 'id="anim-refunds"' in hero and 'id="anim-renewals"' in hero
     assert re.findall(r'data-scene="([^"]+)"', hero) == ["stock", "refunds", "renewals"]
     assert 'aria-pressed="true" data-scene="stock"' in hero
@@ -1832,22 +1955,29 @@ def test_current_project_replays(homepage: str) -> None:
         assert f'data-replay-case="{key}"' in hero and f'href="#{key}"' in hero
     assert "prefers-reduced-motion" in (REPO_ROOT / "motion.js").read_text()
     assert 'aria-label="Pause animations"' in hero
-    assert set(re.findall(r'data-total="([^"]+)"', homepage)) == {"rows", "distinct", "orders"}
-    assert "synthetic data" in homepage.lower()
+    assert set(re.findall(r'data-total="([^"]+)"', replay)) == {"rows", "distinct", "orders"}
+    assert "sample data" in replay.lower()
     root = "https://github.com/narendranathe/lakehouse-decisions"
     for key, claim in (("refunds", "P-REFUND"), ("renewals", "P-RENEW")):
-        card = homepage.split(f'id="{key}"')[1].split("</article>")[0]
+        card = replay.split(f'id="{key}"')[1].split("</article>")[0]
+        if key == "refunds":
+            assert "SQLite approved one simulated $84 refund and logged all 16 attempts." in card
         assert f'data-gt-id="{claim}"' in card and f'{root}/tree/main/{key}' in card
         assert f'data-video="{key}"' in card and f'static/demos/{key}.mp4' in card
         video = (REPO_ROOT / "static/demos" / f"{key}.mp4").read_bytes()
         assert b"ftyp" in video[:32] and b"avc1" in video
         assert video.index(b"moov") < video.index(b"mdat")
         assert 'role="status"' in card and "<details" in card
-    assert '<video id="movie" controls playsinline' in homepage
-    assert set(re.findall(r'data-pick="([^"]+)"', homepage)) == {"A17", "B42", "both"}
-    assert f'{root}/tree/main/validation' in homepage
-    assert f'{root}/tree/main/portability' in homepage
-    parity = homepage.split('id="portability"')[1].split("</div>")[0]
+        for ext in ("webp", "vtt"):
+            assert (REPO_ROOT / "static/demos" / (key + "." + ext)).is_file()
+    assert '<video id="movie" aria-labelledby="movie-title" controls playsinline' in replay
+    assert "autoplay" not in replay
+    script = (REPO_ROOT / "field.js").read_text()
+    assert "captions.default=true" in script and "movie.play()" not in script
+    assert set(re.findall(r'data-pick="([^"]+)"', replay)) == {"A17", "B42", "both"}
+    assert f'{root}/tree/main/validation' in replay
+    assert f'{root}/tree/main/portability' in replay
+    parity = replay.split('id="portability"')[1].split("</div>")[0]
     for token in ("P-PARITY", "local Spark", "Snowpark", "Snowflake SQL", "Databricks SQL",
                   "managed service"):
         assert token in parity, token
@@ -1882,6 +2012,7 @@ TESTS = [
     test_index_html_exists,
     test_current_homepage_identity,
     test_current_homepage_navigation,
+    test_editorial_projects_and_proof,
     test_current_homepage_claims_and_accessibility,
     test_current_project_replays,
     test_experience_tool_labels,

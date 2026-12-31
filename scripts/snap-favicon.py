@@ -1,75 +1,25 @@
 #!/usr/bin/env python3
-"""
-Regenerate the favicon / home-screen icon set for narendranathe.github.io.
+"""Build headshot icons for browser tabs, home screens and the contact avatar.
 
-Why this exists
----------------
-Photo at 16-32px is unreadable. Senior-tier portfolios (Stripe, Linear, Vercel,
-Anthropic) split: monogram for the tab favicon, photo for the iOS home screen
-and the Android adaptive icon. This script implements that split
-deterministically so the assets can be regenerated without archaeology.
-
-The OpenGraph share card used to be produced here too and no longer is; see
-scripts/snap-og-card.py for why.
-
-Inputs
-------
-The current headshot: scripts/_in/headshot-2026.* if present, otherwise the
-committed master under static/originals/. Head-and-shoulders shot, face
-visible, on a plain backdrop that differs from the subject in hue - see
-portrait_matte for what the matte can and cannot separate.
-scripts/snap-og-card.py resolves the same file the same way.
-
-Outputs (relative to repo root)
--------------------------------
-- static/favicon.ico              - 16+32+48 multi-res, monogram "N"
-- static/favicon-16.png           - monogram "N", 16x16
-- static/favicon-32.png           - monogram "N", 32x32
-- static/favicon-48.png           - monogram "N", 48x48
-- static/apple-touch-icon.png     - photo on the brand ground, 180x180, head-framed crop
-- static/favicon-512-maskable.png - photo on the brand ground, Android safe area
-  (static/og-image.jpg is NOT written here - scripts/snap-og-card.py owns it)
-- static/originals/headshot-avatar.{jpg,webp} - square head crop for the
-  site's circular contact avatar
-  (the hero's variants are scripts/snap-hero-variants.py's to write)
-
-Usage
------
-    pip install -r scripts/requirements.txt
-    # optional: drop a newer photo at scripts/_in/headshot-2026.<ext> to
-    # override the committed master
-    python scripts/snap-favicon.py
+Run with --tabs-only to reuse the committed square portrait. The full build
+also recreates the avatar and mobile icons from the source headshot.
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 from pathlib import Path
 
-import cv2
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-# Same directory as this script, so a plain import resolves when it is run
-# as `python scripts/snap-favicon.py`.
 from portrait_matte import background_alpha, find_headshot, reconstruct_crown
 
-# ------- Constants -------
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STATIC = REPO_ROOT / "static"
 ORIGINALS = STATIC / "originals"
-INPUT_DIR = REPO_ROOT / "scripts" / "_in"
 
-# The tab mark's ground. This was #E8743C for a long time, pulled from a
-# spotlight in a photo that is no longer on the site; nothing on the page has
-# been orange for several redesigns. It is now the accent the stylesheets
-# actually resolve to (recruiter.css :root wins, loading last).
-#
-# The change also buys legibility rather than spending it: white on the orange
-# measured 3.0:1, under AA, which is a poor place to put a letterform that has
-# to survive 16px. White on this green measures 7.1:1.
-BRAND = "#176447"  # --accent, recruiter.css
-WHITE = "#FFFFFF"
-# Ground behind the photo on the Android adaptive icon. The site's inverted
-# band, not the generic near-black it used to be.
-MASKABLE_GROUND = "#1F3D2B"  # .section-dark background, styles.css
+BRAND = "#176447"
+MASKABLE_GROUND = "#1F3D2B"
 
 # Crop policy. A Haar box bounds the face - brow to chin - not the head, so
 # padding it by a small factor lands the top edge partway up the hair and
@@ -89,6 +39,8 @@ AVATAR_SIZE = 512  # site contact avatar; 207 CSS px at 2x needs 414
 # ------- Helpers -------
 def detect_face_bbox(img_path: Path) -> tuple[int, int, int, int]:
     """Detect single face. Return (x, y, w, h)."""
+    import cv2
+
     img = cv2.imread(str(img_path))
     if img is None:
         raise FileNotFoundError(f"could not read {img_path}")
@@ -136,27 +88,36 @@ def head_crop_box(
     return (left, top, left + side, top + side)
 
 
-def render_monogram(text: str, size: int, font_size_ratio: float = 0.78) -> Image.Image:
-    """Render a solid brand-colored square with a white letterform, centered."""
-    img = Image.new("RGB", (size, size), BRAND)
-    d = ImageDraw.Draw(img)
+def tab_icons() -> None:
+    """Frame the face closely, using the exact same input for both build modes."""
+    with Image.open(ORIGINALS / "headshot-avatar.jpg") as source:
+        if source.width != source.height:
+            raise ValueError("The contact portrait must be square.")
+        # Remove the collar and some hair, keeping both ears and the chin.
+        side = round(source.width * .80)
+        left = (source.width - side) // 2
+        top = round(source.height * .135)
+        face = source.convert("RGB").crop((left, top, left + side, top + side))
 
-    # Try Inter Black, fall back to Arial Bold (Windows) or DejaVu Sans Bold (Linux)
-    candidates = [
-        REPO_ROOT / "scripts" / "_fonts" / "Inter-Black.ttf",
-        Path(r"C:\Windows\Fonts\arialbd.ttf"),
-        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
-        Path("/Library/Fonts/Arial Bold.ttf"),
-    ]
-    font_path = next((str(p) for p in candidates if p.exists()), None)
-    if font_path is None:
-        raise RuntimeError("no bold font found; place Inter-Black.ttf in scripts/_fonts/")
+    mask = Image.new("L", face.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, side - 1, side - 1), radius=side // 4, fill=255)
+    face.putalpha(mask)
+    frames = []
+    for size in TAB_SIZES:
+        # Sample each frame from the original crop to preserve detail at 16px.
+        frame = face.resize((size, size), Image.Resampling.LANCZOS)
+        frames.append(frame)
+        frame.save(STATIC / f"favicon-{size}.png", optimize=True)
 
-    fs = int(size * font_size_ratio)
-    font = ImageFont.truetype(font_path, fs)
-    # Optical centering: nudge up slightly because most fonts have descender bias
-    d.text((size / 2, size / 2 - size * 0.04), text, font=font, fill=WHITE, anchor="mm")
-    return img
+    ico = STATIC / "favicon.ico"
+    frames[-1].save(ico, sizes=[frame.size for frame in frames], append_images=frames[:-1])
+    assert _ico_frame_sizes(ico) == [frame.size for frame in frames]
+    with Image.open(ico) as image:
+        for frame in frames:
+            assert image.ico.getimage(frame.size).convert("RGBA").tobytes() == frame.tobytes()
+    for name in [*(f"favicon-{n}.png" for n in TAB_SIZES), "favicon.ico"]:
+        digest = hashlib.sha256((STATIC / name).read_bytes()).hexdigest()
+        print(f"static/{name}?v={digest[:8]}")
 
 
 def on_ground(rgb: Image.Image, alpha: Image.Image, size: int, ground: str) -> Image.Image:
@@ -215,9 +176,12 @@ def main() -> None:
     STATIC.mkdir(parents=True, exist_ok=True)
     ORIGINALS.mkdir(parents=True, exist_ok=True)
 
-    # One current headshot, two consumers: this script and snap-og-card.py
-    # resolve it the same way so the tab mark, the home-screen icon and the
-    # share card cannot drift onto different photos.
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tabs-only", action="store_true", help="Reuse the square JPEG and rebuild the tab icons only")
+    if parser.parse_args().tabs_only:
+        tab_icons()
+        return
+
     portrait_src = find_headshot(REPO_ROOT)
     print(f"source: {portrait_src.relative_to(REPO_ROOT)}")
 
@@ -275,61 +239,20 @@ def main() -> None:
     tall = (box[0], box[1], box[2], clean.height)
     tall_rgb, tall_alpha = clean.crop(tall), alpha.crop(tall)
 
-    # 2. Monogram favicons (tab) - 16, 32, 48 PNG
-    #
-    #    Rendered at the target size, not supersampled and reduced. An 8:1
-    #    LANCZOS reduction is a blur: it lands the stems between pixels and a
-    #    16px "N" comes out grey and mushy. Rasterising at 16px instead lets
-    #    the hinter put the stems on the pixel grid. The difference is large at
-    #    16px, small at 48px, and 16px is the one in the tab.
-    monos = {}
-    for px in TAB_SIZES:
-        m = render_monogram("N", px, font_size_ratio=0.85)
-        m.save(STATIC / f"favicon-{px}.png", "PNG", optimize=True)
-        monos[px] = m
-        print(f"  static/favicon-{px}.png")
+    tab_icons()
 
-    # 3. .ico - multi-res 16+32+48, each frame the natively rendered one above
-    #    rather than three reductions of a single large master.
-    #    `sizes` has to name every frame wanted; `append_images` then supplies
-    #    the exact image for each size it matches, and Pillow reduces the base
-    #    image for any it does not. Naming only one size writes one frame.
-    monos[48].save(
-        STATIC / "favicon.ico",
-        format="ICO",
-        sizes=[(px, px) for px in TAB_SIZES],
-        append_images=[monos[px] for px in TAB_SIZES],
-    )
-    ico_frames = _ico_frame_sizes(STATIC / "favicon.ico")
-    assert ico_frames == sorted((px, px) for px in TAB_SIZES), f"ico wrote {ico_frames}"
-    print(f"  static/favicon.ico {ico_frames}")
-
-    # 4. Apple touch icon - photo on the brand ground, 180x180, full RGBA.
+    # Apple touch icon - photo on the brand ground, 180x180, RGB.
     #    iOS masks this into a squircle and puts it on whatever wallpaper the
     #    owner has, so a studio-white ground would read as a cut-out sticker.
     apple = on_ground(face_crop_1024, face_alpha_1024, APPLE_TOUCH_SIZE, BRAND)
     apple.save(STATIC / "apple-touch-icon.png", "PNG", optimize=True)
-    print("  static/apple-touch-icon.png (180x180, full RGBA)")
+    print("  static/apple-touch-icon.png (180x180, RGB)")
 
-    # 5. Maskable icon - photo on safe-area-padded canvas for Android
+    # Maskable icon - photo on safe-area-padded canvas for Android
     masked = maskable_photo(tall_rgb, tall_alpha, MASKABLE_SIZE)
     masked.save(STATIC / "favicon-512-maskable.png", "PNG", optimize=True)
     print("  static/favicon-512-maskable.png (Android adaptive)")
 
-    # 6. OG share card — deliberately NOT written here.
-    #    The card is a layout (type block + matted portrait), not a crop, so it
-    #    lives in scripts/snap-og-card.py. This script used to emit a flat
-    #    orange block with a face pasted beside it; running it must not quietly
-    #    restore that.
-
-    # 7. Originals - nothing to write. The portrait master is written by
-    #    snap-og-card.py, and the hero's responsive variants by
-    #    snap-hero-variants.py. This script used to maintain a separate
-    #    full-length photo for the hero; that photo is no longer used
-    #    anywhere, so keeping a copy of it here was keeping a copy of
-    #    nothing.
-
-    # 8. Print final byte budget
     print()
     favicon_files = [
         "favicon-16.png", "favicon-32.png", "favicon-48.png",

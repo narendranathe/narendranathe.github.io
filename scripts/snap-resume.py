@@ -29,12 +29,15 @@ is unregistered with IANA; for hardened deployment, vendor-prefix it (e.g.
 
 Inputs
 ------
-A source PDF at scripts/_in/resume.pdf (gitignored).
+Use --from-html to print resume/index.html, or supply an existing PDF at
+scripts/_in/resume.pdf (gitignored). The HTML renderer needs Node,
+playwright-core and Chrome. Set CHROME to select another Chromium binary.
 
 Outputs (relative to repo root)
 -------------------------------
 - static/resume.pdf                — canonical PDF, metadata-stripped
 - static/resume-page1-preview.png  — 240x320 portrait PNG of page 1 (#67)
+- static/resume-full.webp          — full-page Resume preview on the home page
 - static/resume.schema.json        — JSON Schema draft 2020-12
 - .well-known/resume.json          — discovery sidecar
 - Portfolio pages                  — update the PDF version in download links
@@ -42,19 +45,23 @@ Outputs (relative to repo root)
 Usage
 -----
     pip install -r scripts/requirements.txt
+    python scripts/snap-resume.py --from-html
     python scripts/snap-resume.py
     python scripts/snap-resume.py --self-test
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import io
 import json
 import re
 import shutil
 import struct
+import subprocess
 import sys
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -326,10 +333,47 @@ def render_page1_preview(
     return output_path.stat().st_size
 
 
+def render_full_preview(pdf_path: Path, output_path: Path) -> None:
+    """Render the first page as a lossless image for the home page."""
+    import pymupdf
+    from PIL import Image, ImageOps
+
+    with pymupdf.open(pdf_path) as doc:
+        page = doc[0]
+        scale = min(1346 / page.rect.width, 1742 / page.rect.height)
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csRGB)
+        image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    canvas = ImageOps.pad(image, (1346, 1742), method=Image.Resampling.LANCZOS, color="white")
+    canvas.save(output_path, format="WEBP", lossless=True)
+
+
 def write_canonical_pdf(source: Path, dest: Path) -> int:
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, dest)
     return dest.stat().st_size
+
+
+def print_resume_html(dest: Path) -> int:
+    """Print the local CV and verify its text and links before replacing the PDF."""
+    import pymupdf
+
+    result = subprocess.check_output(["node", str(REPO_ROOT / "scripts" / "print-resume.cjs")])
+    cv = json.loads(result)
+    data = base64.b64decode(cv["pdf"], validate=True)
+
+    def normalize(text: str) -> str:
+        # Ignore wrapping and expand typographic ligatures for text comparison.
+        return "".join(unicodedata.normalize("NFKC", text).split())
+
+    with pymupdf.open(stream=data, filetype="pdf") as pdf:
+        if pdf.page_count != 1:
+            raise ValueError(f"Expected one Resume page, got {pdf.page_count}")
+        if not cv["text"] or normalize(pdf[0].get_text()) != normalize(cv["text"]):
+            raise ValueError("The printed Resume text differs from the HTML")
+        urls = {link.get("uri") for link in pdf[0].get_links()}
+        if not urls or urls != set(cv["links"]):
+            raise ValueError("The printed Resume links differ from the HTML")
+    return dest.write_bytes(data)
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -344,6 +388,8 @@ def rewrite_index_html_cache_bust(index_path: Path, new_hash: str, preview_hash:
     text = index_path.read_text(encoding="utf-8")
     pattern = re.compile(r"(/static/resume\.pdf\?v=)[a-f0-9]{8}")
     new_text, n = pattern.subn(rf"\g<1>{new_hash}", text)
+    new_text = re.sub(r"(static/resume-full\.webp\?v=)[a-f0-9]{8}",
+                      rf"\g<1>{new_hash}", new_text)
     if preview_hash:
         new_text = re.sub(r"(/static/resume-page1-preview\.png\?v=)[a-f0-9]{8}",
                           rf"\g<1>{preview_hash}", new_text)
@@ -357,7 +403,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Stable canonical resume URL + .well-known sidecar generator"
     )
-    parser.add_argument(
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--from-html",
+        action="store_true",
+        help="print resume/index.html locally, verifying one page, text and links",
+    )
+    source.add_argument(
         "--source",
         type=Path,
         default=DEFAULT_SOURCE,
@@ -375,14 +427,27 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if not args.source.exists():
+    if args.from_html:
+        # Never replace the public files with a partial build or a browser PDF
+        # that still contains its creation time and software metadata.
+        import importlib.util
+        required = ["pymupdf", "PIL"]
+        if not args.no_strip_metadata:
+            required.append("pikepdf")
+        missing = [name for name in required if importlib.util.find_spec(name) is None]
+        if missing:
+            parser.error("Install scripts/requirements.txt before printing from HTML. Missing "
+                         + ", ".join(missing))
+
+    if not args.from_html and not args.source.exists():
         print(f"error: missing source PDF: {args.source}", file=sys.stderr)
         print("Drop your latest resume at scripts/_in/resume.pdf and rerun.", file=sys.stderr)
         return 1
 
     # 1. Copy PDF to canonical path
     dest_pdf = STATIC / "resume.pdf"
-    size = write_canonical_pdf(args.source, dest_pdf)
+    size = (print_resume_html(dest_pdf) if args.from_html
+            else write_canonical_pdf(args.source, dest_pdf))
 
     # 2. Strip identifying metadata (must happen before hashing)
     if not args.no_strip_metadata:
@@ -402,6 +467,8 @@ def main(argv: list[str] | None = None) -> int:
     preview_path = STATIC / "resume-page1-preview.png"
     try:
         preview_size = render_page1_preview(dest_pdf, preview_path)
+        render_full_preview(dest_pdf, STATIC / "resume-full.webp")
+        print("  static/resume-full.webp (1346x1742)")
         if preview_size > PREVIEW_BYTE_BUDGET:
             print(
                 f"warning: preview {preview_size} B exceeds {PREVIEW_BYTE_BUDGET} B "
@@ -569,6 +636,13 @@ def _smoke_tests() -> None:
         print("  preview: not committed yet (skipping geometry/size assertions)")
         n_assertions = 12
 
+    # Lossless WebP stores its dimensions minus one in two 14-bit fields.
+    full = (STATIC / "resume-full.webp").read_bytes()
+    assert full[:4] == b"RIFF" and full[8:16] == b"WEBPVP8L" and full[20] == 0x2f
+    dims = int.from_bytes(full[21:25], "little")
+    assert (1 + (dims & 0x3fff), 1 + ((dims >> 14) & 0x3fff)) == (1346, 1742)
+    n_assertions += 2
+
     # Page dictionaries inside object streams are invisible to a byte scan.
     try:
         import pymupdf
@@ -581,6 +655,33 @@ def _smoke_tests() -> None:
             compressed = doc.tobytes(use_objstms=1, deflate=True)
         assert count_pdf_pages(compressed) == 2, "missed pages in object streams"
         n_assertions += 1
+
+        # Compare the reader's HTML with the approved PDF, independent of wrapping.
+        from html.parser import HTMLParser
+
+        class ResumeText(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.text = []
+                self.links = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "li":
+                    self.text.append("• ")
+                if tag == "a":
+                    self.links.append(dict(attrs)["href"])
+
+            def handle_data(self, data):
+                self.text.append(data)
+
+        body = (REPO_ROOT / "resume/index.html").read_text(encoding="utf-8")
+        reader = ResumeText()
+        reader.feed(body.split('<article class="cv">', 1)[1].split('</article>', 1)[0])
+        with pymupdf.open(STATIC / "resume.pdf") as pdf:
+            assert pdf.page_count == 1
+            assert pdf[0].get_text().split() == "".join(reader.text).split(), "HTML and PDF wording differ"
+            assert [link["uri"] for link in pdf[0].get_links()] == reader.links, "HTML and PDF URLs differ"
+        n_assertions += 3
 
     print(f"  all {n_assertions} assertions passed")
 

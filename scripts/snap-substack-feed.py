@@ -61,6 +61,8 @@ MAX_POSTS = 10  # popup shows max 3 at a time, but we keep 10 in the JSON so
 EXCERPT_MAX_CHARS = 220
 # Keep personal updates out of the portfolio when the daily snapshot runs.
 EXCLUDED_PATHS = {"/p/jobscout-building-a-self-recovering"}
+# Match the rest of this slug without storing a third party's name.
+EXCLUDED_SUFFIXES = ("-llm-wiki-applied-to-a-multi",)
 # Substack uses <content:encoded> in the content namespace; we read
 # <description> instead (always present, plain HTML, shorter for excerpts).
 NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
@@ -121,7 +123,8 @@ def parse_feed(xml_text: str) -> dict:
             break
         title = (item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()
-        if urllib.parse.urlsplit(link).path.rstrip("/") in EXCLUDED_PATHS:
+        path = urllib.parse.urlsplit(link).path.rstrip("/")
+        if path in EXCLUDED_PATHS or path.endswith(EXCLUDED_SUFFIXES):
             continue
         pub_date = parse_rfc822((item.findtext("pubDate") or "").strip())
         excerpt = html_to_excerpt(item.findtext("description") or "")

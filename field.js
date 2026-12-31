@@ -7,21 +7,17 @@ function menu(open){
   byId('links').classList.toggle('show',open);
   toggle.textContent=open?'Close':'Menu';
 }
-toggle.onclick=()=>menu(toggle.getAttribute('aria-expanded')!=='true');
+toggle.onclick=()=>{
+  const open=toggle.getAttribute('aria-expanded')!=='true';
+  menu(open);
+  // The desktop navigation precedes the mobile toggle in the tab order.
+  if(open) byId('links').querySelector('a').focus();
+};
+document.addEventListener('focusin',event=>{
+  if(toggle.getAttribute('aria-expanded')==='true' && !event.target.closest('header')) menu(false);
+});
 byId('links').onclick=()=>menu(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && toggle.getAttribute('aria-expanded')==='true'){menu(false);toggle.focus()}});
-// Old case study and agent links still open the original full exercise.
-function follow(){
-  const key=location.hash.slice(1);
-  if(!key)return;
-  const el=byId(key);
-  if(el?.tagName==='DETAILS'){el.open=true;el.scrollIntoView();}
-  if((!el || ['systems','reconciliation','data-platforms','maintenance-recovery','releases'].includes(key)) && legacy.has(key))location.replace('previous.html#'+key);
-}
-const legacy=new Set(["site-header", "menu", "home", "overview", "hero", "work", "production-title", "projects", "agent-work", "projects-title", "contact", "refresh", "refresh-title", "retry-actions", "deliver", "restore", "batch-result", "decisions", "work-title", "design", "priorities", "rollout", "incidents", "systems", "experience", "diagram-az-title", "diagram-az-desc", "pipeline", "provisioning", "releases", "maintenance-recovery", "engineering", "skills", "skills-title", "definitions", "incremental", "data-platforms", "score-grid", "score-count", "score-note", "score-source", "agent-lab", "agent-demo", "replay-qwen", "investigate", "agent-screen", "case-form", "scenario", "amount-field", "shift", "mode", "trace", "trace-mode", "counter", "flow", "observation", "model", "prompts", "prompt-list", "evaluation", "eval-chart", "eval-status", "cases", "case-results", "rerun", "gallery", "videos", "filings", "context", "kv", "lstm", "settlement", "payouts", "allocation", "harbor", "birch", "delta", "allocation-decision", "rust", "agent", "streaming", "fraud", "hooks", "challenges", "try", "try-title", "progress", "audit", "order-lines", "total-label", "order-sum", "audit-answer", "retry", "send", "clash", "replay-answer", "ledger", "commit-state", "balances", "writes", "duplicates", "balance", "budget", "cap", "minus", "limit", "plus", "budget-answer", "evidence", "coverage-count", "evidence-list", "token-use", "next-demo", "finish-demo", "reset-demo", "about", "career-title", "role-exponent", "role-missouri", "role-c2fo", "role-udaan", "role-zomato", "research", "reconciliation", "settlement-demo", "scenario-label", "feed-case", "ref-a", "raw-a", "ref-b", "raw-b", "ref-sum", "raw-sum", "decision", "why", "modeling", "inflated", "explain", "footer-year", "player", "movie-title", "close-video", "movie", "open-lab", "open-source", "open-mp4"]);
-addEventListener('hashchange',follow);
-follow();
-
 let stock=new Map([['A',10],['B',6]]), round=0;
 function apply(){
   let changes=0;
@@ -113,14 +109,38 @@ byId('back').onclick=()=>{pos=Math.max(0,pos-1);renderBudget()};
 byId('restart').onclick=()=>{pos=0;renderBudget();byId('advance').focus({preventScroll:true})};
 renderBudget();
 const player=byId('player'),movie=byId('movie');
-for(const a of document.querySelectorAll('[data-video]'))a.onclick=e=>{
-  if(!player.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
-  e.preventDefault();byId('movie-title').textContent=a.closest('article').querySelector('h3').textContent;
-  byId('savefilm').href=movie.src=a.href;
-  player.showModal();movie.play().catch(()=>{});
-};
+for(const a of document.querySelectorAll('[data-video]')){
+  const title=a.closest('article').querySelector('h3').textContent;
+  a.setAttribute('aria-label',a.textContent.trim()+' · '+title);
+  if(!player.showModal)continue;
+  a.setAttribute('aria-haspopup','dialog');
+  a.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    byId('movie-title').textContent=title;
+    const base=a.href.slice(0,-4);
+    movie.poster=base+'.webp';
+    const captions=document.createElement('track');
+    captions.kind='captions';
+    captions.label='English';
+    captions.srclang='en';
+    captions.default=true;
+    captions.src=byId('savecaptions').href=base+'.vtt';
+    movie.replaceChildren(captions);
+    byId('savefilm').href=movie.src=a.href;
+    captions.track.mode='showing';
+    player.showModal();
+  };
+}
 byId('close').onclick=()=>player.close();
-player.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load()};
+player.onclose=()=>{
+  if (player.open) return;
+  movie.pause();
+  movie.removeAttribute('src');
+  movie.removeAttribute('poster');
+  movie.replaceChildren();
+  movie.load();
+};
 player.onclick=e=>{if(e.target===player){
  const r=player.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)player.close();
 }};
@@ -158,45 +178,3 @@ function showTotal(method){
 }
 for(const b of document.querySelectorAll('[data-total]'))b.addEventListener('click',()=>showTotal(b.dataset.total));
 showTotal('rows');
-
-// Without JS every job remains a readable, linkable article.
-const jobs=[...document.querySelectorAll('.jobs>a')];
-const narrow=matchMedia('(max-width:740px)');
-function showJob(id){
-  if(!jobs.some(a=>a.hash==='#'+id))return;
-  for(const link of jobs){
-    const panel=byId(link.hash.slice(1)),selected=panel.id===id;
-    panel.hidden=!selected;
-    link.setAttribute('aria-expanded',String(selected));
-    link.classList.toggle('current',selected);
-  }
-}
-function placeJobs(){
-  const current=jobs.find(a=>a.classList.contains('current'))||jobs[0];
-  for(const link of jobs){
-    const id=link.hash.slice(1),panel=byId(id);
-    link.setAttribute('aria-controls',id);
-    if(narrow.matches)link.after(panel);
-    else document.querySelector('.panels').append(panel);
-  }
-  showJob(current.hash.slice(1));
-}
-function revealJob(){
-  const id=location.hash.slice(1);
-  if(!jobs.some(a=>a.hash===location.hash))return;
-  showJob(id);
-  const target=narrow.matches?jobs.find(a=>a.hash===location.hash):byId('about');
-  target.scrollIntoView({block:'start',behavior:'instant'});
-}
-placeJobs();
-revealJob();
-narrow.addEventListener('change',placeJobs);
-window.addEventListener('hashchange',revealJob);
-for(const job of jobs)job.addEventListener('click',e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();
-  const top=job.getBoundingClientRect().top;
-  history.replaceState(null,'',job.hash);
-  showJob(job.hash.slice(1));
-  if(narrow.matches||top<0||document.querySelector('.panels').getBoundingClientRect().top<0)revealJob();
-});

@@ -1,13 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<title>Narendranath Edara, Dallas, Texas</title>
-<rect width="1200" height="630" fill="#101d31"/>
-<g font-family="Helvetica Neue,Arial,sans-serif" fill="#f5f9ff">
-<rect x="70" y="62" width="62" height="62" rx="14" fill="#204459"/>
-<path d="M86 108V78l30 30V78" fill="none" stroke="#91f0c4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="158" y="105" font-size="34" font-weight="500">narendranathe.github.io</text>
-<text x="1129" y="104" text-anchor="end" font-size="31" fill="#91f0c4">Dallas, Texas</text>
-<path d="M70 164H1130M70 478H1130" stroke="#536b80" stroke-width="2"/>
-<text x="65" y="326" font-size="106" font-weight="500" letter-spacing="-3">Narendranath Edara</text>
-<text x="71" y="415" font-size="52" font-weight="500" fill="#91f0c4">Warehouse releases at ExponentHR</text>
-<text x="70" y="562" font-size="36">15 releases in 2026, recovery for eight clients and AI tools</text>
-</g></svg>
+  <title>Narendranath Edara, Data Engineer at ExponentHR</title>
+  <style>
+    @font-face { font-family: DM; src: url("../static/type/DMSans_400Regular.woff"); }
+    @font-face { font-family: DM; src: url("../static/type/DMSans_700Bold.woff"); font-weight: 700; }
+    text { font-family: Georgia, "Times New Roman", serif; fill: #192d28; letter-spacing: -.05em; }
+    .accent { fill: #116450; }
+    .detail { font-family: DM, Arial, sans-serif; letter-spacing: -.018em; }
+  </style>
+  <rect width="1200" height="630" fill="#faf9f4"/>
+  <text x="62" y="160" font-size="86">Narendranath Edara</text>
+  <text x="58" y="260" class="accent" font-size="96" font-style="italic">Data Engineer</text>
+  <text x="66" y="335" class="accent detail" font-size="39" font-weight="700">ExponentHR · Dallas, Texas</text>
+
+  <clipPath id="portrait"><path d="M824 363V199a150 150 0 0 1 300 0v164Z"/></clipPath>
+  <path d="M812 375V199a162 162 0 0 1 324 0v176Z" fill="none" stroke="#90a99c" stroke-width="2"/>
+  <image href="../static/originals/headshot-hero-800.jpg" clip-path="url(#portrait)" x="824" y="40" width="300" height="375"/>
+
+  <path d="M64 410H1136M419 448V579M791 448V579" fill="none" stroke="#bdccc3" stroke-width="2"/>
+  <g font-size="57">
+    <text x="63" y="500">30</text>
+    <path d="M138 481h43m-15-15 15 15-15 15" stroke="#116450" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="197" y="500">under 8</text>
+    <text x="449" y="500">8 clients</text>
+    <text x="823" y="500">15 databases</text>
+  </g>
+  <g font-size="34">
+    <text x="64" y="563" class="detail">minutes per load</text>
+    <text x="450" y="563" class="detail">up to date in 2 days</text>
+    <text x="824" y="563" class="detail">restored in a day</text>
+  </g>
+</svg>

@@ -8,8 +8,8 @@
 </head>
 <body><a class="skip" href="#main">Skip to content</a><header class="naren-bar"><div class="naren-links" role="navigation" aria-label="Portfolio">
 <a href="/" class="naren-name">Narendranath Edara</a><a href="/#about" class="desktop-portfolio">Experience</a><a href="/#skills" class="desktop-portfolio">Skills</a><a href="/#projects" class="desktop-portfolio">Projects</a><a href="/#research" class="desktop-portfolio">Research</a><a href="/writing/" class="desktop-portfolio">Writing</a>
-<a class="download-file" href="/static/resume.pdf?v=b63c58ab" download="NAREN.pdf" aria-label="Download resume as a PDF">Resume ↓</a>
-<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
+<a class="download-file" href="/static/resume.pdf?v=288d0d1a" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
+<details><summary><span class="desktop-portfolio">Contact</span><span class="mobile-portfolio">Menu</span> ▾</summary><div><a href="mailto:edara.narendranath@gmail.com">Email Naren</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://narendranathe.substack.com/">Substack</a><a href="/resume/">Read Resume online</a><a href="/#about" class="mobile-portfolio">Experience</a><a href="/#skills" class="mobile-portfolio">Skills</a><a href="/#projects" class="mobile-portfolio">Projects</a><a href="/#research" class="mobile-portfolio">Research</a><a href="/writing/" class="mobile-portfolio">Writing</a><a href="/case-studies/" class="mobile-portfolio">Case studies</a></div></details>
 </div></header>
 <main id="main"><article><p class="label">Data engineering</p>
 <h1>When would you trust the number?</h1>
@@ -81,7 +81,7 @@ python3 projects/feed-watch/feed_watch.py</code></pre></details>
 <p><a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/f341d432c25c6a279594342d34903e7c4ccd6e6f/projects/score-reconciliation/example.json">Saved results</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/blob/main/projects/score-reconciliation/audit.sql">Reconciliation SQL</a></p>
 <h3>What happens when the score turns up?</h3>
 <p>In a follow-up test, I stored each check in PostgreSQL and cached the counts in Redis. When transaction 50 arrived, the next check had its own revision number. A reviewer saw all 50 scores even though the original count of 49 was still in the cache. I also took Redis out of the read path to check that the report would remain available.</p>
-<p><a href="/#data-platforms">Replay the late score and cache outage</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">PostgreSQL schema and code</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247">Integration test</a></p>
+<p><a href="/previous.html#data-platforms">Replay the late score and cache outage</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/tree/main/projects/score-coverage">PostgreSQL schema and code</a> · <a href="https://github.com/narendranathe/fraud-detection-ml-platform/actions/runs/50949722247">Integration test</a></p>
 <details class="local"><summary>Run this project locally</summary><p>Use Python 3.11 or newer and the Rust compiler. The repository includes the sample inputs.</p><pre><code>git clone https://github.com/narendranathe/fraud-detection-ml-platform.git
 cd fraud-detection-ml-platform
 python3 projects/score-reconciliation/reconcile.py --verify-rust</code></pre></details>
@@ -95,7 +95,7 @@ python3 projects/score-reconciliation/reconcile.py --verify-rust</code></pre></d
 <p>Move between two token limits and inspect the sources each question loses. The tighter limit breaks five of the eight examples.</p>
 <h2>Reporting and recovery</h2>
 <p class="entry"><a href="/case-studies/which-reviews-count/#decision">Which reviews count?</a></p>
-<p><strong>Work account</strong> · I corrected a report and asked product to decide which reviews belonged. The example shows how one omission can cancel out one extra row.</p>
+<p><strong>Work account</strong> · I corrected a report and shipped a backfill. The example uses sample data to show how one omission can cancel out one extra row.</p>
 <p class="entry"><a href="/case-studies/postmortems/failed-reload/#timeline">Which loads needed a retry?</a></p>
 <p><strong>Work account</strong> · A transaction log filled during a planned rebuild. See how IT and I got reporting back within the window.</p>
 <p class="entry"><a href="/case-studies/paycheck-grain/#results">Which join preserves each paycheck?</a></p>

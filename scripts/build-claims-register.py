@@ -2,7 +2,7 @@
 """
 Build the claims register from evidence IDs and owner-confirmed results.
 
-The homepage, archive and résumé cite evidence IDs in data-gt-id
+The homepage, replay page, archive and Resume cite evidence IDs in data-gt-id
 attributes. Calculate where each claim appears from those pages.
 Mark confirmed results that have no page yet as "Register only".
 The generated static/claims-register.csv is itself public.
@@ -40,7 +40,7 @@ OWNER_CONFIRMATION = "Owner account, December 30, 2026"
 
 # Owner-confirmed results without page copy. Once cited on a page,
 # the real location replaces the fallback label automatically.
-REGISTER_ONLY = ("E-NIGHTLY", "E-LOAD-METRICS", "E-CADENCE")
+REGISTER_ONLY: tuple[str, ...] = ("OS-DEBUSSY-246",)
 
 # id -> (claim, status, how a reader checks it)
 #
@@ -55,13 +55,20 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "P-KV": ("Fixed two-layer example computes 8 new KV projections instead of 40 after a two-token append.", "DOC", "lab/inference.mjs and lab/inference.test.mjs"),
     # --- ExponentHR ---
     "E-NIGHTLY": (
-        "At ExponentHR, I added error handling and recovery checks for nightly loads. "
+        "I traced silent failures at ExponentHR to nightly jobs competing for compute. "
+        "We had already staggered the jobs within a fixed window. When no compute was free, jobs stopped without logging an error. "
+        "Around April 2026, IT enabled up to five automatic retries. Retries cost extra compute time. "
+        "I added error handling to record failures. I built separate checks that read SSIS run history for at least one completed run per client database. "
+        "They flag jobs pending too long on one step, start missed jobs, rerun stuck jobs and alert the team. "
         "We changed how the load procedures use temporary tables. "
         "The job history shows no silent failures since those changes.",
         "STATED", OWNER_CONFIRMATION),
+    "SKILL-AGENT": (
+        "I used SQL Server Agent for change data capture jobs.",
+        "STATED", "Owner work record, December 2026"),
     "E-REFRESH": (
-        "I replaced full reloads with SQL Server change data capture. "
-        "The merge lets me rerun a batch without duplicating rows.",
+        "I replaced full reloads with SQL Server change data capture in SSIS. "
+        "My T-SQL merge matches changes by key so I can rerun a batch without duplicating rows.",
         "STATED", OWNER_CONFIRMATION),
     "E-LOAD-METRICS": (
         "After I replaced full reloads with change data capture at ExponentHR, load time fell "
@@ -70,12 +77,12 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E1-CDC": ('I compared source records, captured changes and job timestamps. I repaired the stale reports in under two days.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E2-CICD": (
         "Data Engineer at ExponentHR in Dallas, July 2024 to present. "
-        "I own releases for a warehouse serving hundreds of companies. I manage deployments across four environments. "
+        "I own releases and lead recovery for a payroll warehouse that serves hundreds of companies. I manage CI/CD across four environments in Azure DevOps. "
+        "I automated deployment steps for Power BI and SSRS. "
         "I ran or coordinated 15 production releases in 2026, including hotfixes.",
         "STATED", OWNER_CONFIRMATION),
     "E-CADENCE": (
-        "I drove the change at ExponentHR from a release every 3 months to a 14-day cycle. "
-        "Some sprints ran longer when IT had fewer people available.",
+        "I drove the change at ExponentHR from a release every 3 months to a planned 14-day cycle.",
         "STATED", OWNER_CONFIRMATION),
     "E-SCOPE": (
         "Three clients reported missing data. I searched every client's job history and found five more affected. "
@@ -85,8 +92,11 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
         "I preserved descriptions by year and checked 29 report references. On a test server with about 280,000 rows, "
         "set-based joins cut query time from 66 seconds to 1.4 seconds with identical results. We shipped the change in November 2026.",
         "STATED", OWNER_CONFIRMATION),
-    "E-VIEW": ('Projected up to 42 million rows at one client. SQL view matched 572,140 rows against two checks. Merged, awaiting release on December 22.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
-    "E-MAINT": ("I checked 13 maintenance batches and led a phased recovery with IT. We recovered 15 databases in one day.", "STATED", OWNER_CONFIRMATION),
+    "E-VIEW": ('Projected up to 42 million rows at one client. SQL view matched 572,140 rows against two checks. The view was merged, awaiting release as of December 22, 2026.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
+    "E-MAINT": (
+        "I checked 13 maintenance batches and led a phased recovery with IT. "
+        "After IT freed log space, I retried only the three failed loads. We recovered 15 databases in one day.",
+        "STATED", OWNER_CONFIRMATION),
     "E-IDEM": ('Rebuilt the copy tool for SQL Server availability groups. About 70 pipeline runs in 2026.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E-OWN": ('Authored 132 of 186 merged code PRs across seven repositories, started the weekly sprint meeting and wrote 13 guides including the IT runbook.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
     "E3-FABRIC": ('Added primary keys to reporting tables to prepare for Microsoft Fabric mirroring.', 'STATED', 'Owner-supplied work record through December 22, 2026. Private employer evidence.'),
@@ -112,7 +122,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "U-BCP": ("Business continuity plan devised and executed to keep delivery cycles running through application downtime", "DOC", "2021 resume"),
     # --- Zomato ---
     "Z-DATA-TOOLS": ("Data preparation and reporting using SQL, Python, Excel/VBA, Google BigQuery, SSIS, SSRS, Periscope, Redash and Tableau", "STATED", "Owner-confirmed; no public artifact"),
-    "Z-COMP": ("Updated competitor reporting for pricing decisions.", "STATED", "Owner work account"),
+    "Z-COMP": ("I managed 300 restaurant accounts and replaced weekly reports with a live feed of competitor prices and delivery times.", "STATED", "Owner work account"),
     "Z-SEARCH": ("Contextual signals supplied and evaluated for search ranking (analyst side, not model training)", "STATED", "Employment record; scope deliberately narrowed on the page"),
     "Z-ES": ("Elasticsearch index over 100K+ internal documents: support desk volume down ~80%", "STATED", "Employment record; no public artifact"),
     "Z-CAMPAIGN": ("Funnel instrumentation and A/B tests on campaign and discount strategy: campaign revenue +200%", "STATED", "Employment record; no public artifact"),
@@ -124,10 +134,11 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "E-AICTX": ("Built an internal Claude Code context tool for table relationships, grain and SQL joins.", "STATED", "Owner work record, September 2026"),
     # --- Projects ---
     "P-RENEW": (
-        "Three accepted events, one duplicate and one conflict. The synthetic Iceberg ledger showed $231 available after rollback and replay.",
+        "Three accepted events, one duplicate and one conflict. The Apache Iceberg ledger showed $231 available after rollback and replay on sample data.",
         "DOC", "https://github.com/narendranathe/lakehouse-decisions/blob/main/renewals/result.json"),
     "P-REFUND": (
-        "One of 24 event orders qualified. Sixteen concurrent requests for one order produced one $84 simulated refund and 16 audit entries.",
+        "One of 24 event orders qualified. SQLite approved one simulated $84 refund and logged all 16 concurrent requests for the same order. DuckDB reads the reporting data. "
+        "Across both projects, 26 checks passed on sample data (13 refund, 10 renewal and 3 validation checks).",
         "DOC", "https://github.com/narendranathe/lakehouse-decisions/blob/main/validation/checked.json"),
     "P-PARITY": (
         "Five metrics agreed on three local snapshots in DuckDB, Spark and Snowpark local testing. No managed warehouse ran the queries.",
@@ -141,12 +152,27 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
     "P-AGENT": ("Local intent classifier routes questions to read-only data checks on synthetic rows.", "DOC", "lab/agent.mjs and lab/checks.mjs"),
     "P-CONTEXT": ("BM25 selected 601 of 3856 document tokens, retaining all required sources on eight synthetic cases at a 90-token cap per question.", "DOC", "lab/engine.mjs, lab/tokenize.mjs and lab/checks.mjs"),
     "P-PAYCHECK": ("Grouped SQL matched six gross totals and both shortcuts matched four. A separate swapped allocation fails by paycheck.", "DOC", "examples/evaluate.py and proof/paycheck-grain/demo.py"),
-    "P-HOOKS": ('Coding assistant context, signed PyPI releases and a five-agent review with 51 findings and 41 distinct issues', 'DOC', 'github.com/narendranathe/repo-context-hooks, release workflow and content/posts/repo-context-hooks-supply-chain.html'),
+    "OS-DEBUSSY": (
+        "I preserved table and column descriptions during warehouse ingestion. Merged December 2026.",
+        "DOC", "https://github.com/debussy-labs/debussy/pull/245"),
+    "OS-DEBUSSY-246": (
+        "Debussy #246 was in review on December 30, 2026.",
+        "DOC", "https://github.com/debussy-labs/debussy/pull/246"),
+    "OS-MEX": (
+        "I added two checks for incomplete or unused notes. One flags missing metadata. The other finds patterns that no routing or context file references. Merged August 2026.",
+        "DOC", "https://github.com/mex-memory/mex/pull/126"),
+    "P-HOOKS": (
+        "My Python package carries project notes between coding sessions. A Git tag triggers GitHub Actions to build and sign each PyPI release. "
+        "A five-agent review returned 51 findings and 41 distinct issues.",
+        "DOC", "https://github.com/narendranathe/repo-context-hooks/blob/main/.github/workflows/publish.yml and content/posts/repo-context-hooks-supply-chain.html"),
     "P-FRAUD": ('Synthetic transactions, batch prediction API, transaction ID deduplication with automatic Kafka offset commits', 'DOC', 'github.com/narendranathe/fraud-detection-ml-platform, src/data_ingestion/kafka_consumer.py'),
     "P-FINTUNE": ('Financial sentiment service with post-inference checks and a circuit breaker', 'DOC', 'github.com/narendranathe/fintune, src/serve.py'),
     "P-TAILOR": ('Resume parsing, scoring and rendering pipeline with extraction tests', 'DOC', 'github.com/narendranathe/tailor-resume, tests/test_pdf_extractor_deep.py'),
     "P-AUTOAPPLY": ('Personal application drafting prototype using a browser extension and retrieval', 'STATED', 'Owner account. Public repository unavailable.'),
-    "P-RISK": ('Five-second processing-time windows and a separate Delta writer. API reads CSV or samples.', 'DOC', 'github.com/narendranathe/portfolio-risk-analytics, src/streaming and src/api/main.py'),
+    "P-RISK": (
+        "I used Apache Spark Structured Streaming with PySpark to group Kafka market events by symbol in five-second processing-time windows on sample data. "
+        "A separate Delta Lake writer saves the event time, Kafka record timestamp and ingestion time. The API reads CSV or samples.",
+        "DOC", "https://github.com/narendranathe/portfolio-risk-analytics/tree/7ca6b219c4a52c86a95a6cdf0c079f1d97059d81/src/streaming and src/api/main.py"),
 }
 
 # Withheld claims are build failures even if someone adds an evidence row.
@@ -161,6 +187,7 @@ WITHHELD: dict[str, tuple[str, str]] = {
 
 SECTION_LABELS = {
     "hero": "Introduction",
+    "open-source": "Open source",
     "work": "Design and delivery",
     "refresh": "Incremental refresh",
     "decisions": "Release decisions",
@@ -206,13 +233,13 @@ def collect(html: str) -> list[tuple[str, str]]:
     return p.hits
 
 
-def build_rows(html: str, archive: str = "", resume: str = "") -> list[dict]:
+def build_rows(html: str, archive: str = "", resume: str = "", replays: str = "") -> list[dict]:
     where: dict[str, set[str]] = {}
-    for prefix, page in (("", html), ("Archive / ", archive)):
+    for prefix, page in (("", html), ("Archive / ", archive), ("Replays / ", replays)):
         for gid, sec in collect(page):
             where.setdefault(gid, set()).add(prefix + SECTION_LABELS.get(sec, sec))
     for gid, _ in collect(resume):
-        where.setdefault(gid, set()).add("HTML résumé")
+        where.setdefault(gid, set()).add("HTML Resume")
     for gid in REGISTER_ONLY:
         where.setdefault(gid, {"Register only"})
 
@@ -249,7 +276,8 @@ def main() -> int:
     args = ap.parse_args()
 
     html = INDEX_HTML.read_text(encoding="utf-8")
-    rows = build_rows(html, ARCHIVE_HTML.read_text(encoding="utf-8"), RESUME_HTML.read_text(encoding="utf-8"))
+    rows = build_rows(html, ARCHIVE_HTML.read_text(encoding="utf-8"), RESUME_HTML.read_text(encoding="utf-8"),
+                      (INDEX_HTML.parent / "replays.html").read_text(encoding="utf-8"))
     generated = to_csv(rows)
 
     problems: list[str] = []

@@ -9,11 +9,11 @@ DEST = ROOT / "dist"
 # Only these entry points and public trees may enter the Pages artifact.
 # Keep individual exceptions narrow, especially under .well-known.
 PUBLIC_FILES = (
-    "index.html", "previous.html", "compare.html", "fintune.html",
+    "index.html", "previous.html", "replays.html", "compare.html", "fintune.html",
     "portfolio-risk.html", "fraud-detection.html", "autoapply-ai.html",
     "jobscout.html", "tailor-resume.html", "robots.txt", "sitemap.xml",
     ".well-known/resume.json",
-    "app.js", "field.js", "lifecycle.mjs", "motion.js", "portfolio.mjs",
+    "editorial.css", "editorial.js", "app.js", "field.js", "lifecycle.mjs", "motion.js", "portfolio.mjs",
     "reader-nav.js", "run-data.js", "workshop.mjs",
     "field.css", "motion.css", "personal.css", "portfolio.css", "reader-nav.css",
     "reading.css", "recruiter.css", "styles.css", "styles-2.css", "styles-3.css",
