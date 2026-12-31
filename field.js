@@ -59,7 +59,7 @@ byId('inspect').onclick=()=>{
   byId('inspect').disabled=true;byId('again').focus({preventScroll:true});
 };
 byId('again').onclick=()=>{
-  historyLines();byId('question').textContent='Which order can you refund now?';say('');
+  historyLines();byId('question').textContent='Pick the order you can refund now';say('');
   byId('inspect').disabled=false;byId('choices').hidden=false;byId('next').hidden=true;
   byId('choices').firstElementChild.focus({preventScroll:true});
 };

@@ -1,17 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.480
+00:00:00.000 --> 00:00:04.521
 The batch balances, but Harbor is $140 short.
 
-00:00:04.480 --> 00:00:08.920
-An identical payout retry counts only once.
+00:00:04.521 --> 00:00:08.937
+The same payout record arrives twice. It counts once.
 
-00:00:08.920 --> 00:00:13.360
-One ID has two amounts. Stop and request the source record.
+00:00:08.937 --> 00:00:13.357
+One payout ID has two amounts, so the check stops.
 
-00:00:13.360 --> 00:00:17.880
-A euro payment cannot cover a dollar obligation.
+00:00:13.357 --> 00:00:17.767
+A payout in euros can’t settle a debt in dollars.
 
-00:00:17.880 --> 00:00:22.160
-With both merchants paid correctly the control clears.
-
+00:00:17.767 --> 00:00:22.200
+With the $140 back at Harbor, both shops match.

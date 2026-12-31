@@ -267,7 +267,7 @@
 <p>Both items passed inspection, but one record says the inspection happened before the item arrived. My check holds that refund until a new inspection passes.</p>
 <p>Then I sent 16 requests for the same order at once. SQLite approved one simulated $84 refund and logged all 16 attempts.</p>
 <div class="stack">Python · SQLite · Delta Lake · DuckDB</div>
-<div class="actions"><a class="btn film" data-video="refunds" href="static/demos/refunds.mp4"><svg><use href="#play"/></svg>Watch 21s</a><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/refunds">Code &amp; tests</a></div>
+<div class="actions"><a class="btn film" data-video="refunds" href="static/demos/refunds.mp4"><svg><use href="#play"/></svg>Watch 24s</a><a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/refunds">Code &amp; tests</a></div>
 <details><summary>How it’s built</summary>
 <ol class="stages" aria-label="Refund data flow">
 <li><b>SQLite</b>Check the order, approve the simulated refund and log the decision in one transaction.</li>
@@ -282,7 +282,7 @@
 <div class="experiment refund">
 <div class="cap"><span>Return history</span><span>$84 each</span></div>
 <div id="events"></div><p id="fresh" hidden>B42 · New inspection passed after receipt</p>
-<div id="question">Which order can you refund now?</div>
+<div id="question">Pick the order you can refund now</div>
 <div id="choices" class="options"><button data-pick="A17">A17 only</button><button data-pick="B42">B42 only</button><button data-pick="both">Both</button></div>
 <div role="status" id="decision"></div>
 <div class="options" id="next" hidden><button id="retry">Retry A17</button><button id="inspect">Reinspect B42</button><button id="again">Reset</button></div>
@@ -346,6 +346,6 @@
 </dialog>
 <script src="run-data.js"></script>
 <script src="motion.js"></script>
-<script src="field.js?v=4525167e6"></script>
+<script src="field.js?v=f49c60e4e"></script>
 </body>
 </html>

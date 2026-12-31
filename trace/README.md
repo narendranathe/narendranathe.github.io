@@ -57,9 +57,9 @@ On this one batch the change saved 139 of 595 input tokens (23.4%). Compact plan
 
 ## Watch the browser test
 
-In this [continuous 37-second screen recording](https://narendranathe.github.io/static/demos/browser.mp4), I replay the saved model run and inspect the numbers behind a tool call. Then I change the error to $275, switch to a stale export and try to send money. The browser policy gets one read for the stale export and none for the payment request.
+This [28-second recording](https://narendranathe.github.io/static/demos/trace.mp4) starts with the saved model run. Then I change the shortfall to $275 and run a corrected batch, an old file and a request to send money. Those runs use the decision tree in the browser.
 
-The [test script](../scripts/record-settlement.cjs) captures the real page in Chrome on a GitHub-hosted runner. It adds a cursor ring and writes [timed captions](https://narendranathe.github.io/static/demos/browser.vtt). The [workflow](../.github/workflows/record-settlement.yml) serves the staged build on loopback and blocks external requests from the page. It checks the decisions before encoding the recording. The video needs review before publishing.
+The [recording script](../scripts/record-settlement.cjs) clicks through the real page in Chrome and checks the words on screen after each step. It adds a ring to show the pointer and writes [captions](https://narendranathe.github.io/static/demos/trace.vtt).
 
 ## Run the checks
 
