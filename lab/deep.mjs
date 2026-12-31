@@ -41,10 +41,10 @@ export function kv(){
     ${controls('length',['8K','32K','128K'])}
     <p class="capacity"><b id="capacity"></b> per sequence</p>
     <small>32 layers, 8 KV heads, 128 values per head, 16-bit precision. K means 1,024 tokens.</small></div>`,
-    `<article><p class="eyebrow">01 / The mechanism</p><h2>Store the past once</h2>
-    <p>Each token produces a query, a key and a value. The new query compares itself with the earlier keys, then uses those scores to mix the values. A causal model can save those earlier key and value vectors because future tokens cannot affect them.</p>
+    `<article><p class="eyebrow">01 / The mechanism</p><h2>The cache keeps work from earlier tokens</h2>
+    <p>Each token produces a query, a key and a value. The new query compares itself with the earlier keys, then uses those scores to mix the values. Later tokens can’t change earlier ones, so the model can save the earlier keys and values.</p>
     <p>This example runs two small attention layers twice. The first pass starts from scratch. The second reuses a saved prefix. Both use the same fixed weights and token positions. The output check compares every coordinate at every position.</p></article>
-    <article><p class="eyebrow">02 / The tradeoff</p><h2>Computation becomes memory</h2>
+    <article><p class="eyebrow">02 / The tradeoff</p><h2>Caching saves work and uses more memory</h2>
     <p>One sequence needs two tensors × layers × tokens × KV heads × head width × bytes per value. The calculator uses a separate example configuration. It excludes model weights, batching and allocator overhead.</p>
     <p>Decoding can reuse previous tokens within a request. Sharing work across requests also needs a matching prefix and compatible model state. This lab matches individual tokens. Some serving engines reuse whole blocks.</p></article>
     <aside><h3>Why this matters for agents</h3><p>Keep stable tool definitions ahead of changing request details when the serving system supports prefix reuse. Check permissions and isolate caches between users. <a href="#context">Retrieval</a> changes how much text enters the model. Caching changes how much of that text the model processes again.</p><p>One word represents one toy token. The display counts key and value projections. API cost and latency would require separate measurements. This small attention stack does not generate text.</p></aside>`,
@@ -138,8 +138,8 @@ export async function rust(){
     <p>Anthropic described checking its Messages API migration by comparing the Python and Rust paths at intermediate checkpoints. A response can look correct because two mistakes cancel each other, or because a later check masks an earlier one.</p>
     <p>I used the same idea for a smaller problem. The inputs combine 31 lag values, six possible score counts and two approval states. The browser calls a compiled Rust function on every tuple. No external action runs twice.</p></article>
     <article><p class="eyebrow">02 / Release decision</p><h2>One wrong decision is enough to stop</h2>
-    <p>A strict comparison rejects exactly 15 minutes. Twelve cases disagree on freshness. Only one changes the final action because the other eleven already fail a different condition. Skipping approval has a different footprint.</p>
-    <p>The fixed candidate must agree on every checkpoint. Passing this finite input grid establishes agreement for this rule and range. Performance, load and production safety still require separate tests.</p></article>
+    <p>A strict comparison rejects exactly 15 minutes. Twelve cases disagree on freshness. Only one changes the final action because the other eleven already fail a different condition. Skipping approval changes 186 cases and 16 decisions.</p>
+    <p>The fixed version agrees with Python on all 372 inputs. That covers this one rule. I haven’t tested its speed or how it behaves under load.</p></article>
     <aside><h3>What this doesn’t test</h3><p>I put both bugs in on purpose. This grid shows that the two versions agree on one small rule. It says nothing about speed or a real system under load.</p></aside>`,
     [['Python reference',code+'replay.py'],['Rust source',code+'policy.rs'],['Test suite',code+'inference.test.mjs'],['Anthropic · Messages API','https://www.anthropic.com/research/migrating-api-to-rust']]);
   function update(mode){

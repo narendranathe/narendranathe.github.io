@@ -274,7 +274,7 @@
 <li><b>Delta Lake</b>Append new events and save the last event ID with the batch.</li>
 <li><b>DuckDB</b>Read the reporting data from the latest Delta Lake snapshot for the support queue.</li>
 </ol>
-<p>A unique index blocks a second refund, so 15 of the 16 requests changed nothing.</p>
+<p>Each request locks the database and checks the order again, so 15 of the 16 found it already refunded. A unique index is the backup.</p>
 <p>Reports are cached by data version. Twenty identical requests needed one read of the data.</p>
 <p>The requests come from a script. A real payment service would also need its own request IDs and a way to settle a payment that timed out.</p>
 <a href="https://github.com/narendranathe/lakehouse-decisions/tree/main/validation">Run the 16-request test</a></details>

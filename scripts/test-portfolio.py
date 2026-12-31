@@ -504,7 +504,7 @@ def test_editorial_projects_and_proof(homepage: str) -> None:
     assert "repo-context-hooks" not in projects
     assert all(name in projects for name in ("Kafka", "PySpark", "Delta Lake"))
     refunds = projects.split('id="lakehouse"', 1)[1].split('</article>', 1)[0]
-    assert "A unique index in SQLite blocked a second refund for the order." in refunds
+    assert "Each one locked the SQLite database and checked the order again, so 15 found it already refunded." in refunds
     assert "SQLite logged all 16 attempts. DuckDB read the reporting data." in refunds
     assert 'href="replays.html">See all demos' in projects
     for page in (projects, section("skills"), (REPO_ROOT / "portfolio-risk.html").read_text(),

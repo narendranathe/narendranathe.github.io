@@ -28,7 +28,7 @@
 <p>A tester asked why a fix we had released missed one client. That client had never been in a maintenance batch. Before I asked for an outage, I wanted to know who else we had missed.</p>
 <h2 id="found">I compared two lists</h2>
 <p>I took every client with an active load and compared it with the 13 maintenance batches. Fifteen databases weren’t in any batch. Two colleagues checked the list with me.</p>
-<p>The maintenance list alone would never have shown this. You can’t find a missing name by reading the list it’s missing from.</p>
+<p>The maintenance list alone would never have shown this.</p>
 <h2 id="plan">I ran the reloads in three phases</h2>
 <p>Running all 15 together could have finished sooner. It could also have filled the transaction log, the file where SQL Server records each change before it’s final. Running them one at a time would have been safer and too slow for the weekend.</p>
 <p>I grouped them by priority and size. Planning took longer, and a failure would only affect one group. We got approval to take reporting offline and set the schedule with IT.</p>

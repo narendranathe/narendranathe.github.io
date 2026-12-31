@@ -2,12 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A fraud scoring pipeline that ignores repeated Kafka messages · Narendranath Edara</title>
-<meta name="description" content="A Kafka and PostgreSQL pipeline with 100,000 simulated transactions. A repeated message can’t create a second score, and a missing score shows up by ID.">
+<meta name="description" content="A Kafka and PostgreSQL pipeline with simulated transactions. A repeated message can’t create a second score, and a missing score shows up by ID.">
 <link rel="canonical" href="https://narendranathe.github.io/fraud-detection.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="A fraud scoring pipeline that ignores repeated Kafka messages">
 <meta property="og:url" content="https://narendranathe.github.io/fraud-detection.html">
-<meta property="og:description" content="A Kafka and PostgreSQL pipeline with 100,000 simulated transactions. A repeated message can’t create a second score, and a missing score shows up by ID.">
+<meta property="og:description" content="A Kafka and PostgreSQL pipeline with simulated transactions. A repeated message can’t create a second score, and a missing score shows up by ID.">
 <meta property="og:image" content="https://narendranathe.github.io/static/og-image.jpg?v=c13ec35a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,16 +24,16 @@
 <a class="download-file" href="/static/resume.pdf?v=b1a3c956" download="Narendranath-Edara-Resume.pdf" aria-label="Download Resume as a PDF">Resume ↓</a>
 </div></header>
 <main id="main"><article data-gt-id="P-FRAUD,P-COVERAGE">
-<p class="label">Personal project · 100,000 simulated transactions</p>
+<p class="label">Personal project · 4,500 simulated transactions per run</p>
 <h1>A fraud scoring pipeline that ignores repeated Kafka messages</h1>
 <p>A score can reach the database just before the consumer stops. Kafka then sends the same transaction again. I followed payments through the whole pipeline to see where a second score could slip in.</p>
 <p class="stack">Kafka, Python, LightGBM, FastAPI, PostgreSQL, MLflow, Prometheus and Grafana</p>
 <h2>A repeat can’t create a second score</h2>
 <p>PostgreSQL ignores a second insert with the same transaction ID, so the first score stays. The cost is that a newer model can’t replace a score under the same ID. I’d add the model version to the key before using it for rescoring.</p>
-<h2>A crash can still lose one</h2>
-<p>Kafka marks messages as read on a timer. If the consumer marks one and then crashes before saving the score, the next run skips it. I’d mark it as read only after the score is saved, and test a crash on both sides of that step.</p>
-<h2>Batches removed the slow part</h2>
-<p>My first version made one HTTP call and one database connection for each transaction, and it fell behind. Timing the model alone hid that. The consumer now keeps one connection open, sends transactions in batches and saves the results together. Tests check that each score goes back to the right transaction.</p>
+<h2>A crash can still lose a score</h2>
+<p>Kafka marks messages as read on a timer. If the consumer marks one and then crashes before saving the score, the next run skips it. A failed call to the model does the same to a whole batch. I’d mark it as read only after the score is saved, and test a crash on both sides of that step.</p>
+<h2>Batches replaced one call per transaction</h2>
+<p>My first version made one HTTP call and one database connection for each transaction, and it fell behind. Timing the model alone hid that. The consumer now keeps one connection open, sends up to 50 transactions at a time and matches each score by transaction ID. I haven’t timed the new version yet.</p>
 <h2>Comparing IDs finds a missing score</h2>
 <p>In a later test, 50 receipts covered only 49 transactions, because one was scored twice. Matching each expected ID with a stored score shows which one is missing. <a href="/lab/#scores">Try it with sample data</a>.</p>
 <h2>What this doesn’t show</h2>

@@ -150,7 +150,7 @@
     <article class="feature" id="lakehouse" data-gt-id="P-REFUND,P-RENEW">
       <div class="eyebrow">Personal project &nbsp; / &nbsp; Sample data</div>
       <h3>A refund service that pays once, even when 16 requests arrive together</h3>
-      <p>In <strong>lakehouse-decisions</strong>, I sent 16 requests for one order. A unique index in SQLite blocked a second refund for the order. SQLite logged all 16 attempts. DuckDB read the reporting data.</p>
+      <p>In <strong>lakehouse-decisions</strong>, I sent 16 requests for one order. Each one locked the SQLite database and checked the order again, so 15 found it already refunded. The log keeps all 16 attempts.</p>
       <div class="trial"><a href="replays.html#refunds">Replay the refund ↗</a></div>
       <h4><a href="replays.html#renewals">A budget ledger I can roll back, on Apache Iceberg</a></h4>
       <p>I rolled back an Apache Iceberg ledger and replayed the debit. The balance matched a full rebuild.</p>

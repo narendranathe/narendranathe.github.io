@@ -31,8 +31,8 @@
 <h2>A late price lands in the next window</h2>
 <p>The Spark job groups trades by symbol in five-second processing-time windows. The late trade goes into the window that starts at 10:00:05, because that’s when it arrived. The job prints the count, average, lowest, highest and volume.</p>
 <p>That suits a view of how busy the feed is. For a price chart I’d group by trade time, with a rule for late corrections.</p>
-<h2>Every original event is kept</h2>
-<p>A second consumer saves the raw events to Delta Lake with the event time, the Kafka record timestamp and the time they were stored. If a rule changes, I can run it again on the original data.</p>
+<h2>Every price keeps three times</h2>
+<p>A second consumer saves each price update to Delta Lake with the event time, the Kafka record timestamp and the time it was stored. If a rule changes, I can run it again on the saved updates.</p>
 <h2>The dashboard needs one more step</h2>
 <p>The API reads the latest saved file and makes up sample prices if that file is missing. A screen can look current while the prices are old or invented. Before live use, I’d show the age of the data and label sample prices clearly.</p>
 <p class="code-links"><a href="https://github.com/narendranathe/portfolio-risk-analytics">Repository</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/spark_kafka_consumer.py">Windowing code</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/streaming/delta_lake_writer.py">Delta writer</a><a href="https://github.com/narendranathe/portfolio-risk-analytics/blob/main/src/api/main.py">API</a></p>

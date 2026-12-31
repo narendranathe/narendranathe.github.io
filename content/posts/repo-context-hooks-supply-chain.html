@@ -33,7 +33,7 @@
 <p><a href="https://github.com/narendranathe/repo-context-hooks">repo-context-hooks</a> is a Python package I maintain. It helps coding assistants pick up work where the last session stopped. Before version 1.0 I found a bug that every one of my tests had missed.</p>
 <section id="problem"><h2>One invalid number turned a feature off</h2>
 <p>The package can record how often its hooks run. It’s off unless you turn it on, and a setting between 0 and 1 controls how many events it keeps.</p>
-<p>In version 0.5, that setting accepted <code>NaN</code>, a value that means “not a number”. Every comparison with <code>NaN</code> is false. The package recorded nothing and showed no error. It should have used the default.</p>
+<p>In version 0.5, that setting accepted <code>NaN</code>, a value that means “not a number”. Checking whether <code>NaN</code> is above or below a number is always false. The package recorded nothing and showed no error. It should have used the default.</p>
 <p>My unit tests passed because I wrote them after deciding which inputs mattered. <code>NaN</code> wasn’t on my list.</p></section>
 <section id="design"><h2>Random inputs found it</h2>
 <p>I added tests with Hypothesis, a library that makes up inputs and tries to break a rule you give it. My rule was simple. Any setting outside 0 to 1 must fall back to the default. Hypothesis tried <code>NaN</code> and the test failed.</p>

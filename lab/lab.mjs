@@ -1,4 +1,4 @@
-import {kv,lstm,rust} from './deep.mjs?v=00ba5df08';
+import {kv,lstm,rust} from './deep.mjs?v=c64e2797f';
 import {showScores} from './scores.mjs?v=439d57ad2';
 const additional={kv,lstm,rust,scores:()=>showScores($('view'))};
 import {evaluate} from './engine.mjs';
