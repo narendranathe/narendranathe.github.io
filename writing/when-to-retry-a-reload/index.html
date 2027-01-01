@@ -31,10 +31,10 @@
 <p>Two colleagues went over the list with me.</p>
 <h2 id="plan">The weekend reloads</h2>
 <p>I led the recovery with IT. We got approval to take reporting offline for the weekend work, and I split the reloads into three phases by priority and size.</p>
-<p>SQL Server keeps a record of each change in a file called the transaction log.</p>
+<p>Running all 15 at once could have filled the transaction log, the file where SQL Server records each change, and running them one at a time would have been too slow for the weekend.</p>
 <h2 id="timeline">Only three needed another run</h2>
 <figure><svg viewBox="0 0 680 69" role="img" aria-labelledby="flowtitle"><title id="flowtitle">IT freed space and I reran just the three failed loads. By that evening the scheduled loads were running again for all 15 databases.</title><rect x="3" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="106.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">IT freed space</text><path d="M211 34h21l-6 -5m6 5l-6 5" stroke="#116450" fill="none" stroke-width="2"/><rect x="236" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="339.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">I reran three loads</text><path d="M444 34h21l-6 -5m6 5l-6 5" stroke="#116450" fill="none" stroke-width="2"/><rect x="469" y="4" width="207" height="60" rx="4" fill="#edf0e9" stroke="#719384"/><text x="572.5" y="40" text-anchor="middle" fill="#192d28" font-size="17">Loads back by evening</text></svg></figure>
-<p>Three of the reloads failed when the transaction log filled up. IT freed space and I reran just those three.</p>
+<p>The log filled up anyway and three of the reloads failed. IT freed space and I reran just those three.</p>
 <p>All 15 got done in one day, and the scheduled loads were running again that evening. On Monday I wrote it up and sent it to the testing team for sign-off.</p>
 <h2 id="change">What I’d change</h2>
 <p>Next time I’d do a rehearsal and see how big the log gets, and I’d check the free space before every phase, because a check at the start can miss what the earlier loads use up.</p>
@@ -43,12 +43,12 @@
 <li><strong>Save the error</strong> and work out how much time is left for a restore if the retry fails too.</li>
 <li><strong>Check what stopped the load.</strong> If the log filled up, check how much space is free now.</li>
 <li><strong>List what finished</strong> and check the rows against what you expected before you skip a load.</li>
-<li><strong>Check that it’s safe to run twice.</strong> If a load wrote half the rows, the retry needs to replace those rows without adding them again.</li>
+<li><strong>Check that it’s safe to run twice.</strong> If a failed load left some rows behind, the retry has to replace them without adding them again.</li>
 <li><strong>Agree on when to stop</strong> and who makes that call while there’s still time for a restore.</li>
-<li><strong>Follow one new change</strong> all the way to the report after reporting is back online.</li>
+<li><strong>Follow one new change</strong> all the way to the report before telling people reporting is back.</li>
 </ol>
 <h2 id="rehearsal">A rehearsal with sample data</h2>
-<p>I wrote a separate Python example you can run with sample data. It stops a load halfway and swaps two amounts to check that readers still see the last good report until every row matches.</p>
+<p>I wrote a separate Python example you can run with sample data. It stops a load halfway and swaps two amounts, which leaves the total right but the rows wrong. Readers should keep seeing the last good report until every row matches.</p>
 <p><a href="/proof/failed-reload/demo.py">Python rehearsal</a> · <a href="/proof/failed-reload/RUNBOOK.md">Proposed runbook</a></p>
 </article><nav class="next" aria-label="Related work"><a href="/impact/#recovery">Production work at ExponentHR</a><a href="/writing/">More notes</a></nav></main>
 <footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

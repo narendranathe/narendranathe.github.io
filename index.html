@@ -59,9 +59,9 @@
 <div class="stat s2" data-gt-id="E-SCOPE" role="listitem"><span class="sr">8 clients. Up to date in 2 days. 3 reported it and I found 5 more.</span><div aria-hidden="true" class="inner"><div class="metricicon"><svg aria-hidden="true" class="icon clients" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1.6c0-2.5 2.7-4.4 7-4.4s7 1.9 7 4.4V20M16 4.7a3.45 3.45 0 0 1 0 6.6m2 3.2c2.4.7 4 2 4 4V20"/></svg></div>
 <div class="value">8 clients</div>
 <div class="caption">Up to date in 2 days. 3 reported it and I found 5 more.</div></div></div>
-<div class="stat s3" data-gt-id="E-MAINT" role="listitem"><span class="sr">15 databases. Loads running again in one day, with IT</span><div aria-hidden="true" class="inner"><div class="metricicon"><svg aria-hidden="true" class="icon db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.2" rx="8.5" ry="3.2"/><path d="M3.5 5.2v13c0 1.8 3.8 3.2 8.5 3.2s8.5-1.4 8.5-3.2v-13M3.5 11.7c0 1.8 3.8 3.2 8.5 3.2s8.5-1.4 8.5-3.2"/></svg></div>
+<div class="stat s3" data-gt-id="E-MAINT" role="listitem"><span class="sr">15 databases. Reloaded in one day, with IT</span><div aria-hidden="true" class="inner"><div class="metricicon"><svg aria-hidden="true" class="icon db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.2" rx="8.5" ry="3.2"/><path d="M3.5 5.2v13c0 1.8 3.8 3.2 8.5 3.2s8.5-1.4 8.5-3.2v-13M3.5 11.7c0 1.8 3.8 3.2 8.5 3.2s8.5-1.4 8.5-3.2"/></svg></div>
 <div class="value">15 databases</div>
-<div class="caption">Loads running again in one day, with IT</div></div></div></div>
+<div class="caption">Reloaded in one day, with IT</div></div></div></div>
 <nav class="tools" aria-label="Tools and evidence">
   <a title="Paid work · change data capture and safe reruns" href="/impact/#loads"><img alt="" width="20" height="20" src="static/tools/sql-server.svg">SQL Server<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <a title="Paid work · incremental loads with SSIS" href="#refresh"><img alt="" width="20" height="20" src="static/tools/ssis.svg">SSIS<svg aria-hidden="true" class="icon out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -93,7 +93,7 @@
         <path d="m268 40 5 5 11-11" class="reverse"/>
         <text x="34" y="84">Missed</text><text x="155" y="84">Restart &amp; alert</text><text x="276" y="84">Verified</text>
       </svg>
-      <p>I found that our jobs were competing for compute, and IT turned on up to five automatic retries. That costs us extra compute time. I built checks that read the SSIS run history, start missed jobs, restart stuck ones and alert the team.</p>
+      <p>Our nightly jobs were competing for compute, and when nothing was free a job would just stop. I found the cause, and IT turned on up to five automatic retries, which cost us some extra compute time. I built checks that read the SSIS run history, start missed jobs, restart stuck ones and alert the team.</p>
       <p class="outcome">Since spring 2026 we’ve had no silent failures in the job history.</p>
     </article>
     <article id="clients" data-gt-id="E-SCOPE">
@@ -112,7 +112,7 @@
     </article>
     <article id="refresh" data-gt-id="E-REFRESH,E-LOAD-METRICS">
       <div class="eyebrow">03 &nbsp; / &nbsp; Safe reruns</div>
-      <h3>Loads went from 30 minutes to under 8</h3>
+      <h3>Load time went from 30 minutes to under 8</h3>
       <svg class="diagram" viewBox="0 0 310 105" role="img" aria-labelledby="load-title">
         <title id="load-title">Read the changes, match the keys, and update the same rows on a rerun.</title>
         <path d="M70 40h48l-6-6m6 6-6 6m82-6h48l-6-6m6 6-6 6"/>
@@ -262,13 +262,13 @@
 <li><img src="static/tools/power-bi.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Power BI</li>
 <li><img src="static/tools/azure-devops.svg" alt="" width="32" height="32" loading="lazy" decoding="async">Azure DevOps</li>
 </ul>
-        <p id="rollout">I manage deployments across four environments in Azure DevOps and automated the steps for SSRS and Power BI. I coordinated sign-off with QA, IT and the business owners.</p>
+        <p id="rollout">I manage deployments across four environments in Azure DevOps and automated the steps for SSRS and Power BI.</p>
         <p id="notebooks">I work with Delta tables in PySpark notebooks in Microsoft Fabric and Databricks, and in Power BI I build the models and measures. <a href="/impact/#notebooks">More on the notebooks and reports ↗</a></p>
-        <p id="maintenance-recovery">I led the recovery with IT when we found 15 databases missing from scheduled maintenance. <a href="/impact/#recovery">How we got them loading again ↗</a></p>
+        <p id="maintenance-recovery">I found 15 databases missing from scheduled maintenance and led the recovery with IT. <a href="/impact/#recovery">How we reloaded them ↗</a></p>
         <p id="paid-leave">Four clients had paid leave problems that looked different. I traced the wrong rate to the load and designed a table to keep each plan’s rate history. A teammate and I worked out the eligibility rule, and the team rolled it out. <a href="/impact/#paid-leave">Paid leave rates ↗</a></p>
         <p id="models">I designed the compliance data model from scratch, and for expense reporting I wrote the first tables and rules.</p>
         <p id="copies">QA can ask for a test database directly now. The copy tool I built handles 20 or more requests a day and won’t run against a live production server.</p>
-        <p>When a pay code changed names, I kept the description that went with each year’s payments. On a test server I cut the query from 66 seconds to 1.4 seconds and got the same rows back. <a href="/impact/#rename">Compare the queries ↗</a></p>
+        <p>Renaming a pay code could make an old payment show up twice, so I kept each year’s description with its payments. On a test server I cut the query from 66 seconds to 1.4 seconds and got the same rows back. <a href="/impact/#rename">Compare the queries ↗</a></p>
         <p id="assistant-tools">I built a Claude Code tool that flags joins that could count a payment twice, and I connected an onboarding assistant to our business definitions through the Model Context Protocol. <a href="replays.html#join-example">Try a sample join ↗</a></p>
         <p id="definitions">I’m working on which tables Databricks AI/BI Genie should join and what to count for each metric across nine business areas.</p>
       </details>
@@ -349,7 +349,7 @@
 </section>
 <section id="research" class="chapter" data-gt-id="M4">
   <div class="heading"><h2>Writing and research</h2></div>
-  <a class="entry" href="/writing/when-to-retry-a-reload/"><span>Recovery</span><h3>Why I retried only the three loads that failed</h3></a>
+  <a class="entry" href="/writing/when-to-retry-a-reload/"><span>Recovery</span><h3>Three of the 15 database reloads failed</h3></a>
   <a class="entry" href="/writing/why-distinct-loses-paychecks/"><span>SQL</span><h3>SQL DISTINCT can hide a paycheck when two employees earn the same amount</h3></a>
   <a class="entry" href="https://doi.org/10.1080/10495142.2025.2525123"><span>Peer-reviewed paper · 2025</span><h3>Comparing museum visitors' written reviews with their ratings</h3></a>
 </section>

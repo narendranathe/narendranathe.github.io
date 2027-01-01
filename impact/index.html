@@ -43,7 +43,7 @@
 <main id="main">
 <div class="intro"><p class="label">ExponentHR · July 2024 to present</p>
 <h1>Production work at ExponentHR</h1>
-<p>I’m a data engineer at ExponentHR. Hundreds of companies run payroll with us, and I’m the primary developer of the warehouse behind their reports. The releases are mine, and when a load goes wrong I lead the recovery. Most of 2025 was fixing data. In 2026 it’s mostly been rebuilding the pipelines and how we release.</p>
+<p>I’m a data engineer at ExponentHR. Hundreds of companies run payroll with us, and I’m the primary developer of the warehouse behind their reports. I handle its releases too, and I lead the recovery when something breaks. Most of 2025 was fixing data. In 2026 it’s mostly been rebuilding the pipelines and how we release.</p>
 <p class="scale" data-gt-id="E-LOAD-METRICS,E-CADENCE,E-WORK-ITEMS">A load used to take 30 minutes and now it’s under 8, with 67% less compute. We went from releasing every 3 months to a planned 14-day cycle. My count from January 2025 to August 2026 includes 53 work items for 16 client organizations, and teammates finished some of them.</p></div>
 <nav class="onpage" aria-label="On this page"><a href="#trust">Finding and fixing wrong data</a><a href="#running">Keeping nightly loads running</a><a href="#faster">Faster loads and releases</a><a href="#built">New data models and tools</a></nav>
 <section class="group" id="trust"><h2>Finding and fixing wrong data</h2>
@@ -55,7 +55,7 @@
 <p>I worked with the infrastructure team to get the security and connections set up. It runs on production data now.</p></div>
 </article>
 <article class="story" id="paid-leave" data-gt-id="E-LEAVE">
-<p class="result"><b>4 clients</b><span>One cause, one table for the rates</span></p>
+<p class="result"><b>4 clients</b><span>One table for the rates and their history</span></p>
 <div><h3>Paid leave rates</h3>
 <p>Four clients came to us with paid leave problems, and they didn’t look related. One had the wrong accrual rate, and another saw rates on plans its employees couldn’t use.</p>
 <p>I traced the wrong rate in SQL. The load worked out every rate while it ran and we never stored it, so there was nothing to check it against, and we had nowhere to record who was eligible.</p>
@@ -65,7 +65,7 @@
 <p class="result"><b>66 s → 1.4 s</b><span>Same rows, on a test server</span></p>
 <div><h3>An old payment could show up twice</h3>
 <p>I was tracing a missing employee through a report when I noticed that renaming a pay code could give an old payment a new label or make it show up twice.</p>
-<p>I checked 29 places in the reports and kept the descriptions by year. I updated both the full and incremental loads and built a repair for older records.</p>
+<p>I checked 29 places in the reports, and each pay code’s description is now kept by year. I updated both the full and incremental loads and built a repair for older records.</p>
 <p>On a test server with about 280,000 rows, I got the query down from 66 seconds to 1.4 seconds with set-based joins, and it returned the same rows. We released the change in November 2026.</p>
 <p>Try it with two sample payments, $120 in 2024 and $180 in 2025. They should add up to $300.</p>
 <section id="history-lab" aria-label="Try two SQL joins" hidden>
@@ -82,7 +82,7 @@
 <article class="story" id="nightly" data-gt-id="E-NIGHTLY">
 <p class="result"><b>0</b><span>Silent failures in the job history since spring 2026</span></p>
 <div><h3>A job could stop without an error</h3>
-<p>Our nightly jobs were competing for compute. We had already spread them across a fixed window, but when nothing was free a job would just stop and nothing recorded an error. I found the cause, and IT turned on up to five automatic retries around April 2026. The retries cost us some extra compute time, but without them those jobs would have failed without anyone noticing.</p>
+<p>Our nightly jobs were competing for compute. We had already spread them across a fixed window, but when nothing was free a job would just stop and nothing recorded an error. I found the cause, and IT turned on up to five automatic retries around April 2026. The retries cost us some extra compute time, but without them a job would still just stop when nothing was free.</p>
 <p>I added error handling to record failures and built checks that read the SSIS run history for three kinds of failure. If a job has been sitting on one step for too long, they treat it as stuck and restart it, and if a job never started they start it. A job can also crash before it writes an end time, and then it looks like it’s still running, so the checks cover that too.</p>
 <p>They look for at least one completed run for every client database, and they alert the team. The job history shows no silent failures since the checks went live in spring 2026.</p></div>
 </article>
@@ -99,9 +99,9 @@
 <p>I tested the repair against new and deleted records and had the client’s data back in under two days.</p></div>
 </article>
 <article class="story" id="recovery" data-gt-id="E-MAINT">
-<p class="result"><b>1 day</b><span>To get all 15 loading again, with IT</span></p>
+<p class="result"><b>1 day</b><span>To reload all 15, with IT</span></p>
 <div><h3>15 databases missing from maintenance</h3>
-<p>I found 15 databases that weren’t in any of our 13 maintenance batches and led the recovery with IT in three phases.</p>
+<p>A fix we’d released had missed one client, and that client had never been in any of our 13 maintenance batches. I found 15 databases like that and led the recovery with IT in three phases.</p>
 <p>When the log filled up, IT freed space and I reran just the three loads that failed. <a href="/writing/when-to-retry-a-reload/">The weekend reloads and what I’d change</a>.</p></div>
 </article></section>
 <section class="group" id="faster"><h2>Faster loads and releases</h2>
@@ -115,9 +115,9 @@
 <article class="story" id="releases" data-gt-id="E2-CICD,E-CADENCE,E-RELEASES-2025">
 <p class="result"><b>15</b><span>Production releases in 2026, including hotfixes</span></p>
 <div><h3>From every 3 months to a planned 14-day cycle</h3>
-<p>We released every three months until we started two-week sprints at the end of 2025, which is how I ended up supporting eight releases that year. Most of the time went to teams waiting on each other.</p>
-<p>I drove the move to a planned 14-day cycle. We have a planning meeting every week with QA, IT and the business owners, and we set a date and agree on what to check. I manage releases across four environments in Azure DevOps. I automated the deployment steps for SSRS and Power BI, and I wrote the runbook IT uses.</p>
-<p>We’ve tried changes with one small client before rolling them out more widely. A deployment can finish fine and a report can still be wrong, so somebody still has to say if a change is ready. I coordinated sign-off with QA, IT and the business owners. I ran or coordinated 15 production releases in 2026, and that includes hotfixes.</p></div>
+<p>We released every three months until we started two-week sprints at the end of 2025. I supported eight releases that year, counting the platform-specific ones, and most of the time went to teams waiting on each other.</p>
+<p>I moved us to a planned 14-day cycle. We have a planning meeting every week with QA, IT and the business owners, and we set a date and agree on what to check. I manage releases across four environments in Azure DevOps. I automated the deployment steps for SSRS and Power BI, and I wrote the runbook IT uses.</p>
+<p>We’ve tried changes with one small client before rolling them out more widely. A deployment can finish fine and a report can still be wrong, so somebody still has to say if a change is ready. I got the sign-off from QA, IT and the business owners. I ran or coordinated 15 production releases in 2026, and that includes hotfixes.</p></div>
 </article>
 <article class="story" id="copies" data-gt-id="E-IDEM">
 <p class="result"><b>20 or more</b><span>Requests a day for test databases</span></p>
@@ -136,7 +136,7 @@
 <article class="story" id="notebooks" data-gt-id="E-PYTHON,E-PYSPARK,E3-FABRIC,E-POWERBI">
 <p class="result"><b>PySpark</b><span>Notebooks in Fabric and Databricks</span></p>
 <div><h3>PySpark notebooks and Power BI reports</h3>
-<p>I write PySpark notebooks in Microsoft Fabric and Databricks that work with Delta tables, and I use Python scripts for things like automation, data checks or deployment steps. Our reporting tables are mirrored into Fabric now, and I added the primary keys for that.</p>
+<p>Our reporting tables are mirrored into Microsoft Fabric now, and I added the primary keys for that. I write PySpark notebooks over Delta tables in Fabric and Databricks, and I use Python scripts for things like automation, data checks or deployment steps.</p>
 <p>In Power BI I build the models and measures. The reports get released through Azure DevOps, and I automated that part.</p></div>
 </article>
 <article class="story" id="assistants" data-gt-id="E-AICTX,E-MCP,E-GENIE">
@@ -147,23 +147,23 @@
 </article></section>
 <section class="group" id="smaller"><h2>Smaller fixes</h2>
 <ul class="smaller" data-gt-id="E-SMALLER">
-<li>I corrected the dates in one client’s employee history, so when you look up a date you get one row.</li>
+<li>I corrected the dates in one client’s employee history, so looking up an employee on a date returns one row.</li>
 <li>I shipped two urgent production fixes outside the normal release schedule in 2025.</li>
 <li>I supplied the rule that keeps contractors out of W-4 data, and a teammate made the fix.</li>
-<li>I stopped repeated time records from inflating project hours and cleaned up the old records for the one client affected.</li>
+<li>Repeated time records were inflating one client’s project hours. I stopped that and cleaned up the old records.</li>
 <li>I supported the data changes for a SECURE 2.0 release.</li></ul></section>
 <section class="group"><h2 id="measurements">How I measured these results</h2>
 <div class="table-wrap cardrows" tabindex="0" role="region" aria-label="How each result was measured"><table><thead><tr><th scope="col">Result</th><th scope="col">Where the number comes from</th></tr></thead><tbody>
-<tr><td>30 minutes to under 8</td><td>The times are for one load before and after I switched to change data capture, and the 67% drop in compute comes from server CPU metrics.</td></tr>
+<tr><td>30 minutes to under 8</td><td>The times are per load, before and after I switched to change data capture, and the 67% drop in compute comes from server CPU metrics.</td></tr>
 <tr><td>No silent failures</td><td>SSIS run history since the checks went live in spring 2026.</td></tr>
 <tr><td>66 seconds to 1.4</td><td>Both queries returned the same rows on a test server with about 280,000 rows.</td></tr>
-<tr data-gt-id="E-VIEW"><td>572,140 rows, no differences</td><td>I projected about 42 million rows for one client and proposed a SQL view for schedules. All 572,140 rows matched in both checks. The view was merged and awaiting release as of December 22, 2026.</td></tr>
+<tr data-gt-id="E-VIEW"><td>572,140 rows, no differences</td><td>I projected about 42 million rows for one client if we put the schedules in a new table, so I proposed a SQL view. All 572,140 rows I checked matched, both against the prototype and against a separate calculation from the source. The view was merged and awaiting release as of December 22, 2026.</td></tr>
 <tr><td>Planned 14-day release cycle</td><td>The 15 production releases I ran or coordinated in 2026 include hotfixes between scheduled dates.</td></tr>
 <tr><td>20 or more requests a day</td><td>These are requests for test databases. A copy used to take about an hour by hand.</td></tr>
-<tr data-gt-id="E-OWN"><td>132 of 186 code changes</td><td>I wrote 71% of the code changes merged across seven repositories in 2026. I left out merges that only moved code between environments.</td></tr>
+<tr data-gt-id="E-OWN"><td>132 of 186 code changes</td><td>I wrote 71% of the code pull requests merged across seven repositories in 2026. I left out merges that only moved code between environments.</td></tr>
 <tr><td>53 work items</td><td>I counted each item once from January 2025 to August 2026, including the ones teammates finished.</td></tr>
 </tbody></table></div>
-<p>Results through December 22, 2026. I describe the work in general terms and leave out client names and internal system names.</p></section>
+<p>Results through December 22, 2026. I’ve left out client names and internal system names.</p></section>
 <nav class="next" aria-label="Related work"><a href="/case-studies/">Personal projects you can run</a><a href="/resume/">Read my Resume</a></nav>
 </main>
 <footer><p>Narendranath Edara · Data Engineer · Dallas, Texas</p><nav aria-label="More"><a href="/impact/">Production work</a><a href="/case-studies/">Projects</a><a href="/resume/">Resume</a><a href="https://github.com/narendranathe">GitHub</a><a href="https://www.linkedin.com/in/narendranathe/">LinkedIn</a><a href="mailto:edara.narendranath@gmail.com">Email Naren</a></nav></footer></body></html>

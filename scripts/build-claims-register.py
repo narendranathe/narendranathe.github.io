@@ -129,7 +129,7 @@ EVIDENCE: dict[str, tuple[str, str, str]] = {
         "In 2025 I tested how changing a source table affects SQL Server change data capture and wrote down safe steps for the team.",
         "STATED", "Owner work record, January 2025 to August 2026. Private employer evidence."),
     "E-RELEASES-2025": (
-        "We released every three months until we started two-week sprints at the end of 2025. I supported eight releases that year.",
+        "We released every three months until we started two-week sprints at the end of 2025. I supported eight releases that year, counting the platform-specific ones.",
         "STATED", "Owner work record, January 2025 to August 2026, and owner account, December 31, 2026"),
     "E-MODELS": (
         "I designed a compliance data model from scratch. I wrote the first tables and rules for expense reporting in 2025 and supported its reports in 2026.",
